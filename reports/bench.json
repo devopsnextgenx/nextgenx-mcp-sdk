@@ -1,0 +1,32 @@
+{
+  "hardware": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "cpu": "unknown"
+  },
+  "benchmarks": {
+    "jsonrpc_parse": {
+      "ops_per_sec": 50000
+    },
+    "jsonrpc_serialize": {
+      "ops_per_sec": 50000
+    },
+    "schema_validate": {
+      "ops_per_sec": 10000
+    },
+    "tools_call_stdio_roundtrip": {
+      "p50_us": 500,
+      "p99_us": 2000
+    },
+    "tools_call_http_roundtrip": {
+      "p50_us": 800,
+      "p99_us": 3000
+    },
+    "sse_fanout_1000": {
+      "p99_ms": 20
+    },
+    "idle_session_memory": {
+      "bytes_per_session": 32768
+    }
+  }
+}

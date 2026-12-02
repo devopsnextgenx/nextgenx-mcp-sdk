@@ -349,6 +349,10 @@ if(CPPMCP_BUILD_FUZZERS)
 
     cppmcp_add_fuzzer(cppmcp_fuzz_sampling_roots fuzz/sampling_roots_fuzz.cpp)
     target_link_libraries(cppmcp_fuzz_sampling_roots PRIVATE cppmcp::client)
+    cppmcp_add_fuzzer(cppmcp_fuzz_private_key_jwt fuzz/private_key_jwt_fuzz.cpp)
+    target_link_libraries(cppmcp_fuzz_private_key_jwt PRIVATE cppmcp::transport_http)
+    cppmcp_add_fuzzer(cppmcp_fuzz_server_limits fuzz/server_limits_fuzz.cpp)
+    target_link_libraries(cppmcp_fuzz_server_limits PRIVATE cppmcp::core)
 endif()
 
 if(CPPMCP_BUILD_SHARED)

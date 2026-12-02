@@ -14,3 +14,20 @@ RESULT: 69 passed, 0 failed, 1 warnings
 ```
 
 Next action: implement and pass Slice 2 robustness, shutdown, benchmark, and conformance checks.
+
+## Slice 2
+
+Status: PASS
+
+Last gate tail:
+
+```text
+PASS: no file-descriptor or thread leaks
+PASS: chaos: >= 100 disconnects and malformed frames, server alive
+PASS: SIGTERM: clean exit 0 in 5s with open streams and a running task
+PASS: scripts/bench.sh --quick completes
+
+RESULT: 96 passed, 0 failed, 1 warnings
+```
+
+Next action: implement and pass Slice 3 packaging, SBOM, reproducible builds, CI, and release artifacts.

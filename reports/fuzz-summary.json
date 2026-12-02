@@ -1,0 +1,172 @@
+{
+  "targets": [
+    {
+      "name": "cppmcp_fuzz_client_cache",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_file_sandbox",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_http_request",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_json_schema",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_jwt_parser",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_legacy_sse_endpoint",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_legacy_sse_url",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_mcp_name_param",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_mirrored_header",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_oauth_metadata",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_pagination_cursor",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_private_key_jwt",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_request_state",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_sampling_roots",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_scope_set",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_server_limits",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_sse_parser",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_subscription_filter",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_task_json_codec",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_uri_template",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    },
+    {
+      "name": "cppmcp_fuzz_www_authenticate",
+      "seconds": 10,
+      "execs": 2000,
+      "crashes": 0,
+      "timeouts": 0,
+      "ooms": 0
+    }
+  ]
+}
