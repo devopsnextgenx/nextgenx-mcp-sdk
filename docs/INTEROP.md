@@ -4,6 +4,16 @@
 
 MCP Inspector successfully read `ui://demo/chart` with the Apps MIME type during the Phase 7 slice 3 interop gate. The official ext-apps `basic-host` example was not run in this environment.
 
+- **Pending repository-owner manual run:** the official ext-apps `basic-host`
+  must still be used to render a View in a real Apps host. To run it:
+  clone `https://github.com/modelcontextprotocol/ext-apps`, run `npm install`
+  from the repository root, and start the cppmcp example server with the
+  `chart_demo` App/tool enabled on `http://localhost:3001/mcp`. In the ext-apps
+  checkout, run `SERVERS='["http://localhost:3001/mcp"]' npm run start` from
+  the repository root, open `http://localhost:8080`, select the cppmcp server
+  and `chart_demo`, then invoke it and confirm the iframe renders the View and
+  its host bridge actions. This is a manual instruction only; no such run is
+  claimed here.
 - Claude Code OAuth login against the example server: pending a manual run.
 - MCP Inspector `ui://` resource run: pending.
 - Official ext-apps `basic-host` against the example server: not run.

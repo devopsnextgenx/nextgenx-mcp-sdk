@@ -28,6 +28,30 @@ metadata is read from both resource listings and read contents. CSP and domain
 fields are treated as untrusted server declarations. The deprecated flat key
 is opt-in.
 
+The ext-apps host requirements say: “Host MUST construct CSP headers based on
+declared domains”; when CSP is omitted, the restrictive default includes
+`default-src 'none'`, `script-src 'self' 'unsafe-inline'`, and
+`style-src 'self' 'unsafe-inline'`. The SDK emits those inline allowances for
+single-document Views while retaining `default-src 'none'`; every external
+origin remains denied unless it appears in the corresponding validated
+declaration (`connectDomains`, `resourceDomains`, `frameDomains`, or
+`baseUriDomains`).
+
+The 2025-11-25 elicitation page says URL-mode requests require `mode`,
+`message`, `url`, and a unique `elicitationId`, and that servers MAY send
+`notifications/elicitation/complete` only to the initiating client. The
+versionless legacy continuation path validates HTTPS URLs and adds the
+elicitation ID before issuing the legacy request; the existing `elicit_url`
+test exercises successful continuation and the missing-capability
+`-32021` error. This SDK does not currently expose a completion-notification
+API, so sending `notifications/elicitation/complete` is deferred and is not
+claimed. The 2026-07-28 changelog removes the completion notification and
+`elicitationId` from the current-era MRTR model.
+
+Phase 7's reported baseline is 480 registered tests. Regular, ASan/UBSan, and
+TSan runs were reported green before Phase 8; the 480 count is the registered
+CTest count, not a count of individual sanitizer executions.
+
 ## Phase 4 Clarifications
 
 The 2026-07-28 changelog removes `notifications/elicitation/complete` and the

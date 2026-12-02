@@ -29,6 +29,20 @@ int main(int argc,char**argv){
    require(cppmcp::apps::build_csp(m).find("default-src 'none'")==0,"csp");
    require(!cppmcp::apps::validate_csp_domain("javascript:alert(1)"),"scheme");
    require(!cppmcp::apps::validate_csp_domain("https://x.example/path"),"path");
+  }else if(test.find("appbridge_csp_inline_view")!=std::string::npos){
+   cppmcp::apps::UiResourceMeta m;
+   m.csp.connect_domains={"https://api.example.com"};
+   m.csp.resource_domains={"https://cdn.example.com"};
+   const auto csp=cppmcp::apps::build_csp(m);
+   require(csp.find("default-src 'none'")==0,"restrictive default");
+   require(csp.find("script-src 'self' 'unsafe-inline' https://cdn.example.com")!=std::string::npos,
+           "inline View scripts and declared script origin");
+   require(csp.find("style-src 'self' 'unsafe-inline' https://cdn.example.com")!=std::string::npos,
+           "inline View styles and declared style origin");
+   require(csp.find("connect-src https://api.example.com")!=std::string::npos,
+           "declared connect origin");
+   require(csp.find("https://undeclared.example.com")==std::string::npos,
+           "undeclared external origin blocked");
   }else if(test.find("ui_meta_roundtrip")!=std::string::npos){
    cppmcp::apps::UiResourceMeta m;m.csp.resource_domains={"https://cdn.example"};
    m.permissions.clipboard_write=true;m.prefers_border=true;

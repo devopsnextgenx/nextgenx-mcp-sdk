@@ -79,11 +79,11 @@ std::string build_csp(const UiResourceMeta& meta) {
         for (const auto& domain : domains) csp += " " + domain;
     };
     append("connect-src", meta.csp.connect_domains);
-    append("script-src", meta.csp.resource_domains, "'unsafe-inline'");
-    append("style-src", meta.csp.resource_domains, "'unsafe-inline'");
-    append("img-src", meta.csp.resource_domains, "data:");
+    append("script-src", meta.csp.resource_domains, "'self' 'unsafe-inline'");
+    append("style-src", meta.csp.resource_domains, "'self' 'unsafe-inline'");
+    append("img-src", meta.csp.resource_domains, "'self' data:");
     append("font-src", meta.csp.resource_domains);
-    append("media-src", meta.csp.resource_domains);
+    append("media-src", meta.csp.resource_domains, "'self' data:");
     append("frame-src", meta.csp.frame_domains);
     append("base-uri", meta.csp.base_uri_domains);
     return csp;

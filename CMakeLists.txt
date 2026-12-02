@@ -605,6 +605,7 @@ if(CPPMCP_BUILD_TESTS)
     foreach(apps_test IN ITEMS
             appbridge_lifecycle appbridge_visibility appbridge_open_link
             appbridge_resources_policy appbridge_teardown appbridge_csp
+            appbridge_csp_inline_view
             appbridge_unknown_method appbridge_size_limit ui_resource_prefetch
             ui_meta_roundtrip)
         add_test(NAME cppmcp_${apps_test}_test
