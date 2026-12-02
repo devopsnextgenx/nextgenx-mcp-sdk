@@ -20,6 +20,14 @@ separately; re-check the relevant sources before extending the implementation.
 - [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728), [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414), [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707), [RFC 9207](https://datatracker.ietf.org/doc/html/rfc9207), [RFC 7636](https://datatracker.ietf.org/doc/html/rfc7636), [OAuth 2.1 draft](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1), [RFC 7662](https://datatracker.ietf.org/doc/html/rfc7662), and [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591)
 - [MCP conformance suite](https://github.com/modelcontextprotocol/conformance)
 
+## Phase 7 MCP Apps decisions
+
+The implementation follows the ext-apps 2026-01-26 model: nested `_meta.ui`
+is canonical, `ui://` resources use `text/html;profile=mcp-app`, and resource
+metadata is read from both resource listings and read contents. CSP and domain
+fields are treated as untrusted server declarations. The deprecated flat key
+is opt-in.
+
 ## Phase 4 Clarifications
 
 The 2026-07-28 changelog removes `notifications/elicitation/complete` and the

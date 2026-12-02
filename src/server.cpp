@@ -1,4 +1,6 @@
 #include "cppmcp/server.hpp"
+#include "cppmcp/apps/apps.hpp"
+#include "cppmcp/server/apps.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -161,6 +163,8 @@ Server::Server(ServerInfo info, ServerOptions options)
           options.max_request_state_bytes)),
       subject_provider_(std::move(options.subject_provider)),
       max_mrtr_rounds_(options.max_mrtr_rounds),
+      apps_listing_(options.apps_listing),
+      apps_emit_flat_alias_(options.apps_emit_flat_alias),
       subscriptions_(std::make_shared<transport::SubscriptionRegistry>()),
       feature_registry_(std::make_shared<examples::FeatureRegistry>()) {
     if (max_mrtr_rounds_ == 0) {
@@ -206,6 +210,18 @@ examples::ResourceTemplateBuilder Server::resource_template(std::string uri_temp
     return examples::ResourceTemplateBuilder(features(), std::move(uri_template));
 }
 
+AppBuilder Server::app(std::string uri) {
+    AppSpec spec;
+    spec.uri = std::move(uri);
+    return AppBuilder(*this, std::move(spec));
+}
+
+ToolBuilder Server::app_tool(std::string name) {
+    ToolBuilder builder(ToolDefinition{});
+    builder.tool_.name = std::move(name);
+    return builder;
+}
+
 ToolBuilder::ToolBuilder(ToolDefinition tool) : tool_(std::move(tool)) {}
 
 ToolBuilder& ToolBuilder::header_param(std::string name, bool required) {
@@ -224,6 +240,22 @@ ToolBuilder& ToolBuilder::requires_scopes(auth::DynamicScopeRequirements require
         throw std::invalid_argument("dynamic scope requirements must not be empty");
     }
     tool_.dynamic_scope_requirements = std::move(requirements);
+    return *this;
+}
+
+ToolBuilder& ToolBuilder::ui(std::string resource_uri) {
+    apps::ToolUiMeta ui_meta;
+    ui_meta.resource_uri = std::move(resource_uri);
+    tool_.meta["ui"] = apps::tool_ui_meta_to_json(ui_meta);
+    return *this;
+}
+
+ToolBuilder& ToolBuilder::visibility(std::vector<std::string> values) {
+    apps::ToolUiMeta ui_meta;
+    ui_meta.resource_uri = tool_.meta.value("ui", nlohmann::json::object())
+                                  .value("resourceUri", std::string{});
+    ui_meta.visibility = std::move(values);
+    tool_.meta["ui"] = apps::tool_ui_meta_to_json(ui_meta);
     return *this;
 }
 
@@ -252,6 +284,10 @@ ToolBuilder ToolDefinition::requires_scopes(auth::DynamicScopeRequirements requi
 }
 
 void ToolBuilder::validate_and_annotate() {
+    if (tool_.meta.contains("ui")) {
+        const auto ui = apps::tool_ui_meta_from_json(tool_.meta["ui"]);
+        if (!ui) throw std::invalid_argument("invalid MCP App tool _meta.ui");
+    }
     if (header_params_.empty()) {
         return;
     }
@@ -455,6 +491,10 @@ const nlohmann::json& ToolContext::client_capabilities() const noexcept {
     return client_capabilities_;
 }
 
+bool ToolContext::client_supports_ui() const noexcept {
+    return apps::client_supports_ui(client_capabilities());
+}
+
 void ToolContext::set_client_capabilities(nlohmann::json capabilities) {
     client_capabilities_ = capabilities.is_object() ? std::move(capabilities)
                                                      : nlohmann::json::object();
@@ -530,6 +570,11 @@ void Server::add_tool(ToolDefinition tool, ContextToolHandler context_handler) {
 
 void Server::add_tool(ToolBuilder tool) {
     tool.validate_and_annotate();
+    if (tool.tool_.meta.contains("ui") && tool.tool_.meta["ui"].contains("resourceUri")) {
+        const auto uri = tool.tool_.meta["ui"]["resourceUri"].get<std::string>();
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!app_resources_.count(uri)) throw std::invalid_argument("tool resourceUri is not a registered ui:// resource: " + uri);
+    }
     const auto schemas = compile_tool_schemas(tool.tool_);
     std::lock_guard<std::mutex> lock(mutex_);
     const auto name = tool.tool_.name;
@@ -547,6 +592,11 @@ void Server::add_tool(ToolBuilder tool, ContextToolHandler context_handler) {
         throw std::invalid_argument("context tool handler must not be empty");
     }
     tool.validate_and_annotate();
+    if (tool.tool_.meta.contains("ui") && tool.tool_.meta["ui"].contains("resourceUri")) {
+        const auto uri = tool.tool_.meta["ui"]["resourceUri"].get<std::string>();
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!app_resources_.count(uri)) throw std::invalid_argument("tool resourceUri is not a registered ui:// resource: " + uri);
+    }
     const auto schemas = compile_tool_schemas(tool.tool_);
     std::lock_guard<std::mutex> lock(mutex_);
     const auto name = tool.tool_.name;
@@ -732,11 +782,38 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
 
     if (method == "tools/list") {
         std::lock_guard<std::mutex> lock(mutex_);
+        nlohmann::json capabilities = core::meta::client_capabilities(request.params);
+        if (capabilities.empty()) capabilities = legacy_client_capabilities_;
+        const bool supports_ui = apps::client_supports_ui(capabilities);
         nlohmann::json tools = nlohmann::json::array();
         for (const auto& [_, tool] : tools_) {
-            tools.push_back(tool_payload(tool));
+            nlohmann::json payload = tool_payload(tool);
+            const bool has_ui = tool.meta.contains("ui");
+            std::vector<std::string> visibility = {"model", "app"};
+            if (has_ui && tool.meta["ui"].contains("visibility")) {
+                visibility = tool.meta["ui"]["visibility"].get<std::vector<std::string>>();
+            }
+            if (apps_listing_ == ServerOptions::AppsListing::supported_only &&
+                !supports_ui) {
+                if (std::find(visibility.begin(), visibility.end(), "app") != visibility.end() &&
+                    std::find(visibility.begin(), visibility.end(), "model") == visibility.end()) {
+                    continue;
+                }
+                if (has_ui) payload.erase("_meta");
+            }
+            if (apps_emit_flat_alias_ && has_ui &&
+                payload["_meta"]["ui"].contains("resourceUri")) {
+                payload["_meta"]["ui/resourceUri"] =
+                    payload["_meta"]["ui"]["resourceUri"];
+            }
+            tools.push_back(std::move(payload));
         }
         nlohmann::json result = {{"tools", std::move(tools)}};
+        if (apps_listing_ == ServerOptions::AppsListing::supported_only &&
+            !supports_ui) {
+            result["ttlMs"] = 0;
+            result["cacheScope"] = "private";
+        }
         if (!version.empty()) {
             result["ttlMs"] = 1000;
             result["cacheScope"] = "private";

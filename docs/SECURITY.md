@@ -1,5 +1,18 @@
 # Security Boundaries
 
+## MCP Apps
+
+UI resources are untrusted HTML. Hosts should use a sandboxed iframe and derive
+its CSP from validated resource metadata, starting with `default-src 'none'`.
+Hosts may restrict further but must never loosen server declarations. CSP domain
+entries reject paths, credentials, keywords, control characters and non-HTTP(S)
+or WebSocket schemes.
+
+View communication is JSON-RPC over an embedder-provided channel, not direct host
+DOM access. Host bridges should allow only app-visible tools, only allowlisted
+resource URIs, and only `http`/`https` open-link targets after consent. Messages
+are bounded and rate-limited. Teardown is acknowledged and idempotent.
+
 ## Schema Validation
 
 Tool input schemas are compiled at registration, must describe an object, and

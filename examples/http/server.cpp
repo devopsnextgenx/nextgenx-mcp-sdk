@@ -20,6 +20,7 @@
 #include <utility>
 
 #include "cppmcp/server.hpp"
+#include "cppmcp/server/apps.hpp"
 #include "cppmcp/auth/jwt_verifier.hpp"
 #include "cppmcp/auth/introspection_verifier.hpp"
 #include "cppmcp/transport/http.hpp"
@@ -35,6 +36,76 @@ namespace {
 using Json = nlohmann::json;
 
 void add_tools(cppmcp::Server& server) {
+    server.app("ui://demo/chart")
+        .html_file("examples/apps/chart.html")
+        .prefers_border(true);
+    server.app("ui://demo/form")
+        .html_file("examples/apps/form.html")
+        .csp([]{cppmcp::apps::CspPolicy c;c.connect_domains={"https://api.example.com"};return c;}())
+        .permissions([]{cppmcp::apps::PermissionsPolicy p;p.clipboard_write=true;return p;}())
+        .prefers_border(true);
+
+    cppmcp::ToolDefinition chart_demo;
+    chart_demo.name = "chart_demo";
+    chart_demo.description = "Display a deterministic chart.";
+    chart_demo.input_schema = Json{{"type","object"},
+        {"properties",{{"points",{{"type","integer"},{"minimum",1},{"maximum",50}}}}},
+        {"required",Json::array({"points"})},{"additionalProperties",false}};
+    chart_demo.meta = Json::object();
+    chart_demo.handler = {};
+    server.add_tool(cppmcp::ToolBuilder(chart_demo).ui("ui://demo/chart"),
+        [](const Json& args, const Json&, cppmcp::ToolContext& ctx)
+        -> cppmcp::ToolHandlerResult {
+            int n = args.value("points", 5);
+            if (n < 1 || n > 50) return cppmcp::ToolResult::error_text("points must be between 1 and 50");
+            Json points = Json::array();
+            std::string csv;
+            for (int i = 1; i <= n; ++i) {
+                points.push_back(i * i);
+                if (i > 1) csv += ",";
+                csv += std::to_string(i * i);
+            }
+            auto text = ctx.client_supports_ui()
+                ? "Chart ready: " + std::to_string(n) + " points (shown in the app)"
+                : "Chart data: [" + csv + "]";
+            cppmcp::ToolResult result = cppmcp::ToolResult::structured({{"points", points}}, false);
+            result.payload["content"] = Json::array({{{"type","text"},{"text",text}}});
+            return result;
+        });
+
+    // Context-aware text fallback is kept in the library-compatible pattern.
+    server.add_tool(cppmcp::ToolDefinition{
+        .name="chart_refresh",
+        .title="",
+        .description="Refresh chart data.",
+        .input_schema=Json{{"type","object"},{"properties",{{"points",{{"type","integer"},{"minimum",1},{"maximum",50}}}}},
+                           {"required",Json::array({"points"})},{"additionalProperties",false}},
+        .output_schema=Json::object(),
+        .annotations=cppmcp::ToolAnnotation{},
+        .meta=Json{{"ui",{{"visibility",Json::array({"app"})}}}},
+        .handler=[](const Json& args,const Json&) {
+            int n=args.value("points",5); Json points=Json::array();
+            for(int i=1;i<=n;++i) points.push_back(i*i);
+            return cppmcp::ToolResult::structured({{"points",points}}, true);
+        }});
+    server.add_tool(cppmcp::ToolDefinition{
+        .name="form_demo",
+        .title="",
+        .description="Show a form app.",
+        .input_schema=Json{{"type","object"},{"additionalProperties",false}},
+        .output_schema=Json::object(),
+        .annotations=cppmcp::ToolAnnotation{},
+        .meta=Json{{"ui",{{"resourceUri","ui://demo/form"},{"visibility",Json::array({"model","app"})}}}},
+        .handler=[](const Json&,const Json&) { return cppmcp::ToolResult::text("Form ready"); }});
+    server.add_tool(cppmcp::ToolDefinition{
+        .name="model_only",
+        .title="",
+        .description="Model-visible tool.",
+        .input_schema=Json{{"type","object"},{"additionalProperties",false}},
+        .output_schema=Json::object(),
+        .annotations=cppmcp::ToolAnnotation{},
+        .meta=Json{{"ui",{{"visibility",Json::array({"model"})}}}},
+        .handler=[](const Json&,const Json&) { return cppmcp::ToolResult::text("model only"); }});
     server.add_tool({
         .name = "echo",
         .title = "Echo",
@@ -310,6 +381,9 @@ int main(int argc, char** argv) {
         std::chrono::milliseconds tick_interval{0};
         std::chrono::milliseconds churn_interval{0};
         bool sdk_listener = false;
+        cppmcp::ServerOptions::AppsListing apps_listing =
+            cppmcp::ServerOptions::AppsListing::always;
+        bool apps_legacy_flat_key = false;
         for (int i = 1; i < argc; ++i) {
             const std::string argument = argv[i];
             if (argument == "--port" && i + 1 < argc) options.port = parse_port(argv[++i]);
@@ -382,6 +456,13 @@ int main(int argc, char** argv) {
             else if (argument == "--request-state-key-file" && i + 1 < argc) request_state_key_file = argv[++i];
             else if (argument == "--validate-output" && i + 1 < argc) options.validate_output = parse_validate_output(argv[++i]);
             else if (argument == "--sdk-listener") sdk_listener = true;
+            else if (argument == "--apps-listing" && i + 1 < argc) {
+                const std::string policy = argv[++i];
+                if (policy == "always") apps_listing = cppmcp::ServerOptions::AppsListing::always;
+                else if (policy == "supported_only") apps_listing = cppmcp::ServerOptions::AppsListing::supported_only;
+                else throw std::invalid_argument("--apps-listing must be always|supported_only");
+            }
+            else if (argument == "--apps-legacy-flat-key") apps_legacy_flat_key = true;
             else throw std::invalid_argument("unknown or incomplete option: " + argument);
         }
         if (options.oauth) {
@@ -453,16 +534,18 @@ int main(int argc, char** argv) {
 
         const cppmcp::ServerInfo info{"cppmcp-http-server", "cppmcp HTTP server", "0.1.0"};
         cppmcp::ServerOptions server_options;
+        server_options.apps_listing = apps_listing;
+        server_options.apps_emit_flat_alias = apps_legacy_flat_key;
         if (!options.request_state_key.empty() && !sdk_listener) {
             server_options.request_state_keys.push_back({"example", options.request_state_key});
         }
         cppmcp::Server server(info, server_options);
+        server.features().configure(feature_options);
         add_tools(server);
         cppmcp::examples::add_phase4_tools(server);
         server.set_validate_output(options.validate_output);
 
         auto& registry = server.features();
-        registry.configure(feature_options);
         cppmcp::examples::add_demo_features(registry);
         registry.add_file_resource_template({"files:read"});
         server.add_request_handler("prompts/get", [&registry](const cppmcp::core::Request& request,

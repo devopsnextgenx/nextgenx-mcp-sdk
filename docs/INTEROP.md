@@ -1,5 +1,11 @@
 # HTTP interop evidence
 
+## Phase 7 MCP Apps
+
+- Claude Code OAuth login against the example server: pending a manual run.
+- MCP Inspector `ui://` resource run: pending.
+- Official ext-apps `basic-host` against the example server: not run.
+
 ## Phase 6 OAuth interop
 
 Ran `timeout 1800 scripts/verify_6.sh --slice 4 --sanitizers --interop

@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <limits>
 #include <memory>
+#include <fstream>
 #include <mutex>
 #include <stop_token>
 #include <stdexcept>
@@ -19,6 +20,7 @@
 #include "cppmcp/core/connection.hpp"
 #include "cppmcp/core/log.hpp"
 #include "cppmcp/server.hpp"
+#include "cppmcp/server/apps.hpp"
 #include "cppmcp/transport/stdio.hpp"
 
 #include "../common/demo_features.hpp"
@@ -43,6 +45,74 @@ const char* reason_name(cppmcp::core::CloseReason reason) {
 }
 
 void add_basic_tools(cppmcp::Server& server) {
+    server.app("ui://demo/chart").html_file("examples/apps/chart.html").prefers_border(true);
+    server.app("ui://demo/form").html_file("examples/apps/form.html")
+        .csp([]{cppmcp::apps::CspPolicy c; c.connect_domains={"https://api.example.com"}; return c;}())
+        .permissions([]{cppmcp::apps::PermissionsPolicy p; p.clipboard_write=true; return p;}());
+    server.add_request_handler("resources/read", [](const cppmcp::core::Request& request,
+                                                      cppmcp::ToolContext&) -> cppmcp::core::Message {
+        const auto uri=request.params.value("uri",std::string{});
+        std::string path;
+        cppmcp::apps::UiResourceMeta meta;
+        if(uri=="ui://demo/chart") path="examples/apps/chart.html",meta.prefers_border=true;
+        else if(uri=="ui://demo/form") { path="examples/apps/form.html";meta.csp.connect_domains={"https://api.example.com"};meta.permissions.clipboard_write=true; }
+        else return cppmcp::core::ErrorResponse{request.id,cppmcp::core::protocol_error(
+            cppmcp::core::ErrorCode::invalid_params,"Resource not found")};
+        std::ifstream input(path,std::ios::binary); if(!input) return cppmcp::core::ErrorResponse{
+            request.id,cppmcp::core::protocol_error(cppmcp::core::ErrorCode::internal_error,"Unable to read App resource")};
+        std::string html((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());
+        nlohmann::json ui=cppmcp::apps::ui_resource_meta_to_json(meta);
+        nlohmann::json content={{"uri",uri},{"mimeType",cppmcp::apps::kAppMimeType},{"text",html},{"_meta",{{"ui",ui}}}};
+        nlohmann::json payload={{"contents",nlohmann::json::array({std::move(content)})}};
+        if(request.params.value("_meta",nlohmann::json::object()).value("io.modelcontextprotocol/protocolVersion",std::string{})=="2026-07-28") {
+            payload["ttlMs"]=60000;payload["cacheScope"]="private";
+        }
+        return cppmcp::core::ResultResponse{request.id,std::move(payload)};
+    });
+    cppmcp::ToolDefinition chart_demo;
+    chart_demo.name="chart_demo"; chart_demo.description="Display a chart";
+    chart_demo.input_schema=Json{{"type","object"},{"properties",{{"points",{{"type","integer"},{"minimum",1},{"maximum",50}}}}},
+                                 {"required",Json::array({"points"})},{"additionalProperties",false}};
+    server.add_tool(cppmcp::ToolBuilder(chart_demo).ui("ui://demo/chart"),
+        [](const Json& args,const Json&,cppmcp::ToolContext& ctx)->cppmcp::ToolHandlerResult {
+            int n=args.value("points",5); if(n<1||n>50) return cppmcp::ToolResult::error_text("invalid points");
+            Json points=Json::array(); std::string csv;
+            for(int i=1;i<=n;++i){points.push_back(i*i); if(i>1)csv+=",";csv+=std::to_string(i*i);}
+            auto text=ctx.client_supports_ui()?"Chart ready: "+std::to_string(n)+" points (shown in the app)":"Chart data: ["+csv+"]";
+            auto result=cppmcp::ToolResult::structured({{"points",points}},false);
+            result.payload["content"]=Json::array({{{"type","text"},{"text",text}}});
+            return result;
+        });
+    server.add_tool(cppmcp::ToolDefinition{
+        .name="chart_refresh",
+        .title="",.description="Refresh chart",
+        .input_schema=Json{{"type","object"},{"properties",{{"points",{{"type","integer"},{"minimum",1},{"maximum",50}}}}},
+                           {"required",Json::array({"points"})},{"additionalProperties",false}},
+        .output_schema=Json::object(),
+        .annotations=cppmcp::ToolAnnotation{},
+        .meta=Json{{"ui",{{"visibility",Json::array({"app"})}}}},
+        .handler=[](const Json& args,const Json&) {
+            int n=args.value("points",5); Json points=Json::array(); for(int i=1;i<=n;++i)points.push_back(i*i);
+            return cppmcp::ToolResult::structured({{"points",points}},true);
+        }});
+    server.add_tool(cppmcp::ToolDefinition{
+        .name="form_demo",
+        .title="",
+        .description="Show form",
+        .input_schema=Json{{"type","object"},{"additionalProperties",false}},
+        .output_schema=Json::object(),
+        .annotations=cppmcp::ToolAnnotation{},
+        .meta=Json{{"ui",{{"resourceUri","ui://demo/form"},{"visibility",Json::array({"model","app"})}}}},
+        .handler=[](const Json&,const Json&) {return cppmcp::ToolResult::text("Form ready");}});
+    server.add_tool(cppmcp::ToolDefinition{
+        .name="model_only",
+        .title="",
+        .description="Model only",
+        .input_schema=Json{{"type","object"},{"additionalProperties",false}},
+        .output_schema=Json::object(),
+        .annotations=cppmcp::ToolAnnotation{},
+        .meta=Json{{"ui",{{"visibility",Json::array({"model"})}}}},
+        .handler=[](const Json&,const Json&) {return cppmcp::ToolResult::text("model only");}});
     server.add_tool({
         .name = "echo",
         .title = "Echo",
@@ -110,6 +180,40 @@ int main(int argc, char** argv) {
     cppmcp::examples::add_phase4_tools(server);
 
     cppmcp::examples::FeatureRegistry registry(feature_options);
+    registry.add_resource(cppmcp::examples::ResourceDefinition{
+        .uri="ui://demo/chart",.name="ui://demo/chart",
+        .title="",
+        .description="",
+        .mime_type=cppmcp::apps::kAppMimeType,
+        .read=[]()->cppmcp::examples::ResourceContent {
+            std::ifstream input("examples/apps/chart.html",std::ios::binary);
+            std::string html((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());
+            return cppmcp::examples::ResourceContent{.text=html,.blob_base64=std::nullopt,.mime_type=cppmcp::apps::kAppMimeType};
+        },
+        .context_read={},
+        .size=std::nullopt,
+        .icons=nlohmann::json::array(),
+        .annotations=nlohmann::json::object(),
+        .meta={{"ui",cppmcp::apps::ui_resource_meta_to_json([]{cppmcp::apps::UiResourceMeta m;m.prefers_border=true;return m;}())}},
+        .cache_hint=cppmcp::examples::CacheHint{60000,"private"}});
+    registry.add_resource(cppmcp::examples::ResourceDefinition{
+        .uri="ui://demo/form",.name="ui://demo/form",
+        .title="",
+        .description="",
+        .mime_type=cppmcp::apps::kAppMimeType,
+        .read=[]()->cppmcp::examples::ResourceContent {
+            std::ifstream input("examples/apps/form.html",std::ios::binary);
+            std::string html((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());
+            return cppmcp::examples::ResourceContent{.text=html,.blob_base64=std::nullopt,.mime_type=cppmcp::apps::kAppMimeType};
+        },
+        .context_read={},
+        .size=std::nullopt,
+        .icons=nlohmann::json::array(),
+        .annotations=nlohmann::json::object(),
+        .meta={{"ui",cppmcp::apps::ui_resource_meta_to_json([]{
+            cppmcp::apps::UiResourceMeta m;m.csp.connect_domains={"https://api.example.com"};
+            m.permissions.clipboard_write=true;m.prefers_border=true;return m;}())}},
+        .cache_hint=cppmcp::examples::CacheHint{60000,"private"}});
     cppmcp::examples::add_demo_features(registry);
     registry.add_file_resource_template();
     registry.set_tool_executor(cppmcp::examples::make_tool_executor(server));
@@ -134,6 +238,13 @@ int main(int argc, char** argv) {
 
     connection->set_request_handler([&](const cppmcp::core::Request& request) {
         executor->post([&, request] {
+            if (request.method=="resources/read" &&
+                request.params.value("uri",std::string{}).rfind("ui://",0)==0) {
+                if (auto handled=registry.try_handle(request)) {
+                    transport->send(*handled);
+                    return;
+                }
+            }
             if (request.method != "prompts/get" && request.method != "resources/read") {
                 if (auto handled = registry.try_handle(request)) {
                     transport->send(*handled);

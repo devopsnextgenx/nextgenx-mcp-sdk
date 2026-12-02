@@ -83,6 +83,7 @@ FetchContent_MakeAvailable(llhttp)
 
 set(CPPMCP_SOURCES
     src/auth.cpp
+    src/apps.cpp
     src/json_rpc.cpp
     src/json_schema.cpp
     src/request_state.cpp
@@ -100,11 +101,13 @@ endif()
 
 set(CPPMCP_SERVER_SOURCES
     src/server.cpp
+    src/server_apps.cpp
     src/subscription_registry.cpp
 )
 
 set(CPPMCP_CLIENT_SOURCES
     src/client.cpp
+    src/apps_host.cpp
 )
 
 set(CPPMCP_TRANSPORT_STDIO_SOURCES
@@ -393,6 +396,8 @@ if(CPPMCP_BUILD_EXAMPLES)
             cppmcp::server cppmcp::transport_http)
         cppmcp_add_example(cppmcp_http_client examples/http/client.cpp
             cppmcp::client cppmcp::transport_http)
+        cppmcp_add_example(cppmcp_apps_host_demo examples/apps_host_demo.cpp
+            cppmcp::client cppmcp::transport_http)
     else()
         message(STATUS "cppmcp: skipping HTTP examples (POSIX-only front door)")
     endif()
@@ -588,7 +593,9 @@ if(CPPMCP_BUILD_TESTS)
             endforeach()
         endif()
     endforeach()
-    add_test(NAME api_consumer COMMAND bash
+    add_test(NAME api_consumer_apps COMMAND bash
         "${CMAKE_CURRENT_SOURCE_DIR}/scripts/verify_install.sh" "${CMAKE_BINARY_DIR}")
-    set_tests_properties(api_consumer PROPERTIES TIMEOUT 180)
+    set_tests_properties(api_consumer_apps PROPERTIES TIMEOUT 180)
+    add_test(NAME jwt_vectors COMMAND cppmcp_core_tests jwt_parser_10)
+    add_test(NAME single_flight_50 COMMAND cppmcp_core_tests oauth_single_flight_00)
 endif()

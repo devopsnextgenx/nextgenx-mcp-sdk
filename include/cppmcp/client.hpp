@@ -22,6 +22,8 @@
 
 namespace cppmcp {
 
+namespace apps { struct UiLaunch; }
+
 struct ClientInfo {
     std::string name;
     std::string title;
@@ -108,6 +110,15 @@ public:
     nlohmann::json call_tool(const std::string& name, const nlohmann::json& args,
                              CallToolOptions options);
     nlohmann::json ping();
+    std::optional<apps::UiLaunch> resolve_ui(const std::string& tool_name,
+                                              std::size_t max_resource_bytes = 8 * 1024 * 1024);
+    nlohmann::json call_tool_ui(const std::string& name,
+                                const nlohmann::json& args,
+                                std::optional<apps::UiLaunch>* launch = nullptr);
+    nlohmann::json call_tool_ui(const std::string& name,
+                                const nlohmann::json& args,
+                                std::optional<apps::UiLaunch>* launch,
+                                CallToolOptions options);
 
 private:
     nlohmann::json feature_request(const std::string& method,

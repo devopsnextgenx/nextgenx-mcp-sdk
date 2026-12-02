@@ -10,6 +10,7 @@
 #include <stop_token>
 #include <string>
 #include <vector>
+#include <set>
 
 #include <nlohmann/json.hpp>
 
@@ -23,6 +24,8 @@
 #include "cppmcp/transport/http_server.hpp"
 
 namespace cppmcp {
+
+class AppBuilder;
 
 namespace transport {
 struct HttpOptions;
@@ -57,6 +60,9 @@ struct ServerOptions {
     std::size_t max_mrtr_rounds = 10;
     std::shared_ptr<const core::IRequestStateCodec> request_state_codec;
     std::shared_ptr<const IRequestStateSubjectProvider> subject_provider;
+    enum class AppsListing { always, supported_only };
+    AppsListing apps_listing = AppsListing::always;
+    bool apps_emit_flat_alias = false;
 };
 
 struct ToolAnnotation {
@@ -156,6 +162,8 @@ public:
     ToolBuilder& header_param(std::string name, bool required = true);
     ToolBuilder& requires_scopes(auth::ScopeSet scopes);
     ToolBuilder& requires_scopes(auth::DynamicScopeRequirements requirements);
+    ToolBuilder& ui(std::string resource_uri);
+    ToolBuilder& visibility(std::vector<std::string> values);
 
 private:
     void validate_and_annotate();
@@ -193,6 +201,7 @@ public:
     void set_state(nlohmann::json state);
     [[nodiscard]] const nlohmann::json& client_capabilities() const noexcept;
     void set_client_capabilities(nlohmann::json capabilities);
+    [[nodiscard]] bool client_supports_ui() const noexcept;
     void set_input_request_handler(std::function<nlohmann::json(const nlohmann::json&)> handler);
     nlohmann::json request_input(const nlohmann::json& request) const;
     bool can_request_input() const noexcept;
@@ -242,6 +251,8 @@ public:
     examples::PromptBuilder prompt(std::string name);
     examples::ResourceBuilder resource(std::string uri);
     examples::ResourceTemplateBuilder resource_template(std::string uri_template);
+    AppBuilder app(std::string uri);
+    ToolBuilder app_tool(std::string name);
     examples::FeatureRegistry& features();
     void add_request_handler(std::string method, RequestHandler handler);
     void set_validate_output(bool enabled) noexcept;
@@ -294,10 +305,14 @@ private:
     std::shared_ptr<const IRequestStateSubjectProvider> subject_provider_;
     std::size_t max_mrtr_rounds_ = 10;
     nlohmann::json legacy_client_capabilities_ = nlohmann::json::object();
+    ServerOptions::AppsListing apps_listing_ = ServerOptions::AppsListing::always;
+    bool apps_emit_flat_alias_ = false;
+    std::set<std::string> app_resources_;
     std::shared_ptr<transport::SubscriptionRegistry> subscriptions_;
     std::shared_ptr<examples::FeatureRegistry> feature_registry_;
 
     friend class transport::McpHttpHandler;
+    friend class AppBuilder;
 };
 
 }  // namespace cppmcp

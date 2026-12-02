@@ -1,5 +1,11 @@
 # Project decisions
 
+## Phase 7
+
+- Nested `_meta.ui` is canonical; `_meta["ui/resourceUri"]` remains opt-in.
+- MCP App resources are ordinary resources at `ui://` URIs.
+- Capability-dependent listings use `ttlMs: 0` and `cacheScope: "private"`.
+
 ## Phase 4
 
 - Use jsoncons 1.10.0 for JSON Schema validation. Upstream documents Draft

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:system-ui;margin:16px}</style></head><body>
+<h2>Form App</h2><input id="name" placeholder="Name"><button id="submit">Submit</button>
+<script>
+let id=1;const p=window.parent;
+function send(m){p.postMessage(m,"*")}
+window.addEventListener("message",e=>{const m=e.data;if(!m)return;
+if(m.method==="ui/resource-teardown"){send({jsonrpc:"2.0",id:m.id,result:{}})}
+if(m.method==="ui/notifications/tool-input"){}
+if(m.method==="ui/notifications/tool-result"){}
+if(m.method==="ui/notifications/host-context-changed"){}
+});
+send({jsonrpc:"2.0",id:id++,method:"ui/initialize",params:{protocolVersion:"2026-01-26",clientCapabilities:{}}});
+send({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}});
+document.getElementById("submit").addEventListener("click",()=>send({jsonrpc:"2.0",id:id++,method:"ui/message",params:{message:"submitted"}}));
+</script></body></html>
