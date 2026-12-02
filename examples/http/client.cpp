@@ -47,7 +47,8 @@ cppmcp::NegotiationPolicy parse_mode(std::string_view value) {
     if (value == "modern") return cppmcp::NegotiationPolicy::modern_only;
     if (value == "legacy") return cppmcp::NegotiationPolicy::legacy_only;
     if (value == "auto") return cppmcp::NegotiationPolicy::prefer_modern;
-    throw std::invalid_argument("--mode must be modern, legacy, or auto");
+    if (value == "legacy-sse") return cppmcp::NegotiationPolicy::legacy_sse_only;
+    throw std::invalid_argument("--mode must be modern, legacy, legacy-sse, or auto");
 }
 
 std::string result_text(const Json& result) {
@@ -276,7 +277,10 @@ int main(int argc, char** argv) {
             http = std::make_shared<cppmcp::transport::HttpClientTransport>(options);
             tap = std::make_shared<cppmcp::examples::RawRequestTransport>(http);
             client.connect(tap);
-            std::cout << "MODE " << (http->is_modern() ? "modern" : "legacy") << '\n';
+            std::cout << "MODE "
+                      << (http->is_legacy_sse() ? "legacy-sse"
+                                                : (http->is_modern() ? "modern" : "legacy"))
+                      << '\n';
         } else {
             client.connect_http(std::move(options));
             std::cout << "MODE " << client.http_mode() << '\n';

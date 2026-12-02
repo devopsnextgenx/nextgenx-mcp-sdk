@@ -33,9 +33,13 @@ public:
 class MockSseStream final : public SseStream {
 public:
     void write_event(std::string_view data) override { events.emplace_back(data); }
+    void write_named_event(std::string_view event, std::string_view data) override {
+        named_events.emplace_back(event, data);
+    }
     void close() override { closed = true; }
 
     std::vector<std::string> events;
+    std::vector<std::pair<std::string, std::string>> named_events;
     bool closed = false;
 };
 
@@ -60,6 +64,7 @@ public:
 
     void on_disconnect(std::function<void()> callback) override {
         disconnect_callback = std::move(callback);
+        if (disconnect_immediately && disconnect_callback) disconnect_callback();
     }
 
     HttpRequest request_;
@@ -69,6 +74,7 @@ public:
     bool is_sse = false;
     MockSseStream stream;
     std::function<void()> disconnect_callback;
+    bool disconnect_immediately = false;
 };
 
 HttpRequest make_request(std::string method, Json params = Json::object(),
@@ -863,4 +869,102 @@ void test_http_handler_rate_limit() {
     CPPMCP_CHECK(exchange->status == 429);
     CPPMCP_CHECK(limiter->observed_peer == "192.0.2.10");
     CPPMCP_CHECK(response_header(exchange->headers, "WWW-Authenticate") == nullptr);
+}
+
+void test_legacy_sse(std::string_view selected) {
+    Server server({"legacy-sse-test", "legacy SSE test", "1.0"});
+    HttpHandlerOptions options;
+    options.legacy_sse_enabled = true;
+    if (selected == "legacy_sse_fallback") options.legacy_sse_only = true;
+    if (selected == "legacy_sse_endpoint_origin") {
+        options.legacy_sse_endpoint_origin = "https://example.test";
+    }
+    if (selected == "legacy_sse_auth") {
+        options.authenticator = [](const HttpRequest&) { return false; };
+    }
+    if (selected == "legacy_sse_origin") {
+        options.allowed_origins = {"https://allowed.example"};
+        options.allowed_hosts = {"127.0.0.1"};
+    }
+    McpHttpHandler handler(server, options);
+
+    if (selected == "legacy_sse_origin") {
+        HttpRequest request;
+        request.method = "GET";
+        request.target = "/sse";
+        request.headers = {{"Host", "127.0.0.1"},
+                           {"Origin", "https://evil.example"},
+                           {"Accept", "text/event-stream"}};
+        auto exchange = std::make_shared<MockExchange>(std::move(request));
+        handler.handle(exchange);
+        CPPMCP_CHECK(exchange->status == 403);
+        return;
+    }
+    if (selected == "legacy_sse_auth") {
+        HttpRequest request;
+        request.method = "GET";
+        request.target = "/sse";
+        request.headers = {{"Host", "127.0.0.1"},
+                           {"Accept", "text/event-stream"}};
+        auto exchange = std::make_shared<MockExchange>(std::move(request));
+        handler.handle(exchange);
+        CPPMCP_CHECK(exchange->status == 401);
+        return;
+    }
+    if (selected == "legacy_sse_limits") {
+        HttpRequest request;
+        request.method = "POST";
+        request.target = "/messages";
+        request.headers = {{"Host", "127.0.0.1"},
+                           {"Content-Type", "application/json"}};
+        request.body = R"({"jsonrpc":"2.0","id":1,"method":"tools/list"})";
+        auto exchange = std::make_shared<MockExchange>(std::move(request));
+        handler.handle(exchange);
+        CPPMCP_CHECK(exchange->status == 400);
+        return;
+    }
+    if (selected == "legacy_sse_fallback") {
+        auto stream = std::make_shared<MockExchange>(HttpRequest{
+            .method = "GET",
+            .target = "/mcp",
+            .headers = {{"Host", "127.0.0.1"},
+                        {"Accept", "text/event-stream"}},
+            .body = {},
+            .peer = {},
+        });
+        stream->disconnect_immediately = true;
+        handler.handle(stream);
+        CPPMCP_CHECK(stream->status == 200);
+        CPPMCP_CHECK(stream->stream.named_events.size() == 1);
+        HttpRequest request;
+        request.method = "POST";
+        request.target = "/mcp";
+        request.headers = {{"Host", "127.0.0.1"},
+                           {"Content-Type", "application/json"}};
+        auto exchange = std::make_shared<MockExchange>(std::move(request));
+        handler.handle(exchange);
+        CPPMCP_CHECK(exchange->status == 404);
+        return;
+    }
+
+    auto exchange = std::make_shared<MockExchange>(HttpRequest{
+        .method = "GET",
+        .target = "/sse",
+        .headers = {{"Host", "127.0.0.1"},
+                    {"Accept", "text/event-stream"}},
+        .body = {},
+        .peer = {},
+    });
+    exchange->disconnect_immediately = true;
+    handler.handle(exchange);
+    CPPMCP_CHECK(exchange->status == 200);
+    CPPMCP_CHECK(exchange->is_sse);
+    CPPMCP_CHECK(exchange->stream.named_events.size() == 1);
+    CPPMCP_CHECK(exchange->stream.named_events[0].first == "endpoint");
+    const auto& endpoint = exchange->stream.named_events[0].second;
+    if (selected == "legacy_sse_endpoint_origin") {
+        CPPMCP_CHECK(endpoint.starts_with("https://example.test/messages?sessionId="));
+    } else {
+        CPPMCP_CHECK(endpoint.starts_with("/messages?sessionId="));
+    }
 }

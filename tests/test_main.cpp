@@ -38,6 +38,7 @@ void test_phase2_stdio_roundtrip();
 void test_client_api(std::string_view selected);
 void test_http_handler();
 void test_http_handler_rate_limit();
+void test_legacy_sse(std::string_view selected);
 void test_prm_metadata_and_token_verifier();
 void test_scope_hierarchy();
 void test_scope_single_challenge();
@@ -195,6 +196,11 @@ int main(int argc, char** argv) {
     run_selected("client_resubscribe", [&] { test_client_api("client_resubscribe"); });
     run_selected("http_handler", test_http_handler);
     run_selected("http_handler_rate_limit", test_http_handler_rate_limit);
+    for (const auto* test_name : {"legacy_sse_session", "legacy_sse_origin",
+                                  "legacy_sse_fallback", "legacy_sse_endpoint_origin",
+                                  "legacy_sse_auth", "legacy_sse_limits"}) {
+        run_selected(test_name, [&] { test_legacy_sse(test_name); });
+    }
     run_selected("prm_handler_auth", test_prm_metadata_and_token_verifier);
     run_selected("scope_hierarchy", test_scope_hierarchy);
     run_selected("scope_single_challenge", test_scope_single_challenge);

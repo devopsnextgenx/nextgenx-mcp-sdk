@@ -242,10 +242,26 @@ public:
     ~SocketSseStream() override { close(); }
 
     void write_event(std::string_view data) override {
+        write_event_payload({}, data);
+    }
+
+    void write_named_event(std::string_view event, std::string_view data) override {
+        if (event.empty() || event.find_first_of("\r\n") != std::string_view::npos) {
+            throw std::invalid_argument("SSE event name is invalid");
+        }
+        write_event_payload(event, data);
+    }
+
+    void write_event_payload(std::string_view event, std::string_view data) {
         std::string payload;
         std::size_t offset = 0;
         while (offset <= data.size()) {
             const auto end = data.find('\n', offset);
+            if (offset == 0 && !event.empty()) {
+                payload += "event: ";
+                payload.append(event);
+                payload += "\r\n";
+            }
             payload += "data: ";
             payload.append(data.substr(offset, end == std::string_view::npos
                                                    ? data.size() - offset

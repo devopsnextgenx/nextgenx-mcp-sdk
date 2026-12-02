@@ -122,7 +122,13 @@ public:
 
     // ---- SseStream ----
     void write_event(std::string_view data) override {
-        std::string frame = "event: message\n";
+        write_named_event("message", data);
+    }
+    void write_named_event(std::string_view event, std::string_view data) override {
+        if (event.empty() || event.find_first_of("\r\n") != std::string_view::npos) {
+            throw std::invalid_argument("SSE event name is invalid");
+        }
+        std::string frame = "event: " + std::string(event) + "\n";
         std::size_t pos = 0;
         while (true) {
             const auto nl = data.find('\n', pos);

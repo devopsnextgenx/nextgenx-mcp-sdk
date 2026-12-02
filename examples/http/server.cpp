@@ -466,6 +466,7 @@ int main(int argc, char** argv) {
             else if (argument == "--legacy-sse") options.handler.legacy_sse_enabled = true;
             else if (argument == "--legacy-sse-only") {
                 options.handler.legacy_sse_enabled = true;
+                options.handler.legacy_sse_only = true;
                 options.handler.mode = cppmcp::transport::HttpMode::legacy;
                 options.mode = cppmcp::transport::HttpMode::legacy;
             }

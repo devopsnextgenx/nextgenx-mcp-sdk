@@ -70,6 +70,10 @@ class SseStream {
 public:
     virtual ~SseStream() = default;
     virtual void write_event(std::string_view data) = 0;
+    virtual void write_named_event(std::string_view event, std::string_view data) {
+        (void)event;
+        write_event(data);
+    }
     virtual void write_comment(std::string_view) {}
     virtual void close() = 0;
 };
@@ -112,9 +116,16 @@ struct OAuthResourceOptions {
 struct HttpHandlerOptions {
     std::string path = "/mcp";
     bool legacy_sse_enabled = false;
+    bool legacy_sse_only = false;
     std::string legacy_sse_path = "/sse";
     std::string legacy_messages_path = "/messages";
     std::string legacy_sse_endpoint_origin;
+    std::chrono::milliseconds legacy_sse_idle_timeout{300000};
+    std::chrono::milliseconds legacy_sse_absolute_timeout{3600000};
+    std::size_t legacy_sse_max_sessions = 128;
+    std::size_t legacy_sse_outbound_queue_max_bytes = 1024 * 1024;
+    std::size_t legacy_sse_max_message_bytes = 4 * 1024 * 1024;
+    std::size_t legacy_sse_max_requests_per_second = 100;
     HttpMode mode = HttpMode::dual;
     HttpResponseMode response_mode = HttpResponseMode::automatic;
     std::chrono::milliseconds ping_interval{500};

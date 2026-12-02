@@ -1,13 +1,17 @@
 #include "cppmcp/transport/http.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <charconv>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <condition_variable>
+#include <deque>
 #include <future>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <random>
@@ -16,6 +20,8 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+
+#include <openssl/rand.h>
 
 #include "cppmcp/core/version.hpp"
 #include "cppmcp/server/features.hpp"
@@ -30,6 +36,19 @@ using core::Notification;
 using core::Request;
 using core::RpcError;
 
+struct LegacySseState {
+    std::condition_variable changed;
+    std::deque<std::string> outbound;
+    std::size_t queued_bytes = 0;
+    std::chrono::steady_clock::time_point last_activity =
+        std::chrono::steady_clock::now();
+    std::chrono::steady_clock::time_point rate_window =
+        std::chrono::steady_clock::now();
+    std::size_t requests_in_window = 0;
+    bool stream_open = false;
+    bool active = true;
+};
+
 struct LegacySession {
     std::string id;
     std::string protocol_version = "2025-03-26";
@@ -40,8 +59,10 @@ struct LegacySession {
     std::string issuer;
     std::string subject;
     std::string client_id;
+    const Server* owner = nullptr;
     Json capabilities = Json::object();
     std::map<core::RequestId, std::shared_ptr<std::promise<Json>>> pending_inputs{};
+    std::shared_ptr<LegacySseState> sse;
 };
 
 bool session_principal_matches(const LegacySession& session,
@@ -69,14 +90,16 @@ double media_quality(std::string_view accept, std::string_view wanted);
 bool method_header_has_value(const Headers& headers);
 
 std::string generate_session_id() {
-    static const std::string alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    std::random_device rd;
-    std::mt19937_64 rng(rd());
-    std::uniform_int_distribution<std::size_t> dist(0, alphabet.size() - 1);
+    std::array<unsigned char, 24> bytes{};
+    if (RAND_bytes(bytes.data(), static_cast<int>(bytes.size())) != 1) {
+        throw std::runtime_error("cryptographic random session ID generation failed");
+    }
+    static constexpr char hex[] = "0123456789abcdef";
     std::string result;
-    result.reserve(32);
-    for (std::size_t i = 0; i < 32; ++i) {
-        result.push_back(alphabet[dist(rng)]);
+    result.reserve(bytes.size() * 2);
+    for (const auto byte : bytes) {
+        result.push_back(hex[byte >> 4]);
+        result.push_back(hex[byte & 0x0f]);
     }
     return result;
 }
@@ -165,6 +188,46 @@ std::string_view trim(std::string_view value) {
 std::string path_from_target(std::string_view target) {
     const auto query = target.find_first_of("?#");
     return std::string(target.substr(0, query));
+}
+
+std::optional<std::string> query_parameter(std::string_view target,
+                                           std::string_view wanted) {
+    const auto query_start = target.find('?');
+    if (query_start == std::string_view::npos) return std::nullopt;
+    auto query = target.substr(query_start + 1);
+    while (!query.empty()) {
+        const auto separator = query.find('&');
+        const auto item = query.substr(0, separator);
+        const auto equals = item.find('=');
+        const auto key = item.substr(0, equals);
+        if (key == wanted) {
+            if (equals == std::string_view::npos) return std::string{};
+            std::string value;
+            const auto encoded = item.substr(equals + 1);
+            for (std::size_t i = 0; i < encoded.size(); ++i) {
+                if (encoded[i] == '%') {
+                    if (i + 2 >= encoded.size()) return std::nullopt;
+                    const auto hex = [](char ch) -> int {
+                        if (ch >= '0' && ch <= '9') return ch - '0';
+                        if (ch >= 'a' && ch <= 'f') return ch - 'a' + 10;
+                        if (ch >= 'A' && ch <= 'F') return ch - 'A' + 10;
+                        return -1;
+                    };
+                    const auto high = hex(encoded[i + 1]);
+                    const auto low = hex(encoded[i + 2]);
+                    if (high < 0 || low < 0) return std::nullopt;
+                    value.push_back(static_cast<char>((high << 4) | low));
+                    i += 2;
+                } else {
+                    value.push_back(encoded[i] == '+' ? ' ' : encoded[i]);
+                }
+            }
+            return value;
+        }
+        if (separator == std::string_view::npos) break;
+        query.remove_prefix(separator + 1);
+    }
+    return std::nullopt;
 }
 
 std::string oauth_prm_path(std::string_view endpoint_path) {
@@ -752,6 +815,17 @@ McpHttpHandler::McpHttpHandler(Server& server, HttpHandlerOptions options,
     if (options_.path.empty() || options_.path.front() != '/') {
         throw std::invalid_argument("HTTP MCP endpoint path must begin with '/'");
     }
+    if (options_.legacy_sse_path.empty() || options_.legacy_sse_path.front() != '/' ||
+        options_.legacy_messages_path.empty() ||
+        options_.legacy_messages_path.front() != '/' ||
+        options_.legacy_sse_idle_timeout.count() <= 0 ||
+        options_.legacy_sse_absolute_timeout < options_.legacy_sse_idle_timeout ||
+        options_.legacy_sse_max_sessions == 0 ||
+        options_.legacy_sse_outbound_queue_max_bytes == 0 ||
+        options_.legacy_sse_max_message_bytes == 0 ||
+        options_.legacy_sse_max_requests_per_second == 0) {
+        throw std::invalid_argument("legacy SSE transport limits or paths are invalid");
+    }
     if (oauth_ && (oauth_->resource.empty() || oauth_->authorization_servers.empty() ||
                    oauth_->resource.find('#') != std::string::npos ||
                    std::find(oauth_->scopes_supported.begin(),
@@ -772,6 +846,17 @@ void McpHttpHandler::handle(const std::shared_ptr<IHttpExchange>& exchange) cons
         throw std::invalid_argument("HTTP exchange must not be null");
     }
     const auto& request = exchange->request();
+#if CPPMCP_ENABLE_LEGACY_SSE_TRANSPORT
+    const auto request_path = path_from_target(request.target);
+    const bool legacy_sse_get = options_.legacy_sse_enabled && request.method == "GET" &&
+        (request_path == options_.legacy_sse_path ||
+         (options_.legacy_sse_only && request_path == options_.path));
+    const bool legacy_sse_post = options_.legacy_sse_enabled && request.method == "POST" &&
+        request_path == options_.legacy_messages_path;
+#else
+    const bool legacy_sse_get = false;
+    const bool legacy_sse_post = false;
+#endif
     std::optional<auth::AuthContext> auth_context;
     if (oauth_) {
         const auto target_path = path_from_target(request.target);
@@ -809,9 +894,17 @@ void McpHttpHandler::handle(const std::shared_ptr<IHttpExchange>& exchange) cons
             return;
         }
     }
-    if (path_from_target(request.target) != options_.path) {
+    if (path_from_target(request.target) != options_.path &&
+        !legacy_sse_get && !legacy_sse_post) {
         respond_error(*exchange, 404,
                       core::protocol_error(ErrorCode::method_not_found, "MCP endpoint not found"));
+        return;
+    }
+    if (options_.legacy_sse_only && path_from_target(request.target) == options_.path &&
+        !legacy_sse_get) {
+        respond_error(*exchange, 404,
+                      core::protocol_error(ErrorCode::method_not_found,
+                                           "Streamable HTTP is disabled"));
         return;
     }
     if (!origin_allowed(request, options_.allowed_origins)) {
@@ -1017,6 +1110,311 @@ void McpHttpHandler::handle(const std::shared_ptr<IHttpExchange>& exchange) cons
     if (accept_present && !accept_json && !accept_sse) {
         exchange->respond(406, {{"Content-Type", "application/json"}}, "");
         return;
+    }
+
+    if (legacy_sse_get || legacy_sse_post) {
+#if CPPMCP_ENABLE_LEGACY_SSE_TRANSPORT
+        if (!authenticate() || !authorize_scopes()) return;
+        if (legacy_sse_get) {
+            std::string sid;
+            auto state = std::make_shared<LegacySseState>();
+            {
+                std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                const auto active_sessions = static_cast<std::size_t>(std::count_if(
+                    legacy_sessions().begin(), legacy_sessions().end(),
+                    [](const auto& entry) {
+                        return entry.second.sse && entry.second.sse->active;
+                    }));
+                if (active_sessions >= options_.legacy_sse_max_sessions) {
+                    exchange->respond(503, {}, "");
+                    return;
+                }
+                sid = generate_session_id();
+                LegacySession session;
+                session.id = sid;
+                session.protocol_version = "2024-11-05";
+                session.owner = &server_;
+                session.sse = state;
+                if (auth_context) {
+                    session.principal_bound = true;
+                    session.issuer = auth_context->issuer;
+                    session.subject = auth_context->subject;
+                    session.client_id = auth_context->client_id;
+                }
+                legacy_sessions().emplace(sid, std::move(session));
+            }
+
+            const auto messages_path = options_.legacy_messages_path;
+            std::string endpoint = messages_path + "?sessionId=" + sid;
+            if (!options_.legacy_sse_endpoint_origin.empty()) {
+                const auto& origin = options_.legacy_sse_endpoint_origin;
+                if (origin.find_first_of("\r\n") != std::string::npos) {
+                    std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                    legacy_sessions().erase(sid);
+                    exchange->respond(500, {}, "");
+                    return;
+                }
+                endpoint = origin;
+                while (!endpoint.empty() && endpoint.back() == '/') endpoint.pop_back();
+                endpoint += messages_path + "?sessionId=" + sid;
+            }
+
+            exchange->on_disconnect([sid, state] {
+                {
+                    std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                    state->active = false;
+                    const auto found = legacy_sessions().find(sid);
+                    if (found != legacy_sessions().end() && found->second.sse == state) {
+                        legacy_sessions().erase(found);
+                    }
+                }
+                state->changed.notify_all();
+            });
+            auto& stream = exchange->begin_sse(
+                200, {{"Content-Type", "text/event-stream"},
+                      {"Cache-Control", "no-cache"},
+                      {"X-Accel-Buffering", "no"}});
+            stream.write_named_event("endpoint", endpoint);
+            {
+                std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                state->stream_open = true;
+            }
+            const auto created = std::chrono::steady_clock::now();
+            for (;;) {
+                std::string outbound;
+                bool active = false;
+                bool expired = false;
+                {
+                    std::unique_lock<std::mutex> lock(legacy_session_mutex());
+                    state->changed.wait_for(lock, std::chrono::seconds(10), [&] {
+                        return !state->active || !state->outbound.empty();
+                    });
+                    active = state->active;
+                    const auto now = std::chrono::steady_clock::now();
+                    expired = now - created > options_.legacy_sse_absolute_timeout ||
+                              now - state->last_activity >
+                                  options_.legacy_sse_idle_timeout;
+                    if (!state->outbound.empty()) {
+                        outbound = std::move(state->outbound.front());
+                        state->queued_bytes -= outbound.size();
+                        state->outbound.pop_front();
+                    }
+                }
+                if (!active || expired) {
+                    break;
+                }
+                if (!outbound.empty()) {
+                    stream.write_event(outbound);
+                } else {
+                    stream.write_comment("keep-alive");
+                }
+            }
+            stream.close();
+            {
+                std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                state->active = false;
+                const auto found = legacy_sessions().find(sid);
+                if (found != legacy_sessions().end() && found->second.sse == state) {
+                    legacy_sessions().erase(found);
+                }
+            }
+            state->changed.notify_all();
+            return;
+        }
+
+        const auto sid = query_parameter(request.target, "sessionId");
+        if (!sid || sid->empty()) {
+            exchange->respond(400, {}, "");
+            return;
+        }
+        if (request.body.size() > options_.legacy_sse_max_message_bytes) {
+            exchange->respond(413, {}, "");
+            return;
+        }
+        std::shared_ptr<LegacySseState> state;
+        Json legacy_capabilities = Json::object();
+        {
+            std::lock_guard<std::mutex> lock(legacy_session_mutex());
+            const auto found = legacy_sessions().find(*sid);
+            if (found == legacy_sessions().end() || !found->second.sse ||
+                found->second.owner != &server_ ||
+                !found->second.sse->active ||
+                !session_principal_matches(found->second, auth_context)) {
+                exchange->respond(404, {}, "");
+                return;
+            }
+            state = found->second.sse;
+            const auto now = std::chrono::steady_clock::now();
+            if (now - state->rate_window >= std::chrono::seconds(1)) {
+                state->rate_window = now;
+                state->requests_in_window = 0;
+            }
+            if (state->requests_in_window >=
+                options_.legacy_sse_max_requests_per_second) {
+                exchange->respond(429, {}, "");
+                return;
+            }
+            ++state->requests_in_window;
+            state->last_activity = now;
+            found->second.last_seen = now;
+            legacy_capabilities = found->second.capabilities;
+        }
+        const auto parsed = core::parse_message(request.body);
+        const auto* message = std::get_if<Message>(&parsed);
+        if (message == nullptr) {
+            exchange->respond(400, {}, "");
+            return;
+        }
+        const auto enqueue = [state, this](std::string data) {
+            std::lock_guard<std::mutex> lock(legacy_session_mutex());
+            const auto queue_limit = options_.legacy_sse_outbound_queue_max_bytes;
+            if (!state->active || data.size() > queue_limit -
+                    std::min(queue_limit, state->queued_bytes)) {
+                state->active = false;
+                state->changed.notify_all();
+                return false;
+            }
+            state->queued_bytes += data.size();
+            state->last_activity = std::chrono::steady_clock::now();
+            state->outbound.push_back(std::move(data));
+            state->changed.notify_all();
+            return true;
+        };
+        if (const auto* result = std::get_if<core::ResultResponse>(message)) {
+            std::shared_ptr<std::promise<Json>> pending;
+            {
+                std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                const auto session = legacy_sessions().find(*sid);
+                if (session != legacy_sessions().end()) {
+                    const auto found = session->second.pending_inputs.find(result->id);
+                    if (found != session->second.pending_inputs.end()) {
+                        pending = found->second;
+                        session->second.pending_inputs.erase(found);
+                    }
+                }
+            }
+            if (pending) pending->set_value(result->result);
+            exchange->respond(202, {}, "");
+            return;
+        }
+        if (const auto* error = std::get_if<core::ErrorResponse>(message)) {
+            std::shared_ptr<std::promise<Json>> pending;
+            {
+                std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                const auto session = legacy_sessions().find(*sid);
+                if (session != legacy_sessions().end() && error->id) {
+                    const auto found = session->second.pending_inputs.find(*error->id);
+                    if (found != session->second.pending_inputs.end()) {
+                        pending = found->second;
+                        session->second.pending_inputs.erase(found);
+                    }
+                }
+            }
+            if (pending) {
+                pending->set_value(Json{{"_error", {{"code", error->error.code},
+                                                     {"message", error->error.message}}}});
+            }
+            exchange->respond(202, {}, "");
+            return;
+        }
+        if (const auto* notification = std::get_if<Notification>(message)) {
+            if (notification->method != "notifications/initialized") {
+                exchange->respond(202, {}, "");
+                return;
+            }
+            exchange->respond(202, {}, "");
+            return;
+        }
+        const auto* rpc_request = std::get_if<Request>(message);
+        if (rpc_request == nullptr) {
+            exchange->respond(400, {}, "");
+            return;
+        }
+        add_operation_scopes(*rpc_request);
+        if (!authorize_scopes()) return;
+        exchange->respond(202, {}, "");
+        if (rpc_request->method == "initialize") {
+            {
+                std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                const auto session = legacy_sessions().find(*sid);
+                if (session != legacy_sessions().end()) {
+                    session->second.capabilities =
+                        rpc_request->params.value("capabilities", Json::object());
+                }
+            }
+            const Json initialize_result = {
+                {"protocolVersion", "2024-11-05"},
+                {"capabilities", {{"tools", Json::object()},
+                                  {"prompts", Json::object()},
+                                  {"resources", Json::object()}}},
+                {"serverInfo", {{"name", "cppmcp"}, {"version", "0.1.0"}}}};
+            (void)enqueue(core::serialize_message(
+                core::ResultResponse{rpc_request->id, initialize_result}));
+            return;
+        }
+        auto cancellation = std::make_shared<std::stop_source>();
+        ToolContext context(cancellation->get_token(), [&](Json event) {
+            (void)enqueue(event.dump());
+        }, rpc_request->params, options_.notification_min_interval,
+           options_.max_notifications_per_request, legacy_capabilities);
+        if (auth_context) context.set_auth_context(*auth_context);
+        else if (options_.request_state_subject) {
+            context.set_request_subject(options_.request_state_subject(request));
+        }
+        context.set_input_request_handler([&, sid = *sid, state, enqueue](const Json& input) {
+            const core::RequestId id = "server-" + generate_session_id();
+            auto pending = std::make_shared<std::promise<Json>>();
+            auto future = pending->get_future();
+            {
+                std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                const auto session = legacy_sessions().find(sid);
+                if (session == legacy_sessions().end() ||
+                    session->second.pending_inputs.size() >= 32) {
+                    throw std::runtime_error("Legacy SSE session is closed or busy");
+                }
+                session->second.pending_inputs.emplace(id, pending);
+            }
+            const auto cleanup = [&] {
+                std::lock_guard<std::mutex> lock(legacy_session_mutex());
+                const auto session = legacy_sessions().find(sid);
+                if (session != legacy_sessions().end()) {
+                    session->second.pending_inputs.erase(id);
+                }
+            };
+            const auto params = input.value("params", Json::object());
+            if (!enqueue(core::serialize_message(core::Request{
+                    id, input.at("method").get<std::string>(), params}))) {
+                cleanup();
+                throw std::runtime_error("Legacy SSE outbound queue is full");
+            }
+            const auto deadline = std::chrono::steady_clock::now() +
+                                  options_.input_request_timeout;
+            while (future.wait_for(std::chrono::milliseconds(25)) !=
+                   std::future_status::ready) {
+                if (!state->active || std::chrono::steady_clock::now() >= deadline) {
+                    cleanup();
+                    throw std::runtime_error("Legacy SSE input request cancelled or timed out");
+                }
+            }
+            auto response = future.get();
+            if (response.is_object() && response.contains("_error")) {
+                throw std::runtime_error(response["_error"].value(
+                    "message", std::string("client rejected input request")));
+            }
+            return response;
+        });
+        auto response = server_.handle_message(*message, &context);
+        context.finish();
+        if (const auto* rpc_response = std::get_if<core::ResultResponse>(&response)) {
+            (void)enqueue(core::serialize_message(*rpc_response));
+        } else if (const auto* rpc_error = std::get_if<core::ErrorResponse>(&response)) {
+            (void)enqueue(core::serialize_message(*rpc_error));
+        }
+        return;
+#else
+        exchange->respond(404, {}, "");
+        return;
+#endif
     }
 
     if (request.method == "GET") {

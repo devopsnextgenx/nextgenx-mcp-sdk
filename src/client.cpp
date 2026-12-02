@@ -77,7 +77,8 @@ Client::~Client() {
 void Client::connect(std::shared_ptr<cppmcp::core::ITransport> transport) {
     if (connection_) connection_->close();
 
-    legacy_transport_ = policy_ == NegotiationPolicy::legacy_only;
+    legacy_transport_ = policy_ == NegotiationPolicy::legacy_only ||
+                        policy_ == NegotiationPolicy::legacy_sse_only;
     transport_ = std::move(transport);
     connection_ = std::make_shared<cppmcp::core::Connection>(transport_);
     connection_->set_request_handler([this](const core::Request& request) {

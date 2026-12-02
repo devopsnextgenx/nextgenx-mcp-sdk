@@ -20,6 +20,7 @@ enum class NegotiationPolicy {
     prefer_modern,
     modern_only,
     legacy_only,
+    legacy_sse_only,
 };
 
 struct AuthChallenge {
@@ -130,6 +131,7 @@ public:
     core::CancellationStrategy cancellation_strategy() const noexcept override;
     void cancel_request(const core::RequestId& request_id) override;
     [[nodiscard]] bool is_modern() const noexcept;
+    [[nodiscard]] bool is_legacy_sse() const noexcept;
     [[nodiscard]] std::shared_ptr<ListenHandle> listen(
         nlohmann::json filter,
         std::function<void(const core::Notification&)> callback,

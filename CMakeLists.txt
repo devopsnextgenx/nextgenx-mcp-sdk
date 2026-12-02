@@ -529,6 +529,13 @@ if(CPPMCP_BUILD_TESTS)
         add_test(NAME cppmcp_${test_name}_test COMMAND cppmcp_core_tests ${test_name})
     endforeach()
     foreach(test_name IN ITEMS
+            legacy_sse_session legacy_sse_origin legacy_sse_fallback
+            legacy_sse_endpoint_origin legacy_sse_auth legacy_sse_limits)
+        add_test(NAME cppmcp_${test_name}_test
+            COMMAND cppmcp_core_tests ${test_name})
+        set_tests_properties(cppmcp_${test_name}_test PROPERTIES TIMEOUT 10)
+    endforeach()
+    foreach(test_name IN ITEMS
             prm_metadata_00 prm_metadata_01 prm_metadata_02 prm_metadata_03
             jwt_parser_00 jwt_parser_01 jwt_parser_02 jwt_parser_03 jwt_parser_04
             jwt_parser_05 jwt_parser_06 jwt_parser_07 jwt_parser_08 jwt_parser_09

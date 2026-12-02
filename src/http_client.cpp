@@ -330,6 +330,40 @@ Url parse_url(std::string_view value) {
     return result;
 }
 
+Url resolve_same_origin_endpoint(const Url& base, std::string_view endpoint) {
+    if (endpoint.empty() || endpoint.find_first_of("\r\n#") != std::string_view::npos ||
+        endpoint.starts_with("//")) {
+        throw std::runtime_error("legacy SSE endpoint URI is invalid or cross-origin");
+    }
+    Url resolved;
+    if (endpoint.starts_with("http://") || endpoint.starts_with("https://")) {
+        resolved = parse_url(endpoint);
+    } else {
+        resolved = base;
+        if (endpoint.front() == '/') {
+            resolved.target.assign(endpoint);
+        } else {
+            auto path = std::string_view(base.target);
+            const auto query = path.find('?');
+            if (query != std::string_view::npos) path = path.substr(0, query);
+            const auto slash = path.rfind('/');
+            resolved.target.assign(path.substr(0, slash == std::string_view::npos ? 0 : slash + 1));
+            resolved.target.append(endpoint);
+        }
+        if (resolved.target.find_first_of("\r\n#") != std::string::npos ||
+            resolved.target.find("/../") != std::string::npos ||
+            resolved.target.starts_with("../") ||
+            resolved.target.find("/./") != std::string::npos) {
+            throw std::runtime_error("legacy SSE endpoint URI is invalid");
+        }
+    }
+    if (resolved.tls != base.tls || lower(resolved.host) != lower(base.host) ||
+        resolved.port != base.port) {
+        throw std::runtime_error("legacy SSE endpoint origin does not match the SSE URL origin");
+    }
+    return resolved;
+}
+
 #if CPPMCP_WITH_TLS
 void configure_client_tls_context(asio::ssl::context& context,
                                   const HttpClientOptions& options) {
@@ -623,8 +657,16 @@ struct HttpClientTransport::Impl {
     std::recursive_mutex mutex;
     std::string session_id;
     bool modern = true;
+    bool legacy_sse = false;
+    Url legacy_sse_endpoint;
     bool started = false;
     bool closed = false;
+    std::jthread legacy_sse_worker;
+    std::atomic<bool> stop_legacy_sse{false};
+    std::mutex legacy_sse_start_mutex;
+    std::condition_variable legacy_sse_start_changed;
+    bool legacy_sse_endpoint_ready = false;
+    std::string legacy_sse_start_error;
 
     void close_socket() {
 #if CPPMCP_WITH_TLS
@@ -745,7 +787,7 @@ struct HttpClientTransport::Impl {
             if (!name.empty()) {
                 headers.emplace_back("Mcp-Name", std::string(name));
             }
-        } else if (!initialize) {
+        } else if (!initialize && !legacy_sse) {
             headers.emplace_back("Mcp-Session-Id", session_id);
             headers.emplace_back("MCP-Protocol-Version", "2025-11-25");
         }
@@ -878,6 +920,152 @@ struct HttpClientTransport::Impl {
         return response;
     }
 
+    void start_legacy_sse(std::function<void(const core::Message&)> on_stream,
+                          std::function<void(std::string)> on_failure) {
+        legacy_sse = true;
+        modern = false;
+        legacy_sse_worker = std::jthread(
+            [this, on_stream = std::move(on_stream),
+             on_failure = std::move(on_failure)](std::stop_token stop) {
+                try {
+                    connect_socket();
+                    Headers headers{{"Host", url.authority},
+                                    {"Accept", "text/event-stream"},
+                                    {"Connection", "keep-alive"}};
+                    if (options.auth_provider) options.auth_provider->apply(headers);
+                    std::ostringstream request;
+                    request << "GET " << url.target << " HTTP/1.1\r\n";
+                    for (const auto& [name, value] : headers) {
+                        request << name << ": " << value << "\r\n";
+                    }
+                    request << "\r\n";
+                    const auto text = request.str();
+                    const auto deadline = std::chrono::steady_clock::now() +
+                                          options.request_timeout;
+                    std::size_t written = 0;
+                    while (written < text.size()) {
+                        asio::error_code error;
+                        written += write_some(
+                            asio::buffer(text.data() + written, text.size() - written), error);
+                        if (!error) continue;
+                        if (error != asio::error::would_block &&
+                            error != asio::error::try_again) {
+                            throw std::runtime_error("legacy SSE GET write failed: " +
+                                                     error.message());
+                        }
+                        if (std::chrono::steady_clock::now() >= deadline) {
+                            throw std::runtime_error("legacy SSE GET timed out");
+                        }
+                        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                    }
+
+                    bool got_endpoint = false;
+                    StreamingResponse response(
+                        options.max_response_bytes,
+                        [&](const transport::SseEvent& event) {
+                            if (!got_endpoint) {
+                                if (event.event != "endpoint") {
+                                    throw std::runtime_error(
+                                        "legacy SSE stream did not begin with an endpoint event");
+                                }
+                                legacy_sse_endpoint =
+                                    resolve_same_origin_endpoint(url, event.data);
+                                got_endpoint = true;
+                                {
+                                    std::lock_guard<std::mutex> lock(
+                                        legacy_sse_start_mutex);
+                                    legacy_sse_endpoint_ready = true;
+                                }
+                                legacy_sse_start_changed.notify_all();
+                                return;
+                            }
+                            if (event.event != "message") return;
+                            const auto parsed = core::parse_message(event.data);
+                            if (const auto* message =
+                                    std::get_if<core::Message>(&parsed)) {
+                                on_stream(*message);
+                            } else {
+                                throw std::runtime_error(
+                                    "legacy SSE message event contained invalid JSON-RPC");
+                            }
+                        },
+                        [](StreamingResponse& response) {
+                            const auto type = lower(header_value(
+                                response.headers, "Content-Type").value_or(""));
+                            if (response.status != 200 ||
+                                type.find("text/event-stream") == std::string::npos) {
+                                throw HttpStatusError(response.status);
+                            }
+                        });
+                    auto settings = streaming_response_settings();
+                    llhttp_t parser;
+                    llhttp_init(&parser, HTTP_RESPONSE, &settings);
+                    parser.data = &response;
+                    std::array<char, 8192> buffer{};
+                    while (!stop.stop_requested() &&
+                           !stop_legacy_sse.load(std::memory_order_acquire)) {
+                        asio::error_code error;
+                        const auto count = read_some(asio::buffer(buffer), error);
+                        if (error == asio::error::would_block ||
+                            error == asio::error::try_again) {
+                            if (!got_endpoint &&
+                                std::chrono::steady_clock::now() >= deadline) {
+                                throw std::runtime_error(
+                                    "timed out waiting for legacy SSE endpoint event");
+                            }
+                            std::this_thread::sleep_for(std::chrono::milliseconds(2));
+                            continue;
+                        }
+                        if (error == asio::error::eof) {
+                            throw std::runtime_error("legacy SSE stream closed");
+                        }
+                        if (error) {
+                            throw std::runtime_error("legacy SSE read failed: " +
+                                                     error.message());
+                        }
+                        const auto result =
+                            llhttp_execute(&parser, buffer.data(), count);
+                        if (!response.callback_error.empty()) {
+                            throw std::runtime_error(response.callback_error);
+                        }
+                        if (result != HPE_OK && result != HPE_PAUSED) {
+                            const auto* reason = llhttp_get_error_reason(&parser);
+                            throw std::runtime_error(
+                                "invalid legacy SSE response: " +
+                                std::string(reason == nullptr ? "parse error" : reason));
+                        }
+                    }
+                } catch (const std::exception& error) {
+                    {
+                        std::lock_guard<std::mutex> lock(legacy_sse_start_mutex);
+                        if (!legacy_sse_endpoint_ready) {
+                            legacy_sse_start_error = error.what();
+                        }
+                    }
+                    legacy_sse_start_changed.notify_all();
+                    if (!stop_legacy_sse.load(std::memory_order_acquire) && on_failure) {
+                        on_failure(error.what());
+                    }
+                }
+            });
+        std::unique_lock<std::mutex> lock(legacy_sse_start_mutex);
+        const auto ready = legacy_sse_start_changed.wait_for(
+            lock, options.request_timeout, [&] {
+                return legacy_sse_endpoint_ready || !legacy_sse_start_error.empty();
+            });
+        if (!ready || !legacy_sse_start_error.empty()) {
+            const auto error = !legacy_sse_start_error.empty()
+                                   ? legacy_sse_start_error
+                                   : "timed out waiting for legacy SSE endpoint event";
+            lock.unlock();
+            stop_legacy_sse.store(true, std::memory_order_release);
+            shutdown_native_socket(socket.native_handle());
+            if (legacy_sse_worker.joinable()) legacy_sse_worker.join();
+            close_socket();
+            throw std::runtime_error(error);
+        }
+    }
+
     Response modern_probe() {
         const core::Request probe{
             std::int64_t{1},
@@ -888,7 +1076,16 @@ struct HttpClientTransport::Impl {
         return perform(core::serialize_message(probe), "server/discover");
     }
 
-    void negotiate() {
+    void negotiate(std::function<void(const core::Message&)> on_stream,
+                   std::function<void(std::string)> on_failure) {
+        const auto use_legacy_sse = [&] {
+            close_socket();
+            start_legacy_sse(on_stream, on_failure);
+        };
+        if (options.policy == NegotiationPolicy::legacy_sse_only) {
+            use_legacy_sse();
+            return;
+        }
         if (options.policy != NegotiationPolicy::legacy_only) {
             try {
                 auto response = modern_probe();
@@ -933,15 +1130,24 @@ struct HttpClientTransport::Impl {
              {"capabilities", options.client_capabilities},
              {"clientInfo", {{"name", "cppmcp-client"}, {"version", "0.1.0"}}}},
         };
-        const auto response = perform(core::serialize_message(initialize), "initialize", {}, true);
-        const auto sid = header_value(response.headers, "Mcp-Session-Id");
-        if (!sid || sid->empty()) {
-            throw std::runtime_error("legacy initialize response omitted Mcp-Session-Id");
+        try {
+            const auto response = perform(core::serialize_message(initialize), "initialize", {}, true);
+            const auto sid = header_value(response.headers, "Mcp-Session-Id");
+            if (!sid || sid->empty()) {
+                throw std::runtime_error("legacy initialize response omitted Mcp-Session-Id");
+            }
+            session_id = *sid;
+            const core::Notification initialized{"notifications/initialized", core::Json::object()};
+            (void)perform(core::serialize_message(initialized), "notifications/initialized", {},
+                          false, true);
+        } catch (const HttpStatusError& error) {
+            if (options.policy != NegotiationPolicy::prefer_modern ||
+                (error.status() != 400 && error.status() != 404 &&
+                 error.status() != 405)) {
+                throw;
+            }
+            use_legacy_sse();
         }
-        session_id = *sid;
-        const core::Notification initialized{"notifications/initialized", core::Json::object()};
-        (void)perform(core::serialize_message(initialized), "notifications/initialized", {},
-                      false, true);
     }
 
     void cache_tools(const core::Json& result) {
@@ -1523,7 +1729,13 @@ void HttpClientTransport::start() {
     if (impl_->started) {
         return;
     }
-    impl_->negotiate();
+    impl_->negotiate(
+        [this](const core::Message& message) {
+            if (on_message_) on_message_(message);
+        },
+        [this](std::string error) {
+            if (on_error_) on_error_(std::move(error));
+        });
     impl_->started = true;
 }
 
@@ -1531,6 +1743,24 @@ void HttpClientTransport::send(const core::Message& message) {
     std::lock_guard lock(impl_->mutex);
     if (!impl_->started || impl_->closed) {
         throw std::runtime_error("HTTP client transport is not connected");
+    }
+    if (impl_->legacy_sse) {
+        auto body_message = message;
+        if (auto* request = std::get_if<core::Request>(&body_message);
+            request && request->params.is_object()) {
+            request->params.erase("_meta");
+        }
+        if (auto* notification = std::get_if<core::Notification>(&body_message);
+            notification && notification->params.is_object()) {
+            notification->params.erase("_meta");
+        }
+        Impl reply(impl_->options);
+        reply.url = impl_->legacy_sse_endpoint;
+        reply.modern = false;
+        reply.legacy_sse = true;
+        (void)reply.perform(core::serialize_message(body_message),
+                            request_method(body_message), {}, false, true);
+        return;
     }
     const auto method = request_method(message);
     if (method.empty()) {
@@ -1642,9 +1872,20 @@ void HttpClientTransport::close() {
     if (!impl_) {
         return;
     }
-    std::lock_guard lock(impl_->mutex);
+    std::unique_lock lock(impl_->mutex);
     if (impl_->closed) {
         return;
+    }
+    impl_->closed = true;
+    impl_->stop_legacy_sse.store(true, std::memory_order_release);
+    if (impl_->legacy_sse_worker.joinable()) {
+        if (impl_->socket.is_open()) {
+            shutdown_native_socket(impl_->socket.native_handle());
+        }
+        impl_->legacy_sse_worker.request_stop();
+        lock.unlock();
+        impl_->legacy_sse_worker.join();
+        lock.lock();
     }
     if (impl_->started && !impl_->modern && !impl_->session_id.empty()) {
         std::ostringstream request;
@@ -1676,7 +1917,6 @@ void HttpClientTransport::close() {
     asio::error_code ignored;
     impl_->socket.shutdown(asio::ip::tcp::socket::shutdown_both, ignored);
     impl_->close_socket();
-    impl_->closed = true;
     if (on_close_) {
         on_close_(core::CloseReason::normal);
     }
@@ -1692,6 +1932,10 @@ void HttpClientTransport::cancel_request(const core::RequestId&) {
 
 bool HttpClientTransport::is_modern() const noexcept {
     return impl_->modern;
+}
+
+bool HttpClientTransport::is_legacy_sse() const noexcept {
+    return impl_->legacy_sse;
 }
 
 std::shared_ptr<ListenHandle> HttpClientTransport::listen(
@@ -1796,6 +2040,7 @@ std::string Client::http_mode() const {
     if (!http_transport) {
         throw std::runtime_error("client is not connected with HTTP transport");
     }
+    if (http_transport->is_legacy_sse()) return "legacy-sse";
     return http_transport->is_modern() ? "modern" : "legacy";
 }
 
