@@ -283,6 +283,7 @@ public:
     explicit Server(ServerInfo info = {"cppmcp", "cppmcp", "0.1.0"},
                     core::SchemaValidationLimits schema_limits = {});
     Server(ServerInfo info, ServerOptions options);
+    ~Server();
 
     void add_tool(ToolDefinition tool);
     void add_tool(ToolDefinition tool, ContextToolHandler context_handler);
@@ -360,6 +361,8 @@ private:
     std::vector<std::jthread> task_workers_;
     void execute_task(const std::shared_ptr<TaskExecution>& execution,
                       nlohmann::json input_responses = nlohmann::json::object());
+    void notify_task_status_change(std::string_view task_id,
+                                   std::string_view principal);
     std::set<std::string> app_resources_;
     std::shared_ptr<transport::SubscriptionRegistry> subscriptions_;
     std::shared_ptr<examples::FeatureRegistry> feature_registry_;

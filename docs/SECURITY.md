@@ -182,6 +182,50 @@ Legacy waits default to 30 seconds, observe disconnects, and permit at most 32
 pending inputs per session. The stdio example uses worker dispatch so its reader
 can receive nested legacy responses.
 
+## Tasks
+
+Task IDs are generated with cryptographic randomness and bound to the verified
+`issuer|subject`, or `anonymous` without authentication. `tasks/get`,
+`tasks/update`, and `tasks/cancel` re-run request authentication and the base
+scope check. A missing or foreign ID is reported as `-32602` to avoid exposing
+task existence. The original tool-specific scopes are not re-evaluated after
+creation: task access is gated by the configured base MCP scope plus owner
+binding. Applications that need revocation tied to an original tool scope
+should implement that policy in a custom store or authorization layer.
+
+The default per-principal active-task quota is 16, the global cap is 1024, and
+the default TTL is 60 seconds. Results and status messages are size-bounded;
+the default task result/input bound is 1 MiB. The in-memory store is not
+durable across process restart. A production multi-instance deployment needs a
+durable shared `ITaskStore`, task-worker recovery, and routing that reaches the
+instance able to resume the work. Never place bearer tokens, API keys, or other
+credentials in task input, status messages, or results. Cancellation is
+cooperative and handlers must check their cancellation token.
+
+## Sampling and roots
+
+Sampling and roots are deprecated in protocol 2026-07-28. Sampling always
+requires an application-provided handler and explicit `ISamplingApprover`;
+there is no default approval. The human-in-the-loop approver must be able to
+deny, inspect, or edit requests in the UI. Sampling responses are untrusted and must pass role,
+content-type, stop-reason, and size validation before use. Tool-use requests
+need explicit `sampling.tools` capability and have a bounded iteration count.
+
+Roots are user-provided boundaries, not a filesystem sandbox. Only expose
+authorized `file:` URIs, validate their syntax and bounds, and enforce actual
+filesystem confinement in the resource/tool implementation.
+
+## Legacy HTTP+SSE
+
+The 2024-11-05 HTTP+SSE transport is deprecated. Its `endpoint` event is
+untrusted input. The client resolves relative endpoints against the SSE URL
+and requires an exact scheme/host/port match before sending any request or
+Authorization header; cross-origin and protocol-relative endpoints are
+rejected. The server validates Host and Origin on stream opens and message
+POSTs, authenticates every request, binds sessions to the authenticated
+principal, and treats the session ID only as a lookup key. Never treat a
+query-string `sessionId` as authentication.
+
 ## Logging and Callbacks
 
 Modern logs require a per-request log level; legacy filtering follows

@@ -263,6 +263,18 @@ struct Server::TaskExecution {
     std::stop_source cancellation;
 };
 
+Server::~Server() {
+    {
+        std::lock_guard lock(mutex_);
+        for (const auto& [_, execution] : task_executions_) {
+            execution->cancellation.request_stop();
+        }
+    }
+    for (auto& worker : task_workers_) {
+        if (worker.joinable()) worker.join();
+    }
+}
+
 void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
                           nlohmann::json input_responses) {
     auto params = execution->request_params;
@@ -282,18 +294,23 @@ void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
         if (message.size() > task_max_status_message_bytes_) {
             throw std::length_error("task status message exceeds configured limit");
         }
-        task_store_->update(execution->id, execution->principal, TaskStatus::working,
-                            std::move(message));
+        if (task_store_->update(execution->id, execution->principal,
+                                TaskStatus::working, std::move(message))) {
+            notify_task_status_change(execution->id, execution->principal);
+        }
     };
     context.task_terminal_updater_ = [this, execution](TaskStatus status,
                                                         nlohmann::json value) {
         if (value.dump().size() > task_max_result_bytes_) {
             throw std::length_error("task result exceeds configured limit");
         }
-        task_store_->update(execution->id, execution->principal, status,
-                            std::nullopt, nlohmann::json::object(),
-                            status == TaskStatus::completed ? std::move(value) : nullptr,
-                            status == TaskStatus::failed ? std::move(value) : nullptr);
+        if (task_store_->update(
+                execution->id, execution->principal, status, std::nullopt,
+                nlohmann::json::object(),
+                status == TaskStatus::completed ? std::move(value) : nullptr,
+                status == TaskStatus::failed ? std::move(value) : nullptr)) {
+            notify_task_status_change(execution->id, execution->principal);
+        }
     };
     try {
         if (execution->cancellation.stop_requested()) return;
@@ -305,16 +322,20 @@ void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
         } catch (const PendingInputRequest& pending) {
             execution->state = context.state();
             execution->sdk_state = context.internal_state_;
-            task_store_->update(execution->id, execution->principal,
-                                TaskStatus::input_required, std::nullopt,
-                                pending.requests);
+            if (task_store_->update(execution->id, execution->principal,
+                                    TaskStatus::input_required, std::nullopt,
+                                    pending.requests)) {
+                notify_task_status_change(execution->id, execution->principal);
+            }
             return;
         } catch (const MissingClientCapability&) {
-            task_store_->update(execution->id, execution->principal,
-                                TaskStatus::failed, std::nullopt,
-                                nlohmann::json::object(), nullptr,
-                                {{"code", -32021},
-                                 {"message", "Required client capability is missing"}});
+            if (task_store_->update(
+                    execution->id, execution->principal, TaskStatus::failed,
+                    std::nullopt, nlohmann::json::object(), nullptr,
+                    {{"code", -32021},
+                     {"message", "Required client capability is missing"}})) {
+                notify_task_status_change(execution->id, execution->principal);
+            }
             return;
         }
         if (execution->cancellation.stop_requested()) return;
@@ -327,16 +348,17 @@ void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
             }
             execution->state = input->private_state;
             execution->sdk_state = context.internal_state_;
-            task_store_->update(execution->id, execution->principal,
-                                TaskStatus::input_required, std::nullopt,
-                                input->input_requests);
+            if (task_store_->update(execution->id, execution->principal,
+                                    TaskStatus::input_required, std::nullopt,
+                                    input->input_requests)) {
+                notify_task_status_change(execution->id, execution->principal);
+            }
             return;
         }
         nlohmann::json payload;
-        bool is_error = false;
         if (const auto* tool_result = std::get_if<ToolResult>(&result)) {
             payload = tool_result->payload;
-            is_error = tool_result->is_error;
+            if (tool_result->is_error) payload["isError"] = true;
         } else {
             auto value = std::get<nlohmann::json>(result);
             payload = {{"content", nlohmann::json::array(
@@ -346,25 +368,32 @@ void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
         if (payload.dump().size() > task_max_result_bytes_) {
             throw std::length_error("task result exceeds configured limit");
         }
-        if (is_error) {
-            task_store_->update(execution->id, execution->principal,
-                                TaskStatus::failed, std::nullopt,
-                                nlohmann::json::object(), nullptr,
-                                {{"code", -32603}, {"message", "Task execution failed"}});
-        } else {
-            task_store_->update(execution->id, execution->principal,
+        if (task_store_->update(execution->id, execution->principal,
                                 TaskStatus::completed, std::nullopt,
-                                nlohmann::json::object(), std::move(payload));
+                                nlohmann::json::object(), std::move(payload))) {
+            notify_task_status_change(execution->id, execution->principal);
         }
         std::lock_guard lock(mutex_);
         task_executions_.erase(execution->id);
     } catch (const std::exception&) {
-        task_store_->update(execution->id, execution->principal, TaskStatus::failed,
-                            std::nullopt, nlohmann::json::object(), nullptr,
-                            {{"code", -32603}, {"message", "Task execution failed"}});
+        if (task_store_->update(
+                execution->id, execution->principal, TaskStatus::failed,
+                std::nullopt, nlohmann::json::object(), nullptr,
+                {{"code", -32603}, {"message", "Task execution failed"}})) {
+            notify_task_status_change(execution->id, execution->principal);
+        }
         std::lock_guard lock(mutex_);
         task_executions_.erase(execution->id);
     }
+}
+
+void Server::notify_task_status_change(std::string_view task_id,
+                                       std::string_view principal) {
+    const auto task = task_store_->get(task_id, principal);
+    if (!task) return;
+    auto notification = task_record_json(*task);
+    notification.erase("resultType");
+    subscriptions_->notify_task_updated(notification);
 }
 
 void Server::notify_tools_list_changed() {
@@ -1089,8 +1118,26 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
     }
 
     if (method == "tasks/get" || method == "tasks/update" || method == "tasks/cancel") {
+        if (version.empty()) {
+            return core::ErrorResponse{request.id,
+                core::protocol_error(core::ErrorCode::method_not_found,
+                                     "Tasks extension requires a modern request")};
+        }
         ToolContext fallback({}, {}, request.params);
         auto& task_context = context == nullptr ? fallback : *context;
+        const auto extensions = task_context.client_capabilities().value(
+            "extensions", nlohmann::json::object());
+        if (!extensions.is_object() ||
+            !extensions.contains("io.modelcontextprotocol/tasks") ||
+            !extensions["io.modelcontextprotocol/tasks"].is_object()) {
+            auto error = core::protocol_error(
+                core::ErrorCode::missing_required_client_capability,
+                "Client does not support the tasks extension",
+                {{"requiredCapabilities",
+                  {{"extensions",
+                    {{"io.modelcontextprotocol/tasks", nlohmann::json::object()}}}}}});
+            return core::ErrorResponse{request.id, std::move(error)};
+        }
         const auto task_id = request.params.value("taskId", std::string{});
         if (task_id.empty()) {
             return core::ErrorResponse{request.id,
@@ -1106,7 +1153,11 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
             return core::ResultResponse{request.id, task_record_json(*task)};
         }
         if (method == "tasks/cancel") {
-            task_store_->cancel(task_id, principal);
+            if (task->status == TaskStatus::working ||
+                task->status == TaskStatus::input_required) {
+                task_store_->cancel(task_id, principal);
+                notify_task_status_change(task_id, principal);
+            }
             std::lock_guard lock(mutex_);
             const auto running = task_executions_.find(task_id);
             if (running != task_executions_.end()) {
@@ -1146,6 +1197,7 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
                     core::protocol_error(core::ErrorCode::invalid_params,
                                          "Task is no longer waiting for input")};
             }
+            notify_task_status_change(task_id, principal);
             std::lock_guard lock(mutex_);
             task_workers_.emplace_back([this, execution, responses] {
                 execute_task(execution, responses);
@@ -1422,6 +1474,7 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
                                    {{{"type", "text"}, {"text", "Task limit exceeded"}}})},
                                  {"isError", true}});
             }
+            notify_task_status_change(execution->id, execution->principal);
             {
                 std::lock_guard lock(mutex_);
                 task_executions_[execution->id] = execution;

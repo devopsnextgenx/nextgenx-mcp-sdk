@@ -610,7 +610,7 @@ int main(int argc, char** argv) {
         }
         if (tls_cert.empty() != tls_key.empty()) throw std::invalid_argument("--tls-cert and --tls-key must be supplied together");
         if (!tls_cert.empty()) {
-            if (!sdk_listener) throw std::invalid_argument("TLS requires --sdk-listener (the example front door is plain HTTP)");
+            sdk_listener = true;
             options.tls = cppmcp::transport::HttpTlsOptions{.cert_chain_file = std::move(tls_cert), .private_key_file = std::move(tls_key)};
         }
 

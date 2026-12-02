@@ -459,6 +459,84 @@ and `SubscriptionFilter` defines optional boolean fields
 `toolsListChanged`, `promptsListChanged`, and `resourcesListChanged`, plus an
 optional string-array `resourceSubscriptions`.
 
+## Phase 8 specification review
+
+The official 2026-07-28 Tasks extension page and immutable schema snapshot were
+reviewed from [modelcontextprotocol/ext-tasks](https://github.com/modelcontextprotocol/ext-tasks/blob/main/specification/2026-07-28/tasks.md)
+and [schema/2026-07-28/schema.json](https://github.com/modelcontextprotocol/ext-tasks/blob/main/schema/2026-07-28/schema.json).
+The extension states:
+
+> “A server MUST NOT return `CreateTaskResult` until the task is durably
+> created — that is, until a `tasks/get` for the returned `taskId` would
+> resolve.”
+
+It also states that the server alone decides whether to create a task, that
+`tasks/get`, `tasks/update`, and `tasks/cancel` are the extension methods, and
+that `tasks/list` and `tasks/result` are not in the extension. The SDK persists
+the initial task in `ITaskStore` before returning its handle, and tests poll
+across two `Server` instances that share one store.
+
+The extension's Task Status Notifications section says servers “MAY push
+status updates via `notifications/tasks`” and describes `subscriptions/listen`
+with a `taskIds` filter. It requires each notification to carry the complete
+`DetailedTask` state, and requires the Tasks capability for a task subscription.
+The SDK routes these opt-in notifications by owned task ID; each carries the
+subscription ID metadata. The `Mcp-Method` header follows the standard
+Streamable HTTP method mirror. The Tasks extension specifically requires
+`Mcp-Name` to equal `params.taskId` for `tasks/get`, `tasks/update`, and
+`tasks/cancel`. SDK clients always send that mirror. The core transport's
+standard-header table lists `Mcp-Name` as required for `tools/call`,
+`resources/read`, and `prompts/get`, while the Tasks extension states the
+client-side requirement for task methods. To preserve compatibility with older
+task clients, this server validates `Mcp-Name` when present on task methods but
+does not reject its omission; this leniency does not relax the extension's
+client requirement.
+
+The extension says task-related methods MUST authenticate and authorize each
+request, and permits `-32602` for unknown task IDs. This implementation binds
+task IDs to the verified `issuer|subject` (or `anonymous`) and returns the same
+invalid-params error for unknown and foreign IDs. It rechecks the base MCP
+scope on task requests; it does not re-evaluate the original tool-specific
+scope. The in-memory store is not restart durable; multi-instance recovery and
+distributed notification fan-out remain deployment responsibilities.
+
+The 2026-07-28 [MRTR page](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr)
+states:
+
+> “Servers MUST send server-to-client requests (such as `roots/list`,
+> `sampling/createMessage`, or `elicitation/create`) using the MRTR pattern.
+> The previous pattern of server-initiated requests is no longer supported.”
+
+The page lists `tools/call`, `prompts/get`, and `resources/read` as supporting
+`InputRequiredResult`. The SDK uses MRTR for modern sampling/roots and retains
+server-initiated requests only in legacy sessions.
+
+The 2025-11-25 [Sampling](https://modelcontextprotocol.io/specification/2025-11-25/client/sampling)
+page says there “SHOULD always be a human in the loop with the ability to deny
+sampling requests,” and says clients MUST declare `sampling.tools` for
+tool-enabled sampling. The 2025-11-25 [Roots](https://modelcontextprotocol.io/specification/2025-11-25/client/roots)
+page says a root URI “MUST be a `file://` URI.” The 2026-07-28 changelog
+deprecates Roots and Sampling while leaving them functional during the
+deprecation window; this SDK retains them for compatibility and marks the APIs
+deprecated.
+
+The 2024-11-05 [HTTP+SSE page](https://modelcontextprotocol.io/specification/2024-11-05/basic/transports)
+requires an `endpoint` event when the SSE connection opens and says server
+messages use SSE `message` events. It describes the endpoint as a URI but does
+not specify whether it must be absolute or relative. The SDK emits a relative
+endpoint and accepts either relative or absolute same-origin endpoints. The
+2025-03-26 [backwards-compatibility guidance](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#backwards-compatibility)
+says that after a failed initialize POST with an HTTP 4xx, a client should GET
+the supplied URL and expect an SSE stream whose first event is `endpoint`.
+The SDK's preferred mode probes modern and legacy HTTP before this SSE
+fallback, and rejects any advertised endpoint with a different origin before
+sending credentials or messages.
+
+The 2026-07-28 changelog also states that Roots, Sampling, and Logging are
+deprecated, that HTTP+SSE was deprecated since 2025-03-26, and that MRTR
+replaces server-initiated requests. These are compatibility implementations,
+not recommendations for new integrations.
+
 The prompt says a listen stream “never” carries a JSON-RPC response. The
 normative Subscriptions page has a graceful-closure exception: the server
 SHOULD send a successful completion response for the original request before

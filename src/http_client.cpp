@@ -30,11 +30,15 @@
 #include <thread>
 
 #include "cppmcp/core/log.hpp"
+#include "http_url.hpp"
 
 namespace cppmcp {
 namespace {
 
 using NativeSocket = asio::ip::tcp::socket::native_handle_type;
+using transport::detail::Url;
+using transport::detail::parse_url;
+using transport::detail::resolve_same_origin_endpoint;
 constexpr NativeSocket invalid_native_socket = static_cast<NativeSocket>(-1);
 
 void shutdown_native_socket(NativeSocket socket) {
@@ -47,14 +51,6 @@ void shutdown_native_socket(NativeSocket socket) {
     ::shutdown(socket, SHUT_RDWR);
 #endif
 }
-
-struct Url {
-    std::string host;
-    std::string port;
-    std::string target;
-    std::string authority;
-    bool tls = false;
-};
 
 struct Response {
     int status = 0;
@@ -277,91 +273,6 @@ std::string_view trim(std::string_view text) {
         text.remove_suffix(1);
     }
     return text;
-}
-
-Url parse_url(std::string_view value) {
-    const bool tls = value.starts_with("https://");
-    if (tls) {
-        value.remove_prefix(8);
-    } else if (value.starts_with("http://")) {
-        value.remove_prefix(7);
-    } else {
-        throw std::invalid_argument("HTTP client URL must use http:// or https://");
-    }
-    const auto path_start = value.find_first_of("/?#");
-    const auto authority = value.substr(0, path_start);
-    if (authority.empty() || authority.find('@') != std::string_view::npos) {
-        throw std::invalid_argument("HTTP client URL must have a host and no user information");
-    }
-    Url result;
-    result.tls = tls;
-    result.authority.assign(authority);
-    result.target = path_start == std::string_view::npos ? "/" : std::string(value.substr(path_start));
-    if (result.target.front() == '?' || result.target.front() == '#') {
-        result.target.insert(result.target.begin(), '/');
-    }
-    if (!authority.empty() && authority.front() == '[') {
-        const auto close = authority.find(']');
-        if (close == std::string_view::npos) {
-            throw std::invalid_argument("invalid bracketed IPv6 host in HTTP URL");
-        }
-        result.host.assign(authority.substr(1, close - 1));
-        if (close + 1 < authority.size()) {
-            if (authority[close + 1] != ':') {
-                throw std::invalid_argument("invalid port in HTTP URL");
-            }
-            result.port.assign(authority.substr(close + 2));
-        }
-    } else {
-        const auto colon = authority.rfind(':');
-        if (colon != std::string_view::npos) {
-            result.host.assign(authority.substr(0, colon));
-            result.port.assign(authority.substr(colon + 1));
-        } else {
-            result.host.assign(authority);
-        }
-    }
-    if (result.host.empty()) {
-        throw std::invalid_argument("HTTP client URL host must not be empty");
-    }
-    if (result.port.empty()) {
-        result.port = tls ? "443" : "80";
-    }
-    return result;
-}
-
-Url resolve_same_origin_endpoint(const Url& base, std::string_view endpoint) {
-    if (endpoint.empty() || endpoint.find_first_of("\r\n#") != std::string_view::npos ||
-        endpoint.starts_with("//")) {
-        throw std::runtime_error("legacy SSE endpoint URI is invalid or cross-origin");
-    }
-    Url resolved;
-    if (endpoint.starts_with("http://") || endpoint.starts_with("https://")) {
-        resolved = parse_url(endpoint);
-    } else {
-        resolved = base;
-        if (endpoint.front() == '/') {
-            resolved.target.assign(endpoint);
-        } else {
-            auto path = std::string_view(base.target);
-            const auto query = path.find('?');
-            if (query != std::string_view::npos) path = path.substr(0, query);
-            const auto slash = path.rfind('/');
-            resolved.target.assign(path.substr(0, slash == std::string_view::npos ? 0 : slash + 1));
-            resolved.target.append(endpoint);
-        }
-        if (resolved.target.find_first_of("\r\n#") != std::string::npos ||
-            resolved.target.find("/../") != std::string::npos ||
-            resolved.target.starts_with("../") ||
-            resolved.target.find("/./") != std::string::npos) {
-            throw std::runtime_error("legacy SSE endpoint URI is invalid");
-        }
-    }
-    if (resolved.tls != base.tls || lower(resolved.host) != lower(base.host) ||
-        resolved.port != base.port) {
-        throw std::runtime_error("legacy SSE endpoint origin does not match the SSE URL origin");
-    }
-    return resolved;
 }
 
 #if CPPMCP_WITH_TLS
@@ -1520,10 +1431,13 @@ struct ListenHandle::Impl {
         std::string body;
         if (modern) {
             request_id = next_request_id++;
+            auto metadata = modern_meta("cppmcp-client", "0.1.0");
+            metadata["io.modelcontextprotocol/clientCapabilities"] =
+                options.client_capabilities;
             const core::Request request{
                 request_id.get<std::int64_t>(),
                 "subscriptions/listen",
-                {{"_meta", modern_meta("cppmcp-client", "0.1.0")},
+                {{"_meta", std::move(metadata)},
                  {"notifications", filter}},
             };
             body = core::serialize_message(request);
@@ -1806,6 +1720,10 @@ void HttpClientTransport::send(const core::Message& message) {
         } else if (method == "resources/read" && params.contains("uri") &&
                    params["uri"].is_string()) {
             name = params["uri"].get<std::string>();
+        } else if ((method == "tasks/get" || method == "tasks/update" ||
+                    method == "tasks/cancel") &&
+                   params.contains("taskId") && params["taskId"].is_string()) {
+            name = params["taskId"].get<std::string>();
         }
         if (!name.empty()) name = encode_mirrored_header_value(name);
     }
@@ -1995,6 +1913,10 @@ std::shared_ptr<ListenHandle> HttpClientTransport::listen(
 
 void Client::connect_http(HttpClientOptions options) {
     policy_ = options.policy;
+    if (options_.enable_tasks) {
+        options.client_capabilities["extensions"]["io.modelcontextprotocol/tasks"] =
+            core::Json::object();
+    }
     if (options_.sampling_handler && options_.sampling_approver) {
         options.client_capabilities["sampling"] = options_.sampling_tools
             ? nlohmann::json{{"tools", nlohmann::json::object()}}

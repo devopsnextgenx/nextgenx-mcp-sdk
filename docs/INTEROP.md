@@ -1,5 +1,27 @@
 # HTTP interop evidence
 
+## Phase 8 Tasks and legacy SSE
+
+The Phase 8 gate passed its local protocol checks for task polling, task
+notifications, and legacy SSE fallback, and MCP Inspector passed over the
+legacy SSE transport. The final gate reported `111 passed, 0 failed, 2
+warnings`; ASan/UBSan and TSan passed with zero findings. One warning records
+the optional legacy experimental Tasks deferral. The other requests a Claude
+Code v2 Tasks check; that client was not run, so no external Claude Code Tasks
+result is claimed. For a repeatable manual Inspector check, start
+`./build/cppmcp_http_server --legacy-sse` and run:
+
+```sh
+npx -y @modelcontextprotocol/inspector --cli \
+  http://127.0.0.1:8000/mcp --transport sse --method tools/list
+```
+
+For a manual task client check, use a Tasks-capable client against
+`slow_report` and `task_confirm`; verify polling, input approval and cancel.
+The bundled client can exercise these flows with `--tasks`, `--task-tool
+slow_report`, `--task-cancel-after-ms`, and the corresponding task event
+output. External Claude Code Tasks support is not assumed.
+
 ## Phase 7 MCP Apps
 
 MCP Inspector successfully read `ui://demo/chart` with the Apps MIME type during the Phase 7 slice 3 interop gate. The official ext-apps `basic-host` example was not run in this environment.

@@ -131,6 +131,9 @@ boundaries.
 See [SECURITY.md](docs/SECURITY.md) for schema and file-sandbox limits,
 form-versus-URL input, request-state key rotation, authenticated subject binding
 and replay limitations.
+Phase 8 guides cover the [Tasks extension](docs/TASKS.md),
+[sampling and roots](docs/SAMPLING_ROOTS.md), and the
+[deprecated legacy HTTP+SSE transport](docs/LEGACY_SSE.md).
 
 Tools that need request-scoped streaming or disconnect cancellation can use the
 context-handler overload of `Server::add_tool` and call `ToolContext::emit`:

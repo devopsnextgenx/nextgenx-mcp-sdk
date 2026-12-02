@@ -2,32 +2,20 @@
 
 ## Status
 
-Slices 1 (Tasks), 2 (sampling and roots), and 3 (legacy HTTP+SSE) pass their
-gates. Phase 7's registered test baseline was 480. The Phase 8 gate and
-pre-existing fixtures remain unmodified; only the three required Phase 8
-response fixtures were authored and added.
+Slices 1 (Tasks), 2 (sampling and roots), 3 (legacy HTTP+SSE), and 4 pass.
+Phase 7's registered test baseline was 480. The Phase 8 gate and pre-existing
+fixtures remain unmodified; only the three required Phase 8 response fixtures
+were authored and added.
 
 ## Last gate
 
-`timeout 360 scripts/verify_8.sh --slice 3 </dev/null`
+`timeout 3600 scripts/verify_8.sh --slice 4 --sanitizers --interop </dev/null`
 
 ```text
-  PASS: legacy-sse-only server rejects Streamable HTTP (404)
-  PASS: explicit --mode legacy-sse works against /sse
-  PASS: client rejects an endpoint event pointing at another origin (no token/data leak)
-  PASS: legacy SSE requires a token (GET /sse -> 401)
-  PASS: message POST without a token -> 401 (token required on every request)
-  PASS: another principal cannot post to alice's SSE session (404)
-  PASS: owner can post with a token
-  PASS: ctest has legacy_sse_session
-  PASS: ctest has legacy_sse_origin
-  PASS: ctest has legacy_sse_fallback
-  PASS: ctest has legacy_sse_endpoint_origin
-  PASS: ctest has legacy_sse_auth
-  PASS: ctest has legacy_sse_limits
-  PASS: legacy SSE is behind CPPMCP_ENABLE_LEGACY_SSE_TRANSPORT
+  PASS: sanitizer [address,undefined]: tests pass, zero findings
+  PASS: sanitizer [thread]: tests pass, zero findings
 
-RESULT: 90 passed, 0 failed, 1 warnings (logs: /tmp/tmp.BzfjTet1ul)
+RESULT: 111 passed, 0 failed, 2 warnings (logs: /tmp/tmp.Zo1Ah4MtkI)
 ```
 
 ## Completed
@@ -45,9 +33,10 @@ RESULT: 90 passed, 0 failed, 1 warnings (logs: /tmp/tmp.BzfjTet1ul)
 - Spec notes record deprecated-feature status, current MRTR requirements, and
   the request-state metadata binding decision.
 - Legacy experimental tasks are deferred; see `DECISIONS.md`.
+- Slice 4 fuzz, docs, 562-test CTest run, Inspector-over-legacy-SSE interop,
+  ASan/UBSan, and TSan checks pass. The Claude Code Tasks check is an
+  informational warning and was not run.
 
 ## Next action
 
-Finish slice 4: fuzz targets, remaining security and usage documentation,
-evidence, sanitizer/interop validation, then run the Phase 6, Phase 7, and
-all-phase regression gates.
+Phase 6, Phase 7, and `scripts/verify_all.sh` all pass. Commit Slice 4.

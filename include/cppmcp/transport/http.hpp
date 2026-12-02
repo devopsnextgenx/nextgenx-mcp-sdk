@@ -180,6 +180,7 @@ struct SubscriptionFilter {
     bool prompts_list_changed = false;
     bool resources_list_changed = false;
     std::vector<std::string> resource_subscriptions;
+    std::vector<std::string> task_ids;
 };
 
 enum class SubscriptionReadStatus {
@@ -218,6 +219,7 @@ public:
     void notify_prompts_list_changed();
     void notify_resources_list_changed();
     void notify_resource_updated(std::string_view uri);
+    void notify_task_updated(const nlohmann::json& task);
     void register_legacy_session(std::string session_id, bool tools_list_changed,
                                  bool prompts_list_changed = false,
                                  bool resources_list_changed = false);

@@ -92,7 +92,8 @@ SamplingResult validate_sampling_result(const nlohmann::json& value,
         !value.contains("model") || !value["model"].is_string() ||
         value["model"].get_ref<const std::string&>().empty() ||
         value["model"].get_ref<const std::string&>().size() > 256 ||
-        !value.contains("stopReason") || !value["stopReason"].is_string()) {
+        !value.contains("stopReason") || !value["stopReason"].is_string() ||
+        !value.contains("content")) {
         throw std::invalid_argument("Invalid sampling result");
     }
     const auto stop = value["stopReason"].get<std::string>();

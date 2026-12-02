@@ -142,17 +142,17 @@ inline void add_phase4_tools(Server& server) {
         .input_schema = {{"type", "object"}, {"additionalProperties", false}},
         .annotations = ToolAnnotation{},
         .meta = Json::object(),
-        .handler = [](const Json&, const Json&) {
-            return Json{{"resultType", "input_required"},
-                        {"inputRequests",
-                         {{"repeat",
-                           {{"method", "elicitation/create"},
-                            {"params", {{"mode", "form"},
-                                         {"message", "Continue?"},
-                                         {"requestedSchema",
-                                          {{"type", "object"},
-                                           {"properties", {{"confirm", {{"type", "boolean"}}}}},
-                                           {"required", {"confirm"}}}}}}}}}}};
+        .handler = [](const Json&, const Json&) -> ToolHandlerResult {
+            Json requests = Json::object();
+            requests["repeat"] = {
+                {"method", "elicitation/create"},
+                {"params", {{"mode", "form"},
+                            {"message", "Continue?"},
+                            {"requestedSchema",
+                             {{"type", "object"},
+                              {"properties", {{"confirm", {{"type", "boolean"}}}}},
+                              {"required", {"confirm"}}}}}}};
+            return ToolResult::input_required(std::move(requests));
         },
     });
 }

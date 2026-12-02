@@ -22,7 +22,7 @@ cppmcp::core::Message send(cppmcp::Server& server, const std::string& method,
     if (!meta.is_object()) meta = Json::object();
     meta["io.modelcontextprotocol/protocolVersion"] = "2026-07-28";
     Json capabilities = Json::object();
-    if (task_capability) {
+    if (task_capability || method.starts_with("tasks/")) {
         capabilities["extensions"]["io.modelcontextprotocol/tasks"] = Json::object();
     }
     meta["io.modelcontextprotocol/clientCapabilities"] = std::move(capabilities);
@@ -191,6 +191,49 @@ void removed_methods() {
     }
 }
 
+void missing_capability() {
+    auto server_ptr = make_server();
+    auto& server = *server_ptr;
+    Json params{{"_meta", {
+        {"io.modelcontextprotocol/protocolVersion", "2026-07-28"},
+        {"io.modelcontextprotocol/clientCapabilities", Json::object()}}}};
+    cppmcp::ToolContext context({}, {}, params);
+    const auto response = server.handle_request(
+        {std::int64_t{1}, "tasks/get", {{"taskId", "not-known"}, {"_meta", params["_meta"]}}},
+        &context);
+    require(error_code(response) == -32021,
+            "task method without declared extension did not return missing-capability");
+}
+
+void tool_error_completes_task() {
+    cppmcp::Server server;
+    cppmcp::ToolDefinition definition;
+    definition.name = "tool_error";
+    server.add_tool(cppmcp::ToolBuilder(std::move(definition))
+                        .task_mode(cppmcp::ToolTaskMode::always),
+        [](const Json&, const Json&, cppmcp::TaskContext&) {
+            return cppmcp::ToolResult::error_text("tool-level error");
+        });
+    const auto created = result(send(server, "tools/call",
+        {{"name", "tool_error"}, {"arguments", Json::object()}},
+        "anonymous", true));
+    const auto id = created.at("taskId").get<std::string>();
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
+    Json current;
+    do {
+        current = result(send(server, "tasks/get", {{"taskId", id}}));
+        if (current.value("status", std::string{}) == "completed") break;
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    } while (std::chrono::steady_clock::now() < deadline);
+    require(current.value("status", std::string{}) == "completed",
+            "tool-level error was incorrectly represented as a failed task");
+    require(current.contains("result") &&
+                current["result"].value("isError", false),
+            "completed task omitted its tool error result");
+    require(!current.contains("error"),
+            "tool-level error was incorrectly represented as a protocol error");
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -204,6 +247,8 @@ int main(int argc, char** argv) {
         else if (test == "tasks_ttl") ttl();
         else if (test == "tasks_store_two_instance") two_instance();
         else if (test == "tasks_removed_methods") removed_methods();
+        else if (test == "tasks_missing_capability") missing_capability();
+        else if (test == "tasks_tool_error_completed") tool_error_completes_task();
         else throw std::invalid_argument("unknown test name");
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';

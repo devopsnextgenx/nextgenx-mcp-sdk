@@ -305,6 +305,18 @@ if(CPPMCP_BUILD_FUZZERS)
 
     cppmcp_add_fuzzer(cppmcp_fuzz_scope_set fuzz/scope_set_fuzz.cpp)
     target_link_libraries(cppmcp_fuzz_scope_set PRIVATE cppmcp::core)
+
+    cppmcp_add_fuzzer(cppmcp_fuzz_task_json_codec fuzz/task_json_codec_fuzz.cpp)
+    target_link_libraries(cppmcp_fuzz_task_json_codec PRIVATE cppmcp::server)
+
+    cppmcp_add_fuzzer(cppmcp_fuzz_legacy_sse_url fuzz/legacy_sse_url_fuzz.cpp)
+    target_link_libraries(cppmcp_fuzz_legacy_sse_url PRIVATE cppmcp::transport_http)
+
+    cppmcp_add_fuzzer(cppmcp_fuzz_legacy_sse_endpoint fuzz/legacy_sse_endpoint_fuzz.cpp)
+    target_link_libraries(cppmcp_fuzz_legacy_sse_endpoint PRIVATE cppmcp::transport_http)
+
+    cppmcp_add_fuzzer(cppmcp_fuzz_sampling_roots fuzz/sampling_roots_fuzz.cpp)
+    target_link_libraries(cppmcp_fuzz_sampling_roots PRIVATE cppmcp::client)
 endif()
 
 if(CPPMCP_BUILD_SHARED)
@@ -640,11 +652,19 @@ if(CPPMCP_BUILD_TESTS)
     target_link_libraries(cppmcp_tasks_tests PRIVATE cppmcp::server cppmcp::core)
     foreach(task_test IN ITEMS
             tasks_get_polling tasks_cancel tasks_input_required tasks_owner_binding
-            tasks_ttl tasks_store_two_instance tasks_removed_methods)
+            tasks_ttl tasks_store_two_instance tasks_removed_methods
+            tasks_missing_capability tasks_tool_error_completed)
         add_test(NAME cppmcp_${task_test}_test
             COMMAND cppmcp_tasks_tests ${task_test})
         set_tests_properties(cppmcp_${task_test}_test PROPERTIES TIMEOUT 10)
     endforeach()
+    add_executable(cppmcp_task_notifications_tests
+        tests/task_notifications_test.cpp)
+    target_compile_features(cppmcp_task_notifications_tests PRIVATE cxx_std_20)
+    cppmcp_configure_warnings(cppmcp_task_notifications_tests)
+    target_link_libraries(cppmcp_task_notifications_tests PRIVATE cppmcp::transport_http)
+    add_test(NAME cppmcp_tasks_notifications_test
+        COMMAND cppmcp_task_notifications_tests)
     add_executable(cppmcp_sampling_roots_tests tests/sampling_roots_test.cpp)
     target_compile_features(cppmcp_sampling_roots_tests PRIVATE cxx_std_20)
     cppmcp_configure_warnings(cppmcp_sampling_roots_tests)
@@ -655,5 +675,36 @@ if(CPPMCP_BUILD_TESTS)
         add_test(NAME cppmcp_${protocol_test}_test
             COMMAND cppmcp_sampling_roots_tests ${protocol_test})
         set_tests_properties(cppmcp_${protocol_test}_test PROPERTIES TIMEOUT 10)
+    endforeach()
+    add_executable(cppmcp_phase8_validation_matrix_tests
+        tests/phase8_validation_matrix_test.cpp)
+    target_compile_features(cppmcp_phase8_validation_matrix_tests PRIVATE cxx_std_20)
+    cppmcp_configure_warnings(cppmcp_phase8_validation_matrix_tests)
+    target_link_libraries(cppmcp_phase8_validation_matrix_tests
+        PRIVATE cppmcp::client cppmcp::server)
+    foreach(validation_case IN ITEMS
+            sampling_missing_role sampling_wrong_role sampling_missing_model
+            sampling_nonstring_model sampling_empty_model sampling_oversized_model
+            sampling_missing_stop_reason sampling_nonstring_stop_reason
+            sampling_invalid_stop_reason sampling_missing_content sampling_null_content
+            sampling_unknown_content_type sampling_missing_text sampling_bad_text_type
+            sampling_missing_image_data sampling_bad_audio_mime
+            sampling_malformed_tool_use sampling_empty_content_array
+            sampling_invalid_content_array_item sampling_oversized_result
+            roots_missing_roots roots_roots_not_array roots_too_many_roots
+            roots_scalar_entry roots_missing_uri roots_nonstring_uri roots_http_uri
+            roots_empty_authority roots_query_uri roots_fragment_uri roots_space_uri
+            roots_control_uri roots_bad_percent_uri roots_dotdot_uri
+            roots_encoded_dotdot_uri roots_oversized_uri roots_nonstring_name
+            roots_oversized_name roots_missing_path roots_empty_uri
+            task_create_working task_duplicate_id task_working_update
+            task_working_to_input task_input_to_working task_working_to_completed
+            task_working_to_failed task_cancel_working task_cancel_input_required
+            task_cancel_completed task_cancel_failed task_cancel_unknown
+            task_get_wrong_owner task_update_wrong_owner task_update_unknown
+            task_principal_quota task_global_quota task_terminal_releases_active_quota
+            task_expired_task_hidden)
+        add_test(NAME cppmcp_phase8_${validation_case}_test
+            COMMAND cppmcp_phase8_validation_matrix_tests ${validation_case})
     endforeach()
 endif()

@@ -345,6 +345,20 @@ void SubscriptionRegistry::notify_resource_updated(std::string_view uri) {
         });
 }
 
+void SubscriptionRegistry::notify_task_updated(const nlohmann::json& task) {
+    if (!task.is_object() || !task.contains("taskId") ||
+        !task["taskId"].is_string()) {
+        throw std::invalid_argument("task notification requires a taskId");
+    }
+    const auto task_id = task["taskId"].get<std::string>();
+    impl_->publish("notifications/tasks", task,
+                   [&task_id](const auto& subscriber) {
+                       return std::find(subscriber.filter.task_ids.begin(),
+                                        subscriber.filter.task_ids.end(), task_id) !=
+                              subscriber.filter.task_ids.end();
+                   });
+}
+
 void SubscriptionRegistry::register_legacy_session(std::string session_id,
                                                     bool tools_list_changed,
                                                     bool prompts_list_changed,

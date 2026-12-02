@@ -152,6 +152,16 @@ void test_http_server_methods() {
     const auto port = listener->port();
     CPPMCP_CHECK(response_status(port, request("GET", "/mcp")) == "HTTP/1.1 405 Method Not Allowed");
     CPPMCP_CHECK(response_status(port, request("DELETE", "/mcp")) == "HTTP/1.1 405 Method Not Allowed");
+    const auto wildcard_accept = "Host: 127.0.0.1:" + std::to_string(port) +
+                                 "\r\nAccept: */*\r\n";
+    CPPMCP_CHECK(response_status(port, request("GET", "/mcp", wildcard_accept)) ==
+                 "HTTP/1.1 405 Method Not Allowed");
+    CPPMCP_CHECK(response_status(port, request("DELETE", "/mcp", wildcard_accept)) ==
+                 "HTTP/1.1 405 Method Not Allowed");
+    const auto legacy_accept = "Host: 127.0.0.1:" + std::to_string(port) +
+                               "\r\nAccept: text/event-stream\r\n";
+    CPPMCP_CHECK(response_status(port, request("GET", "/mcp", legacy_accept)) ==
+                 "HTTP/1.1 400 Bad Request");
     listener->stop();
 }
 

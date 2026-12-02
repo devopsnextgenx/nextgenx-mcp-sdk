@@ -313,9 +313,21 @@ private:
             out.headers.emplace_back(h.substr(0, colon), value);
         }
         std::size_t length = 0;
-        if (const auto cl = header_value(out.headers, "Content-Length"); !cl.empty()) {
+        std::size_t content_length_count = 0;
+        std::string content_length;
+        for (const auto& [name, value] : out.headers) {
+            if (http_detail::lower(name) == "content-length") {
+                ++content_length_count;
+                content_length = value;
+            }
+        }
+        if (content_length_count > 1) {
+            error_status = 400;
+            return false;
+        }
+        if (!content_length.empty()) {
             try {
-                length = std::stoull(cl);
+                length = std::stoull(content_length);
             } catch (...) {
                 error_status = 400;
                 return false;

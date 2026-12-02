@@ -488,6 +488,31 @@ bool accepts(const Headers& headers, std::string_view media_type) {
     });
 }
 
+bool accepts_only_wildcard(const Headers& headers) {
+    const auto values = header_values(headers, "Accept");
+    if (values.empty()) {
+        return false;
+    }
+    bool saw_item = false;
+    for (auto value : values) {
+        for (;;) {
+            const auto comma = value.find(',');
+            const auto item = trim(value.substr(0, comma));
+            const auto parameter = item.find(';');
+            if (item.empty() ||
+                lower_ascii(trim(item.substr(0, parameter))) != "*/*") {
+                return false;
+            }
+            saw_item = true;
+            if (comma == std::string_view::npos) {
+                break;
+            }
+            value.remove_prefix(comma + 1);
+        }
+    }
+    return saw_item;
+}
+
 bool content_type_is_json(const Headers& headers) {
     const auto values = header_values(headers, "Content-Type");
     if (values.size() != 1) {
@@ -574,7 +599,13 @@ bool supported_modern_version(std::string_view version) {
 }
 
 bool requires_name_header(std::string_view method) {
-    return method == "tools/call" || method == "resources/read" || method == "prompts/get";
+    return method == "tools/call" || method == "resources/read" ||
+           method == "prompts/get";
+}
+
+bool has_task_name_header(std::string_view method) {
+    return method == "tasks/get" || method == "tasks/update" ||
+           method == "tasks/cancel";
 }
 
 bool validate_mirrored_headers(const Request& request, const Headers& headers, RpcError& error) {
@@ -596,17 +627,25 @@ bool validate_mirrored_headers(const Request& request, const Headers& headers, R
         return false;
     }
 
-    if (requires_name_header(request.method)) {
-        const auto name_header = single_header(headers, "Mcp-Name");
+    if (requires_name_header(request.method) ||
+        has_task_name_header(request.method)) {
+        const auto name_headers = header_values(headers, "Mcp-Name");
         const auto name = request.params.find("name");
         const auto uri = request.params.find("uri");
+        const auto task_id = request.params.find("taskId");
         const Json* source = name != request.params.end() ? &*name
                               : uri != request.params.end() ? &*uri
-                                                           : nullptr;
+                              : task_id != request.params.end() ? &*task_id
+                                                               : nullptr;
         std::string decoded;
-        if (!name_header || source == nullptr || !source->is_string() ||
-            !decode_mirrored_header_value(*name_header, decoded) ||
-            decoded != source->get<std::string>()) {
+        const bool required = requires_name_header(request.method);
+        const bool invalid_count = name_headers.size() > 1 ||
+            (required && name_headers.size() != 1);
+        const bool invalid_value = !name_headers.empty() &&
+            (source == nullptr || !source->is_string() ||
+             !decode_mirrored_header_value(name_headers.front(), decoded) ||
+             decoded != source->get<std::string>());
+        if (invalid_count || invalid_value) {
             error = mismatch("Mcp-Name");
             return false;
         }
@@ -1424,7 +1463,8 @@ void McpHttpHandler::handle(const std::shared_ptr<IHttpExchange>& exchange) cons
             exchange->respond(405, {{"Allow", "POST"}}, "");
             return;
         }
-        if (!session_id && !version_header && !accept_present) {
+        if (!session_id && !version_header &&
+            (!accept_present || accepts_only_wildcard(request.headers))) {
             exchange->respond(405, {{"Allow", "POST"}}, "");
             return;
         }
@@ -1495,7 +1535,9 @@ void McpHttpHandler::handle(const std::shared_ptr<IHttpExchange>& exchange) cons
     }
 
     if (request.method == "DELETE") {
-        if (!session_id && !version_header && !method_header_has_value(request.headers) && !accept_present) {
+        if (!session_id && !version_header &&
+            !method_header_has_value(request.headers) &&
+            (!accept_present || accepts_only_wildcard(request.headers))) {
             exchange->respond(405, {{"Allow", "POST"}}, "");
             return;
         }
@@ -1878,6 +1920,45 @@ void McpHttpHandler::handle(const std::shared_ptr<IHttpExchange>& exchange) cons
                 return;
             }
         }
+        std::vector<std::string> requested_task_ids;
+        if (notifications->contains("taskIds")) {
+            const auto& task_ids = (*notifications)["taskIds"];
+            if (!task_ids.is_array() || task_ids.size() > 256 ||
+                !std::all_of(task_ids.begin(), task_ids.end(),
+                             [](const Json& id) {
+                                 return id.is_string() && !id.get_ref<const std::string&>().empty();
+                             })) {
+                respond_error(*exchange, 400,
+                              core::protocol_error(ErrorCode::invalid_params,
+                                                   "taskIds must be an array of non-empty strings"),
+                              rpc_request.id);
+                return;
+            }
+            std::set<std::string> unique_ids;
+            for (const auto& id : task_ids) {
+                if (unique_ids.insert(id.get<std::string>()).second) {
+                    requested_task_ids.push_back(id.get<std::string>());
+                }
+            }
+        }
+        if (!requested_task_ids.empty()) {
+            const auto meta = rpc_request.params.value("_meta", Json::object());
+            const auto client_capabilities = meta.value(
+                "io.modelcontextprotocol/clientCapabilities", Json::object());
+            const auto extensions = client_capabilities.value(
+                "extensions", Json::object());
+            if (!extensions.is_object() ||
+                !extensions.contains("io.modelcontextprotocol/tasks") ||
+                !extensions["io.modelcontextprotocol/tasks"].is_object()) {
+                auto error = core::protocol_error(
+                    ErrorCode::missing_required_client_capability,
+                    "Client does not support the tasks extension");
+                error.data = Json{{"requiredCapabilities",
+                    {{"extensions", {{"io.modelcontextprotocol/tasks", Json::object()}}}}}};
+                respond_error(*exchange, 400, std::move(error), rpc_request.id);
+                return;
+            }
+        }
 
         const bool tools_requested = notifications->value("toolsListChanged", false);
         const bool prompts_requested = notifications->value("promptsListChanged", false);
@@ -1888,6 +1969,21 @@ void McpHttpHandler::handle(const std::shared_ptr<IHttpExchange>& exchange) cons
         filter.prompts_list_changed = prompts_requested;
         filter.resources_list_changed = resources_requested;
         core::Json accepted = core::Json::object();
+        if (!requested_task_ids.empty()) {
+            std::string principal = "anonymous";
+            if (auth_context && !auth_context->issuer.empty() &&
+                !auth_context->subject.empty()) {
+                principal = auth_context->issuer + "|" + auth_context->subject;
+            } else if (options_.request_state_subject) {
+                principal = options_.request_state_subject(request);
+            }
+            for (const auto& task_id : requested_task_ids) {
+                if (server_.task_store_->get(task_id, principal)) {
+                    filter.task_ids.push_back(task_id);
+                }
+            }
+            accepted["taskIds"] = filter.task_ids;
+        }
         if (tools_requested) {
             accepted["toolsListChanged"] = true;
         }

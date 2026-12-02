@@ -235,6 +235,31 @@ void test_http_handler() {
     CPPMCP_CHECK(response_json(*wrong_name)["error"]["code"] ==
                   static_cast<int>(ErrorCode::header_mismatch));
 
+    auto task_header_request = make_request("tasks/get", {{"taskId", "missing"}});
+    auto task_header_body = Json::parse(task_header_request.body);
+    task_header_body["params"]["_meta"]["io.modelcontextprotocol/clientCapabilities"]
+                    ["extensions"]["io.modelcontextprotocol/tasks"] = Json::object();
+    task_header_request.body = task_header_body.dump();
+    add_name_header(task_header_request, "missing");
+    auto task_header_exchange =
+        std::make_shared<MockExchange>(std::move(task_header_request));
+    handler.handle(task_header_exchange);
+    CPPMCP_CHECK(task_header_exchange->status == 200);
+    CPPMCP_CHECK(response_json(*task_header_exchange)["error"]["code"] ==
+                  static_cast<int>(ErrorCode::invalid_params));
+
+    auto missing_task_header_request = make_request("tasks/get", {{"taskId", "missing"}});
+    auto missing_task_header_body = Json::parse(missing_task_header_request.body);
+    missing_task_header_body["params"]["_meta"]["io.modelcontextprotocol/clientCapabilities"]
+                            ["extensions"]["io.modelcontextprotocol/tasks"] = Json::object();
+    missing_task_header_request.body = missing_task_header_body.dump();
+    auto missing_task_header =
+        std::make_shared<MockExchange>(std::move(missing_task_header_request));
+    handler.handle(missing_task_header);
+    CPPMCP_CHECK(missing_task_header->status == 200);
+    CPPMCP_CHECK(response_json(*missing_task_header)["error"]["code"] ==
+                  static_cast<int>(ErrorCode::invalid_params));
+
     auto bad_accept_request = make_request("tools/list");
     bad_accept_request.headers[0].second = "text/plain";
     auto bad_accept = std::make_shared<MockExchange>(std::move(bad_accept_request));
