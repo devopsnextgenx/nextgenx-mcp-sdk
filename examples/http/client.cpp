@@ -85,6 +85,21 @@ std::string read_secret_file(const std::string& path) {
     return secret;
 }
 
+class CliSamplingApprover final : public cppmcp::ISamplingApprover {
+public:
+    explicit CliSamplingApprover(bool approve) : approve_(approve) {}
+
+    bool approve(const cppmcp::SamplingRequest& request) override {
+        std::cout << "SAMPLING requested max_tokens="
+                  << request.params.value("maxTokens", 0) << '\n'
+                  << "SAMPLING " << (approve_ ? "approved" : "denied") << '\n';
+        return approve_;
+    }
+
+private:
+    bool approve_;
+};
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -93,14 +108,17 @@ int main(int argc, char** argv) {
         std::string token, log_level, elicit_action, rpc_method, request_method, task_tool;
         std::string oauth_secret_file, oauth_store_file, oauth_launcher = "xdg-open";
         std::string oauth_cimd_url, oauth_client_id, oauth_scopes, oauth_grant = "authorization_code";
+        std::string sampling_reply, sampling_approval;
         unsigned short oauth_redirect_port = 0;
         std::vector<std::string> subscribe_uris;
+        std::vector<cppmcp::Root> roots;
         std::optional<std::string> requested_call;
         Json call_args = Json::object(), elicit_content = Json::object(), rpc_params = Json::object();
         bool progress = false, listen = false, demo = false;
         bool oauth = false, oauth_dcr = false, oauth_allow_insecure_loopback = false;
         std::size_t repeat = 1, repeat_delay_ms = 0, parallel = 1;
         std::size_t duration_ms = 5000;
+        std::size_t sampling_max_tokens_cap = 4096;
         std::size_t task_cancel_after_ms = 0;
         bool enable_tasks = false;
         for (int i = 1; i < argc; ++i) {
@@ -112,6 +130,8 @@ int main(int argc, char** argv) {
                 argument == "--rpc" || argument == "--rpc-params" || argument == "--request" ||
                 argument == "--params" || argument == "--task" ||
                 argument == "--task-cancel-after-ms" ||
+                argument == "--sampling-reply" || argument == "--sampling-approve" ||
+                argument == "--sampling-max-tokens-cap" || argument == "--roots" ||
                 argument == "--subscribe" || argument == "--subscribe-resource" ||
                 argument == "--oauth-client-id" || argument == "--oauth-client-secret-file" ||
                 argument == "--oauth-cimd-url" || argument == "--oauth-grant" ||
@@ -145,6 +165,18 @@ int main(int argc, char** argv) {
             else if (argument == "--tasks") enable_tasks = true;
             else if (argument == "--task-cancel-after-ms")
                 task_cancel_after_ms = parse_duration(argv[++i]);
+            else if (argument == "--sampling-reply") sampling_reply = argv[++i];
+            else if (argument == "--sampling-approve") {
+                sampling_approval = argv[++i];
+                if (sampling_approval != "auto" && sampling_approval != "deny") {
+                    throw std::invalid_argument("--sampling-approve must be auto or deny");
+                }
+            } else if (argument == "--sampling-max-tokens-cap") {
+                sampling_max_tokens_cap =
+                    parse_count("--sampling-max-tokens-cap", argv[++i]);
+            } else if (argument == "--roots") {
+                roots.push_back({argv[++i], std::nullopt});
+            }
             else if (argument == "--subscribe" || argument == "--subscribe-resource") {
                 subscribe_uris.emplace_back(argv[++i]);
             }
@@ -169,6 +201,10 @@ int main(int argc, char** argv) {
             else throw std::invalid_argument("unknown option: " + std::string(argument));
         }
         if (options.url.empty()) throw std::invalid_argument("--url is required");
+        if ((!sampling_reply.empty()) != (!sampling_approval.empty())) {
+            throw std::invalid_argument(
+                "--sampling-reply and --sampling-approve must be used together");
+        }
         if (oauth) {
             if (!token.empty()) throw std::invalid_argument("--oauth and --token cannot be used together");
             if (oauth_launcher != "http-follow" && oauth_launcher != "print" &&
@@ -214,7 +250,26 @@ int main(int argc, char** argv) {
                              enable_tasks ||
                              !task_tool.empty() || !subscribe_uris.empty();
 
-        cppmcp::Client client;
+        cppmcp::ClientOptions client_options;
+        client_options.sampling_limits.max_tokens = sampling_max_tokens_cap;
+        if (!sampling_approval.empty()) {
+            client_options.sampling_approver =
+                std::make_shared<CliSamplingApprover>(sampling_approval == "auto");
+            client_options.sampling_handler =
+                [sampling_reply](const cppmcp::SamplingRequest&) {
+                    return cppmcp::SamplingResult::text(sampling_reply, "test-model");
+                };
+            options.client_capabilities["sampling"] = Json::object();
+        }
+        if (!roots.empty()) {
+            client_options.roots_provider = [roots] {
+                std::cout << "ROOTS provided " << roots.size() << '\n';
+                return roots;
+            };
+            options.client_capabilities["roots"] = {{"listChanged", true}};
+        }
+        cppmcp::Client client({"cppmcp-client", "cppmcp client", "0.1.0"},
+                              options.policy, std::move(client_options));
         std::shared_ptr<cppmcp::transport::HttpClientTransport> http;
         std::shared_ptr<cppmcp::examples::RawRequestTransport> tap;
         if (use_ext) {

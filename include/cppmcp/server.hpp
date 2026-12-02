@@ -22,6 +22,7 @@
 #include "cppmcp/core/meta.hpp"
 #include "cppmcp/core/request_state.hpp"
 #include "cppmcp/core/version.hpp"
+#include "cppmcp/sampling.hpp"
 #include "cppmcp/server/tasks.hpp"
 #include "cppmcp/transport/http_server.hpp"
 
@@ -67,6 +68,7 @@ struct ServerOptions {
     std::size_t task_max_result_bytes = 1024 * 1024;
     std::size_t task_max_status_message_bytes = 1024;
     std::chrono::milliseconds task_poll_interval{250};
+    std::size_t max_sampling_tool_iterations = 8;
     std::shared_ptr<const core::IRequestStateCodec> request_state_codec;
     std::shared_ptr<const IRequestStateSubjectProvider> subject_provider;
     enum class AppsListing { always, supported_only };
@@ -231,6 +233,10 @@ public:
     [[nodiscard]] bool is_cancelled() const noexcept;
     void complete(ToolResult result) const;
     void fail(nlohmann::json error) const;
+    [[deprecated("Sampling is deprecated in protocol 2026-07-28")]]
+    SamplingResult create_message(const SamplingRequest& request);
+    [[deprecated("Roots are deprecated in protocol 2026-07-28")]]
+    std::vector<Root> list_roots();
 
 private:
     std::stop_token cancellation_;
@@ -246,6 +252,7 @@ private:
     bool finished_ = false;
     nlohmann::json input_responses_ = nlohmann::json::object();
     nlohmann::json state_ = nlohmann::json::object();
+    nlohmann::json internal_state_ = nlohmann::json::object();
     std::string request_state_;
     nlohmann::json client_capabilities_ = nlohmann::json::object();
     std::function<nlohmann::json(const nlohmann::json&)> input_request_handler_;
@@ -255,6 +262,11 @@ private:
     std::function<void(TaskStatus, nlohmann::json)> task_terminal_updater_;
     bool requested_task_ = false;
     bool running_as_task_ = false;
+    bool modern_protocol_ = false;
+    std::size_t sampling_request_index_ = 0;
+    std::size_t roots_request_index_ = 0;
+    std::size_t sampling_tool_iterations_ = 0;
+    std::size_t max_sampling_tool_iterations_ = 8;
 
     friend class Server;
 };
@@ -342,6 +354,7 @@ private:
     std::size_t task_max_result_bytes_ = 1024 * 1024;
     std::size_t task_max_status_message_bytes_ = 1024;
     std::chrono::milliseconds task_poll_interval_{250};
+    std::size_t max_sampling_tool_iterations_ = 8;
     struct TaskExecution;
     std::map<std::string, std::shared_ptr<TaskExecution>> task_executions_;
     std::vector<std::jthread> task_workers_;

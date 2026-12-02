@@ -1,5 +1,7 @@
 #include "cppmcp/client.hpp"
 
+#include <algorithm>
+#include <cstdint>
 #include <exception>
 #include <set>
 #include <stdexcept>
@@ -59,7 +61,14 @@ std::size_t ClientCache::size() const {
 }
 
 Client::Client(ClientInfo info, NegotiationPolicy policy, ClientOptions options)
-    : info_(std::move(info)), policy_(policy), options_(options) {}
+    : info_(std::move(info)), policy_(policy), options_(std::move(options)) {
+    if (options_.sampling_limits.max_tokens == 0 ||
+        options_.sampling_limits.max_messages == 0 ||
+        options_.sampling_limits.max_message_bytes == 0 ||
+        options_.sampling_limits.requests_per_minute == 0) {
+        throw std::invalid_argument("sampling limits must be positive");
+    }
+}
 
 Client::~Client() {
     close();
@@ -68,7 +77,7 @@ Client::~Client() {
 void Client::connect(std::shared_ptr<cppmcp::core::ITransport> transport) {
     if (connection_) connection_->close();
 
-    legacy_transport_ = false;
+    legacy_transport_ = policy_ == NegotiationPolicy::legacy_only;
     transport_ = std::move(transport);
     connection_ = std::make_shared<cppmcp::core::Connection>(transport_);
     connection_->set_request_handler([this](const core::Request& request) {
@@ -109,6 +118,15 @@ void Client::cancel(const cppmcp::core::RequestId& request_id) {
         throw std::runtime_error("client is not connected");
     }
     connection_->cancel(request_id);
+}
+
+void Client::notify_roots_list_changed() {
+    if (!connection_) throw std::runtime_error("client is not connected");
+    if (!legacy_transport_ || !options_.roots_provider) {
+        throw std::logic_error(
+            "roots list-changed notifications require a legacy session and roots provider");
+    }
+    transport_->send(core::Notification{"notifications/roots/list_changed", {}});
 }
 
 void Client::handle_server_notification(const core::Notification& notification) {
@@ -173,19 +191,29 @@ void Client::handle_server_request(const core::Request& request) {
         CallToolOptions options;
         {
             std::lock_guard<std::mutex> lock(tool_callbacks_mutex_);
-            if (active_tool_calls_.size() != 1) throw std::runtime_error("Ambiguous legacy input request");
-            auto& active = active_tool_calls_.begin()->second;
-            if (++active.input_requests > active.options.max_rounds) {
-                throw std::runtime_error("TooManyRounds: legacy input request limit reached");
+            const bool standalone = request.method == "sampling/createMessage" ||
+                                    request.method == "roots/list";
+            if (active_tool_calls_.size() == 1) {
+                auto& active = active_tool_calls_.begin()->second;
+                if (++active.input_requests > active.options.max_rounds) {
+                    throw std::runtime_error(
+                        "TooManyRounds: legacy input request limit reached");
+                }
+                options = active.options;
+            } else if (!standalone || !active_tool_calls_.empty()) {
+                throw std::runtime_error("Ambiguous legacy input request");
             }
-            options = active.options;
         }
         const auto id = std::visit([](const auto& value) -> std::string {
             if constexpr (std::is_same_v<std::decay_t<decltype(value)>, std::string>) return value;
             else return std::to_string(value);
         }, request.id);
         const nlohmann::json input{{"method", request.method}, {"params", request.params}};
-        if (options.on_input) {
+        if (request.method == "sampling/createMessage") {
+            result = sample(request.params);
+        } else if (request.method == "roots/list") {
+            result = {{"roots", list_client_roots()}};
+        } else if (options.on_input) {
             result = options.on_input(id, input);
         } else if (request.method == "elicitation/create" && options.on_elicit) {
             const auto mode = request.params.value("mode", std::string("form"));
@@ -229,9 +257,23 @@ nlohmann::json Client::feature_request(const std::string& method,
     }
     auto& meta = params["_meta"];
     if (!meta.is_object()) meta = nlohmann::json::object();
-    meta["io.modelcontextprotocol/protocolVersion"] = "2026-07-28";
+    if (!legacy_transport_) {
+        meta["io.modelcontextprotocol/protocolVersion"] = "2026-07-28";
+    } else {
+        meta.erase("io.modelcontextprotocol/protocolVersion");
+        meta.erase("io.modelcontextprotocol/clientCapabilities");
+    }
     meta["io.modelcontextprotocol/clientInfo"] = {
         {"name", info_.name}, {"title", info_.title}, {"version", info_.version}};
+    auto capabilities = nlohmann::json::object();
+    if (options_.sampling_handler && options_.sampling_approver) {
+        capabilities["sampling"] = options_.sampling_tools
+            ? nlohmann::json{{"tools", nlohmann::json::object()}}
+            : nlohmann::json::object();
+    }
+    if (options_.roots_provider) capabilities["roots"] = {{"listChanged", true}};
+    meta["io.modelcontextprotocol/clientCapabilities"] = std::move(capabilities);
+    if (legacy_transport_) meta.erase("io.modelcontextprotocol/clientCapabilities");
     const auto key = method + "|" + params.dump();
     if (const auto cached = cache_.get(key)) return *cached;
 
@@ -298,20 +340,31 @@ nlohmann::json Client::feature_request_with_elicitation(
     {
         std::lock_guard<std::mutex> lock(elicitation_handler_mutex_);
         handler = elicitation_handler_;
-        max_rounds = elicitation_max_rounds_;
+        max_rounds = std::max<std::size_t>(10, elicitation_max_rounds_);
     }
     if (!params.is_object()) {
         throw std::invalid_argument("feature request parameters must be an object");
     }
     auto& meta = params["_meta"];
     if (!meta.is_object()) meta = nlohmann::json::object();
-    meta["io.modelcontextprotocol/protocolVersion"] = "2026-07-28";
+    if (!legacy_transport_) {
+        meta["io.modelcontextprotocol/protocolVersion"] = "2026-07-28";
+    } else {
+        meta.erase("io.modelcontextprotocol/protocolVersion");
+        meta.erase("io.modelcontextprotocol/clientCapabilities");
+    }
     meta["io.modelcontextprotocol/clientInfo"] = {
         {"name", info_.name}, {"title", info_.title}, {"version", info_.version}};
-    if (handler) {
-        meta["io.modelcontextprotocol/clientCapabilities"] = {
-            {"elicitation", {{"form", nlohmann::json::object()}}}};
+    auto capabilities = nlohmann::json::object();
+    if (handler) capabilities["elicitation"] = {{"form", nlohmann::json::object()}};
+    if (options_.sampling_handler && options_.sampling_approver) {
+        capabilities["sampling"] = options_.sampling_tools
+            ? nlohmann::json{{"tools", nlohmann::json::object()}}
+            : nlohmann::json::object();
     }
+    if (options_.roots_provider) capabilities["roots"] = {{"listChanged", true}};
+    meta["io.modelcontextprotocol/clientCapabilities"] = std::move(capabilities);
+    if (legacy_transport_) meta.erase("io.modelcontextprotocol/clientCapabilities");
 
     const auto original_params = params;
     for (std::size_t round = 0;; ++round) {
@@ -326,9 +379,6 @@ nlohmann::json Client::feature_request_with_elicitation(
             (result.contains("requestState") && !result["requestState"].is_string())) {
             throw std::runtime_error("Invalid input-required result");
         }
-        if (!requests.empty() && !handler) {
-            return result;
-        }
         if (round >= max_rounds) {
             throw std::runtime_error(
                 "TooManyRounds: feature request exceeded its elicitation round limit");
@@ -336,16 +386,23 @@ nlohmann::json Client::feature_request_with_elicitation(
 
         nlohmann::json responses = nlohmann::json::object();
         for (auto item = requests.begin(); item != requests.end(); ++item) {
-            if (item.value().value("method", std::string{}) != "elicitation/create") {
+            const auto input_method = item.value().value("method", std::string{});
+            if (input_method == "sampling/createMessage") {
+                responses[item.key()] = sample(item.value().value(
+                    "params", nlohmann::json::object()));
+            } else if (input_method == "roots/list") {
+                responses[item.key()] = {{"roots", list_client_roots()}};
+            } else if (input_method == "elicitation/create" && handler) {
+                const auto& input_params = item.value().at("params");
+                if (input_params.value("mode", std::string("form")) != "form") {
+                    throw std::runtime_error("Unsupported elicitation mode");
+                }
+                core::validate_elicitation_form_schema(
+                    input_params.at("requestedSchema"));
+                responses[item.key()] = handler(item.key(), item.value());
+            } else {
                 throw std::runtime_error("No handler for input request method");
             }
-            const auto& input_params = item.value().at("params");
-            if (input_params.value("mode", std::string("form")) != "form") {
-                throw std::runtime_error("Unsupported elicitation mode");
-            }
-            core::validate_elicitation_form_schema(
-                input_params.at("requestedSchema"));
-            responses[item.key()] = handler(item.key(), item.value());
         }
 
         params = original_params;
@@ -417,6 +474,19 @@ nlohmann::json Client::call_tool(const std::string& name, const nlohmann::json& 
         client_capabilities["extensions"]["io.modelcontextprotocol/tasks"] =
             nlohmann::json::object();
     }
+    if (options_.sampling_handler && options_.sampling_approver) {
+        client_capabilities["sampling"] = options_.sampling_tools
+            ? nlohmann::json{{"tools", nlohmann::json::object()}}
+            : nlohmann::json::object();
+    } else {
+        client_capabilities.erase("sampling");
+    }
+    if (options_.roots_provider ||
+        (options.on_input && options.client_capabilities.contains("roots"))) {
+        client_capabilities["roots"] = {{"listChanged", true}};
+    } else {
+        client_capabilities.erase("roots");
+    }
     if (options.on_elicit) {
         client_capabilities["elicitation"] = {{"form", nlohmann::json::object()}};
         if (options.allow_url_elicitation) {
@@ -424,11 +494,14 @@ nlohmann::json Client::call_tool(const std::string& name, const nlohmann::json& 
         }
     }
     nlohmann::json meta = {
-        {"io.modelcontextprotocol/protocolVersion", "2026-07-28"},
-        {"io.modelcontextprotocol/clientCapabilities", std::move(client_capabilities)},
         {"io.modelcontextprotocol/clientInfo",
          {{"name", info_.name}, {"title", info_.title}, {"version", info_.version}}},
     };
+    if (!legacy_transport_) {
+        meta["io.modelcontextprotocol/protocolVersion"] = "2026-07-28";
+        meta["io.modelcontextprotocol/clientCapabilities"] =
+            std::move(client_capabilities);
+    }
     if (!options.log_level.empty()) {
         meta["io.modelcontextprotocol/logLevel"] = options.log_level;
     }
@@ -464,8 +537,25 @@ nlohmann::json Client::call_tool(const std::string& name, const nlohmann::json& 
                 (result.contains("requestState") && !result["requestState"].is_string())) {
                 throw std::runtime_error("Invalid input-required result");
             }
-            if (!requests.empty() && !options.on_elicit && !options.on_input) {
-                std::lock_guard<std::mutex> lock(tool_callbacks_mutex_);
+            bool can_handle_requests = requests.is_object();
+            for (auto item = requests.begin(); can_handle_requests &&
+                 item != requests.end(); ++item) {
+                const auto input_method = item.value().value("method", std::string{});
+                if (input_method == "sampling/createMessage") {
+                    can_handle_requests = options_.sampling_handler &&
+                                          options_.sampling_approver;
+                } else if (input_method == "roots/list") {
+                    can_handle_requests = static_cast<bool>(options_.roots_provider) ||
+                                          static_cast<bool>(options.on_input);
+                } else if (input_method == "elicitation/create") {
+                    can_handle_requests = static_cast<bool>(options.on_elicit) ||
+                                          static_cast<bool>(options.on_input);
+                } else {
+                    can_handle_requests = static_cast<bool>(options.on_input);
+                }
+            }
+            if (!requests.empty() && !can_handle_requests) {
+                std::lock_guard lock(tool_callbacks_mutex_);
                 active_tool_calls_.erase(call_id);
                 return result;
             }
@@ -475,7 +565,15 @@ nlohmann::json Client::call_tool(const std::string& name, const nlohmann::json& 
 
             nlohmann::json responses = nlohmann::json::object();
             for (auto item = requests.begin(); item != requests.end(); ++item) {
-                if (options.on_input) {
+                if (item.value().value("method", std::string{}) ==
+                    "sampling/createMessage") {
+                    responses[item.key()] = sample(item.value().value(
+                        "params", nlohmann::json::object()));
+                } else if (item.value().value("method", std::string{}) == "roots/list") {
+                    responses[item.key()] = options_.roots_provider
+                        ? nlohmann::json{{"roots", list_client_roots()}}
+                        : options.on_input(item.key(), item.value());
+                } else if (options.on_input) {
                     responses[item.key()] = options.on_input(item.key(), item.value());
                 } else if (item.value().value("method", std::string{}) == "elicitation/create") {
                     const auto& params = item.value().at("params");
@@ -520,9 +618,13 @@ ToolOutcome Client::call_tool_outcome(const std::string& name,
     if (poll_ms <= 0) throw std::runtime_error("Task creation result has invalid pollIntervalMs");
     TaskHandle::InputHandler input_handler = [this, task_options](
         const std::string& input_id, const nlohmann::json& request) {
+        const auto method = request.value("method", std::string{});
+        if (method == "sampling/createMessage") {
+            return sample(request.value("params", nlohmann::json::object()));
+        }
+        if (method == "roots/list") return nlohmann::json{{"roots", list_client_roots()}};
         if (task_options.on_input) return task_options.on_input(input_id, request);
-        if (task_options.on_elicit &&
-            request.value("method", std::string{}) == "elicitation/create") {
+        if (task_options.on_elicit && method == "elicitation/create") {
             return task_options.on_elicit(input_id, request);
         }
         ElicitationHandler handler;
@@ -538,6 +640,60 @@ ToolOutcome Client::call_tool_outcome(const std::string& name,
             return task_request(method, params);
         },
         std::move(input_handler), std::chrono::milliseconds(poll_ms));
+}
+
+nlohmann::json Client::sample(const nlohmann::json& params) {
+    if (!options_.sampling_handler || !options_.sampling_approver) {
+        throw std::runtime_error("Sampling is unavailable without a handler and approver");
+    }
+    if (!params.is_object() || !params.contains("messages") ||
+        !params["messages"].is_array() || params["messages"].empty() ||
+        params["messages"].size() > options_.sampling_limits.max_messages) {
+        throw std::invalid_argument("Sampling request exceeds message count limits");
+    }
+    if (params.contains("tools") && !options_.sampling_tools) {
+        throw std::runtime_error("Sampling tool use was not enabled by the client");
+    }
+    auto bounded = params;
+    if (!bounded.contains("maxTokens") || !bounded["maxTokens"].is_number_integer() ||
+        bounded["maxTokens"].get<std::int64_t>() <= 0) {
+        throw std::invalid_argument("Sampling maxTokens must be a positive integer");
+    }
+    bounded["maxTokens"] = std::min<std::uint64_t>(
+        bounded["maxTokens"].get<std::uint64_t>(),
+        options_.sampling_limits.max_tokens);
+    if (bounded["messages"].dump().size() > options_.sampling_limits.max_message_bytes) {
+        throw std::length_error("Sampling messages exceed the configured size limit");
+    }
+
+    const auto now = std::chrono::steady_clock::now();
+    {
+        std::lock_guard lock(sampling_mutex_);
+        std::erase_if(sampling_requests_, [now](const auto timestamp) {
+            return now - timestamp >= std::chrono::minutes(1);
+        });
+        if (sampling_requests_.size() >=
+            options_.sampling_limits.requests_per_minute) {
+            throw std::runtime_error("Sampling rate limit exceeded");
+        }
+        sampling_requests_.push_back(now);
+    }
+    const SamplingRequest request{std::move(bounded)};
+    if (!options_.sampling_approver->approve(request)) {
+        throw std::runtime_error("Sampling request was denied");
+    }
+    return validate_sampling_result(options_.sampling_handler(request).value,
+                                    options_.sampling_limits.max_message_bytes).value;
+}
+
+nlohmann::json Client::list_client_roots() const {
+    if (!options_.roots_provider) {
+        throw std::runtime_error("Roots are unavailable without a provider");
+    }
+    auto roots = options_.roots_provider();
+    auto value = nlohmann::json{{"roots", roots_to_json(roots)}};
+    (void)validate_roots_result(value);
+    return value["roots"];
 }
 
 nlohmann::json Client::call_tool_and_wait(const std::string& name,

@@ -25,6 +25,7 @@
 
 #include "../common/demo_features.hpp"
 #include "../common/phase4_tools.hpp"
+#include "../common/sampling_roots_tools.hpp"
 
 namespace {
 
@@ -239,6 +240,7 @@ int main(int argc, char** argv) {
 
     cppmcp::Server server({"cppmcp-stdio-server", "stdio server", "0.1.0"});
     add_basic_tools(server);
+    cppmcp::examples::add_sampling_roots_tools(server);
     cppmcp::examples::add_phase4_tools(server);
 
     cppmcp::examples::FeatureRegistry registry(feature_options);

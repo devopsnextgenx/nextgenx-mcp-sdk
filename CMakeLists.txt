@@ -103,6 +103,7 @@ endif()
 
 set(CPPMCP_SERVER_SOURCES
     src/server.cpp
+    src/sampling.cpp
     src/tasks.cpp
     src/server_apps.cpp
     src/subscription_registry.cpp
@@ -636,5 +637,16 @@ if(CPPMCP_BUILD_TESTS)
         add_test(NAME cppmcp_${task_test}_test
             COMMAND cppmcp_tasks_tests ${task_test})
         set_tests_properties(cppmcp_${task_test}_test PROPERTIES TIMEOUT 10)
+    endforeach()
+    add_executable(cppmcp_sampling_roots_tests tests/sampling_roots_test.cpp)
+    target_compile_features(cppmcp_sampling_roots_tests PRIVATE cxx_std_20)
+    cppmcp_configure_warnings(cppmcp_sampling_roots_tests)
+    target_link_libraries(cppmcp_sampling_roots_tests PRIVATE cppmcp::client)
+    foreach(protocol_test IN ITEMS
+            sampling_modern_mrtr sampling_legacy sampling_approval sampling_limits
+            roots_modern roots_legacy)
+        add_test(NAME cppmcp_${protocol_test}_test
+            COMMAND cppmcp_sampling_roots_tests ${protocol_test})
+        set_tests_properties(cppmcp_${protocol_test}_test PROPERTIES TIMEOUT 10)
     endforeach()
 endif()

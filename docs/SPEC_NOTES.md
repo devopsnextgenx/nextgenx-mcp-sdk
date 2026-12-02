@@ -486,3 +486,33 @@ The 2025-11-25 transport additionally says:
 These are versioned legacy rules, not modern requirements. In particular,
 legacy resumption and retry handling must remain separate from modern listen
 streams, which do not support `Last-Event-ID`.
+
+## Phase 8 sampling and roots
+
+Reviewed the versioned [2026-07-28 MRTR](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr),
+[sampling](https://modelcontextprotocol.io/specification/2026-07-28/client/sampling),
+[roots](https://modelcontextprotocol.io/specification/2026-07-28/client/roots),
+and [2025-11-25 sampling](https://modelcontextprotocol.io/specification/2025-11-25/client/sampling)
+and [roots](https://modelcontextprotocol.io/specification/2025-11-25/client/roots)
+pages. The 2026 sampling and roots pages mark both features deprecated and say
+new implementations SHOULD NOT adopt them; they remain specified for at least
+twelve months. These APIs are retained here for compatibility and are marked
+deprecated in C++.
+
+The MRTR specification states that servers MUST use `input_required` with
+`inputRequests` for `sampling/createMessage` and `roots/list`; the old
+server-initiated pattern is no longer supported in 2026. Its `InputResponses`
+examples show the corresponding `CreateMessageResult` and `ListRootsResult`
+values. Legacy sessions still use server-initiated requests. Sampling clients
+declare `sampling` per modern request and MUST declare `sampling.tools` before
+receiving tool-enabled sampling requests. The sampling page says there SHOULD
+always be a human in the loop able to deny a request; consequently the SDK
+does not advertise sampling without both a configured handler and approver.
+The roots data type requires `file://` URIs; the implementation additionally
+rejects malformed escapes and literal or percent-encoded parent path segments.
+
+MRTR request state binds the salient request parameters and principal. The
+SDK excludes only `io.modelcontextprotocol/clientInfo` from the parameter
+digest because it is informational metadata and may differ on the retry; the
+method, operation parameters, client capabilities, authenticated principal,
+and expiry remain integrity-bound.

@@ -17,6 +17,7 @@
 
 #include "cppmcp/core/connection.hpp"
 #include "cppmcp/core/transport.hpp"
+#include "cppmcp/sampling.hpp"
 #include "cppmcp/client/tasks.hpp"
 #include "cppmcp/server.hpp"
 #include "cppmcp/transport/http_client.hpp"
@@ -33,6 +34,11 @@ struct ClientInfo {
 
 struct ClientOptions {
     bool enable_tasks = false;
+    SamplingHandler sampling_handler;
+    std::shared_ptr<ISamplingApprover> sampling_approver;
+    bool sampling_tools = false;
+    SamplingLimits sampling_limits;
+    RootsProvider roots_provider;
 };
 
 class ClientCache {
@@ -89,6 +95,7 @@ public:
     void set_elicitation_handler(ElicitationHandler handler,
                                  std::size_t max_rounds = 10);
     void cancel(const cppmcp::core::RequestId& request_id);
+    void notify_roots_list_changed();
     [[nodiscard]] std::string http_mode() const;
     [[nodiscard]] std::shared_ptr<transport::ListenHandle> listen(
         nlohmann::json filter,
@@ -148,6 +155,8 @@ private:
     void resubscribe_resources();
     nlohmann::json task_request(const std::string& method,
                                 const nlohmann::json& params);
+    nlohmann::json sample(const nlohmann::json& params);
+    nlohmann::json list_client_roots() const;
 
     struct ActiveToolCall {
         CallToolOptions options;
@@ -175,6 +184,8 @@ private:
     std::mutex logging_tool_call_mutex_;
     ClientCache cache_;
     bool legacy_transport_ = false;
+    mutable std::mutex sampling_mutex_;
+    std::vector<std::chrono::steady_clock::time_point> sampling_requests_;
 };
 
 }  // namespace cppmcp

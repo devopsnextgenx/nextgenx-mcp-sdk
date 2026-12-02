@@ -98,6 +98,46 @@ std::string random_task_id() {
     return value;
 }
 
+struct PendingInputRequest {
+    nlohmann::json requests;
+};
+
+struct MissingClientCapability {
+    std::string capability;
+};
+
+void validate_sampling_request(const nlohmann::json& params) {
+    if (!params.is_object() || !params.contains("messages") ||
+        !params["messages"].is_array() || params["messages"].empty() ||
+        !params.contains("maxTokens") || !params["maxTokens"].is_number_integer() ||
+        params["maxTokens"].get<std::int64_t>() <= 0) {
+        throw std::invalid_argument("Invalid sampling request");
+    }
+    if (params.contains("tools") && !params["tools"].is_array()) {
+        throw std::invalid_argument("Sampling tools must be an array");
+    }
+    if (params.contains("toolChoice") && !params["toolChoice"].is_object()) {
+        throw std::invalid_argument("Sampling toolChoice must be an object");
+    }
+    if (params.contains("includeContext") &&
+        (!params["includeContext"].is_string() ||
+         (params["includeContext"] != "none" &&
+          params["includeContext"] != "thisServer" &&
+          params["includeContext"] != "allServers"))) {
+        throw std::invalid_argument("Invalid sampling includeContext");
+    }
+}
+
+core::ErrorResponse missing_client_capability(const core::RequestId& id,
+                                              bool modern,
+                                              std::string_view capability) {
+    const auto code = modern ? core::ErrorCode::missing_required_client_capability
+                             : core::ErrorCode::method_not_found;
+    return core::ErrorResponse{id,
+        core::protocol_error(code, "Client does not support the required capability",
+                             {{"requiredCapabilities", {{capability, nlohmann::json::object()}}}})};
+}
+
 core::Json tool_payload(const ToolDefinition& tool) {
     core::Json item = {
         {"name", tool.name},
@@ -190,6 +230,7 @@ Server::Server(ServerInfo info, ServerOptions options)
       task_max_result_bytes_(options.task_max_result_bytes),
       task_max_status_message_bytes_(options.task_max_status_message_bytes),
       task_poll_interval_(options.task_poll_interval),
+      max_sampling_tool_iterations_(options.max_sampling_tool_iterations),
       subscriptions_(std::make_shared<transport::SubscriptionRegistry>()),
       feature_registry_(std::make_shared<examples::FeatureRegistry>()) {
     if (max_mrtr_rounds_ == 0) {
@@ -197,7 +238,8 @@ Server::Server(ServerInfo info, ServerOptions options)
     }
     if (task_ttl_.count() <= 0 || task_max_per_principal_ == 0 ||
         task_max_global_ == 0 || task_max_result_bytes_ == 0 ||
-        task_max_status_message_bytes_ == 0 || task_poll_interval_.count() <= 0) {
+        task_max_status_message_bytes_ == 0 || task_poll_interval_.count() <= 0 ||
+        max_sampling_tool_iterations_ == 0) {
         throw std::invalid_argument("task limits and intervals must be positive");
     }
     feature_registry_->set_tool_executor(examples::make_tool_executor(*this));
@@ -213,6 +255,8 @@ struct Server::TaskExecution {
     nlohmann::json arguments = nlohmann::json::object();
     nlohmann::json request_params = nlohmann::json::object();
     nlohmann::json client_capabilities = nlohmann::json::object();
+    nlohmann::json state = nlohmann::json::object();
+    nlohmann::json sdk_state = nlohmann::json::object();
     std::optional<auth::AuthContext> auth_context;
     decltype(ToolDefinition::handler) handler;
     ContextToolHandler context_handler;
@@ -229,6 +273,11 @@ void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
     context.set_request_subject(execution->principal);
     if (execution->auth_context) context.set_auth_context(*execution->auth_context);
     context.running_as_task_ = true;
+    context.max_sampling_tool_iterations_ = max_sampling_tool_iterations_;
+    context.set_state(execution->state);
+    context.internal_state_ = execution->sdk_state;
+    context.sampling_tool_iterations_ =
+        context.internal_state_.value("samplingToolIterations", std::size_t{0});
     context.task_status_updater_ = [this, execution](std::string message) {
         if (message.size() > task_max_status_message_bytes_) {
             throw std::length_error("task status message exceeds configured limit");
@@ -248,9 +297,26 @@ void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
     };
     try {
         if (execution->cancellation.stop_requested()) return;
-        const auto result = execution->context_handler
-            ? execution->context_handler(execution->arguments, params, context)
-            : execution->handler(execution->arguments, params);
+        ToolHandlerResult result;
+        try {
+            result = execution->context_handler
+                ? execution->context_handler(execution->arguments, params, context)
+                : execution->handler(execution->arguments, params);
+        } catch (const PendingInputRequest& pending) {
+            execution->state = context.state();
+            execution->sdk_state = context.internal_state_;
+            task_store_->update(execution->id, execution->principal,
+                                TaskStatus::input_required, std::nullopt,
+                                pending.requests);
+            return;
+        } catch (const MissingClientCapability&) {
+            task_store_->update(execution->id, execution->principal,
+                                TaskStatus::failed, std::nullopt,
+                                nlohmann::json::object(), nullptr,
+                                {{"code", -32021},
+                                 {"message", "Required client capability is missing"}});
+            return;
+        }
         if (execution->cancellation.stop_requested()) return;
         if (const auto* input = std::get_if<InputRequired>(&result)) {
             if (!input->input_requests.is_object() || input->input_requests.empty()) {
@@ -259,6 +325,8 @@ void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
             if (input->input_requests.dump().size() > task_max_result_bytes_) {
                 throw std::length_error("task input requests exceed configured limit");
             }
+            execution->state = input->private_state;
+            execution->sdk_state = context.internal_state_;
             task_store_->update(execution->id, execution->principal,
                                 TaskStatus::input_required, std::nullopt,
                                 input->input_requests);
@@ -484,6 +552,9 @@ ToolContext::ToolContext(std::stop_token cancellation,
                          ? request_params["requestState"].get<std::string>() : std::string{}),
             client_capabilities_(std::move(client_capabilities)) {
         const auto meta = core::meta::get_meta(request_params);
+              const auto version = meta.value("io.modelcontextprotocol/protocolVersion",
+                                              nlohmann::json{});
+              modern_protocol_ = version.is_string() && !version.get<std::string>().empty();
         if (client_capabilities_.empty()) {
                 client_capabilities_ = meta.value("io.modelcontextprotocol/clientCapabilities",
                                                                                  nlohmann::json::object());
@@ -713,6 +784,85 @@ void ToolContext::fail(nlohmann::json error) const {
     task_terminal_updater_(TaskStatus::failed, std::move(error));
 }
 
+SamplingResult ToolContext::create_message(const SamplingRequest& request) {
+    validate_sampling_request(request.params);
+    const auto sampling = client_capabilities_.value("sampling", nlohmann::json::object());
+    if (!sampling.is_object()) throw MissingClientCapability{"sampling"};
+    const bool uses_tools = request.params.contains("tools") ||
+                            request.params.contains("toolChoice");
+    if (uses_tools &&
+        (!sampling.contains("tools") || !sampling["tools"].is_object())) {
+        throw MissingClientCapability{"sampling.tools"};
+    }
+    if (request.params.value("includeContext", std::string("none")) != "none") {
+        const auto context_capability = sampling.value("context", nlohmann::json::object());
+        if (!context_capability.is_object()) {
+            throw MissingClientCapability{"sampling.context"};
+        }
+    }
+    const auto key = "sampling-" + std::to_string(sampling_request_index_++);
+    nlohmann::json response;
+    bool cached_response = false;
+    auto& saved_responses = internal_state_["samplingResponses"];
+    if (!saved_responses.is_object()) saved_responses = nlohmann::json::object();
+    const auto previous = saved_responses.find(key);
+    if (previous != saved_responses.end()) {
+        response = previous.value();
+        cached_response = true;
+    } else if (modern_protocol_) {
+        if (!input_responses_.contains(key)) {
+            throw PendingInputRequest{{{key, {{"method", "sampling/createMessage"},
+                                               {"params", request.params}}}}};
+        }
+        response = input_responses_.at(key);
+        saved_responses[key] = response;
+    } else {
+        response = request_input({{"method", "sampling/createMessage"},
+                                  {"params", request.params}});
+        saved_responses[key] = response;
+    }
+    auto validated = validate_sampling_result(response);
+    if (validated.value.value("stopReason", std::string{}) == "toolUse") {
+        if (!uses_tools) {
+            throw std::invalid_argument("Sampling returned tool use without requested tools");
+        }
+        if (!cached_response &&
+            ++sampling_tool_iterations_ > max_sampling_tool_iterations_) {
+            throw std::runtime_error("Sampling tool-use iteration limit exceeded");
+        }
+        if (!cached_response) {
+            internal_state_["samplingToolIterations"] =
+                sampling_tool_iterations_;
+        }
+    }
+    return validated;
+}
+
+std::vector<Root> ToolContext::list_roots() {
+    const auto roots = client_capabilities_.value("roots", nlohmann::json::object());
+    if (!roots.is_object()) throw MissingClientCapability{"roots"};
+    const auto key = "roots-" + std::to_string(roots_request_index_++);
+    nlohmann::json response;
+    auto& saved_responses = internal_state_["rootsResponses"];
+    if (!saved_responses.is_object()) saved_responses = nlohmann::json::object();
+    const auto previous = saved_responses.find(key);
+    if (previous != saved_responses.end()) {
+        response = previous.value();
+    } else if (modern_protocol_) {
+        if (!input_responses_.contains(key)) {
+            throw PendingInputRequest{{{key, {{"method", "roots/list"},
+                                               {"params", nlohmann::json::object()}}}}};
+        }
+        response = input_responses_.at(key);
+        saved_responses[key] = response;
+    } else {
+        response = request_input({{"method", "roots/list"},
+                                  {"params", nlohmann::json::object()}});
+        saved_responses[key] = response;
+    }
+    return validate_roots_result(response);
+}
+
 void Server::add_tool(ToolDefinition tool) {
     auth::validate_scope_set(tool.required_scopes);
     const auto schemas = compile_tool_schemas(tool);
@@ -882,6 +1032,9 @@ core::Message Server::handle_notification(const core::Notification& notification
     CPPMCP_LOG_DEBUG("notification method=" << notification.method);
     if (notification.method == "notifications/initialized") {
         return core::Notification{"notifications/initialized", {}};
+    }
+    if (notification.method == "notifications/roots/list_changed") {
+        return core::Notification{"notifications/roots/list_changed", {}};
     }
     CPPMCP_LOG_WARN("unhandled notification method=" << notification.method);
     return core::ErrorResponse{
@@ -1131,6 +1284,7 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
 
         ToolContext fallback({}, {}, request.params);
         auto& tool_context = context == nullptr ? fallback : *context;
+        tool_context.max_sampling_tool_iterations_ = max_sampling_tool_iterations_;
         if (version.empty() && tool_context.client_capabilities().empty()) {
             std::lock_guard<std::mutex> lock(mutex_);
             tool_context.set_client_capabilities(legacy_client_capabilities_);
@@ -1165,15 +1319,10 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
                     const auto& pending_request = pending.at(response.key());
                     const auto input_method = pending_request.at("method").get<std::string>();
                     if (input_method != "elicitation/create") {
-                        if (!value.is_object() ||
-                            (input_method == "roots/list" &&
-                             (!value.contains("roots") || !value["roots"].is_array())) ||
-                            (input_method == "sampling/createMessage" &&
-                             (!value.contains("model") || !value["model"].is_string() ||
-                              !value.contains("role") || !value["role"].is_string() ||
-                              !value.contains("content")))) {
-                            throw std::invalid_argument("Invalid input response");
-                        }
+                        if (input_method == "roots/list") (void)validate_roots_result(value);
+                        else if (input_method == "sampling/createMessage")
+                            (void)validate_sampling_result(value, task_max_result_bytes_);
+                        else throw std::invalid_argument("Invalid input response method");
                         continue;
                     }
                     if (!value.is_object() || !value.contains("action") ||
@@ -1194,6 +1343,11 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
                     }
                 }
                 tool_context.set_state(claims.private_payload.at("state"));
+                tool_context.internal_state_ =
+                    claims.private_payload.value("sdkState", nlohmann::json::object());
+                tool_context.sampling_tool_iterations_ =
+                    tool_context.internal_state_.value("samplingToolIterations",
+                                                       std::size_t{0});
             } else if (!responses.empty()) {
                 throw std::invalid_argument("inputResponses requires requestState");
             }
@@ -1292,6 +1446,11 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
             } else {
                 result = handler(arguments, request.params);
             }
+        } catch (const PendingInputRequest& pending) {
+            result = InputRequired{pending.requests, tool_context.state()};
+        } catch (const MissingClientCapability& missing) {
+            return missing_client_capability(request.id, tool_context.modern_protocol_,
+                                             missing.capability);
         } catch (const std::exception&) {
             CPPMCP_LOG_ERROR("tool '" << name << "' execution failed");
             nlohmann::json content = nlohmann::json::array();
@@ -1338,6 +1497,19 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
                                     "Client does not support the required input method",
                                     {{"requiredCapabilities", {{capability, nlohmann::json::object()}}}})};
                         }
+                        if (input_method == "sampling/createMessage" &&
+                            input.value().contains("params") &&
+                            (input.value()["params"].contains("tools") ||
+                             input.value()["params"].contains("toolChoice")) &&
+                            (!capabilities["sampling"].contains("tools") ||
+                             !capabilities["sampling"]["tools"].is_object())) {
+                            return core::ErrorResponse{request.id,
+                                core::protocol_error(
+                                    core::ErrorCode::missing_required_client_capability,
+                                    "Client does not support sampling tools",
+                                    {{"requiredCapabilities",
+                                      {{"sampling", {{"tools", nlohmann::json::object()}}}}}})};
+                        }
                         binding.input_request_ids.push_back(input.key());
                         continue;
                     }
@@ -1373,6 +1545,7 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
                 binding.round = round + 1;
                 binding.private_payload = {
                     {"state", payload.value("privateState", tool_context.state())},
+                    {"sdkState", tool_context.internal_state_},
                     {"inputRequests", requests}};
                 payload.erase("privateState");
                 payload["requestState"] = request_state_codec->issue(binding);
@@ -1420,6 +1593,8 @@ core::Message Server::handle_registered_request(const core::Request& request,
                                                 const RequestHandler& handler) {
     ToolContext fallback({}, {}, request.params);
     auto& operation_context = context == nullptr ? fallback : *context;
+    operation_context.max_sampling_tool_iterations_ =
+        max_sampling_tool_iterations_;
     const auto version = request_protocol_version(request.params);
     auto capabilities = nlohmann::json::object();
     if (!version.empty()) {
@@ -1467,7 +1642,21 @@ core::Message Server::handle_registered_request(const core::Request& request,
             round = claims.round;
             const auto pending = claims.private_payload.at("inputRequests");
             for (auto response = responses.begin(); response != responses.end(); ++response) {
-                if (!pending.contains(response.key()) || !response.value().is_object() ||
+                if (!pending.contains(response.key()) || !response.value().is_object()) {
+                    throw std::invalid_argument("Invalid elicitation response");
+                }
+                const auto input_method = pending.at(response.key()).value(
+                    "method", std::string{});
+                if (input_method == "roots/list") {
+                    (void)validate_roots_result(response.value());
+                    continue;
+                }
+                if (input_method == "sampling/createMessage") {
+                    (void)validate_sampling_result(response.value(),
+                                                    task_max_result_bytes_);
+                    continue;
+                }
+                if (input_method != "elicitation/create" ||
                     !response.value().contains("action") ||
                     !response.value()["action"].is_string()) {
                     throw std::invalid_argument("Invalid elicitation response");
@@ -1488,6 +1677,11 @@ core::Message Server::handle_registered_request(const core::Request& request,
                 }
             }
             operation_context.set_state(claims.private_payload.at("state"));
+            operation_context.internal_state_ =
+                claims.private_payload.value("sdkState", nlohmann::json::object());
+            operation_context.sampling_tool_iterations_ =
+                operation_context.internal_state_.value("samplingToolIterations",
+                                                        std::size_t{0});
         } else if (!responses.empty()) {
             throw std::invalid_argument("inputResponses requires requestState");
         }
@@ -1503,6 +1697,15 @@ core::Message Server::handle_registered_request(const core::Request& request,
     core::Message handled;
     try {
         handled = handler(request, operation_context);
+    } catch (const PendingInputRequest& pending) {
+        handled = core::ResultResponse{
+            request.id,
+            {{"resultType", "input_required"},
+             {"inputRequests", pending.requests},
+             {"privateState", operation_context.state()}}};
+    } catch (const MissingClientCapability& missing) {
+        return missing_client_capability(request.id, operation_context.modern_protocol_,
+                                         missing.capability);
     } catch (const std::exception&) {
         return core::ErrorResponse{request.id,
             core::protocol_error(core::ErrorCode::internal_error,
@@ -1526,9 +1729,34 @@ core::Message Server::handle_registered_request(const core::Request& request,
             const auto elicitation = capabilities.value("elicitation", nlohmann::json::object());
             for (auto input = requests.begin(); input != requests.end(); ++input) {
                 if (input.key().empty() || !input.value().is_object() ||
-                    input.value().value("method", std::string{}) != "elicitation/create" ||
                     !input.value().contains("params") || !input.value()["params"].is_object()) {
                     throw std::invalid_argument("Unsupported input request");
+                }
+                const auto input_method = input.value().value("method", std::string{});
+                if (input_method == "roots/list" ||
+                    input_method == "sampling/createMessage") {
+                    const auto capability = input_method == "roots/list"
+                        ? "roots" : "sampling";
+                    if (!capabilities.contains(capability) ||
+                        !capabilities[capability].is_object()) {
+                        return missing_client_capability(request.id, !version.empty(),
+                                                         capability);
+                    }
+                    if (input_method == "sampling/createMessage") {
+                        validate_sampling_request(input.value()["params"]);
+                        if ((input.value()["params"].contains("tools") ||
+                             input.value()["params"].contains("toolChoice")) &&
+                            (!capabilities["sampling"].contains("tools") ||
+                             !capabilities["sampling"]["tools"].is_object())) {
+                            return missing_client_capability(request.id, !version.empty(),
+                                                             "sampling.tools");
+                        }
+                    }
+                    binding.input_request_ids.push_back(input.key());
+                    continue;
+                }
+                if (input_method != "elicitation/create") {
+                    throw std::invalid_argument("Unsupported input request method");
                 }
                 const auto& input_params = input.value()["params"];
                 const auto mode = input_params.value("mode", std::string("form"));
@@ -1562,6 +1790,7 @@ core::Message Server::handle_registered_request(const core::Request& request,
             binding.round = round + 1;
             binding.private_payload = {
                 {"state", result.value("privateState", operation_context.state())},
+                {"sdkState", operation_context.internal_state_},
                 {"inputRequests", requests}};
             result.erase("privateState");
             result["requestState"] = codec->issue(binding);
@@ -1609,6 +1838,8 @@ core::Message Server::handle_message(const core::Message& message, ToolContext* 
                             responses[input.key()] = context->request_input(legacy_input);
                         }
                         retry.params["inputResponses"] = std::move(responses);
+                        context->sampling_request_index_ = 0;
+                        context->roots_request_index_ = 0;
                         response = handle_request(retry, context);
                     }
                     return core::ErrorResponse{value.id,

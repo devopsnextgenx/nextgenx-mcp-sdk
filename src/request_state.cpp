@@ -80,6 +80,10 @@ std::string digest_params(const nlohmann::json& params) {
     auto canonical = params.is_object() ? params : nlohmann::json::object();
     canonical.erase("inputResponses");
     canonical.erase("requestState");
+    const auto meta = canonical.find("_meta");
+    if (meta != canonical.end() && meta->is_object()) {
+        meta->erase("io.modelcontextprotocol/clientInfo");
+    }
     return sha256(canonical.dump());
 }
 

@@ -28,6 +28,7 @@
 
 #include "../common/demo_features.hpp"
 #include "../common/phase4_tools.hpp"
+#include "../common/sampling_roots_tools.hpp"
 #include "augmenting_exchange.hpp"
 #include "front_door.hpp"
 
@@ -625,6 +626,7 @@ int main(int argc, char** argv) {
         server.features().configure(feature_options);
         add_tools(server);
         add_task_tools(server);
+        cppmcp::examples::add_sampling_roots_tools(server);
         cppmcp::examples::add_phase4_tools(server);
         server.set_validate_output(options.validate_output);
 

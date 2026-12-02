@@ -1751,6 +1751,18 @@ std::shared_ptr<ListenHandle> HttpClientTransport::listen(
 
 void Client::connect_http(HttpClientOptions options) {
     policy_ = options.policy;
+    if (options_.sampling_handler && options_.sampling_approver) {
+        options.client_capabilities["sampling"] = options_.sampling_tools
+            ? nlohmann::json{{"tools", nlohmann::json::object()}}
+            : nlohmann::json::object();
+    } else {
+        options.client_capabilities.erase("sampling");
+    }
+    if (options_.roots_provider) {
+        options.client_capabilities["roots"] = {{"listChanged", true}};
+    } else {
+        options.client_capabilities.erase("roots");
+    }
     auto http = std::make_shared<transport::HttpClientTransport>(std::move(options));
     connect(http);
     legacy_transport_ = !http->is_modern();
