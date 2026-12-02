@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #pragma once
 
 #include <functional>
@@ -16,6 +17,8 @@
 
 #include "cppmcp/auth/auth_context.hpp"
 #include "cppmcp/auth/scope_authorization.hpp"
+#include "cppmcp/core/limits.hpp"
+#include "cppmcp/core/observability.hpp"
 #include "cppmcp/server.hpp"
 
 namespace cppmcp::transport {
@@ -153,6 +156,7 @@ struct HttpTlsOptions {
 };
 
 struct HttpOptions {
+    ServerLimits limits;
     std::string bind_address = "127.0.0.1";
     unsigned short port = 8000;
     std::string bearer_token;

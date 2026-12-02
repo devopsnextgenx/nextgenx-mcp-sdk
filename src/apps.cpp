@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/apps/apps.hpp"
 
 #include <algorithm>

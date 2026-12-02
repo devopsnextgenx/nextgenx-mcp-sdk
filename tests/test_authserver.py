@@ -58,6 +58,26 @@ def der_ecdsa_to_raw(signature):
     _, s, _ = read_tlv(sequence, pos)
     return r[-32:].rjust(32, b"\0") + s[-32:].rjust(32, b"\0")
 
+def der_length(value):
+    if value[0] & 0x80:
+        count = value[0] & 0x7f
+        length = int.from_bytes(value[1:1 + count], "big")
+        return 1 + count + length
+    return 1 + value[0]
+
+def raw_ecdsa_to_der(signature):
+    def integer(value):
+        value = value.lstrip(b"\0")
+        if not value:
+            value = b"\0"
+        if value[0] & 0x80:
+            value = b"\0" + value
+        return b"\x02" + bytes([len(value)]) + value
+    r = integer(signature[:32])
+    s = integer(signature[32:])
+    sequence = r + s
+    return b"\x30" + bytes([len(sequence)]) + sequence
+
 
 class SigningKey:
     def __init__(self, directory, kid, algorithm="RS256"):
@@ -102,6 +122,7 @@ class State:
         "iss_advertised": "1", "issuer_doc": "good", "ttl": "3600",
         "rotate": "1", "grant_limit": "", "state": "good",
         "introspect_fail": "0",
+        "client_auth": "any",
     }
 
     def __init__(self, issuer):
@@ -109,6 +130,7 @@ class State:
         self.lock = threading.RLock()
         self.temp = tempfile.TemporaryDirectory(prefix="cppmcp-test-as-")
         self.keys = {}
+        self.client_keys = {}
         self.rotate()
         self.config = dict(self.DEFAULT_CONFIG)
         self.codes = {}
@@ -188,7 +210,8 @@ class State:
             "scopes_supported": ["mcp:use", "projects:write", "projects:admin",
                                  "reports:read", "files:read", "files:write"],
             "token_endpoint_auth_methods_supported": ["none", "client_secret_basic",
-                                                       "client_secret_post"],
+                                                       "client_secret_post",
+                                                       "private_key_jwt"],
         }
         if self.config["pkce"] == "1":
             result["code_challenge_methods_supported"] = ["S256"]
@@ -246,6 +269,17 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
         form = urllib.parse.parse_qs(body.decode("utf-8"), keep_blank_values=True)
         values = {key: items[-1] for key, items in form.items()}
+        parsed = urllib.parse.urlsplit(self.path)
+        if parsed.path == "/__test/register_client_key":
+            query = urllib.parse.parse_qs(parsed.query)
+            client_id = query.get("client_id", [""])[-1]
+            alg = query.get("alg", ["ES256"])[-1]
+            pem = body.decode("utf-8")
+            if not client_id or "PUBLIC KEY" not in pem:
+                return json_response(self, 400, {"error": "invalid_client_key"})
+            with self.state.lock:
+                self.state.client_keys[client_id] = (alg, pem)
+            return json_response(self, 200, {"ok": True})
         if urllib.parse.urlsplit(self.path).path == "/token":
             return self.token(values)
         if urllib.parse.urlsplit(self.path).path == "/register":
@@ -302,6 +336,53 @@ class Handler(BaseHTTPRequestHandler):
         grant = values.get("grant_type", "")
         client_id = values.get("client_id", "")
         client_auth = "none"
+        assertion_valid = False
+        assertion_aud = None
+        assertion_exp_minus_iat = None
+        assertion_jti = None
+        assertion = values.get("client_assertion", "")
+        if assertion:
+            client_auth = "private_key_jwt"
+            try:
+                enc_header, enc_payload, enc_signature = assertion.split(".")
+                header = json.loads(base64.urlsafe_b64decode(enc_header + "=" * (-len(enc_header) % 4)))
+                claims = json.loads(base64.urlsafe_b64decode(enc_payload + "=" * (-len(enc_payload) % 4)))
+                signature = base64.urlsafe_b64decode(enc_signature + "=" * (-len(enc_signature) % 4))
+                assertion_aud = claims.get("aud")
+                assertion_exp_minus_iat = int(claims.get("exp", 0)) - int(claims.get("iat", 0))
+                assertion_jti = claims.get("jti")
+                now = int(time.time())
+                key_entry = state.client_keys.get(client_id)
+                valid_claims = (
+                    key_entry is not None and header.get("alg") == key_entry[0] and
+                    claims.get("iss") == client_id and claims.get("sub") == client_id and
+                    assertion_aud in (state.issuer, state.issuer + "/token") and
+                    isinstance(assertion_jti, str) and bool(assertion_jti) and
+                    int(claims.get("iat", 0)) <= now + 30 and
+                    0 < assertion_exp_minus_iat <= 300 and int(claims.get("exp", 0)) > now
+                )
+                if valid_claims:
+                    with tempfile.NamedTemporaryFile("wb", delete=True) as public:
+                        public.write(key_entry[1].encode())
+                        public.flush()
+                        signature_file = tempfile.NamedTemporaryFile("wb", delete=True)
+                        if header.get("alg") == "ES256":
+                            signature_file.write(raw_ecdsa_to_der(signature))
+                        else:
+                            signature_file.write(signature)
+                        signature_file.flush()
+                        verified = subprocess.run(
+                            ["openssl", "dgst", "-sha256", "-verify", public.name,
+                             "-signature", signature_file.name],
+                            input=(enc_header + "." + enc_payload).encode(),
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                            timeout=5).returncode == 0
+                        signature_file.close()
+                    assertion_valid = verified
+            except Exception:
+                assertion_valid = False
+            if state.config["client_auth"] == "private_key_jwt" and not assertion_valid:
+                return json_response(self, 400, {"error": "invalid_client", "error_description": "AUTH failed client_auth"})
         authorization = self.headers.get("Authorization", "")
         if authorization.lower().startswith("basic "):
             client_auth = "client_secret_basic"
@@ -315,7 +396,11 @@ class Handler(BaseHTTPRequestHandler):
         record = {"grant_type": grant, "client_id": client_id,
                   "resource": values.get("resource", ""),
                   "has_code_verifier": bool(values.get("code_verifier")),
-                  "client_auth": client_auth, "scope": values.get("scope", "")}
+                  "client_auth": client_auth, "scope": values.get("scope", ""),
+                  "assertion_valid": assertion_valid,
+                  "assertion_aud": assertion_aud,
+                  "assertion_exp_minus_iat": assertion_exp_minus_iat,
+                  "assertion_jti": assertion_jti}
         with state.lock:
             state.stats["token"].append(record)
             resource = values.get("resource", "")

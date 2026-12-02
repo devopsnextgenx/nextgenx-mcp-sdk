@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/core/json_schema.hpp"
 
 #include <algorithm>

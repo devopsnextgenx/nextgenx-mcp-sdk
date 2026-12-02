@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/auth/jwt_verifier.hpp"
 #include "cppmcp/auth/scope_authorization.hpp"
 
@@ -56,7 +57,8 @@ std::string base64url_encode(std::string_view input) {
     std::string result;
     std::uint32_t buffer = 0;
     int bits = 0;
-    for (const unsigned char ch : input) {
+    for (const char byte : input) {
+        const auto ch = static_cast<unsigned char>(byte);
         buffer = (buffer << 8) | ch;
         bits += 8;
         while (bits >= 6) {
@@ -78,7 +80,8 @@ std::string base64url_decode(std::string_view input) {
     result.reserve(input.size() * 3 / 4);
     std::uint32_t buffer = 0;
     int bits = 0;
-    for (const unsigned char ch : input) {
+    for (const char byte : input) {
+        const auto ch = static_cast<unsigned char>(byte);
         unsigned value = 0;
         if (ch >= 'A' && ch <= 'Z') value = ch - 'A';
         else if (ch >= 'a' && ch <= 'z') value = ch - 'a' + 26;

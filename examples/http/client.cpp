@@ -109,6 +109,7 @@ int main(int argc, char** argv) {
         std::string token, log_level, elicit_action, rpc_method, request_method, task_tool;
         std::string oauth_secret_file, oauth_store_file, oauth_launcher = "xdg-open";
         std::string oauth_cimd_url, oauth_client_id, oauth_scopes, oauth_grant = "authorization_code";
+        std::string oauth_client_auth, oauth_client_key_file, oauth_client_key_alg = "ES256";
         std::string sampling_reply, sampling_approval;
         unsigned short oauth_redirect_port = 0;
         std::vector<std::string> subscribe_uris;
@@ -135,6 +136,8 @@ int main(int argc, char** argv) {
                 argument == "--sampling-max-tokens-cap" || argument == "--roots" ||
                 argument == "--subscribe" || argument == "--subscribe-resource" ||
                 argument == "--oauth-client-id" || argument == "--oauth-client-secret-file" ||
+                argument == "--oauth-client-auth" || argument == "--oauth-client-key-file" ||
+                argument == "--oauth-client-key-alg" ||
                 argument == "--oauth-cimd-url" || argument == "--oauth-grant" ||
                 argument == "--oauth-scopes" || argument == "--oauth-launcher" ||
                 argument == "--oauth-redirect-port" || argument == "--oauth-store-file" ||
@@ -183,6 +186,9 @@ int main(int argc, char** argv) {
             }
             else if (argument == "--oauth") oauth = true;
             else if (argument == "--oauth-client-id") oauth_client_id = argv[++i];
+            else if (argument == "--oauth-client-auth") oauth_client_auth = argv[++i];
+            else if (argument == "--oauth-client-key-file") oauth_client_key_file = argv[++i];
+            else if (argument == "--oauth-client-key-alg") oauth_client_key_alg = argv[++i];
             else if (argument == "--oauth-client-secret-file") oauth_secret_file = argv[++i];
             else if (argument == "--oauth-cimd-url") oauth_cimd_url = argv[++i];
             else if (argument == "--oauth-dcr") oauth_dcr = true;
@@ -223,6 +229,10 @@ int main(int argc, char** argv) {
                 oauth_secret_file.empty() ? std::string{} : read_secret_file(oauth_secret_file);
             oauth_options.cimd_url = oauth_cimd_url;
             oauth_options.grant_type = oauth_grant;
+            oauth_options.client_secret_auth_method =
+                oauth_client_auth == "private_key_jwt" ? "private_key_jwt" : std::string{};
+            oauth_options.private_key_file = oauth_client_key_file;
+            oauth_options.private_key_algorithm = oauth_client_key_alg;
             oauth_options.launcher = oauth_launcher;
             oauth_options.redirect_port = oauth_redirect_port;
             oauth_options.enable_dcr = oauth_dcr;

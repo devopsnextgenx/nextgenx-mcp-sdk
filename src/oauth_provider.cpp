@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/client/oauth_provider.hpp"
 #include "cppmcp/client/oauth_metadata.hpp"
 
@@ -5,6 +6,10 @@
 #include <openssl/crypto.h>
 #include <openssl/evp.h>
 #include <openssl/rand.h>
+#include <openssl/pem.h>
+#include <openssl/bio.h>
+#include <openssl/ecdsa.h>
+#include <openssl/bn.h>
 
 #include <algorithm>
 #include <array>
@@ -116,7 +121,8 @@ void validate_endpoint_url(std::string_view url, bool allow_loopback_http) {
 std::string percent_encode(std::string_view value) {
     constexpr char hex[] = "0123456789ABCDEF";
     std::string result;
-    for (const unsigned char ch : value) {
+    for (const char byte : value) {
+        const auto ch = static_cast<unsigned char>(byte);
         if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
             (ch >= '0' && ch <= '9') || ch == '-' || ch == '_' || ch == '.' || ch == '*') {
             result.push_back(static_cast<char>(ch));
@@ -209,7 +215,8 @@ std::string base64url(std::string_view bytes) {
     std::string output;
     std::uint32_t buffer = 0;
     int bits = 0;
-    for (const unsigned char ch : bytes) {
+    for (const char byte : bytes) {
+        const auto ch = static_cast<unsigned char>(byte);
         buffer = (buffer << 8) | ch;
         bits += 8;
         while (bits >= 6) {
@@ -238,6 +245,98 @@ std::string sha256_base64url(std::string_view value) {
         throw std::runtime_error("PKCE SHA-256 calculation failed");
     }
     return base64url(std::string_view(reinterpret_cast<const char*>(digest.data()), length));
+}
+
+std::string private_key_jwt_assertion(const OAuthProviderOptions& options,
+                                      std::string_view issuer,
+                                      std::string_view token_endpoint,
+                                      std::string_view client_id) {
+    if (options.private_key_file.empty()) {
+        throw std::runtime_error("AUTH failed client_auth: private key file is not configured");
+    }
+    const std::string algorithm = options.private_key_algorithm.empty()
+                                      ? std::string{"ES256"}
+                                      : options.private_key_algorithm;
+    if (algorithm != "ES256" && algorithm != "RS256" && algorithm != "EdDSA") {
+        throw std::runtime_error("AUTH failed client_auth: unsupported signing algorithm");
+    }
+
+    BIO* file = BIO_new_file(options.private_key_file.c_str(), "rb");
+    if (!file) throw std::runtime_error("AUTH failed client_auth: unable to read private key");
+    EVP_PKEY* key = PEM_read_bio_PrivateKey(file, nullptr, nullptr, nullptr);
+    BIO_free(file);
+    if (!key) throw std::runtime_error("AUTH failed client_auth: unable to parse private key");
+
+    const auto now = std::chrono::system_clock::now();
+    const auto iat = std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
+    Json header = Json{{"alg", algorithm}, {"typ", "JWT"}};
+    if (!options.private_key_kid.empty()) header["kid"] = options.private_key_kid;
+    Json claims = Json{
+        {"iss", client_id},
+        {"sub", client_id},
+        {"aud", token_endpoint.empty() ? issuer : token_endpoint},
+        {"jti", random_base64url(24)},
+        {"iat", iat},
+        {"exp", iat + 300}};
+
+    const std::string encoded_header = base64url(header.dump());
+    const std::string encoded_claims = base64url(claims.dump());
+    const std::string signing_input = encoded_header + "." + encoded_claims;
+
+    EVP_MD_CTX* context = EVP_MD_CTX_new();
+    if (!context) {
+        EVP_PKEY_free(key);
+        throw std::runtime_error("AUTH failed client_auth: signing context unavailable");
+    }
+    if (EVP_DigestSignInit(context, nullptr,
+                            algorithm == "RS256" || algorithm == "ES256"
+                                ? EVP_sha256()
+                                : nullptr,
+                            nullptr, key) != 1) {
+        EVP_MD_CTX_free(context);
+        EVP_PKEY_free(key);
+        throw std::runtime_error("AUTH failed client_auth: signing initialization failed");
+    }
+    size_t signature_length = 0;
+    if (EVP_DigestSign(context,
+                       nullptr,
+                       &signature_length,
+                       reinterpret_cast<const unsigned char*>(signing_input.data()),
+                       signing_input.size()) != 1) {
+        EVP_MD_CTX_free(context);
+        EVP_PKEY_free(key);
+        throw std::runtime_error("AUTH failed client_auth: signing failed");
+    }
+    std::string signature(signature_length, '\0');
+    if (EVP_DigestSign(context,
+                       reinterpret_cast<unsigned char*>(signature.data()),
+                       &signature_length,
+                       reinterpret_cast<const unsigned char*>(signing_input.data()),
+                       signing_input.size()) != 1) {
+        EVP_MD_CTX_free(context);
+        EVP_PKEY_free(key);
+        throw std::runtime_error("AUTH failed client_auth: signing failed");
+    }
+    signature.resize(signature_length);
+    EVP_MD_CTX_free(context);
+    EVP_PKEY_free(key);
+
+    if (algorithm == "ES256") {
+        const unsigned char* input =
+            reinterpret_cast<const unsigned char*>(signature.data());
+        ECDSA_SIG* sig = d2i_ECDSA_SIG(nullptr, &input, static_cast<long>(signature.size()));
+        if (!sig) throw std::runtime_error("AUTH failed client_auth: EC signature encoding failed");
+        const BIGNUM* r = nullptr;
+        const BIGNUM* s = nullptr;
+        ECDSA_SIG_get0(sig, &r, &s);
+        std::string raw(64, '\0');
+        BN_bn2binpad(r, reinterpret_cast<unsigned char*>(raw.data()), 32);
+        BN_bn2binpad(s, reinterpret_cast<unsigned char*>(raw.data() + 32), 32);
+        ECDSA_SIG_free(sig);
+        signature = std::move(raw);
+    }
+
+    return signing_input + "." + base64url(signature);
 }
 
 auth::ScopeSet split_scopes(std::string_view value) {
@@ -486,7 +585,8 @@ std::string read_env_secret(std::string_view variable) {
 std::string hex_encode(std::string_view bytes) {
     std::ostringstream stream;
     stream << std::hex << std::setfill('0');
-    for (const unsigned char byte : bytes) stream << std::setw(2) << unsigned(byte);
+    for (const char byte : bytes)
+        stream << std::setw(2) << static_cast<unsigned>(static_cast<unsigned char>(byte));
     return stream.str();
 }
 
@@ -1065,6 +1165,9 @@ struct OAuthProvider::Impl {
                                     const auth::ScopeSet& requested) {
         if (response.status < 200 || response.status >= 300) {
             const auto body = Json::parse(response.body, nullptr, false);
+            if (body.is_object() && body.value("error", std::string{}) == "invalid_client") {
+                throw std::runtime_error("AUTH failed client_auth");
+            }
             if (body.is_object() && body.value("error", std::string{}) == "invalid_grant") {
                 token.reset();
                 options.token_store->erase(token_key);
@@ -1107,6 +1210,12 @@ struct OAuthProvider::Impl {
             authorization = token_auth_header(auth_method, registration);
         } else if (auth_method == "client_secret_post") {
             fields.emplace_back("client_secret", registration.client_secret);
+        } else if (auth_method == "private_key_jwt") {
+            fields.emplace_back("client_assertion_type",
+                               "urn:ietf:params:oauth:client-assertion-type:jwt-bearer");
+            fields.emplace_back("client_assertion",
+                               private_key_jwt_assertion(options, issuer ? *issuer : std::string_view{},
+                                                         metadata_url, registration.client_id));
         } else if (auth_method != "none") {
             throw std::runtime_error("unsupported token endpoint client authentication method");
         }
@@ -1236,6 +1345,12 @@ struct OAuthProvider::Impl {
             authorization = token_auth_header(auth_method, registration);
         } else if (auth_method == "client_secret_post") {
             fields.emplace_back("client_secret", registration.client_secret);
+        } else if (auth_method == "private_key_jwt") {
+            fields.emplace_back("client_assertion_type",
+                               "urn:ietf:params:oauth:client-assertion-type:jwt-bearer");
+            fields.emplace_back("client_assertion",
+                               private_key_jwt_assertion(options, issuer ? *issuer : std::string_view{},
+                                                         metadata_url, registration.client_id));
         } else if (auth_method != "none") {
             throw std::runtime_error("unsupported token endpoint client authentication method");
         }
@@ -1260,6 +1375,12 @@ struct OAuthProvider::Impl {
             authorization = token_auth_header(auth_method, registration);
         } else if (auth_method == "client_secret_post") {
             fields.emplace_back("client_secret", registration.client_secret);
+        } else if (auth_method == "private_key_jwt") {
+            fields.emplace_back("client_assertion_type",
+                               "urn:ietf:params:oauth:client-assertion-type:jwt-bearer");
+            fields.emplace_back("client_assertion",
+                               private_key_jwt_assertion(options, issuer ? *issuer : std::string_view{},
+                                                         metadata_url, registration.client_id));
         } else if (auth_method != "none") {
             throw std::runtime_error("unsupported token endpoint client authentication method");
         }

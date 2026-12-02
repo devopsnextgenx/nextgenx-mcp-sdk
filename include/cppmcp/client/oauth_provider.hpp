@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #pragma once
 
 #include <chrono>
@@ -154,6 +155,9 @@ struct OAuthProviderOptions {
     std::string cimd_url;
     std::string client_name = "cppmcp-client";
     std::string grant_type = "authorization_code";
+    std::string private_key_file;
+    std::string private_key_algorithm = "ES256";
+    std::string private_key_kid;
     std::string launcher = "xdg-open";
     unsigned short redirect_port = 0;
     bool enable_dcr = false;

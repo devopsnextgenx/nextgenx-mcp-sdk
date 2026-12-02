@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/server/apps.hpp"
 
 #include <fstream>

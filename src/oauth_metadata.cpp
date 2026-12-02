@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/client/oauth_metadata.hpp"
 
 #include <cstddef>

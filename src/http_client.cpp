@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/transport/http_client.hpp"
 #include "cppmcp/client.hpp"
 
@@ -900,12 +901,12 @@ struct HttpClientTransport::Impl {
                                     "legacy SSE message event contained invalid JSON-RPC");
                             }
                         },
-                        [](StreamingResponse& response) {
+                        [](StreamingResponse& streaming_response) {
                             const auto type = lower(header_value(
-                                response.headers, "Content-Type").value_or(""));
-                            if (response.status != 200 ||
+                                streaming_response.headers, "Content-Type").value_or(""));
+                            if (streaming_response.status != 200 ||
                                 type.find("text/event-stream") == std::string::npos) {
-                                throw HttpStatusError(response.status);
+                                throw HttpStatusError(streaming_response.status);
                             }
                         });
                     auto settings = streaming_response_settings();

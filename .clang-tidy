@@ -1,0 +1,11 @@
+Checks: >
+  bugprone-*,
+  cert-*,
+  concurrency-*,
+  performance-*,
+  readability-*,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length
+WarningsAsErrors: ''
+HeaderFilterRegex: 'include/cppmcp'

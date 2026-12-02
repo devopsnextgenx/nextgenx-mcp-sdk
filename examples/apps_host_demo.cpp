@@ -28,7 +28,7 @@ public:
     DemoChannel(int read_fd,int write_fd): pipe_(read_fd,write_fd) {}
     void send(const nlohmann::json& m) override { pipe_.send(m); }
     void on_message(std::function<void(const nlohmann::json&)> callback) override {
-        pipe_.on_message([callback=std::move(callback),this](const nlohmann::json&m){
+        pipe_.on_message([callback=std::move(callback)](const nlohmann::json&m){
             if(m.contains("method")) {
                 auto method=m.value("method",std::string{});
                 if(method=="tools/call") {

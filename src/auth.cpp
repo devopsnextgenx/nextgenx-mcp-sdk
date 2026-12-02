@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/auth/auth_context.hpp"
 
 #include "cppmcp/auth/scope_authorization.hpp"

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/transport/http.hpp"
 
 #include <charconv>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/server.hpp"
 #include "cppmcp/apps/apps.hpp"
 #include "cppmcp/server/apps.hpp"
@@ -483,12 +484,12 @@ ToolBuilder& ToolBuilder::task_mode(ToolTaskMode mode) {
     return *this;
 }
 
-ToolBuilder ToolDefinition::header_param(std::string name, bool required) & {
-    return ToolBuilder(*this).header_param(std::move(name), required);
+ToolBuilder ToolDefinition::header_param(std::string header_name, bool required) & {
+    return ToolBuilder(*this).header_param(std::move(header_name), required);
 }
 
-ToolBuilder ToolDefinition::header_param(std::string name, bool required) && {
-    return ToolBuilder(std::move(*this)).header_param(std::move(name), required);
+ToolBuilder ToolDefinition::header_param(std::string header_name, bool required) && {
+    return ToolBuilder(std::move(*this)).header_param(std::move(header_name), required);
 }
 
 ToolBuilder ToolDefinition::requires_scopes(auth::ScopeSet scopes) & {

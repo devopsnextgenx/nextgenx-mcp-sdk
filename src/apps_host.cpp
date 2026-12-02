@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/apps/host/bridge.hpp"
 
 #include <chrono>

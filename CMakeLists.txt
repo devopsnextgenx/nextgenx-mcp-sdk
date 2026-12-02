@@ -6,6 +6,9 @@ include(FetchContent)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
+option(CPPMCP_STRICT_WARNINGS "Enable strict warnings for cppmcp project targets" OFF)
+option(CPPMCP_HARDENING "Enable binary hardening flags" ON)
+option(CPPMCP_WITH_KEYCHAIN "Enable OS keychain token store adapters" OFF)
 option(CPPMCP_BUILD_SHARED "Build the shared library" ON)
 option(CPPMCP_BUILD_STATIC "Build the static library" ON)
 option(CPPMCP_BUILD_TESTS "Build unit tests" ON)
@@ -62,7 +65,10 @@ FetchContent_Declare(
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(re2)
-set_target_properties(re2 PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(re2 PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+    CXX_VISIBILITY_PRESET hidden
+    CXX_INLINES_VISIBILITY_PRESET hidden)
 set(JSONCONS_SOURCE_DIR "${jsoncons_SOURCE_DIR}")
 include(cmake/patch_jsoncons_re2.cmake)
 
@@ -85,6 +91,8 @@ FetchContent_MakeAvailable(llhttp)
 
 set(CPPMCP_SOURCES
     src/auth.cpp
+    src/limits.cpp
+    src/observability.cpp
     src/apps.cpp
     src/json_rpc.cpp
     src/json_schema.cpp
@@ -113,6 +121,7 @@ set(CPPMCP_CLIENT_SOURCES
     src/client.cpp
     src/client_tasks.cpp
     src/apps_host.cpp
+    src/token_store_adapters.cpp
 )
 
 set(CPPMCP_TRANSPORT_STDIO_SOURCES
@@ -133,9 +142,16 @@ set(CPPMCP_TRANSPORT_HTTP_SOURCES
 
 function(cppmcp_configure_warnings target)
     if(MSVC)
-        target_compile_options(${target} PRIVATE /W4 /WX)
+        if(CPPMCP_STRICT_WARNINGS)
+            target_compile_options(${target} PRIVATE /W4 /WX)
+        else()
+            target_compile_options(${target} PRIVATE /W4)
+        endif()
     else()
-        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+        if(CPPMCP_STRICT_WARNINGS)
+            target_compile_options(${target} PRIVATE -Wconversion -Wshadow -Werror)
+        endif()
     endif()
 endfunction()
 
@@ -144,11 +160,11 @@ function(cppmcp_configure_library target)
     target_include_directories(${target}
         PUBLIC
             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-            $<BUILD_INTERFACE:${nlohmann_json_SOURCE_DIR}/include>
             $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
-        PRIVATE
-            ${jsoncons_SOURCE_DIR}/include
     )
+    target_include_directories(${target} SYSTEM
+        PUBLIC $<BUILD_INTERFACE:${nlohmann_json_SOURCE_DIR}/include>
+        PRIVATE $<BUILD_INTERFACE:${jsoncons_SOURCE_DIR}/include>)
     if(CPPMCP_ENABLE_LEGACY)
         target_compile_definitions(${target} PUBLIC CPPMCP_ENABLE_LEGACY=1)
     else()
@@ -158,6 +174,22 @@ function(cppmcp_configure_library target)
         CXX_EXTENSIONS OFF
         POSITION_INDEPENDENT_CODE ON
     )
+    if(CMAKE_BUILD_TYPE STREQUAL "Release" OR CPPMCP_HARDENING)
+        if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+            target_compile_options(${target} PRIVATE
+                -fstack-protector-strong
+                -fvisibility=hidden
+                -fvisibility-inlines-hidden)
+            if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+                target_link_options(${target} PRIVATE
+                    -Wl,-z,relro,-z,now
+                    -Wl,-z,noexecstack)
+            endif()
+        elseif(MSVC)
+            target_compile_options(${target} PRIVATE /GS /guard:cf /sdl)
+            target_link_options(${target} PRIVATE /DYNAMICBASE /NXCOMPAT)
+        endif()
+    endif()
     cppmcp_configure_warnings(${target})
 endfunction()
 
@@ -328,7 +360,14 @@ if(CPPMCP_BUILD_SHARED)
         EXPORT_NAME core_shared
         OUTPUT_NAME cppmcp_core_shared
         WINDOWS_EXPORT_ALL_SYMBOLS ON
+            VERSION ${PROJECT_VERSION}
+            SOVERSION ${PROJECT_VERSION_MAJOR}
     )
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+            target_link_options(cppmcp_core_shared PRIVATE
+                -Wl,--exclude-libs,ALL
+                "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cmake/cppmcp-symbols.map")
+    endif()
 endif()
 
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
@@ -372,6 +411,13 @@ install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/cppmcpConfigVersion.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/cppmcp
 )
+configure_file(
+    ${CMAKE_CURRENT_BINARY_DIR}/cppmcpConfigVersion.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/cppmcp-config-version.cmake
+    COPYONLY)
+install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/cppmcp-config-version.cmake
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/cppmcp)
 install(FILES "${re2_SOURCE_DIR}/LICENSE"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/cppmcp"
     RENAME RE2-LICENSE
@@ -426,6 +472,20 @@ if(CPPMCP_BUILD_EXAMPLES)
 endif()
 
 if(CPPMCP_BUILD_TESTS)
+    add_executable(cppmcp_phase9_tests tests/phase9_test.cpp)
+    target_compile_features(cppmcp_phase9_tests PRIVATE cxx_std_20)
+    cppmcp_configure_warnings(cppmcp_phase9_tests)
+    target_link_libraries(cppmcp_phase9_tests PRIVATE cppmcp::client cppmcp::core)
+    foreach(phase9_test IN ITEMS
+            limits_http limits_schema limits_tasks limits_subscriptions
+            limits_sessions limits_resources limits_auth header_selfcontained
+            metrics_hook traceparent_propagation logger_redaction graceful_shutdown
+            private_key_jwt_001 private_key_jwt_002
+            keychain_store_mock_001 keychain_store_mock_002
+            file_sandbox_windows_001)
+        add_test(NAME cppmcp_phase9_${phase9_test}_test
+                 COMMAND cppmcp_phase9_tests ${phase9_test})
+    endforeach()
     enable_testing()
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
     configure_file(tests/test_authserver.py

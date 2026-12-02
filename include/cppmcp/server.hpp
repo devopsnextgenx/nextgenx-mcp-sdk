@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #pragma once
 
 #include <atomic>
@@ -20,6 +21,8 @@
 #include "cppmcp/core/json_rpc.hpp"
 #include "cppmcp/core/json_schema.hpp"
 #include "cppmcp/core/meta.hpp"
+#include "cppmcp/core/limits.hpp"
+#include "cppmcp/core/observability.hpp"
 #include "cppmcp/core/request_state.hpp"
 #include "cppmcp/core/version.hpp"
 #include "cppmcp/sampling.hpp"
@@ -56,6 +59,7 @@ public:
 };
 
 struct ServerOptions {
+    ServerLimits limits;
     core::SchemaValidationLimits schema_limits;
     std::vector<core::RequestStateKey> request_state_keys;
     std::chrono::seconds request_state_ttl{600};

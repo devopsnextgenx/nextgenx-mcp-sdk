@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/client/tasks.hpp"
 
 #include "cppmcp/client.hpp"
@@ -77,7 +78,7 @@ nlohmann::json TaskHandle::wait(std::chrono::milliseconds timeout) const {
             throw std::runtime_error("Task wait timed out");
         }
         auto delay = std::chrono::milliseconds(
-            static_cast<std::int64_t>(poll_interval_.count() * jitter(generator)));
+            static_cast<std::int64_t>(static_cast<double>(poll_interval_.count()) * jitter(generator)));
         delay = std::min(delay, std::chrono::duration_cast<std::chrono::milliseconds>(remaining));
         if (delay.count() > 0) std::this_thread::sleep_for(delay);
     }

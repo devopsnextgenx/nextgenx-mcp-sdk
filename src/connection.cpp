@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/core/connection.hpp"
 
 #include "cppmcp/core/log.hpp"

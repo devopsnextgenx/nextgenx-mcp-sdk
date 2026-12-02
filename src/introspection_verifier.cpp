@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/auth/introspection_verifier.hpp"
 
 #include <algorithm>
@@ -26,7 +27,7 @@ std::string base64_encode(std::string_view input) {
         const auto c = offset + 2 < input.size()
                            ? static_cast<unsigned char>(input[offset + 2]) : 0;
         const auto block = (static_cast<unsigned>(a) << 16) |
-                           (static_cast<unsigned>(b) << 8) | c;
+                           (static_cast<unsigned>(b) << 8) | static_cast<unsigned>(c);
         result.push_back(alphabet[(block >> 18) & 63]);
         result.push_back(alphabet[(block >> 12) & 63]);
         result.push_back(offset + 1 < input.size() ? alphabet[(block >> 6) & 63] : '=');
@@ -38,7 +39,8 @@ std::string base64_encode(std::string_view input) {
 std::string form_encode(std::string_view value) {
     constexpr char hex[] = "0123456789ABCDEF";
     std::string result;
-    for (const unsigned char ch : value) {
+    for (const char byte : value) {
+        const auto ch = static_cast<unsigned char>(byte);
         if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
             (ch >= '0' && ch <= '9') || ch == '-' || ch == '_' ||
             ch == '.' || ch == '~') {

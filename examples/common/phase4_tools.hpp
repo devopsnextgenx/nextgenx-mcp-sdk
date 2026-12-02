@@ -9,7 +9,7 @@
 namespace cppmcp::examples {
 
 inline void add_phase4_tools(Server& server) {
-    using Json = nlohmann::json;
+    using JsonValue = nlohmann::json;
 
     server.add_tool({
         .name = "structured_demo",
@@ -26,8 +26,8 @@ inline void add_phase4_tools(Server& server) {
                           {"required", {"city", "temp_c", "conditions"}},
                           {"additionalProperties", false}},
         .annotations = ToolAnnotation{.read_only_hint = true},
-        .meta = Json::object(),
-        .handler = [](const Json& args, const Json&) {
+        .meta = JsonValue::object(),
+        .handler = [](const JsonValue& args, const JsonValue&) {
             return ToolResult::structured(
                 {{"city", args.value("city", std::string{})},
                  {"temp_c", 21},
@@ -45,8 +45,8 @@ inline void add_phase4_tools(Server& server) {
                           {"required", {"ok"}},
                           {"additionalProperties", false}},
                 .annotations = ToolAnnotation{},
-                .meta = Json::object(),
-        .handler = [](const Json&, const Json&) { return Json{{"ok", "nope"}}; },
+                .meta = JsonValue::object(),
+        .handler = [](const JsonValue&, const JsonValue&) { return JsonValue{{"ok", "nope"}}; },
     });
 
     server.add_tool({
@@ -62,9 +62,9 @@ inline void add_phase4_tools(Server& server) {
                          {"required", {"steps"}},
                          {"additionalProperties", false}},
                 .annotations = ToolAnnotation{},
-                .meta = Json::object(),
+                .meta = JsonValue::object(),
         .handler = {},
-    }, [](const Json& args, const Json& params, ToolContext& context) {
+    }, [](const JsonValue& args, const JsonValue& params, ToolContext& context) {
         const auto steps = args.value("steps", 1);
         const auto delay = std::chrono::milliseconds(args.value("delay_ms", 10));
         (void)params;
@@ -75,7 +75,7 @@ inline void add_phase4_tools(Server& server) {
             context.report_progress(step, steps);
             std::this_thread::sleep_for(delay);
         }
-        return Json{{"steps", steps}};
+        return JsonValue{{"steps", steps}};
     });
 
     server.add_tool({
@@ -84,9 +84,9 @@ inline void add_phase4_tools(Server& server) {
         .description = "Emit one message at each supported logging level.",
         .input_schema = {{"type", "object"}, {"additionalProperties", false}},
         .annotations = ToolAnnotation{},
-        .meta = Json::object(),
+        .meta = JsonValue::object(),
         .handler = {},
-    }, [](const Json&, const Json&, ToolContext& context) {
+    }, [](const JsonValue&, const JsonValue&, ToolContext& context) {
         for (const auto* level : {"debug", "info", "warning", "error"}) {
             context.emit({{"jsonrpc", "2.0"},
                           {"method", "notifications/message"},
@@ -94,7 +94,7 @@ inline void add_phase4_tools(Server& server) {
                                        {"logger", "cppmcp.example"},
                                        {"data", std::string("log at ") + level}}}});
         }
-        return Json{{"logged", true}};
+        return JsonValue{{"logged", true}};
     });
 
     server.add_tool(ToolDefinition{
@@ -106,12 +106,12 @@ inline void add_phase4_tools(Server& server) {
                          {"required", {"project"}},
                          {"additionalProperties", false}},
         .annotations = ToolAnnotation{.destructive_hint = true},
-                .meta = Json::object(),
-        .handler = [](const Json& args, const Json& params) -> ToolHandlerResult {
-            const auto responses = params.value("inputResponses", Json::object());
+                .meta = JsonValue::object(),
+        .handler = [](const JsonValue& args, const JsonValue& params) -> ToolHandlerResult {
+            const auto responses = params.value("inputResponses", JsonValue::object());
             const auto response = responses.find("confirm_delete");
             if (response == responses.end()) {
-                Json requests = Json::object();
+                JsonValue requests = JsonValue::object();
                 requests["confirm_delete"] = {
                     {"method", "elicitation/create"},
                     {"params", {{"mode", "form"},
@@ -120,11 +120,11 @@ inline void add_phase4_tools(Server& server) {
                                  {{"type", "object"},
                                   {"properties", {{"confirm", {{"type", "boolean"}}}}},
                                   {"required", {"confirm"}}}}}}};
-                return InputRequired{std::move(requests), Json::object()};
+                return InputRequired{std::move(requests), JsonValue::object()};
             }
             const auto accepted = response->is_object() &&
                                  response->value("action", std::string{}) == "accept" &&
-                                 response->value("content", Json::object())
+                                 response->value("content", JsonValue::object())
                                          .value("confirm", false);
             const auto project = args.value("project", std::string{});
             return ToolResult::text(accepted ? "deleted " + project : "not deleted");
@@ -141,9 +141,9 @@ inline void add_phase4_tools(Server& server) {
         .description = "Always request another input round.",
         .input_schema = {{"type", "object"}, {"additionalProperties", false}},
         .annotations = ToolAnnotation{},
-        .meta = Json::object(),
-        .handler = [](const Json&, const Json&) -> ToolHandlerResult {
-            Json requests = Json::object();
+        .meta = JsonValue::object(),
+        .handler = [](const JsonValue&, const JsonValue&) -> ToolHandlerResult {
+            JsonValue requests = JsonValue::object();
             requests["repeat"] = {
                 {"method", "elicitation/create"},
                 {"params", {{"mode", "form"},

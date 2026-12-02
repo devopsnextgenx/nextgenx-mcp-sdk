@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/net/network_policy.hpp"
 
 #include <asio.hpp>

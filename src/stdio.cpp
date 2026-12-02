@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/transport/stdio.hpp"
 
 #include <array>

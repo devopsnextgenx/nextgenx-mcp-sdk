@@ -38,7 +38,8 @@ std::string base64url(std::string_view input) {
     std::string result;
     std::uint32_t buffer = 0;
     int bits = 0;
-    for (const unsigned char ch : input) {
+    for (const char byte : input) {
+        const auto ch = static_cast<unsigned char>(byte);
         buffer = (buffer << 8) | ch;
         bits += 8;
         while (bits >= 6) {

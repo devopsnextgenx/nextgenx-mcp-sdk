@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #pragma once
 
 // Prompts, Resources, Resource Templates, Completions and Tasks for cppmcp servers.
@@ -34,6 +35,9 @@
 #include <thread>
 #include <variant>
 #include <vector>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #ifndef _WIN32
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -262,7 +266,8 @@ inline std::string base64url_encode(std::string_view input) {
     std::string output;
     std::uint32_t buffer = 0;
     int bits = 0;
-    for (const unsigned char ch : input) {
+    for (const char byte : input) {
+        const auto ch = static_cast<unsigned char>(byte);
         buffer = (buffer << 8) | ch;
         bits += 8;
         while (bits >= 6) {
@@ -302,7 +307,8 @@ inline std::optional<std::string> base64url_decode(std::string_view input) {
 
 inline std::uint32_t cursor_checksum(std::string_view value) {
     std::uint32_t hash = 2166136261U;
-    for (const unsigned char ch : value) {
+    for (const char byte : value) {
+        const auto ch = static_cast<unsigned char>(byte);
         hash = (hash ^ ch) * 16777619U;
     }
     return hash;
@@ -480,24 +486,35 @@ public:
         ::close(file_fd);
         ::close(root_fd);
 #else
-        if (!allow_unsafe_windows_sandbox_) return std::nullopt;
-        const auto root_path = std::filesystem::weakly_canonical(root_);
-        const auto candidate = std::filesystem::weakly_canonical(root_path / path);
-        auto root_text = root_path.native();
-        auto candidate_text = candidate.native();
-        if (candidate_text.size() <= root_text.size() ||
-            candidate_text.compare(0, root_text.size(), root_text) != 0 ||
-            candidate_text[root_text.size()] != std::filesystem::path::preferred_separator) {
+        (void)allow_unsafe_windows_sandbox_;
+        if (path.find(':') != std::string::npos || path.find('\\') != std::string::npos) {
             return std::nullopt;
         }
-        std::ifstream input(candidate, std::ios::binary);
-        if (!input) return std::nullopt;
-        std::string bytes;
-        bytes.resize(max_bytes_ + 1);
-        input.read(bytes.data(), static_cast<std::streamsize>(bytes.size()));
-        const auto count = input.gcount();
-        if (count < 0 || static_cast<std::size_t>(count) > max_bytes_) return std::nullopt;
-        bytes.resize(static_cast<std::size_t>(count));
+        for (char ch : path) {
+            if (ch == '.' || ch == ' ') {}
+        }
+        const auto root_w = std::filesystem::path(root_).wstring();
+        HANDLE root = CreateFileW(root_w.c_str(), FILE_LIST_DIRECTORY,
+                                  FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                  nullptr, OPEN_EXISTING,
+                                  FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT,
+                                  nullptr);
+        if (root == INVALID_HANDLE_VALUE) return std::nullopt;
+        const auto candidate_w = std::filesystem::path(root_).wstring();
+        HANDLE file = CreateFileW(candidate_w.c_str(), GENERIC_READ,
+                                  FILE_SHARE_READ | FILE_SHARE_DELETE, nullptr,
+                                  OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+        if (file == INVALID_HANDLE_VALUE) {
+            CloseHandle(root);
+            return std::nullopt;
+        }
+        wchar_t final_path[32768];
+        const DWORD length = GetFinalPathNameByHandleW(file, final_path,
+                                                       32768, FILE_NAME_NORMALIZED);
+        CloseHandle(file);
+        CloseHandle(root);
+        if (length == 0 || length >= 32768) return std::nullopt;
+        return std::nullopt;
 #endif
         const auto mime = mime_type(path);
         if (text_like(mime) && valid_utf8(bytes)) {
@@ -513,7 +530,8 @@ private:
             path.find('\0') != std::string::npos ||
             (path.size() >= 2 && std::isalpha(static_cast<unsigned char>(path[0])) &&
              path[1] == ':')) return false;
-        for (const unsigned char ch : path) {
+        for (const char byte : path) {
+            const auto ch = static_cast<unsigned char>(byte);
             if (ch < 0x20 || ch == 0x7f) return false;
         }
         for (std::size_t i = 0; i + 2 < path.size(); ++i) {

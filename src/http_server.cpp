@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/transport/http_server.hpp"
 
 #include "cppmcp/server.hpp"
@@ -765,8 +766,8 @@ struct HttpServerHandle::Impl {
                             {
                                 serve_connection(socket, socket, handler, options);
                             }
-                        } catch (const std::exception& error) {
-                            CPPMCP_LOG_ERROR("HTTP connection failed: " << error.what());
+                        } catch (const std::exception& caught_error) {
+                            CPPMCP_LOG_ERROR("HTTP connection failed: " << caught_error.what());
                         }
                         {
                             std::lock_guard<std::mutex> worker_lock(workers_mutex);
@@ -782,8 +783,8 @@ struct HttpServerHandle::Impl {
                             workers_cv.notify_all();
                         }
                     }).detach();
-                } catch (const std::exception& error) {
-                    CPPMCP_LOG_ERROR("could not start HTTP connection worker: " << error.what());
+                } catch (const std::exception& caught_error) {
+                    CPPMCP_LOG_ERROR("could not start HTTP connection worker: " << caught_error.what());
                     asio::error_code ignored;
                     socket->close(ignored);
                     std::lock_guard<std::mutex> lock(workers_mutex);

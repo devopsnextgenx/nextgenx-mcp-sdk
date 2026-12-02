@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/transport/http.hpp"
 
 #include <algorithm>
@@ -756,12 +757,12 @@ void send_response(IHttpExchange& exchange, const HttpHandlerOptions& options,
                          (options.response_mode == HttpResponseMode::automatic &&
                           !accept_json && accept_sse);
     if (use_sse) {
-        auto& stream = exchange.begin_sse(
+        auto& sse_stream = exchange.begin_sse(
             200, {{"Content-Type", "text/event-stream"},
                   {"Cache-Control", "no-cache"},
                   {"X-Accel-Buffering", "no"}});
-        stream.write_event(json);
-        stream.close();
+        sse_stream.write_event(json);
+        sse_stream.close();
         return;
     }
     exchange.respond(200, {{"Content-Type", "application/json"}}, json);

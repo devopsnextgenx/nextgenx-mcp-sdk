@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #pragma once
 
 #include <optional>
@@ -6,6 +7,11 @@
 #include <vector>
 
 #include "cppmcp/core/json_rpc.hpp"
+
+#define CPPMCP_VERSION_MAJOR 0
+#define CPPMCP_VERSION_MINOR 1
+#define CPPMCP_VERSION_PATCH 0
+#define CPPMCP_VERSION_STRING "0.1.0"
 
 namespace cppmcp::core {
 

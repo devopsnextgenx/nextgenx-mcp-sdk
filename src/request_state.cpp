@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "cppmcp/core/request_state.hpp"
 
 #include <algorithm>
