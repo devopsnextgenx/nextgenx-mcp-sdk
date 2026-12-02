@@ -21,7 +21,12 @@ AppBuilder& AppBuilder::html(std::string value) {
 }
 
 AppBuilder& AppBuilder::html_file(std::string path) {
-    std::ifstream input(path, std::ios::binary);
+    std::ifstream input;
+    for (const std::string& candidate : {path, "../" + path, "../../" + path}) {
+        input.open(candidate, std::ios::binary);
+        if (input) break;
+        input.clear();
+    }
     if (!input) throw std::invalid_argument("unable to open MCP App HTML file");
     spec_.html.assign(std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>());
     if (spec_.html.size() > spec_.max_bytes) throw std::invalid_argument("MCP App HTML exceeds max_bytes");

@@ -2,6 +2,8 @@
 
 ## Phase 7 MCP Apps
 
+MCP Inspector successfully read `ui://demo/chart` with the Apps MIME type during the Phase 7 slice 3 interop gate. The official ext-apps `basic-host` example was not run in this environment.
+
 - Claude Code OAuth login against the example server: pending a manual run.
 - MCP Inspector `ui://` resource run: pending.
 - Official ext-apps `basic-host` against the example server: not run.

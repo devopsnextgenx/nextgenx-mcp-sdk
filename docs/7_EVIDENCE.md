@@ -26,3 +26,16 @@ APP view resources/read denied
 APP teardown ok
 RESULT: 82 passed, 0 failed, 0 warnings
 ```
+
+## Slice 3
+
+Ran `timeout 1800 scripts/verify_7.sh --slice 3 --sanitizers --interop </dev/null`.
+
+```text
+ctest discovers 480 tests
+ctest passes
+sanitizer [address,undefined]: tests pass, zero findings
+sanitizer [thread]: tests pass, zero findings
+Inspector reads the ui:// resource
+RESULT: 98 passed, 0 failed, 1 warnings
+```

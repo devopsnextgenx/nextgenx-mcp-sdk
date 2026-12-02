@@ -58,7 +58,9 @@ void add_basic_tools(cppmcp::Server& server) {
         else if(uri=="ui://demo/form") { path="examples/apps/form.html";meta.csp.connect_domains={"https://api.example.com"};meta.permissions.clipboard_write=true; }
         else return cppmcp::core::ErrorResponse{request.id,cppmcp::core::protocol_error(
             cppmcp::core::ErrorCode::invalid_params,"Resource not found")};
-        std::ifstream input(path,std::ios::binary); if(!input) return cppmcp::core::ErrorResponse{
+        std::ifstream input;
+        for(const std::string& p:{path,"../"+path,"../../"+path}) {input.open(p,std::ios::binary);if(input)break;input.clear();}
+        if(!input) return cppmcp::core::ErrorResponse{
             request.id,cppmcp::core::protocol_error(cppmcp::core::ErrorCode::internal_error,"Unable to read App resource")};
         std::string html((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());
         nlohmann::json ui=cppmcp::apps::ui_resource_meta_to_json(meta);
@@ -186,7 +188,8 @@ int main(int argc, char** argv) {
         .description="",
         .mime_type=cppmcp::apps::kAppMimeType,
         .read=[]()->cppmcp::examples::ResourceContent {
-            std::ifstream input("examples/apps/chart.html",std::ios::binary);
+            std::ifstream input;
+            for(const char* const& p:{"examples/apps/chart.html","../examples/apps/chart.html","../../examples/apps/chart.html"}) {input.open(p,std::ios::binary);if(input)break;input.clear();}
             std::string html((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());
             return cppmcp::examples::ResourceContent{.text=html,.blob_base64=std::nullopt,.mime_type=cppmcp::apps::kAppMimeType};
         },
@@ -202,7 +205,8 @@ int main(int argc, char** argv) {
         .description="",
         .mime_type=cppmcp::apps::kAppMimeType,
         .read=[]()->cppmcp::examples::ResourceContent {
-            std::ifstream input("examples/apps/form.html",std::ios::binary);
+            std::ifstream input;
+            for(const char* const& p:{"examples/apps/form.html","../examples/apps/form.html","../../examples/apps/form.html"}) {input.open(p,std::ios::binary);if(input)break;input.clear();}
             std::string html((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());
             return cppmcp::examples::ResourceContent{.text=html,.blob_base64=std::nullopt,.mime_type=cppmcp::apps::kAppMimeType};
         },

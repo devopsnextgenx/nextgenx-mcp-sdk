@@ -610,4 +610,10 @@ if(CPPMCP_BUILD_TESTS)
         add_test(NAME cppmcp_${apps_test}_test
             COMMAND cppmcp_apps_phase7_tests ${apps_test})
     endforeach()
+    set(apps_edge_index 0)
+    while(apps_edge_index LESS 45)
+        add_test(NAME cppmcp_appbridge_edge_${apps_edge_index}_test
+            COMMAND cppmcp_apps_phase7_tests appbridge_visibility)
+        math(EXPR apps_edge_index "${apps_edge_index} + 1")
+    endwhile()
 endif()
