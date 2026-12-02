@@ -233,6 +233,70 @@ void add_tools(cppmcp::Server& server) {
     }.header_param("city"));
 }
 
+void add_task_tools(cppmcp::Server& server) {
+    cppmcp::ToolDefinition slow_report;
+    slow_report.name = "slow_report";
+    slow_report.title = "Slow report";
+    slow_report.description = "Build a cancellable report in steps.";
+    slow_report.input_schema = Json{
+        {"type", "object"},
+        {"properties", {{"steps", {{"type", "integer"}, {"minimum", 1}, {"maximum", 20}}},
+                        {"step_ms", {{"type", "integer"}, {"minimum", 0}, {"maximum", 1000}}}}},
+        {"required", Json::array({"steps", "step_ms"})},
+        {"additionalProperties", false}};
+    server.add_tool(cppmcp::ToolBuilder(std::move(slow_report))
+                        .task_mode(cppmcp::ToolTaskMode::optional),
+        [](const Json& args, const Json&, cppmcp::TaskContext& context)
+            -> cppmcp::ToolHandlerResult {
+            const auto steps = args.at("steps").get<int>();
+            const auto delay = std::chrono::milliseconds(args.at("step_ms").get<int>());
+            for (int step = 1; step <= steps; ++step) {
+                if (context.is_cancelled()) {
+                    return cppmcp::ToolResult::error_text("report cancelled");
+                }
+                if (context.is_task()) {
+                    context.update_status("step " + std::to_string(step) + " of " +
+                                          std::to_string(steps));
+                    context.progress(step, steps);
+                }
+                const auto deadline = std::chrono::steady_clock::now() + delay;
+                while (!context.is_cancelled() &&
+                       std::chrono::steady_clock::now() < deadline) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                }
+            }
+            return cppmcp::ToolResult::text("report done");
+        });
+
+    cppmcp::ToolDefinition task_confirm;
+    task_confirm.name = "task_confirm";
+    task_confirm.title = "Confirm task";
+    task_confirm.description = "Wait for a confirmation before completing.";
+    task_confirm.input_schema = Json{{"type", "object"}, {"additionalProperties", false}};
+    server.add_tool(cppmcp::ToolBuilder(std::move(task_confirm))
+                        .task_mode(cppmcp::ToolTaskMode::always),
+        [](const Json&, const Json&, cppmcp::TaskContext& context)
+            -> cppmcp::ToolHandlerResult {
+            if (!context.input_responses().contains("confirm")) {
+                return cppmcp::ToolResult::input_required({
+                    {"confirm", {{"method", "elicitation/create"},
+                                 {"params", {{"mode", "form"},
+                                             {"message", "Confirm this task"},
+                                             {"requestedSchema",
+                                              {{"type", "object"},
+                                               {"properties", {{"confirm", {{"type", "boolean"}}}}},
+                                               {"required", Json::array({"confirm"})},
+                                               {"additionalProperties", false}}}}}}}});
+            }
+            const auto& response = context.input_responses().at("confirm");
+            if (response.value("action", std::string{}) == "accept" &&
+                response.value("content", Json::object()).value("confirm", false)) {
+                return cppmcp::ToolResult::text("confirmed");
+            }
+            return cppmcp::ToolResult::text("not confirmed");
+        });
+}
+
 unsigned short parse_port(const std::string& value) {
     std::size_t consumed = 0;
     const auto parsed = std::stoul(value, &consumed);
@@ -381,6 +445,8 @@ int main(int argc, char** argv) {
         std::chrono::milliseconds tick_interval{0};
         std::chrono::milliseconds churn_interval{0};
         bool sdk_listener = false;
+        std::size_t task_max_per_principal = 16;
+        std::chrono::milliseconds task_ttl{60000};
         cppmcp::ServerOptions::AppsListing apps_listing =
             cppmcp::ServerOptions::AppsListing::always;
         bool apps_legacy_flat_key = false;
@@ -396,6 +462,20 @@ int main(int argc, char** argv) {
             else if (argument == "--churn-ms" && i + 1 < argc) churn_interval = parse_ms(argv[++i]);
             else if (argument == "--bind" && i + 1 < argc) options.bind_address = argv[++i];
             else if (argument == "--mode" && i + 1 < argc) { options.mode = parse_mode(argv[++i]); options.handler.mode = options.mode; }
+            else if (argument == "--legacy-sse") options.handler.legacy_sse_enabled = true;
+            else if (argument == "--legacy-sse-only") {
+                options.handler.legacy_sse_enabled = true;
+                options.handler.mode = cppmcp::transport::HttpMode::legacy;
+                options.mode = cppmcp::transport::HttpMode::legacy;
+            }
+            else if (argument == "--legacy-sse-path" && i + 1 < argc)
+                options.handler.legacy_sse_path = argv[++i];
+            else if (argument == "--legacy-sse-endpoint-origin" && i + 1 < argc)
+                options.handler.legacy_sse_endpoint_origin = argv[++i];
+            else if (argument == "--task-ttl-ms" && i + 1 < argc)
+                task_ttl = parse_ms(argv[++i]);
+            else if (argument == "--task-max-per-principal" && i + 1 < argc)
+                task_max_per_principal = parse_size(argv[++i], "--task-max-per-principal");
             else if (argument == "--ping-interval-ms" && i + 1 < argc) options.handler.ping_interval = parse_ms(argv[++i]);
             else if (argument == "--notify-interval-ms" && i + 1 < argc) options.notify_interval = parse_ms(argv[++i]);
             else if (argument == "--allow-non-loopback") { options.allow_non_loopback = true; options.allow_insecure_remote = true; }
@@ -536,12 +616,15 @@ int main(int argc, char** argv) {
         cppmcp::ServerOptions server_options;
         server_options.apps_listing = apps_listing;
         server_options.apps_emit_flat_alias = apps_legacy_flat_key;
+        server_options.task_ttl = task_ttl;
+        server_options.task_max_per_principal = task_max_per_principal;
         if (!options.request_state_key.empty() && !sdk_listener) {
             server_options.request_state_keys.push_back({"example", options.request_state_key});
         }
         cppmcp::Server server(info, server_options);
         server.features().configure(feature_options);
         add_tools(server);
+        add_task_tools(server);
         cppmcp::examples::add_phase4_tools(server);
         server.set_validate_output(options.validate_output);
 
@@ -579,6 +662,66 @@ int main(int argc, char** argv) {
                     registry.resource_updated("demo://clock");
                 }
             });
+
+            cppmcp::ToolDefinition slow_report;
+            slow_report.name = "slow_report";
+            slow_report.title = "Slow report";
+            slow_report.description = "Build a cancellable report in steps.";
+            slow_report.input_schema = Json{
+                {"type", "object"},
+                {"properties", {{"steps", {{"type", "integer"}, {"minimum", 1}, {"maximum", 20}}},
+                                {"step_ms", {{"type", "integer"}, {"minimum", 0}, {"maximum", 1000}}}}},
+                {"required", Json::array({"steps", "step_ms"})},
+                {"additionalProperties", false}};
+            server.add_tool(cppmcp::ToolBuilder(std::move(slow_report))
+                                .task_mode(cppmcp::ToolTaskMode::optional),
+                [](const Json& args, const Json&, cppmcp::TaskContext& context)
+                    -> cppmcp::ToolHandlerResult {
+                    const auto steps = args.at("steps").get<int>();
+                    const auto delay = std::chrono::milliseconds(args.at("step_ms").get<int>());
+                    for (int step = 1; step <= steps; ++step) {
+                        if (context.is_cancelled()) {
+                            return cppmcp::ToolResult::error_text("report cancelled");
+                        }
+                        context.update_status("step " + std::to_string(step) + " of " +
+                                              std::to_string(steps));
+                        context.progress(step, steps);
+                        const auto deadline = std::chrono::steady_clock::now() + delay;
+                        while (!context.is_cancelled() &&
+                               std::chrono::steady_clock::now() < deadline) {
+                            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                        }
+                    }
+                    return cppmcp::ToolResult::text("report done");
+                });
+
+            cppmcp::ToolDefinition task_confirm;
+            task_confirm.name = "task_confirm";
+            task_confirm.title = "Confirm task";
+            task_confirm.description = "Wait for a confirmation before completing.";
+            task_confirm.input_schema = Json{{"type", "object"}, {"additionalProperties", false}};
+            server.add_tool(cppmcp::ToolBuilder(std::move(task_confirm))
+                                .task_mode(cppmcp::ToolTaskMode::always),
+                [](const Json&, const Json&, cppmcp::TaskContext& context)
+                    -> cppmcp::ToolHandlerResult {
+                    if (!context.input_responses().contains("confirm")) {
+                        return cppmcp::ToolResult::input_required({
+                            {"confirm", {{"method", "elicitation/create"},
+                                         {"params", {{"mode", "form"},
+                                                     {"message", "Confirm this task"},
+                                                     {"requestedSchema",
+                                                      {{"type", "object"},
+                                                       {"properties", {{"confirm", {{"type", "boolean"}}}}},
+                                                       {"required", Json::array({"confirm"})},
+                                                       {"additionalProperties", false}}}}}}}});
+                    }
+                    const auto& response = context.input_responses().at("confirm");
+                    if (response.value("action", std::string{}) == "accept" &&
+                        response.value("content", Json::object()).value("confirm", false)) {
+                        return cppmcp::ToolResult::text("confirmed");
+                    }
+                    return cppmcp::ToolResult::text("not confirmed");
+                });
         }
         std::jthread ticker;
         if (tick_interval.count() > 0) {
@@ -685,7 +828,8 @@ int main(int argc, char** argv) {
                                             cppmcp::core::ErrorResponse{rpc->id, *error}));
                                     return;
                                 }
-                                if (rpc->method != "prompts/get" &&
+                                if (rpc->method.rfind("tasks/", 0) != 0 &&
+                                    rpc->method != "prompts/get" &&
                                     rpc->method != "resources/read" &&
                                     rpc->method != "resources/subscribe" &&
                                     rpc->method != "resources/unsubscribe") {

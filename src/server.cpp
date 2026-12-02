@@ -11,6 +11,8 @@
 #include <stdexcept>
 #include <string_view>
 
+#include <openssl/rand.h>
+
 #include "cppmcp/core/log.hpp"
 #include "cppmcp/server/features.hpp"
 #include "cppmcp/transport/http.hpp"
@@ -77,6 +79,21 @@ nlohmann::json sanitize_log_value(const nlohmann::json& value) {
             (!text.empty() && text.front() == '/') || text.find(":\\") != std::string::npos) {
             return "[redacted]";
         }
+    }
+    return value;
+}
+
+std::string random_task_id() {
+    std::array<unsigned char, 24> bytes{};
+    if (RAND_bytes(bytes.data(), static_cast<int>(bytes.size())) != 1) {
+        throw std::runtime_error("cryptographic task ID generation failed");
+    }
+    constexpr char digits[] = "0123456789abcdef";
+    std::string value;
+    value.reserve(bytes.size() * 2);
+    for (const auto byte : bytes) {
+        value.push_back(digits[byte >> 4]);
+        value.push_back(digits[byte & 0x0f]);
     }
     return value;
 }
@@ -165,16 +182,121 @@ Server::Server(ServerInfo info, ServerOptions options)
       max_mrtr_rounds_(options.max_mrtr_rounds),
       apps_listing_(options.apps_listing),
       apps_emit_flat_alias_(options.apps_emit_flat_alias),
+      task_store_(options.task_store ? std::move(options.task_store)
+                                     : std::make_shared<InMemoryTaskStore>()),
+      task_ttl_(options.task_ttl),
+      task_max_per_principal_(options.task_max_per_principal),
+      task_max_global_(options.task_max_global),
+      task_max_result_bytes_(options.task_max_result_bytes),
+      task_max_status_message_bytes_(options.task_max_status_message_bytes),
+      task_poll_interval_(options.task_poll_interval),
       subscriptions_(std::make_shared<transport::SubscriptionRegistry>()),
       feature_registry_(std::make_shared<examples::FeatureRegistry>()) {
     if (max_mrtr_rounds_ == 0) {
         throw std::invalid_argument("max_mrtr_rounds must be greater than zero");
+    }
+    if (task_ttl_.count() <= 0 || task_max_per_principal_ == 0 ||
+        task_max_global_ == 0 || task_max_result_bytes_ == 0 ||
+        task_max_status_message_bytes_ == 0 || task_poll_interval_.count() <= 0) {
+        throw std::invalid_argument("task limits and intervals must be positive");
     }
     feature_registry_->set_tool_executor(examples::make_tool_executor(*this));
     feature_registry_->set_list_changed_notifier([this](const std::string& kind) {
         if (kind == "prompts") notify_prompts_list_changed();
         else notify_resources_list_changed();
     });
+}
+
+struct Server::TaskExecution {
+    std::string id;
+    std::string principal;
+    nlohmann::json arguments = nlohmann::json::object();
+    nlohmann::json request_params = nlohmann::json::object();
+    nlohmann::json client_capabilities = nlohmann::json::object();
+    std::optional<auth::AuthContext> auth_context;
+    decltype(ToolDefinition::handler) handler;
+    ContextToolHandler context_handler;
+    std::stop_source cancellation;
+};
+
+void Server::execute_task(const std::shared_ptr<TaskExecution>& execution,
+                          nlohmann::json input_responses) {
+    auto params = execution->request_params;
+    params["inputResponses"] = std::move(input_responses);
+    ToolContext context(execution->cancellation.get_token(), {}, params,
+                        std::chrono::milliseconds(0), 0,
+                        execution->client_capabilities);
+    context.set_request_subject(execution->principal);
+    if (execution->auth_context) context.set_auth_context(*execution->auth_context);
+    context.running_as_task_ = true;
+    context.task_status_updater_ = [this, execution](std::string message) {
+        if (message.size() > task_max_status_message_bytes_) {
+            throw std::length_error("task status message exceeds configured limit");
+        }
+        task_store_->update(execution->id, execution->principal, TaskStatus::working,
+                            std::move(message));
+    };
+    context.task_terminal_updater_ = [this, execution](TaskStatus status,
+                                                        nlohmann::json value) {
+        if (value.dump().size() > task_max_result_bytes_) {
+            throw std::length_error("task result exceeds configured limit");
+        }
+        task_store_->update(execution->id, execution->principal, status,
+                            std::nullopt, nlohmann::json::object(),
+                            status == TaskStatus::completed ? std::move(value) : nullptr,
+                            status == TaskStatus::failed ? std::move(value) : nullptr);
+    };
+    try {
+        if (execution->cancellation.stop_requested()) return;
+        const auto result = execution->context_handler
+            ? execution->context_handler(execution->arguments, params, context)
+            : execution->handler(execution->arguments, params);
+        if (execution->cancellation.stop_requested()) return;
+        if (const auto* input = std::get_if<InputRequired>(&result)) {
+            if (!input->input_requests.is_object() || input->input_requests.empty()) {
+                throw std::invalid_argument("task input requests must be a non-empty object");
+            }
+            if (input->input_requests.dump().size() > task_max_result_bytes_) {
+                throw std::length_error("task input requests exceed configured limit");
+            }
+            task_store_->update(execution->id, execution->principal,
+                                TaskStatus::input_required, std::nullopt,
+                                input->input_requests);
+            return;
+        }
+        nlohmann::json payload;
+        bool is_error = false;
+        if (const auto* tool_result = std::get_if<ToolResult>(&result)) {
+            payload = tool_result->payload;
+            is_error = tool_result->is_error;
+        } else {
+            auto value = std::get<nlohmann::json>(result);
+            payload = {{"content", nlohmann::json::array(
+                        {{{"type", "text"}, {"text", value.dump()}}})},
+                       {"structuredContent", std::move(value)}};
+        }
+        if (payload.dump().size() > task_max_result_bytes_) {
+            throw std::length_error("task result exceeds configured limit");
+        }
+        if (is_error) {
+            task_store_->update(execution->id, execution->principal,
+                                TaskStatus::failed, std::nullopt,
+                                nlohmann::json::object(), nullptr,
+                                {{"code", -32603}, {"message", "Task execution failed"}});
+        } else {
+            task_store_->update(execution->id, execution->principal,
+                                TaskStatus::completed, std::nullopt,
+                                nlohmann::json::object(), std::move(payload));
+        }
+        std::lock_guard lock(mutex_);
+        task_executions_.erase(execution->id);
+    } catch (const std::exception&) {
+        task_store_->update(execution->id, execution->principal, TaskStatus::failed,
+                            std::nullopt, nlohmann::json::object(), nullptr,
+                            {{"code", -32603}, {"message", "Task execution failed"}});
+        std::lock_guard lock(mutex_);
+        task_executions_.erase(execution->id);
+    }
 }
 
 void Server::notify_tools_list_changed() {
@@ -256,6 +378,11 @@ ToolBuilder& ToolBuilder::visibility(std::vector<std::string> values) {
                                   .value("resourceUri", std::string{});
     ui_meta.visibility = std::move(values);
     tool_.meta["ui"] = apps::tool_ui_meta_to_json(ui_meta);
+    return *this;
+}
+
+ToolBuilder& ToolBuilder::task_mode(ToolTaskMode mode) {
+    tool_.task_mode = mode;
     return *this;
 }
 
@@ -544,6 +671,48 @@ std::stop_token ToolContext::cancellation_token() const noexcept {
     return cancellation_;
 }
 
+void ToolContext::update_status(std::string message) const {
+    if (!task_status_updater_) {
+        throw std::logic_error("request context is not running as a task");
+    }
+    task_status_updater_(std::move(message));
+}
+
+void ToolContext::progress(double value, std::optional<double> total,
+                           std::optional<std::string> message) const {
+    report_progress(value, total, std::move(message));
+}
+
+void ToolContext::run_as_task() noexcept {
+    requested_task_ = true;
+}
+
+bool ToolContext::requested_task() const noexcept {
+    return requested_task_;
+}
+
+bool ToolContext::is_task() const noexcept {
+    return running_as_task_;
+}
+
+bool ToolContext::is_cancelled() const noexcept {
+    return cancelled();
+}
+
+void ToolContext::complete(ToolResult result) const {
+    if (!task_terminal_updater_) {
+        throw std::logic_error("request context is not running as a task");
+    }
+    task_terminal_updater_(TaskStatus::completed, std::move(result.payload));
+}
+
+void ToolContext::fail(nlohmann::json error) const {
+    if (!task_terminal_updater_) {
+        throw std::logic_error("request context is not running as a task");
+    }
+    task_terminal_updater_(TaskStatus::failed, std::move(error));
+}
+
 void Server::add_tool(ToolDefinition tool) {
     auth::validate_scope_set(tool.required_scopes);
     const auto schemas = compile_tool_schemas(tool);
@@ -688,7 +857,9 @@ nlohmann::json Server::discover() const {
     nlohmann::json result = {
         {"protocolVersions", nlohmann::json::array({"2026-07-28", "2025-11-25"})},
         {"capabilities", {{"tools", {{"listChanged", true}}},
-                          {"logging", nlohmann::json::object()}}},
+                          {"logging", nlohmann::json::object()},
+                          {"extensions", {{"io.modelcontextprotocol/tasks",
+                                           nlohmann::json::object()}}}}},
         {"serverInfo", {{"name", info_.name}, {"title", info_.title}, {"version", info_.version}}}};
     feature_registry_->augment_discover(result);
     return result;
@@ -757,6 +928,77 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
 
     if (method == "ping") {
         return core::ResultResponse{request.id, core::Json::object()};
+    }
+
+    if (method == "tasks/list" || method == "tasks/result") {
+        return core::ErrorResponse{request.id,
+            core::protocol_error(core::ErrorCode::method_not_found, "Method not found")};
+    }
+
+    if (method == "tasks/get" || method == "tasks/update" || method == "tasks/cancel") {
+        ToolContext fallback({}, {}, request.params);
+        auto& task_context = context == nullptr ? fallback : *context;
+        const auto task_id = request.params.value("taskId", std::string{});
+        if (task_id.empty()) {
+            return core::ErrorResponse{request.id,
+                core::protocol_error(core::ErrorCode::invalid_params, "taskId is required")};
+        }
+        const auto principal = task_context.request_subject();
+        const auto task = task_store_->get(task_id, principal);
+        if (!task) {
+            return core::ErrorResponse{request.id,
+                core::protocol_error(core::ErrorCode::invalid_params, "Task not found")};
+        }
+        if (method == "tasks/get") {
+            return core::ResultResponse{request.id, task_record_json(*task)};
+        }
+        if (method == "tasks/cancel") {
+            task_store_->cancel(task_id, principal);
+            std::lock_guard lock(mutex_);
+            const auto running = task_executions_.find(task_id);
+            if (running != task_executions_.end()) {
+                running->second->cancellation.request_stop();
+                task_executions_.erase(running);
+            }
+            return core::ResultResponse{request.id, {{"resultType", "complete"}}};
+        }
+        const auto responses = request.params.value("inputResponses", nlohmann::json::object());
+        if (!responses.is_object()) {
+            return core::ErrorResponse{request.id,
+                core::protocol_error(core::ErrorCode::invalid_params,
+                                     "inputResponses must be an object")};
+        }
+        if (task->status == TaskStatus::input_required) {
+            for (auto response = responses.begin(); response != responses.end(); ++response) {
+                if (!task->input_requests.contains(response.key()) ||
+                    !response.value().is_object()) {
+                    return core::ErrorResponse{request.id,
+                        core::protocol_error(core::ErrorCode::invalid_params,
+                                             "Invalid task input response")};
+                }
+            }
+            std::shared_ptr<TaskExecution> execution;
+            {
+                std::lock_guard lock(mutex_);
+                const auto found = task_executions_.find(task_id);
+                if (found != task_executions_.end()) execution = found->second;
+            }
+            if (!execution) {
+                return core::ErrorResponse{request.id,
+                    core::protocol_error(core::ErrorCode::invalid_params,
+                                         "Task cannot be resumed by this server instance")};
+            }
+            if (!task_store_->update(task_id, principal, TaskStatus::working)) {
+                return core::ErrorResponse{request.id,
+                    core::protocol_error(core::ErrorCode::invalid_params,
+                                         "Task is no longer waiting for input")};
+            }
+            std::lock_guard lock(mutex_);
+            task_workers_.emplace_back([this, execution, responses] {
+                execute_task(execution, responses);
+            });
+        }
+        return core::ResultResponse{request.id, {{"resultType", "complete"}}};
     }
 
     if (method == "logging/setLevel") {
@@ -852,6 +1094,7 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
         decltype(ToolDefinition::handler) handler;
         ContextToolHandler context_handler;
         CompiledToolSchemas schemas;
+        ToolTaskMode tool_task_mode = ToolTaskMode::never;
         bool found = false;
         {
             std::lock_guard<std::mutex> lock(mutex_);
@@ -859,6 +1102,7 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
             if (it != tools_.end()) {
                 found = true;
                 handler = it->second.handler;
+                tool_task_mode = it->second.task_mode;
                 const auto contextual = context_handlers_.find(name);
                 if (contextual != context_handlers_.end()) {
                     context_handler = contextual->second;
@@ -984,6 +1228,62 @@ core::Message Server::handle_request(const core::Request& request, ToolContext* 
                                                {{{"type", "text"}, {"text", message}}})},
                                  {"isError", true}});
             }
+        }
+        const auto task_extensions =
+            tool_context.client_capabilities().value("extensions", nlohmann::json::object());
+        const bool task_capability =
+            task_extensions.is_object() &&
+            task_extensions.contains("io.modelcontextprotocol/tasks") &&
+            task_extensions["io.modelcontextprotocol/tasks"].is_object();
+        if (tool_task_mode == ToolTaskMode::always && !task_capability) {
+            return finalize({{"content", nlohmann::json::array(
+                               {{{"type", "text"},
+                                 {"text", "This tool requires the tasks extension"}}})},
+                             {"isError", true}});
+        }
+        if (tool_task_mode != ToolTaskMode::never && task_capability) {
+            auto execution = std::make_shared<TaskExecution>();
+            execution->id = random_task_id();
+            execution->principal = tool_context.request_subject();
+            execution->arguments = arguments;
+            execution->request_params = request.params;
+            execution->client_capabilities = tool_context.client_capabilities();
+            if (tool_context.auth() != nullptr) {
+                execution->auth_context = *tool_context.auth();
+            }
+            execution->handler = handler;
+            execution->context_handler = context_handler;
+
+            TaskRecord task;
+            task.task_id = execution->id;
+            task.principal = execution->principal;
+            task.created_at = task_timestamp_now();
+            task.last_updated_at = task.created_at;
+            task.ttl_ms = task_ttl_.count();
+            task.expires_at = std::chrono::steady_clock::now() + task_ttl_;
+            task.poll_interval = task_poll_interval_;
+            if (!task_store_->create(std::move(task), task_max_global_,
+                                     task_max_per_principal_)) {
+                return finalize({{"content", nlohmann::json::array(
+                                   {{{"type", "text"}, {"text", "Task limit exceeded"}}})},
+                                 {"isError", true}});
+            }
+            {
+                std::lock_guard lock(mutex_);
+                task_executions_[execution->id] = execution;
+                task_workers_.emplace_back([this, execution] {
+                    execute_task(execution);
+                });
+            }
+            auto created = task_store_->get(execution->id, execution->principal);
+            if (!created) {
+                return core::ErrorResponse{request.id,
+                    core::protocol_error(core::ErrorCode::internal_error,
+                                         "Task persistence failed")};
+            }
+            auto payload = task_record_json(*created, false);
+            payload["resultType"] = "task";
+            return core::ResultResponse{request.id, std::move(payload)};
         }
         ToolHandlerResult result;
         try {

@@ -17,6 +17,7 @@
 
 #include "cppmcp/core/connection.hpp"
 #include "cppmcp/core/transport.hpp"
+#include "cppmcp/client/tasks.hpp"
 #include "cppmcp/server.hpp"
 #include "cppmcp/transport/http_client.hpp"
 
@@ -28,6 +29,10 @@ struct ClientInfo {
     std::string name;
     std::string title;
     std::string version;
+};
+
+struct ClientOptions {
+    bool enable_tasks = false;
 };
 
 class ClientCache {
@@ -68,12 +73,14 @@ public:
             on_input;
         nlohmann::json client_capabilities = nlohmann::json::object();
         bool allow_url_elicitation = false;
+        bool enable_tasks = false;
         std::size_t max_rounds = 10;
         std::chrono::milliseconds timeout{5000};
     };
 
     Client(ClientInfo info = {"cppmcp-client", "cppmcp client", "0.1.0"},
-           NegotiationPolicy policy = NegotiationPolicy::prefer_modern);
+           NegotiationPolicy policy = NegotiationPolicy::prefer_modern,
+           ClientOptions options = {});
     ~Client();
 
     void connect(std::shared_ptr<cppmcp::core::ITransport> transport);
@@ -109,6 +116,14 @@ public:
     nlohmann::json call_tool(const std::string& name, const nlohmann::json& args = nlohmann::json::object());
     nlohmann::json call_tool(const std::string& name, const nlohmann::json& args,
                              CallToolOptions options);
+    ToolOutcome call_tool_outcome(const std::string& name,
+                                  const nlohmann::json& args,
+                                  CallToolOptions options);
+    nlohmann::json call_tool_and_wait(const std::string& name,
+                                      const nlohmann::json& args,
+                                      CallToolOptions options,
+                                      std::chrono::milliseconds timeout =
+                                          std::chrono::minutes(5));
     nlohmann::json ping();
     std::optional<apps::UiLaunch> resolve_ui(const std::string& tool_name,
                                               std::size_t max_resource_bytes = 8 * 1024 * 1024);
@@ -131,6 +146,8 @@ private:
     void handle_server_request(const core::Request& request);
     void refresh_resource_listener();
     void resubscribe_resources();
+    nlohmann::json task_request(const std::string& method,
+                                const nlohmann::json& params);
 
     struct ActiveToolCall {
         CallToolOptions options;
@@ -139,6 +156,7 @@ private:
 
     ClientInfo info_;
     NegotiationPolicy policy_;
+    ClientOptions options_;
     std::shared_ptr<cppmcp::core::ITransport> transport_;
     std::shared_ptr<cppmcp::core::Connection> connection_;
     std::vector<std::function<void()>> listen_closers_;

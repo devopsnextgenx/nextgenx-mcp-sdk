@@ -141,6 +141,66 @@ void add_basic_tools(cppmcp::Server& server) {
         .meta = Json::object(),
         .handler = [](const Json& args, const Json&) { return args.value("a", 0.0) + args.value("b", 0.0); },
     });
+    cppmcp::ToolDefinition slow_report;
+    slow_report.name = "slow_report";
+    slow_report.title = "Slow report";
+    slow_report.description = "Build a cancellable report in steps.";
+    slow_report.input_schema = Json{
+        {"type", "object"},
+        {"properties", {{"steps", {{"type", "integer"}, {"minimum", 1}, {"maximum", 20}}},
+                        {"step_ms", {{"type", "integer"}, {"minimum", 0}, {"maximum", 1000}}}}},
+        {"required", Json::array({"steps", "step_ms"})},
+        {"additionalProperties", false}};
+    server.add_tool(cppmcp::ToolBuilder(std::move(slow_report))
+                        .task_mode(cppmcp::ToolTaskMode::optional),
+        [](const Json& args, const Json&, cppmcp::TaskContext& context)
+            -> cppmcp::ToolHandlerResult {
+            const auto steps = args.at("steps").get<int>();
+            const auto delay = std::chrono::milliseconds(args.at("step_ms").get<int>());
+            for (int step = 1; step <= steps; ++step) {
+                if (context.is_cancelled()) {
+                    return cppmcp::ToolResult::error_text("report cancelled");
+                }
+                if (context.is_task()) {
+                    context.update_status("step " + std::to_string(step) + " of " +
+                                          std::to_string(steps));
+                }
+                const auto deadline = std::chrono::steady_clock::now() + delay;
+                while (!context.is_cancelled() &&
+                       std::chrono::steady_clock::now() < deadline) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                }
+            }
+            return cppmcp::ToolResult::text("report done");
+        });
+
+    cppmcp::ToolDefinition task_confirm;
+    task_confirm.name = "task_confirm";
+    task_confirm.title = "Confirm task";
+    task_confirm.description = "Wait for a confirmation before completing.";
+    task_confirm.input_schema = Json{{"type", "object"}, {"additionalProperties", false}};
+    server.add_tool(cppmcp::ToolBuilder(std::move(task_confirm))
+                        .task_mode(cppmcp::ToolTaskMode::always),
+        [](const Json&, const Json&, cppmcp::TaskContext& context)
+            -> cppmcp::ToolHandlerResult {
+            if (!context.input_responses().contains("confirm")) {
+                return cppmcp::ToolResult::input_required({
+                    {"confirm", {{"method", "elicitation/create"},
+                                 {"params", {{"mode", "form"},
+                                             {"message", "Confirm this task"},
+                                             {"requestedSchema",
+                                              {{"type", "object"},
+                                               {"properties", {{"confirm", {{"type", "boolean"}}}}},
+                                               {"required", Json::array({"confirm"})},
+                                               {"additionalProperties", false}}}}}}}});
+            }
+            const auto& response = context.input_responses().at("confirm");
+            if (response.value("action", std::string{}) == "accept" &&
+                response.value("content", Json::object()).value("confirm", false)) {
+                return cppmcp::ToolResult::text("confirmed");
+            }
+            return cppmcp::ToolResult::text("not confirmed");
+        });
 }
 
 }  // namespace

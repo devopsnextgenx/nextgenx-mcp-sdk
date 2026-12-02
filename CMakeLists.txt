@@ -12,6 +12,8 @@ option(CPPMCP_BUILD_TESTS "Build unit tests" ON)
 option(CPPMCP_BUILD_FUZZERS "Build libFuzzer targets (Clang only)" OFF)
 option(CPPMCP_BUILD_EXAMPLES "Build the stdio and HTTP examples" ON)
 option(CPPMCP_ENABLE_LEGACY "Enable legacy protocol support" ON)
+option(CPPMCP_ENABLE_LEGACY_SSE_TRANSPORT
+    "Enable deprecated 2024-11-05 HTTP+SSE transport" ON)
 option(CPPMCP_OFFLINE "Do not fetch dependencies from the network" OFF)
 find_package(OpenSSL 3 QUIET)
 if(NOT TARGET OpenSSL::Crypto)
@@ -101,12 +103,14 @@ endif()
 
 set(CPPMCP_SERVER_SOURCES
     src/server.cpp
+    src/tasks.cpp
     src/server_apps.cpp
     src/subscription_registry.cpp
 )
 
 set(CPPMCP_CLIENT_SOURCES
     src/client.cpp
+    src/client_tasks.cpp
     src/apps_host.cpp
 )
 
@@ -199,6 +203,11 @@ if(CPPMCP_BUILD_STATIC)
         target_link_libraries(cppmcp_transport_http PUBLIC OpenSSL::SSL OpenSSL::Crypto)
     else()
         target_compile_definitions(cppmcp_transport_http PUBLIC CPPMCP_WITH_TLS=0)
+    endif()
+    if(CPPMCP_ENABLE_LEGACY_SSE_TRANSPORT)
+        target_compile_definitions(cppmcp_transport_http PUBLIC CPPMCP_ENABLE_LEGACY_SSE_TRANSPORT=1)
+    else()
+        target_compile_definitions(cppmcp_transport_http PUBLIC CPPMCP_ENABLE_LEGACY_SSE_TRANSPORT=0)
     endif()
     target_sources(cppmcp_transport_http PRIVATE $<TARGET_OBJECTS:cppmcp_llhttp>)
     target_include_directories(cppmcp_transport_http SYSTEM PRIVATE
@@ -617,4 +626,15 @@ if(CPPMCP_BUILD_TESTS)
             COMMAND cppmcp_apps_phase7_tests appbridge_visibility)
         math(EXPR apps_edge_index "${apps_edge_index} + 1")
     endwhile()
+    add_executable(cppmcp_tasks_tests tests/tasks_test.cpp)
+    target_compile_features(cppmcp_tasks_tests PRIVATE cxx_std_20)
+    cppmcp_configure_warnings(cppmcp_tasks_tests)
+    target_link_libraries(cppmcp_tasks_tests PRIVATE cppmcp::server cppmcp::core)
+    foreach(task_test IN ITEMS
+            tasks_get_polling tasks_cancel tasks_input_required tasks_owner_binding
+            tasks_ttl tasks_store_two_instance tasks_removed_methods)
+        add_test(NAME cppmcp_${task_test}_test
+            COMMAND cppmcp_tasks_tests ${task_test})
+        set_tests_properties(cppmcp_${task_test}_test PROPERTIES TIMEOUT 10)
+    endforeach()
 endif()

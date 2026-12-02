@@ -9,6 +9,7 @@
 #include <optional>
 #include <stop_token>
 #include <string>
+#include <thread>
 #include <vector>
 #include <set>
 
@@ -21,6 +22,7 @@
 #include "cppmcp/core/meta.hpp"
 #include "cppmcp/core/request_state.hpp"
 #include "cppmcp/core/version.hpp"
+#include "cppmcp/server/tasks.hpp"
 #include "cppmcp/transport/http_server.hpp"
 
 namespace cppmcp {
@@ -58,6 +60,13 @@ struct ServerOptions {
     std::chrono::seconds request_state_ttl{600};
     std::size_t max_request_state_bytes = 8192;
     std::size_t max_mrtr_rounds = 10;
+    std::shared_ptr<ITaskStore> task_store = std::make_shared<InMemoryTaskStore>();
+    std::chrono::milliseconds task_ttl{60000};
+    std::size_t task_max_per_principal = 16;
+    std::size_t task_max_global = 1024;
+    std::size_t task_max_result_bytes = 1024 * 1024;
+    std::size_t task_max_status_message_bytes = 1024;
+    std::chrono::milliseconds task_poll_interval{250};
     std::shared_ptr<const core::IRequestStateCodec> request_state_codec;
     std::shared_ptr<const IRequestStateSubjectProvider> subject_provider;
     enum class AppsListing { always, supported_only };
@@ -145,6 +154,7 @@ struct ToolDefinition {
     nlohmann::json meta = nlohmann::json::object();
     auth::ScopeSet required_scopes{};
     auth::DynamicScopeRequirements dynamic_scope_requirements{};
+    ToolTaskMode task_mode = ToolTaskMode::never;
     std::function<ToolHandlerResult(const nlohmann::json&, const nlohmann::json&)> handler;
 
     ToolBuilder header_param(std::string name, bool required = true) &;
@@ -164,6 +174,7 @@ public:
     ToolBuilder& requires_scopes(auth::DynamicScopeRequirements requirements);
     ToolBuilder& ui(std::string resource_uri);
     ToolBuilder& visibility(std::vector<std::string> values);
+    ToolBuilder& task_mode(ToolTaskMode mode);
 
 private:
     void validate_and_annotate();
@@ -211,6 +222,15 @@ public:
     [[nodiscard]] const auth::AuthContext* auth() const noexcept;
     bool cancelled() const noexcept;
     std::stop_token cancellation_token() const noexcept;
+    void update_status(std::string message) const;
+    void progress(double value, std::optional<double> total = std::nullopt,
+                  std::optional<std::string> message = std::nullopt) const;
+    void run_as_task() noexcept;
+    [[nodiscard]] bool requested_task() const noexcept;
+    [[nodiscard]] bool is_task() const noexcept;
+    [[nodiscard]] bool is_cancelled() const noexcept;
+    void complete(ToolResult result) const;
+    void fail(nlohmann::json error) const;
 
 private:
     std::stop_token cancellation_;
@@ -231,7 +251,15 @@ private:
     std::function<nlohmann::json(const nlohmann::json&)> input_request_handler_;
     std::string request_subject_ = "anonymous";
     std::optional<auth::AuthContext> auth_context_;
+    std::function<void(std::string)> task_status_updater_;
+    std::function<void(TaskStatus, nlohmann::json)> task_terminal_updater_;
+    bool requested_task_ = false;
+    bool running_as_task_ = false;
+
+    friend class Server;
 };
+
+using TaskContext = ToolContext;
 
 using ContextToolHandler = std::function<ToolHandlerResult(
     const nlohmann::json&, const nlohmann::json&, ToolContext&)>;
@@ -307,6 +335,18 @@ private:
     nlohmann::json legacy_client_capabilities_ = nlohmann::json::object();
     ServerOptions::AppsListing apps_listing_ = ServerOptions::AppsListing::always;
     bool apps_emit_flat_alias_ = false;
+    std::shared_ptr<ITaskStore> task_store_ = std::make_shared<InMemoryTaskStore>();
+    std::chrono::milliseconds task_ttl_{60000};
+    std::size_t task_max_per_principal_ = 16;
+    std::size_t task_max_global_ = 1024;
+    std::size_t task_max_result_bytes_ = 1024 * 1024;
+    std::size_t task_max_status_message_bytes_ = 1024;
+    std::chrono::milliseconds task_poll_interval_{250};
+    struct TaskExecution;
+    std::map<std::string, std::shared_ptr<TaskExecution>> task_executions_;
+    std::vector<std::jthread> task_workers_;
+    void execute_task(const std::shared_ptr<TaskExecution>& execution,
+                      nlohmann::json input_responses = nlohmann::json::object());
     std::set<std::string> app_resources_;
     std::shared_ptr<transport::SubscriptionRegistry> subscriptions_;
     std::shared_ptr<examples::FeatureRegistry> feature_registry_;

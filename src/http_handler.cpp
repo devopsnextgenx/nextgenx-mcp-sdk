@@ -630,7 +630,9 @@ bool is_supported_method(std::string_view method) {
            method == "prompts/list" || method == "resources/list" ||
            method == "resources/templates/list" || method == "tools/call" ||
            method == "subscriptions/listen" || method == "prompts/get" ||
-           method == "resources/read";
+           method == "resources/read" || method == "tasks/get" ||
+           method == "tasks/update" || method == "tasks/cancel" ||
+           method == "tasks/list" || method == "tasks/result";
 }
 
 void send_response(IHttpExchange& exchange, const HttpHandlerOptions& options,

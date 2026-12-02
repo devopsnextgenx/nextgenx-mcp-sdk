@@ -922,7 +922,7 @@ public:
             caps["resources"] = {{"subscribe", true}, {"listChanged", true}};
         }
         if (!caps.contains("completions")) caps["completions"] = Json::object();
-        if (!caps.contains("tasks")) {
+        if (!result.contains("protocolVersions") && !caps.contains("tasks")) {
             caps["tasks"] = {{"list", Json::object()},
                              {"cancel", Json::object()},
                              {"requests", {{"tools", {{"call", Json::object()}}}}}};

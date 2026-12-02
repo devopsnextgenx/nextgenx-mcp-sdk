@@ -111,6 +111,10 @@ struct OAuthResourceOptions {
 
 struct HttpHandlerOptions {
     std::string path = "/mcp";
+    bool legacy_sse_enabled = false;
+    std::string legacy_sse_path = "/sse";
+    std::string legacy_messages_path = "/messages";
+    std::string legacy_sse_endpoint_origin;
     HttpMode mode = HttpMode::dual;
     HttpResponseMode response_mode = HttpResponseMode::automatic;
     std::chrono::milliseconds ping_interval{500};

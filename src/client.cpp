@@ -58,8 +58,8 @@ std::size_t ClientCache::size() const {
     return entries_.size();
 }
 
-Client::Client(ClientInfo info, NegotiationPolicy policy)
-    : info_(std::move(info)), policy_(policy) {}
+Client::Client(ClientInfo info, NegotiationPolicy policy, ClientOptions options)
+    : info_(std::move(info)), policy_(policy), options_(options) {}
 
 Client::~Client() {
     close();
@@ -413,6 +413,10 @@ nlohmann::json Client::call_tool(const std::string& name, const nlohmann::json& 
         throw std::invalid_argument("Tool call requires object capabilities and a positive timeout");
     }
     auto client_capabilities = options.client_capabilities;
+    if (options.enable_tasks || options_.enable_tasks) {
+        client_capabilities["extensions"]["io.modelcontextprotocol/tasks"] =
+            nlohmann::json::object();
+    }
     if (options.on_elicit) {
         client_capabilities["elicitation"] = {{"form", nlohmann::json::object()}};
         if (options.allow_url_elicitation) {
@@ -499,6 +503,66 @@ nlohmann::json Client::call_tool(const std::string& name, const nlohmann::json& 
         active_tool_calls_.erase(call_id);
         throw;
     }
+}
+
+ToolOutcome Client::call_tool_outcome(const std::string& name,
+                                      const nlohmann::json& args,
+                                      CallToolOptions options) {
+    options.enable_tasks = true;
+    const auto task_options = options;
+    const auto result = call_tool(name, args, std::move(options));
+    if (result.value("resultType", std::string{}) != "task") {
+        return result;
+    }
+    const auto id = result.value("taskId", std::string{});
+    if (id.empty()) throw std::runtime_error("Task creation result has no taskId");
+    const auto poll_ms = result.value("pollIntervalMs", std::int64_t{250});
+    if (poll_ms <= 0) throw std::runtime_error("Task creation result has invalid pollIntervalMs");
+    TaskHandle::InputHandler input_handler = [this, task_options](
+        const std::string& input_id, const nlohmann::json& request) {
+        if (task_options.on_input) return task_options.on_input(input_id, request);
+        if (task_options.on_elicit &&
+            request.value("method", std::string{}) == "elicitation/create") {
+            return task_options.on_elicit(input_id, request);
+        }
+        ElicitationHandler handler;
+        {
+            std::lock_guard lock(elicitation_handler_mutex_);
+            handler = elicitation_handler_;
+        }
+        if (!handler) throw std::runtime_error("No elicitation handler is registered for task input");
+        return handler(input_id, request);
+    };
+    return TaskHandle(id,
+        [this](const std::string& method, const nlohmann::json& params) {
+            return task_request(method, params);
+        },
+        std::move(input_handler), std::chrono::milliseconds(poll_ms));
+}
+
+nlohmann::json Client::call_tool_and_wait(const std::string& name,
+                                          const nlohmann::json& args,
+                                          CallToolOptions options,
+                                          std::chrono::milliseconds timeout) {
+    auto outcome = call_tool_outcome(name, args, std::move(options));
+    if (auto* task = std::get_if<TaskHandle>(&outcome)) return task->wait(timeout);
+    return std::get<nlohmann::json>(std::move(outcome));
+}
+
+nlohmann::json Client::task_request(const std::string& method,
+                                    const nlohmann::json& params) {
+    if (!connection_) throw std::runtime_error("client is not connected");
+    auto request_params = params;
+    if (!request_params.is_object()) {
+        throw std::invalid_argument("task request parameters must be an object");
+    }
+    request_params["_meta"] = {
+        {"io.modelcontextprotocol/protocolVersion", "2026-07-28"},
+        {"io.modelcontextprotocol/clientCapabilities",
+         {{"extensions", {{"io.modelcontextprotocol/tasks", nlohmann::json::object()}}}}},
+        {"io.modelcontextprotocol/clientInfo",
+         {{"name", info_.name}, {"title", info_.title}, {"version", info_.version}}}};
+    return connection_->send_request(method, std::move(request_params)).get();
 }
 
 nlohmann::json Client::ping() {

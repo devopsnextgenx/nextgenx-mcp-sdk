@@ -101,6 +101,8 @@ int main(int argc, char** argv) {
         bool oauth = false, oauth_dcr = false, oauth_allow_insecure_loopback = false;
         std::size_t repeat = 1, repeat_delay_ms = 0, parallel = 1;
         std::size_t duration_ms = 5000;
+        std::size_t task_cancel_after_ms = 0;
+        bool enable_tasks = false;
         for (int i = 1; i < argc; ++i) {
             const std::string_view argument(argv[i]);
             const bool takes_value =
@@ -109,6 +111,7 @@ int main(int argc, char** argv) {
                 argument == "--log-level" || argument == "--elicit" || argument == "--elicit-content" ||
                 argument == "--rpc" || argument == "--rpc-params" || argument == "--request" ||
                 argument == "--params" || argument == "--task" ||
+                argument == "--task-cancel-after-ms" ||
                 argument == "--subscribe" || argument == "--subscribe-resource" ||
                 argument == "--oauth-client-id" || argument == "--oauth-client-secret-file" ||
                 argument == "--oauth-cimd-url" || argument == "--oauth-grant" ||
@@ -139,6 +142,9 @@ int main(int argc, char** argv) {
             else if (argument == "--request") request_method = argv[++i];
             else if (argument == "--params") rpc_params = parse_object("--params", argv[++i]);
             else if (argument == "--task") task_tool = argv[++i];
+            else if (argument == "--tasks") enable_tasks = true;
+            else if (argument == "--task-cancel-after-ms")
+                task_cancel_after_ms = parse_duration(argv[++i]);
             else if (argument == "--subscribe" || argument == "--subscribe-resource") {
                 subscribe_uris.emplace_back(argv[++i]);
             }
@@ -205,6 +211,7 @@ int main(int argc, char** argv) {
         if (!elicit_action.empty() || demo) options.client_capabilities["elicitation"] = {{"form", Json::object()}};
 
         const bool use_ext = demo || !rpc_method.empty() || !request_method.empty() ||
+                             enable_tasks ||
                              !task_tool.empty() || !subscribe_uris.empty();
 
         cppmcp::Client client;
@@ -254,8 +261,29 @@ int main(int argc, char** argv) {
                     return response;
                 };
             }
+            call_options.enable_tasks = enable_tasks;
             const auto execute_call = [&] {
-                const auto result = client.call_tool(*requested_call, call_args, call_options);
+                Json result;
+                if (enable_tasks) {
+                    auto outcome = client.call_tool_outcome(*requested_call, call_args,
+                                                            call_options);
+                    if (auto* task = std::get_if<cppmcp::TaskHandle>(&outcome)) {
+                        std::cout << "TASK created id=" << task->id() << '\n';
+                        if (task_cancel_after_ms > 0) {
+                            std::this_thread::sleep_for(
+                                std::chrono::milliseconds(task_cancel_after_ms));
+                            (void)task->cancel();
+                            std::cout << "TASK cancelled\n";
+                            return;
+                        }
+                        result = task->wait(std::chrono::minutes(5));
+                        std::cout << "TASK status completed\n";
+                    } else {
+                        result = std::get<Json>(std::move(outcome));
+                    }
+                } else {
+                    result = client.call_tool(*requested_call, call_args, call_options);
+                }
                 {
                     static std::mutex output_mutex;
                     std::lock_guard lock(output_mutex);
