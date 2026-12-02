@@ -598,4 +598,16 @@ if(CPPMCP_BUILD_TESTS)
     set_tests_properties(api_consumer_apps PROPERTIES TIMEOUT 180)
     add_test(NAME jwt_vectors COMMAND cppmcp_core_tests jwt_parser_10)
     add_test(NAME single_flight_50 COMMAND cppmcp_core_tests oauth_single_flight_00)
+    add_executable(cppmcp_apps_phase7_tests tests/apps_phase7_test.cpp)
+    target_compile_features(cppmcp_apps_phase7_tests PRIVATE cxx_std_20)
+    cppmcp_configure_warnings(cppmcp_apps_phase7_tests)
+    target_link_libraries(cppmcp_apps_phase7_tests PRIVATE cppmcp::client cppmcp::server cppmcp::core)
+    foreach(apps_test IN ITEMS
+            appbridge_lifecycle appbridge_visibility appbridge_open_link
+            appbridge_resources_policy appbridge_teardown appbridge_csp
+            appbridge_unknown_method appbridge_size_limit ui_resource_prefetch
+            ui_meta_roundtrip)
+        add_test(NAME cppmcp_${apps_test}_test
+            COMMAND cppmcp_apps_phase7_tests ${apps_test})
+    endforeach()
 endif()

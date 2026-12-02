@@ -76,9 +76,10 @@ int main(int argc,char**argv) {
 
     cppmcp::HttpClientOptions client_options;
     client_options.url=url;
-    client_options.policy=cppmcp::NegotiationPolicy::prefer_modern;
+    client_options.policy=cppmcp::NegotiationPolicy::legacy_only;
+    nlohmann::json ui_extension={{"mimeTypes",nlohmann::json::array({cppmcp::apps::kAppMimeType})}};
     client_options.client_capabilities={
-        {"extensions",{{cppmcp::apps::kUiExtensionId,{{"mimeTypes",nlohmann::json::array({cppmcp::apps::kAppMimeType})}}}}}};
+        {"extensions",{{cppmcp::apps::kUiExtensionId,ui_extension}}}};
     cppmcp::Client client;
     client.connect_http(client_options);
     auto launch=client.resolve_ui(tool);
