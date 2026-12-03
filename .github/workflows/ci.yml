@@ -91,7 +91,7 @@ jobs:
         run: bash scripts/build.sh ${{ matrix.platform }} --deps --static --shared --examples --package
 
       - name: Upload package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cppmcp-${{ matrix.platform }}
           path: dist/cppmcp-${{ matrix.platform }}.tar.gz
