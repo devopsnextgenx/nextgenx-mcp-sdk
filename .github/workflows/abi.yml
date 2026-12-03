@@ -4,7 +4,7 @@ jobs:
   abi:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           if command -v abidiff >/dev/null 2>&1; then
             cmake -S . -B build -DCPPMCP_BUILD_TESTS=OFF
