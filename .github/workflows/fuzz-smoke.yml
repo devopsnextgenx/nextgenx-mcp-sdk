@@ -1,0 +1,11 @@
+name: fuzz-smoke
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/fuzz_all.sh --seconds 10 --jobs 4

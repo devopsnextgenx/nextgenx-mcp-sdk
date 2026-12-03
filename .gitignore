@@ -4,3 +4,5 @@
 /build-*/
 cppmcp.log
 nextgenx-mcp-sdk.7z
+/fuzz/corpus/
+/test_package/__pycache__/

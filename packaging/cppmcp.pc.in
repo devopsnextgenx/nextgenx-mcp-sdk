@@ -1,0 +1,10 @@
+prefix=${pcfiledir}/../..
+exec_prefix=${prefix}
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+
+Name: cppmcp
+Description: C++ MCP SDK
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lcppmcp_core -lcppmcp_server -lcppmcp_client -lcppmcp_transport_http -lcppmcp_transport_stdio
+Cflags: -I${includedir}

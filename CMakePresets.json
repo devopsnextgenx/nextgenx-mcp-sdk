@@ -1,0 +1,11 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {"name":"dev","generator":"Unix Makefiles","binaryDir":"${sourceDir}/build","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug","CPPMCP_BUILD_TESTS":"ON"}},
+    {"name":"release","generator":"Unix Makefiles","binaryDir":"${sourceDir}/build-release","cacheVariables":{"CMAKE_BUILD_TYPE":"Release","CPPMCP_HARDENING":"ON"}},
+    {"name":"asan-ubsan","generator":"Unix Makefiles","binaryDir":"${sourceDir}/build-san-address-undefined","cacheVariables":{"CMAKE_BUILD_TYPE":"RelWithDebInfo","CMAKE_CXX_FLAGS":"-fsanitize=address,undefined -fno-omit-frame-pointer"}},
+    {"name":"tsan","generator":"Unix Makefiles","binaryDir":"${sourceDir}/build-san-thread","cacheVariables":{"CMAKE_BUILD_TYPE":"RelWithDebInfo","CMAKE_CXX_FLAGS":"-fsanitize=thread -fno-omit-frame-pointer"}},
+    {"name":"windows-msvc","generator":"Visual Studio 17 2022","binaryDir":"${sourceDir}/build-msvc","cacheVariables":{"CPPMCP_BUILD_TESTS":"ON"}},
+    {"name":"macos-clang","generator":"Unix Makefiles","binaryDir":"${sourceDir}/build-macos","cacheVariables":{"CMAKE_C_COMPILER":"clang","CMAKE_CXX_COMPILER":"clang++","CMAKE_BUILD_TYPE":"Release"}}
+  ]
+}

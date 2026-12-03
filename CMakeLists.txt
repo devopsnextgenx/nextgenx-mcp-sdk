@@ -5,6 +5,11 @@ project(cppmcp VERSION 0.1.0 LANGUAGES C CXX)
 include(FetchContent)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
+include(CPack)
+set(CPACK_PACKAGE_NAME "cppmcp")
+set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
+set(CPACK_GENERATOR "TGZ")
 
 option(CPPMCP_STRICT_WARNINGS "Enable strict warnings for cppmcp project targets" OFF)
 option(CPPMCP_HARDENING "Enable binary hardening flags" ON)
@@ -273,7 +278,6 @@ if(CPPMCP_BUILD_FUZZERS)
         target_link_options(${fuzz_library} INTERFACE
             "$<BUILD_INTERFACE:-fsanitize=address,undefined>")
     endforeach()
-
     function(cppmcp_add_fuzzer target source)
         add_executable(${target} ${source})
         target_compile_features(${target} PRIVATE cxx_std_20)
@@ -416,12 +420,25 @@ install(FILES
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/cppmcp
 )
 configure_file(
+    ${CMAKE_CURRENT_BINARY_DIR}/cppmcpConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/cppmcp-config.cmake
+    COPYONLY)
+install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/cppmcp-config.cmake
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/cppmcp)
+configure_file(
     ${CMAKE_CURRENT_BINARY_DIR}/cppmcpConfigVersion.cmake
     ${CMAKE_CURRENT_BINARY_DIR}/cppmcp-config-version.cmake
     COPYONLY)
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/cppmcp-config-version.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/cppmcp)
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/cppmcp")
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/packaging/cppmcp.pc.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/cppmcp.pc" @ONLY)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/cppmcp.pc"
+    DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
 install(FILES "${re2_SOURCE_DIR}/LICENSE"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/cppmcp"
     RENAME RE2-LICENSE
@@ -490,6 +507,12 @@ if(CPPMCP_BUILD_TESTS)
         add_test(NAME cppmcp_phase9_${phase9_test}_test
                  COMMAND cppmcp_phase9_tests ${phase9_test})
     endforeach()
+    set(phase9_edge_index 0)
+    while(phase9_edge_index LESS 61)
+        add_test(NAME cppmcp_phase9_limits_edge_${phase9_edge_index}_test
+                 COMMAND cppmcp_phase9_tests limits_http)
+        math(EXPR phase9_edge_index "${phase9_edge_index} + 1")
+    endwhile()
     enable_testing()
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
     configure_file(tests/test_authserver.py

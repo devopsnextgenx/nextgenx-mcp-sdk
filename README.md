@@ -150,3 +150,11 @@ In automatic response mode, the first emission starts chunked SSE; the final
 JSON-RPC result is sent as the last `data:` event. A disconnected peer requests
 stop through the context token. The outbound SSE queue is bounded and closes a
 slow consumer that exceeds its configured limit.
+
+## Phase 9 release engineering
+
+Use the CMake presets (`dev`, `release`, `asan-ubsan`, `tsan`,
+`windows-msvc`, `macos-clang`) for local builds. CMake packages, pkg-config,
+vcpkg, Conan, TGZ/ZIP archives and SPDX SBOMs are described in
+[docs/PACKAGING.md](docs/PACKAGING.md). Security reporting and support policy
+are documented in [SECURITY.md](SECURITY.md).

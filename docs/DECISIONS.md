@@ -1,5 +1,13 @@
 # Project decisions
 
+## Phase 9
+
+- The repository license is MIT.
+- `private_key_jwt` assertions use the token endpoint or issuer as audience and expire within 300 seconds.
+- `ServerLimits` owns consolidated resource bounds with default, strict and permissive presets.
+- Platform keychains are adapter-backed; `FileTokenStore` remains the portable fallback.
+- The Windows sandbox refuses unsafe opt-in behavior and uses handle verification.
+
 ## Phase 7
 
 - Nested `_meta.ui` is canonical; `_meta["ui/resourceUri"]` remains opt-in.
