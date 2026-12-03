@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1apps_1_1InMemoryViewChannel" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::apps::InMemoryViewChannel</compoundname>
+    <basecompoundref refid="classcppmcp_1_1apps_1_1IViewChannel" prot="public" virt="non-virtual">cppmcp::apps::IViewChannel</basecompoundref>
+    <includes refid="bridge_8hpp" local="no">bridge.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a96cd56ae89d3b31932f7700baf49aa66" prot="private" static="no" mutable="no">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::apps::InMemoryViewChannel::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::apps::InMemoryViewChannel::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="57" column="16" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a63849777904c656c17c55aa492d8015a" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; nlohmann::json &gt;</type>
+        <definition>std::vector&lt;nlohmann::json&gt; cppmcp::apps::InMemoryViewChannel::inbound_</definition>
+        <argsstring></argsstring>
+        <name>inbound_</name>
+        <qualifiedname>cppmcp::apps::InMemoryViewChannel::inbound_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="58" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1apps_1_1InMemoryViewChannel_1ac5ca30a33f1df2f5e9c7849cf9f6ae41" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; nlohmann::json &gt;</type>
+        <definition>std::vector&lt;nlohmann::json&gt; cppmcp::apps::InMemoryViewChannel::outbound_</definition>
+        <argsstring></argsstring>
+        <name>outbound_</name>
+        <qualifiedname>cppmcp::apps::InMemoryViewChannel::outbound_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="59" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1apps_1_1InMemoryViewChannel_1ab7baa3e63a35120b5091289491789079" prot="private" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+        <definition>std::function&lt;void(const nlohmann::json&amp;)&gt; cppmcp::apps::InMemoryViewChannel::callback_</definition>
+        <argsstring></argsstring>
+        <name>callback_</name>
+        <qualifiedname>cppmcp::apps::InMemoryViewChannel::callback_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="60" column="19" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1InMemoryViewChannel_1ae898e9d06e2b02b5077155c28307c53b" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::InMemoryViewChannel::send</definition>
+        <argsstring>(const nlohmann::json &amp;message) override</argsstring>
+        <name>send</name>
+        <qualifiedname>cppmcp::apps::InMemoryViewChannel::send</qualifiedname>
+        <reimplements refid="classcppmcp_1_1apps_1_1IViewChannel_1a2e484b0a55e87c57e6c940ff7cd0e395">send</reimplements>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="52" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a82cd318db700213ecc0e87ea7d0f6f54" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::InMemoryViewChannel::on_message</definition>
+        <argsstring>(std::function&lt; void(const nlohmann::json &amp;)&gt; callback) override</argsstring>
+        <name>on_message</name>
+        <qualifiedname>cppmcp::apps::InMemoryViewChannel::on_message</qualifiedname>
+        <reimplements refid="classcppmcp_1_1apps_1_1IViewChannel_1ad75345e446025c28ee5ce84d3449d4db">on_message</reimplements>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="53" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a3204094d12e56cbb8492f502ba311325" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::InMemoryViewChannel::close</definition>
+        <argsstring>() override</argsstring>
+        <name>close</name>
+        <qualifiedname>cppmcp::apps::InMemoryViewChannel::close</qualifiedname>
+        <reimplements refid="classcppmcp_1_1apps_1_1IViewChannel_1a0b7c6f7df98885bbe4713a4bb8847acf">close</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="54" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a9517986dbd8d81efdfb923a66098e01e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::apps::InMemoryViewChannel::receive_one</definition>
+        <argsstring>()</argsstring>
+        <name>receive_one</name>
+        <qualifiedname>cppmcp::apps::InMemoryViewChannel::receive_one</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="55" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::apps::IViewChannel</label>
+        <link refid="classcppmcp_1_1apps_1_1IViewChannel"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::apps::InMemoryViewChannel</label>
+        <link refid="classcppmcp_1_1apps_1_1InMemoryViewChannel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::apps::IViewChannel</label>
+        <link refid="classcppmcp_1_1apps_1_1IViewChannel"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::apps::InMemoryViewChannel</label>
+        <link refid="classcppmcp_1_1apps_1_1InMemoryViewChannel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/apps/host/bridge.hpp" line="50" column="1" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="50" bodyend="61"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1apps_1_1InMemoryViewChannel_1ab7baa3e63a35120b5091289491789079" prot="private" virt="non-virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>callback_</name></member>
+      <member refid="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a3204094d12e56cbb8492f502ba311325" prot="public" virt="virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>close</name></member>
+      <member refid="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a63849777904c656c17c55aa492d8015a" prot="private" virt="non-virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>inbound_</name></member>
+      <member refid="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a96cd56ae89d3b31932f7700baf49aa66" prot="private" virt="non-virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a82cd318db700213ecc0e87ea7d0f6f54" prot="public" virt="virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>on_message</name></member>
+      <member refid="classcppmcp_1_1apps_1_1InMemoryViewChannel_1ac5ca30a33f1df2f5e9c7849cf9f6ae41" prot="private" virt="non-virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>outbound_</name></member>
+      <member refid="classcppmcp_1_1apps_1_1InMemoryViewChannel_1a9517986dbd8d81efdfb923a66098e01e" prot="public" virt="non-virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>receive_one</name></member>
+      <member refid="classcppmcp_1_1apps_1_1InMemoryViewChannel_1ae898e9d06e2b02b5077155c28307c53b" prot="public" virt="virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>send</name></member>
+      <member refid="classcppmcp_1_1apps_1_1IViewChannel_1a3d5de2d3b2016ec15211a8981890785d" prot="public" virt="virtual"><scope>cppmcp::apps::InMemoryViewChannel</scope><name>~IViewChannel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

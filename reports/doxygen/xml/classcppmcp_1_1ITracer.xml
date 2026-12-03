@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1ITracer" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::ITracer</compoundname>
+    <includes refid="observability_8hpp" local="no">observability.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1ITracer_1a4379b9a61aac4537bd8a663258139bc0" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::ITracer::~ITracer</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ITracer</name>
+        <qualifiedname>cppmcp::ITracer::~ITracer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="37" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ITracer_1a133f1b01ad828788079168001eb6517c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structcppmcp_1_1TraceContext" kindref="compound">TraceContext</ref></type>
+        <definition>virtual TraceContext cppmcp::ITracer::extract</definition>
+        <argsstring>(std::string_view traceparent, std::string_view tracestate, std::string_view baggage)=0</argsstring>
+        <name>extract</name>
+        <qualifiedname>cppmcp::ITracer::extract</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>traceparent</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>tracestate</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>baggage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="38" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ITracer_1ab755c234eba3dc38db60db13896f06de" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structcppmcp_1_1TraceContext" kindref="compound">TraceContext</ref></type>
+        <definition>virtual TraceContext cppmcp::ITracer::current</definition>
+        <argsstring>() const =0</argsstring>
+        <name>current</name>
+        <qualifiedname>cppmcp::ITracer::current</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="41" column="26"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/observability.hpp" line="35" column="1" bodyfile="cppmcp/core/observability.hpp" bodystart="35" bodyend="42"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1ITracer_1ab755c234eba3dc38db60db13896f06de" prot="public" virt="pure-virtual"><scope>cppmcp::ITracer</scope><name>current</name></member>
+      <member refid="classcppmcp_1_1ITracer_1a133f1b01ad828788079168001eb6517c" prot="public" virt="pure-virtual"><scope>cppmcp::ITracer</scope><name>extract</name></member>
+      <member refid="classcppmcp_1_1ITracer_1a4379b9a61aac4537bd8a663258139bc0" prot="public" virt="virtual"><scope>cppmcp::ITracer</scope><name>~ITracer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

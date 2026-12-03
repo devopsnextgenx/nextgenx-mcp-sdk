@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::auth::IntrospectionVerifierOptions</compoundname>
+    <includes refid="introspection__verifier_8hpp" local="no">introspection_verifier.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1abccb902644171c604cac3d9ab3ab380e" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::IntrospectionVerifierOptions::endpoint</definition>
+        <argsstring></argsstring>
+        <name>endpoint</name>
+        <qualifiedname>cppmcp::auth::IntrospectionVerifierOptions::endpoint</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/introspection_verifier.hpp" line="15" column="17" bodyfile="cppmcp/auth/introspection_verifier.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1aaa61389fefe2a0f396c4c0e3bbd0e919" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::IntrospectionVerifierOptions::client_id</definition>
+        <argsstring></argsstring>
+        <name>client_id</name>
+        <qualifiedname>cppmcp::auth::IntrospectionVerifierOptions::client_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/introspection_verifier.hpp" line="16" column="17" bodyfile="cppmcp/auth/introspection_verifier.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a86937d99a5f783312e3c806e7be55eb0" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::IntrospectionVerifierOptions::client_secret</definition>
+        <argsstring></argsstring>
+        <name>client_secret</name>
+        <qualifiedname>cppmcp::auth::IntrospectionVerifierOptions::client_secret</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/introspection_verifier.hpp" line="17" column="17" bodyfile="cppmcp/auth/introspection_verifier.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1ab1f6710f8f7b090b70bbdebd9d66e3f5" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::auth::IntrospectionVerifierOptions::issuers</definition>
+        <argsstring></argsstring>
+        <name>issuers</name>
+        <qualifiedname>cppmcp::auth::IntrospectionVerifierOptions::issuers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/introspection_verifier.hpp" line="18" column="17" bodyfile="cppmcp/auth/introspection_verifier.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1ad4ecde9109e4567759613d9ff25bfeb9" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::IntrospectionVerifierOptions::resource</definition>
+        <argsstring></argsstring>
+        <name>resource</name>
+        <qualifiedname>cppmcp::auth::IntrospectionVerifierOptions::resource</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/introspection_verifier.hpp" line="19" column="17" bodyfile="cppmcp/auth/introspection_verifier.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a346ee5c614a6f6d805af6752f24a5985" prot="public" static="no" mutable="no">
+        <type>std::chrono::seconds</type>
+        <definition>std::chrono::seconds cppmcp::auth::IntrospectionVerifierOptions::cache_ttl</definition>
+        <argsstring></argsstring>
+        <name>cache_ttl</name>
+        <qualifiedname>cppmcp::auth::IntrospectionVerifierOptions::cache_ttl</qualifiedname>
+        <initializer>{30}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/introspection_verifier.hpp" line="20" column="26" bodyfile="cppmcp/auth/introspection_verifier.hpp" bodystart="20" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a3df81729bd682d6a5d98c2ec51650bc7" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1net_1_1NetworkPolicy" kindref="compound">net::NetworkPolicy</ref></type>
+        <definition>net::NetworkPolicy cppmcp::auth::IntrospectionVerifierOptions::network_policy</definition>
+        <argsstring></argsstring>
+        <name>network_policy</name>
+        <qualifiedname>cppmcp::auth::IntrospectionVerifierOptions::network_policy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/introspection_verifier.hpp" line="21" column="24" bodyfile="cppmcp/auth/introspection_verifier.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::auth::IntrospectionVerifierOptions</label>
+        <link refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>network_policy</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::net::NetworkPolicy</label>
+        <link refid="structcppmcp_1_1net_1_1NetworkPolicy"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/auth/introspection_verifier.hpp" line="14" column="1" bodyfile="cppmcp/auth/introspection_verifier.hpp" bodystart="14" bodyend="22"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a346ee5c614a6f6d805af6752f24a5985" prot="public" virt="non-virtual"><scope>cppmcp::auth::IntrospectionVerifierOptions</scope><name>cache_ttl</name></member>
+      <member refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1aaa61389fefe2a0f396c4c0e3bbd0e919" prot="public" virt="non-virtual"><scope>cppmcp::auth::IntrospectionVerifierOptions</scope><name>client_id</name></member>
+      <member refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a86937d99a5f783312e3c806e7be55eb0" prot="public" virt="non-virtual"><scope>cppmcp::auth::IntrospectionVerifierOptions</scope><name>client_secret</name></member>
+      <member refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1abccb902644171c604cac3d9ab3ab380e" prot="public" virt="non-virtual"><scope>cppmcp::auth::IntrospectionVerifierOptions</scope><name>endpoint</name></member>
+      <member refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1ab1f6710f8f7b090b70bbdebd9d66e3f5" prot="public" virt="non-virtual"><scope>cppmcp::auth::IntrospectionVerifierOptions</scope><name>issuers</name></member>
+      <member refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a3df81729bd682d6a5d98c2ec51650bc7" prot="public" virt="non-virtual"><scope>cppmcp::auth::IntrospectionVerifierOptions</scope><name>network_policy</name></member>
+      <member refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1ad4ecde9109e4567759613d9ff25bfeb9" prot="public" virt="non-virtual"><scope>cppmcp::auth::IntrospectionVerifierOptions</scope><name>resource</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

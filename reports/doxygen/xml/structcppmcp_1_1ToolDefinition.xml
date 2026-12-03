@@ -1,0 +1,326 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1ToolDefinition" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::ToolDefinition</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1a54cd4da766f2b843894e3ed7f29016f7" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::ToolDefinition::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::ToolDefinition::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="154" column="17" bodyfile="cppmcp/server.hpp" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1a153d66612314ee1c965ee23a1c710fc6" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::ToolDefinition::title</definition>
+        <argsstring></argsstring>
+        <name>title</name>
+        <qualifiedname>cppmcp::ToolDefinition::title</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="155" column="17" bodyfile="cppmcp/server.hpp" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1a62adf0a59708ef7b845d14957006aaa7" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::ToolDefinition::description</definition>
+        <argsstring></argsstring>
+        <name>description</name>
+        <qualifiedname>cppmcp::ToolDefinition::description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="156" column="17" bodyfile="cppmcp/server.hpp" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1a1cbaa1b2c245c45fedc4e95d4f106332" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolDefinition::input_schema</definition>
+        <argsstring></argsstring>
+        <name>input_schema</name>
+        <qualifiedname>cppmcp::ToolDefinition::input_schema</qualifiedname>
+        <initializer>= nlohmann::json::object({{&quot;type&quot;, &quot;object&quot;}})</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="157" column="20" bodyfile="cppmcp/server.hpp" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1ac502cfbdef7072a2c9c5ca9233e5e7aa" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolDefinition::output_schema</definition>
+        <argsstring></argsstring>
+        <name>output_schema</name>
+        <qualifiedname>cppmcp::ToolDefinition::output_schema</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="158" column="20" bodyfile="cppmcp/server.hpp" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1a1ca5ede1633b1cb350a3b1ca41786921" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1ToolAnnotation" kindref="compound">ToolAnnotation</ref></type>
+        <definition>ToolAnnotation cppmcp::ToolDefinition::annotations</definition>
+        <argsstring></argsstring>
+        <name>annotations</name>
+        <qualifiedname>cppmcp::ToolDefinition::annotations</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="159" column="20" bodyfile="cppmcp/server.hpp" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1aaaa71362a7976d70c80be65b0fcfed1f" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolDefinition::meta</definition>
+        <argsstring></argsstring>
+        <name>meta</name>
+        <qualifiedname>cppmcp::ToolDefinition::meta</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="160" column="20" bodyfile="cppmcp/server.hpp" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1afcef1ec515ec33a13347b58b59b9b1b1" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::ToolDefinition::required_scopes</definition>
+        <argsstring></argsstring>
+        <name>required_scopes</name>
+        <qualifiedname>cppmcp::ToolDefinition::required_scopes</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="161" column="20" bodyfile="cppmcp/server.hpp" bodystart="161" bodyend="161"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1ac70121dcdfb0362b90ae2b0890ca00bc" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref></type>
+        <definition>auth::DynamicScopeRequirements cppmcp::ToolDefinition::dynamic_scope_requirements</definition>
+        <argsstring></argsstring>
+        <name>dynamic_scope_requirements</name>
+        <qualifiedname>cppmcp::ToolDefinition::dynamic_scope_requirements</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="162" column="36" bodyfile="cppmcp/server.hpp" bodystart="162" bodyend="162"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1af3a7712334a4aae988865175360f5541" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525" kindref="member">ToolTaskMode</ref></type>
+        <definition>ToolTaskMode cppmcp::ToolDefinition::task_mode</definition>
+        <argsstring></argsstring>
+        <name>task_mode</name>
+        <qualifiedname>cppmcp::ToolDefinition::task_mode</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ac7561db7a418dd39b2201dfe110ab4a4" kindref="member">ToolTaskMode::never</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="163" column="18" bodyfile="cppmcp/server.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolDefinition_1a57ffa45e96ae9e59834f85c5031ad437" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a83dbf185a1d1324b516c01a475d39196" kindref="member">ToolHandlerResult</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+        <definition>std::function&lt;ToolHandlerResult(const nlohmann::json&amp;, const nlohmann::json&amp;)&gt; cppmcp::ToolDefinition::handler</definition>
+        <argsstring></argsstring>
+        <name>handler</name>
+        <qualifiedname>cppmcp::ToolDefinition::handler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="164" column="19" bodyfile="cppmcp/server.hpp" bodystart="164" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structcppmcp_1_1ToolDefinition_1aa28153c0cbdd6fd67df0ff5777387656" prot="public" static="no" const="no" explicit="no" inline="no" refqual="lvalue" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref></type>
+        <definition>ToolBuilder cppmcp::ToolDefinition::header_param</definition>
+        <argsstring>(std::string name, bool required=true) &amp;</argsstring>
+        <name>header_param</name>
+        <qualifiedname>cppmcp::ToolDefinition::header_param</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>required</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="166" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ToolDefinition_1a12bfad79692775f5a3ddbc7020494f26" prot="public" static="no" const="no" explicit="no" inline="no" refqual="rvalue" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref></type>
+        <definition>ToolBuilder cppmcp::ToolDefinition::header_param</definition>
+        <argsstring>(std::string name, bool required=true) &amp;&amp;</argsstring>
+        <name>header_param</name>
+        <qualifiedname>cppmcp::ToolDefinition::header_param</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>required</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="167" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ToolDefinition_1aa08d2d42d1a224e0498f52e32ee4bff6" prot="public" static="no" const="no" explicit="no" inline="no" refqual="lvalue" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref></type>
+        <definition>ToolBuilder cppmcp::ToolDefinition::requires_scopes</definition>
+        <argsstring>(auth::ScopeSet scopes) &amp;</argsstring>
+        <name>requires_scopes</name>
+        <qualifiedname>cppmcp::ToolDefinition::requires_scopes</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+          <declname>scopes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="168" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ToolDefinition_1afba4a95508413855401040e8e8afcfd5" prot="public" static="no" const="no" explicit="no" inline="no" refqual="rvalue" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref></type>
+        <definition>ToolBuilder cppmcp::ToolDefinition::requires_scopes</definition>
+        <argsstring>(auth::ScopeSet scopes) &amp;&amp;</argsstring>
+        <name>requires_scopes</name>
+        <qualifiedname>cppmcp::ToolDefinition::requires_scopes</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+          <declname>scopes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="169" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ToolDefinition_1aca8e4def5b249ce080bd8446a4b4a055" prot="public" static="no" const="no" explicit="no" inline="no" refqual="lvalue" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref></type>
+        <definition>ToolBuilder cppmcp::ToolDefinition::requires_scopes</definition>
+        <argsstring>(auth::DynamicScopeRequirements requirements) &amp;</argsstring>
+        <name>requires_scopes</name>
+        <qualifiedname>cppmcp::ToolDefinition::requires_scopes</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref></type>
+          <declname>requirements</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="170" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ToolDefinition_1a13d18da16155494c4ce333ef388b2f80" prot="public" static="no" const="no" explicit="no" inline="no" refqual="rvalue" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref></type>
+        <definition>ToolBuilder cppmcp::ToolDefinition::requires_scopes</definition>
+        <argsstring>(auth::DynamicScopeRequirements requirements) &amp;&amp;</argsstring>
+        <name>requires_scopes</name>
+        <qualifiedname>cppmcp::ToolDefinition::requires_scopes</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref></type>
+          <declname>requirements</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="171" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::ToolAnnotation</label>
+        <link refid="structcppmcp_1_1ToolAnnotation"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::ToolDefinition</label>
+        <link refid="structcppmcp_1_1ToolDefinition"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>annotations</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/server.hpp" line="153" column="1" bodyfile="cppmcp/server.hpp" bodystart="153" bodyend="172"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1ToolDefinition_1a1ca5ede1633b1cb350a3b1ca41786921" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>annotations</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1a62adf0a59708ef7b845d14957006aaa7" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>description</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1ac70121dcdfb0362b90ae2b0890ca00bc" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>dynamic_scope_requirements</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1a57ffa45e96ae9e59834f85c5031ad437" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>handler</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1aa28153c0cbdd6fd67df0ff5777387656" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>header_param</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1a12bfad79692775f5a3ddbc7020494f26" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>header_param</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1a1cbaa1b2c245c45fedc4e95d4f106332" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>input_schema</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1aaaa71362a7976d70c80be65b0fcfed1f" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>meta</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1a54cd4da766f2b843894e3ed7f29016f7" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1ac502cfbdef7072a2c9c5ca9233e5e7aa" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>output_schema</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1afcef1ec515ec33a13347b58b59b9b1b1" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>required_scopes</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1aa08d2d42d1a224e0498f52e32ee4bff6" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>requires_scopes</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1afba4a95508413855401040e8e8afcfd5" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>requires_scopes</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1aca8e4def5b249ce080bd8446a4b4a055" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>requires_scopes</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1a13d18da16155494c4ce333ef388b2f80" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>requires_scopes</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1af3a7712334a4aae988865175360f5541" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>task_mode</name></member>
+      <member refid="structcppmcp_1_1ToolDefinition_1a153d66612314ee1c965ee23a1c710fc6" prot="public" virt="non-virtual"><scope>cppmcp::ToolDefinition</scope><name>title</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

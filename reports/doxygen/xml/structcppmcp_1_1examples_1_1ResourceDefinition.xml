@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1examples_1_1ResourceDefinition" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::examples::ResourceDefinition</compoundname>
+    <includes refid="features_8hpp" local="no">features.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a1648ecaccfb443b52c35761b2c0e2f6b" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::ResourceDefinition::uri</definition>
+        <argsstring></argsstring>
+        <name>uri</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::uri</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="99" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1ad07158655dc3e1e86ba26e8a3c9588fb" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::ResourceDefinition::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="100" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a5e70ba0a6d3973fa458591abe2f3a660" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::ResourceDefinition::title</definition>
+        <argsstring></argsstring>
+        <name>title</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::title</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="101" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1af648e4b16047b873bd4e56352159abb0" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::ResourceDefinition::description</definition>
+        <argsstring></argsstring>
+        <name>description</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="102" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1aaa813edeb5731b74b2ebcbb8bda3f218" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::ResourceDefinition::mime_type</definition>
+        <argsstring></argsstring>
+        <name>mime_type</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::mime_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="103" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a6e9d4f3ce40c6a60ac491a91465c55e5" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="structcppmcp_1_1examples_1_1ResourceContent" kindref="compound">ResourceContent</ref>()&gt;</type>
+        <definition>std::function&lt;ResourceContent()&gt; cppmcp::examples::ResourceDefinition::read</definition>
+        <argsstring></argsstring>
+        <name>read</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::read</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="104" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="104" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a5ae02ccbd39e955b3697f8db1c907ae5" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;<ref refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a1648ecaccfb443b52c35761b2c0e2f6b" kindref="member">uri</ref>, <ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> &amp;context)&gt;</type>
+        <definition>std::function&lt;Json(const std::string&amp; uri, ToolContext&amp; context)&gt; cppmcp::examples::ResourceDefinition::context_read</definition>
+        <argsstring></argsstring>
+        <name>context_read</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::context_read</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="105" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="105" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1ab5963025ed6f4c88d7057445d468502e" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::size_t &gt;</type>
+        <definition>std::optional&lt;std::size_t&gt; cppmcp::examples::ResourceDefinition::size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::size</qualifiedname>
+        <initializer>= std::nullopt</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="106" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a777a737893f232a8e5273a8d6df2c184" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::examples::ResourceDefinition::icons</definition>
+        <argsstring></argsstring>
+        <name>icons</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::icons</qualifiedname>
+        <initializer>= Json::array()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="107" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a2facd032c6849aa391b5285ec4cf64b4" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::examples::ResourceDefinition::annotations</definition>
+        <argsstring></argsstring>
+        <name>annotations</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::annotations</qualifiedname>
+        <initializer>= Json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="108" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a7b5b24bb17b422c641252e7b62899bb7" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::examples::ResourceDefinition::meta</definition>
+        <argsstring></argsstring>
+        <name>meta</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::meta</qualifiedname>
+        <initializer>= Json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="109" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a49eec999f0cb01bc1d6c12c01b3667db" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::examples::ResourceDefinition::required_scopes</definition>
+        <argsstring></argsstring>
+        <name>required_scopes</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::required_scopes</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="110" column="20" bodyfile="cppmcp/server/features.hpp" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1acfad4c6f128f121b16c0bfc0a75fb320" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref></type>
+        <definition>auth::DynamicScopeRequirements cppmcp::examples::ResourceDefinition::dynamic_scope_requirements</definition>
+        <argsstring></argsstring>
+        <name>dynamic_scope_requirements</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::dynamic_scope_requirements</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="111" column="36" bodyfile="cppmcp/server/features.hpp" bodystart="111" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1ac09b45f457cc1c61d9c8112d5d28414a" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1examples_1_1CacheHint" kindref="compound">CacheHint</ref> &gt;</type>
+        <definition>std::optional&lt;CacheHint&gt; cppmcp::examples::ResourceDefinition::cache_hint</definition>
+        <argsstring></argsstring>
+        <name>cache_hint</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::cache_hint</qualifiedname>
+        <initializer>= std::nullopt</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="112" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1ResourceDefinition_1a2a1bf5140b1c098753310978228cadc3" prot="public" static="no" mutable="no">
+        <type>std::function&lt; std::variant&lt; <ref refid="structcppmcp_1_1ReadResult" kindref="compound">ReadResult</ref>, <ref refid="structcppmcp_1_1InputRequired" kindref="compound">InputRequired</ref> &gt;(<ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;std::variant&lt;ReadResult, InputRequired&gt;(ToolContext&amp;)&gt; cppmcp::examples::ResourceDefinition::typed_read</definition>
+        <argsstring></argsstring>
+        <name>typed_read</name>
+        <qualifiedname>cppmcp::examples::ResourceDefinition::typed_read</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="113" column="21" bodyfile="cppmcp/server/features.hpp" bodystart="113" bodyend="113"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/features.hpp" line="98" column="1" bodyfile="cppmcp/server/features.hpp" bodystart="98" bodyend="114"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a2facd032c6849aa391b5285ec4cf64b4" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>annotations</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1ac09b45f457cc1c61d9c8112d5d28414a" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>cache_hint</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a5ae02ccbd39e955b3697f8db1c907ae5" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>context_read</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1af648e4b16047b873bd4e56352159abb0" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>description</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1acfad4c6f128f121b16c0bfc0a75fb320" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>dynamic_scope_requirements</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a777a737893f232a8e5273a8d6df2c184" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>icons</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a7b5b24bb17b422c641252e7b62899bb7" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>meta</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1aaa813edeb5731b74b2ebcbb8bda3f218" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>mime_type</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1ad07158655dc3e1e86ba26e8a3c9588fb" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a6e9d4f3ce40c6a60ac491a91465c55e5" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>read</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a49eec999f0cb01bc1d6c12c01b3667db" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>required_scopes</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1ab5963025ed6f4c88d7057445d468502e" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>size</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a5e70ba0a6d3973fa458591abe2f3a660" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>title</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a2a1bf5140b1c098753310978228cadc3" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>typed_read</name></member>
+      <member refid="structcppmcp_1_1examples_1_1ResourceDefinition_1a1648ecaccfb443b52c35761b2c0e2f6b" prot="public" virt="non-virtual"><scope>cppmcp::examples::ResourceDefinition</scope><name>uri</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

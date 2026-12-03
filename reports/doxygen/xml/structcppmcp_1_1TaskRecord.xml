@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1TaskRecord" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::TaskRecord</compoundname>
+    <includes refid="server_2tasks_8hpp" local="no">tasks.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1acee2beabb5f3bb4b602bd3a73f80b8f8" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::TaskRecord::task_id</definition>
+        <argsstring></argsstring>
+        <name>task_id</name>
+        <qualifiedname>cppmcp::TaskRecord::task_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="26" column="17" bodyfile="cppmcp/server/tasks.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1aa9f1714b4b8fad5bd0d7c33fff46e521" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::TaskRecord::principal</definition>
+        <argsstring></argsstring>
+        <name>principal</name>
+        <qualifiedname>cppmcp::TaskRecord::principal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="27" column="17" bodyfile="cppmcp/server/tasks.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1a85a624ed5f0aa123fa578f167a32633b" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032" kindref="member">TaskStatus</ref></type>
+        <definition>TaskStatus cppmcp::TaskRecord::status</definition>
+        <argsstring></argsstring>
+        <name>status</name>
+        <qualifiedname>cppmcp::TaskRecord::status</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032ac327b49efdca2668f28cd7b4beee54b3" kindref="member">TaskStatus::working</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="28" column="16" bodyfile="cppmcp/server/tasks.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1a9851bb7a7eb53e08ad0ebc114a5329ae" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::string &gt;</type>
+        <definition>std::optional&lt;std::string&gt; cppmcp::TaskRecord::status_message</definition>
+        <argsstring></argsstring>
+        <name>status_message</name>
+        <qualifiedname>cppmcp::TaskRecord::status_message</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="29" column="19" bodyfile="cppmcp/server/tasks.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1aeac7cd2aa3cf6b61a861b0a8dc89fbb1" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::TaskRecord::created_at</definition>
+        <argsstring></argsstring>
+        <name>created_at</name>
+        <qualifiedname>cppmcp::TaskRecord::created_at</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="30" column="17" bodyfile="cppmcp/server/tasks.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1abcdbb4ee98242a57bfb7dbc1129e31f9" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::TaskRecord::last_updated_at</definition>
+        <argsstring></argsstring>
+        <name>last_updated_at</name>
+        <qualifiedname>cppmcp::TaskRecord::last_updated_at</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="31" column="17" bodyfile="cppmcp/server/tasks.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1a7bb3f8550c04609f40cf08af90611bf3" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::int64_t &gt;</type>
+        <definition>std::optional&lt;std::int64_t&gt; cppmcp::TaskRecord::ttl_ms</definition>
+        <argsstring></argsstring>
+        <name>ttl_ms</name>
+        <qualifiedname>cppmcp::TaskRecord::ttl_ms</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="32" column="19" bodyfile="cppmcp/server/tasks.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1aed472a9245e8c4f9ee8513e1dd2bc5dd" prot="public" static="no" mutable="no">
+        <type>std::chrono::steady_clock::time_point</type>
+        <definition>std::chrono::steady_clock::time_point cppmcp::TaskRecord::expires_at</definition>
+        <argsstring></argsstring>
+        <name>expires_at</name>
+        <qualifiedname>cppmcp::TaskRecord::expires_at</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="33" column="43" bodyfile="cppmcp/server/tasks.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1a513cbe69d944f04f843acfdca7adc54e" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::TaskRecord::poll_interval</definition>
+        <argsstring></argsstring>
+        <name>poll_interval</name>
+        <qualifiedname>cppmcp::TaskRecord::poll_interval</qualifiedname>
+        <initializer>{250}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="34" column="31" bodyfile="cppmcp/server/tasks.hpp" bodystart="34" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1aa32e22ac237263563f721124fae22f9b" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::TaskRecord::input_requests</definition>
+        <argsstring></argsstring>
+        <name>input_requests</name>
+        <qualifiedname>cppmcp::TaskRecord::input_requests</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="35" column="20" bodyfile="cppmcp/server/tasks.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1acee8ea7d0cf2dd8f65c73782efee28d3" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::TaskRecord::result</definition>
+        <argsstring></argsstring>
+        <name>result</name>
+        <qualifiedname>cppmcp::TaskRecord::result</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="36" column="20" bodyfile="cppmcp/server/tasks.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TaskRecord_1a297751d51e0837b66b64596b8475497c" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::TaskRecord::error</definition>
+        <argsstring></argsstring>
+        <name>error</name>
+        <qualifiedname>cppmcp::TaskRecord::error</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="37" column="20" bodyfile="cppmcp/server/tasks.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/tasks.hpp" line="25" column="1" bodyfile="cppmcp/server/tasks.hpp" bodystart="25" bodyend="38"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1TaskRecord_1aeac7cd2aa3cf6b61a861b0a8dc89fbb1" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>created_at</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1a297751d51e0837b66b64596b8475497c" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>error</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1aed472a9245e8c4f9ee8513e1dd2bc5dd" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>expires_at</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1aa32e22ac237263563f721124fae22f9b" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>input_requests</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1abcdbb4ee98242a57bfb7dbc1129e31f9" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>last_updated_at</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1a513cbe69d944f04f843acfdca7adc54e" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>poll_interval</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1aa9f1714b4b8fad5bd0d7c33fff46e521" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>principal</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1acee8ea7d0cf2dd8f65c73782efee28d3" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>result</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1a85a624ed5f0aa123fa578f167a32633b" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>status</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1a9851bb7a7eb53e08ad0ebc114a5329ae" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>status_message</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1acee2beabb5f3bb4b602bd3a73f80b8f8" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>task_id</name></member>
+      <member refid="structcppmcp_1_1TaskRecord_1a7bb3f8550c04609f40cf08af90611bf3" prot="public" virt="non-virtual"><scope>cppmcp::TaskRecord</scope><name>ttl_ms</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

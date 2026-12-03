@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['add_5ffile_5fresource_5ftemplate_0',['add_file_resource_template',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#a781c2f5a3f1bad69dc9df797bea1f64c',1,'cppmcp::examples::FeatureRegistry']]],
+  ['add_5fimplication_1',['add_implication',['../classcppmcp_1_1auth_1_1ScopeHierarchy.html#a68fb4566fdf47ab4dcd0d62aebf09acd',1,'cppmcp::auth::ScopeHierarchy']]],
+  ['add_5fprompt_2',['add_prompt',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#a6dde91bac3dd21c2281d4ac96d42946c',1,'cppmcp::examples::FeatureRegistry']]],
+  ['add_5fprompt_5fcompletion_3',['add_prompt_completion',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#a36a56aaf05a20258f812fada65b6eeac',1,'cppmcp::examples::FeatureRegistry']]],
+  ['add_5frequest_5fhandler_4',['add_request_handler',['../classcppmcp_1_1Server.html#ab0d444d1972371254550447c6ae6da71',1,'cppmcp::Server']]],
+  ['add_5fresource_5',['add_resource',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#a28ff67b51fa86d2808ee4765350f5130',1,'cppmcp::examples::FeatureRegistry']]],
+  ['add_5fresource_5fcompletion_6',['add_resource_completion',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#a79e15bf58ee71c2b420bd51d0c0dca1c',1,'cppmcp::examples::FeatureRegistry']]],
+  ['add_5fresource_5ftemplate_7',['add_resource_template',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#a4e2b1d16701c3b3971ad2d15c63a6ec7',1,'cppmcp::examples::FeatureRegistry']]],
+  ['add_5ftool_8',['add_tool',['../classcppmcp_1_1Server.html#afacca3c6218c008bd19ed1851ae0f90e',1,'cppmcp::Server::add_tool(ToolDefinition tool)'],['../classcppmcp_1_1Server.html#a0da6244cf6606860c3f0fb2257b28577',1,'cppmcp::Server::add_tool(ToolDefinition tool, ContextToolHandler context_handler)'],['../classcppmcp_1_1Server.html#a606506c93a40f526b869d2446d575c7c',1,'cppmcp::Server::add_tool(ToolBuilder tool)'],['../classcppmcp_1_1Server.html#af8df95ea5e929221587741f170670fb1',1,'cppmcp::Server::add_tool(ToolBuilder tool, ContextToolHandler context_handler)']]],
+  ['allow_9',['allow',['../classcppmcp_1_1auth_1_1IRateLimiter.html#a70fa4a9a10e77a605f0fc9c749ddec77',1,'cppmcp::auth::IRateLimiter']]],
+  ['annotations_10',['annotations',['../classcppmcp_1_1examples_1_1ResourceTemplateBuilder.html#a6863719af14d3e2c7d22a6bb99caa8a2',1,'cppmcp::examples::ResourceTemplateBuilder::annotations()'],['../classcppmcp_1_1examples_1_1ResourceBuilder.html#a55c314926850ea31eeedddba4d3061c1',1,'cppmcp::examples::ResourceBuilder::annotations()']]],
+  ['app_11',['app',['../classcppmcp_1_1Server.html#a7c50034bbf18a6c5ba21dbd29fed2544',1,'cppmcp::Server']]],
+  ['app_5ftool_12',['app_tool',['../classcppmcp_1_1Server.html#a8a0605eea8388d13efc24c56ecdf1344',1,'cppmcp::Server']]],
+  ['appbridge_13',['AppBridge',['../classcppmcp_1_1apps_1_1AppBridge.html#a493ebbee4ee74be8f26fb982f43e73c0',1,'cppmcp::apps::AppBridge']]],
+  ['appbuilder_14',['AppBuilder',['../classcppmcp_1_1AppBuilder.html#ab224144e5dda90841a4f28c24e1e87b4',1,'cppmcp::AppBuilder']]],
+  ['apply_15',['apply',['../classcppmcp_1_1client_1_1OAuthProvider.html#ad3970332afada50d1feaeb1854876142',1,'cppmcp::client::OAuthProvider::apply()'],['../classcppmcp_1_1IAuthProvider.html#a42e1b09f1cb605583d53b71ad2ef7e6c',1,'cppmcp::IAuthProvider::apply()'],['../classcppmcp_1_1StaticBearerProvider.html#a8476563aaa2ef1138ce98d9c0bd57041',1,'cppmcp::StaticBearerProvider::apply()']]],
+  ['approve_16',['approve',['../classcppmcp_1_1ISamplingApprover.html#af8060152a5c728380d96d003c3adaf81',1,'cppmcp::ISamplingApprover']]],
+  ['argument_17',['argument',['../classcppmcp_1_1examples_1_1PromptBuilder.html#a610a06eced51c7ad3901f89f75fdbea9',1,'cppmcp::examples::PromptBuilder']]],
+  ['asioexecutor_18',['asioexecutor',['../classcppmcp_1_1transport_1_1AsioExecutor.html#aa6df2861a176b350f79e326047d5b3fc',1,'cppmcp::transport::AsioExecutor::AsioExecutor(std::size_t workers=2)'],['../classcppmcp_1_1transport_1_1AsioExecutor.html#a39c37b72d1e1c2c34764115998b9515b',1,'cppmcp::transport::AsioExecutor::AsioExecutor(const AsioExecutor &amp;)=delete']]],
+  ['augment_5fdiscover_19',['augment_discover',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#a7f033cd4daa3d9914e464b203cc3a446',1,'cppmcp::examples::FeatureRegistry']]],
+  ['auth_20',['auth',['../classcppmcp_1_1ToolContext.html#a3f48e776fbdb40696f766f90d1632e5d',1,'cppmcp::ToolContext']]],
+  ['authrequired_21',['AuthRequired',['../classcppmcp_1_1AuthRequired.html#ac88f400b09dace10f22789b9c4787fbd',1,'cppmcp::AuthRequired']]]
+];

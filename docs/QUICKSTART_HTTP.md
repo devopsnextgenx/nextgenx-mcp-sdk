@@ -2,7 +2,8 @@
 
 ## Phase 4 Calls
 
-Build/test in the mounted Ubuntu container as described in [README.md](../README.md).
+Build and test from the repository root as described in the
+[project README](https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/README.md).
 The HTTP and stdio examples register the same schema/progress/input tools.
 Output validation defaults to on:
 
@@ -37,7 +38,7 @@ legacy client answers a server-initiated request on the call's SSE stream. Accep
 plus `confirm: true` completes deletion; decline/cancel does not. `loop_input`
 exercises the round limit.
 
-[mrtr_accept_response.json](../scripts/fixtures/mrtr_accept_response.json) uses
+[`mrtr_accept_response.json`](https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/scripts/fixtures/mrtr_accept_response.json) uses
 `__KEY__` for the server-assigned input ID. Do not guess IDs or manufacture a
 state token. State is authenticated but readable and must not contain secrets.
 For local cross-instance testing pass identical `--request-state-key` values;
@@ -71,7 +72,7 @@ for destructive operations.
 ## Transport Basics
 
 This guide uses the same endpoint and request headers as
-[`scripts/verify_3b.sh`](../scripts/verify_3b.sh). It assumes the project has
+[`scripts/verify_3b.sh`](https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/scripts/verify_3b.sh). It assumes the project has
 been built with CMake and `curl`, `jq`, and Python 3 are installed.
 
 Legacy mode uses a session-bearing request flow:

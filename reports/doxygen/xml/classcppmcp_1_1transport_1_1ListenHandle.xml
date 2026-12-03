@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1ListenHandle" kind="class" language="C++" prot="private">
+    <compoundname>cppmcp::transport::ListenHandle</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1ListenHandle_1ab59e7ebd856df2528f864c2ca866a873" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;Impl&gt; cppmcp::transport::ListenHandle::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>cppmcp::transport::ListenHandle::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="119" column="21" bodyfile="cppmcp/transport/http_client.hpp" bodystart="119" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classcppmcp_1_1transport_1_1ListenHandle_1a5e0d93591f22cf60e0cd7b0ce928f2a4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">class</ref></type>
+        <definition>friend class HttpClientTransport</definition>
+        <argsstring></argsstring>
+        <name>HttpClientTransport</name>
+        <qualifiedname>cppmcp::transport::ListenHandle::HttpClientTransport</qualifiedname>
+        <param>
+          <type>HttpClientTransport</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="121" column="18" bodyfile="cppmcp/transport/http_client.hpp" bodystart="121" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1ListenHandle_1a8029571ffa26b2104999058762c495c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::ListenHandle::~ListenHandle</definition>
+        <argsstring>()</argsstring>
+        <name>~ListenHandle</name>
+        <qualifiedname>cppmcp::transport::ListenHandle::~ListenHandle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="111" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1ListenHandle_1a7b88c8fabe02ba7bd7a044dbd28686ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::ListenHandle::ListenHandle</definition>
+        <argsstring>(const ListenHandle &amp;)=delete</argsstring>
+        <name>ListenHandle</name>
+        <qualifiedname>cppmcp::transport::ListenHandle::ListenHandle</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> ListenHandle &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="112" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1ListenHandle_1af37ce0dbb2cedee3babcb00057ed3c63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ListenHandle &amp;</type>
+        <definition>ListenHandle &amp; cppmcp::transport::ListenHandle::operator=</definition>
+        <argsstring>(const ListenHandle &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>cppmcp::transport::ListenHandle::operator=</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> ListenHandle &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="113" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1ListenHandle_1a80a72301207f4118985a99e817c6118b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::ListenHandle::close</definition>
+        <argsstring>()</argsstring>
+        <name>close</name>
+        <qualifiedname>cppmcp::transport::ListenHandle::close</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="114" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1ListenHandle_1a0a98b6787e0a1c99f7ff709d0190a493" prot="private" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::ListenHandle::ListenHandle</definition>
+        <argsstring>(std::unique_ptr&lt; Impl &gt; impl)</argsstring>
+        <name>ListenHandle</name>
+        <qualifiedname>cppmcp::transport::ListenHandle::ListenHandle</qualifiedname>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref> &gt;</type>
+          <declname>impl</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="118" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http_client.hpp" line="109" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="109" bodyend="122"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1transport_1_1ListenHandle_1a80a72301207f4118985a99e817c6118b" prot="public" virt="non-virtual"><scope>cppmcp::transport::ListenHandle</scope><name>close</name></member>
+      <member refid="classcppmcp_1_1transport_1_1ListenHandle_1a5e0d93591f22cf60e0cd7b0ce928f2a4" prot="private" virt="non-virtual"><scope>cppmcp::transport::ListenHandle</scope><name>HttpClientTransport</name></member>
+      <member refid="classcppmcp_1_1transport_1_1ListenHandle_1ab59e7ebd856df2528f864c2ca866a873" prot="private" virt="non-virtual"><scope>cppmcp::transport::ListenHandle</scope><name>impl_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1ListenHandle_1a7b88c8fabe02ba7bd7a044dbd28686ef" prot="public" virt="non-virtual"><scope>cppmcp::transport::ListenHandle</scope><name>ListenHandle</name></member>
+      <member refid="classcppmcp_1_1transport_1_1ListenHandle_1a0a98b6787e0a1c99f7ff709d0190a493" prot="private" virt="non-virtual"><scope>cppmcp::transport::ListenHandle</scope><name>ListenHandle</name></member>
+      <member refid="classcppmcp_1_1transport_1_1ListenHandle_1af37ce0dbb2cedee3babcb00057ed3c63" prot="public" virt="non-virtual"><scope>cppmcp::transport::ListenHandle</scope><name>operator=</name></member>
+      <member refid="classcppmcp_1_1transport_1_1ListenHandle_1a8029571ffa26b2104999058762c495c4" prot="public" virt="non-virtual"><scope>cppmcp::transport::ListenHandle</scope><name>~ListenHandle</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1apps_1_1HostContext" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::apps::HostContext</compoundname>
+    <includes refid="bridge_8hpp" local="no">bridge.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostContext_1abd1d3cf46f02ebcb02a8b87e6c3a83d7" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::HostContext::theme</definition>
+        <argsstring></argsstring>
+        <name>theme</name>
+        <qualifiedname>cppmcp::apps::HostContext::theme</qualifiedname>
+        <initializer>= &quot;light&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="77" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostContext_1acb2fbed6e28e84f42460664a040489d2" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::HostContext::locale</definition>
+        <argsstring></argsstring>
+        <name>locale</name>
+        <qualifiedname>cppmcp::apps::HostContext::locale</qualifiedname>
+        <initializer>= &quot;en-<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">US&quot;</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="78" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostContext_1a1ae2422d927fcfa91be3f0ae1ad61977" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::HostContext::time_zone</definition>
+        <argsstring></argsstring>
+        <name>time_zone</name>
+        <qualifiedname>cppmcp::apps::HostContext::time_zone</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="79" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostContext_1a5db57bd154724cdca4156a2afdf528b9" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::HostContext::display_mode</definition>
+        <argsstring></argsstring>
+        <name>display_mode</name>
+        <qualifiedname>cppmcp::apps::HostContext::display_mode</qualifiedname>
+        <initializer>= &quot;inline&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="80" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostContext_1a98162a56b9e1adc0033a93a42f0c6757" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::apps::HostContext::available_display_modes</definition>
+        <argsstring></argsstring>
+        <name>available_display_modes</name>
+        <qualifiedname>cppmcp::apps::HostContext::available_display_modes</qualifiedname>
+        <initializer>= {&quot;inline&quot;, &quot;fullscreen&quot;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="81" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="81" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostContext_1a57535e8ca205eca6cddfa8be3f33aeaa" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::apps::HostContext::container_dimensions</definition>
+        <argsstring></argsstring>
+        <name>container_dimensions</name>
+        <qualifiedname>cppmcp::apps::HostContext::container_dimensions</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="82" column="20" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostContext_1ab04f16d7277e1478a16ddb3581425711" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::HostContext::platform</definition>
+        <argsstring></argsstring>
+        <name>platform</name>
+        <qualifiedname>cppmcp::apps::HostContext::platform</qualifiedname>
+        <initializer>= &quot;desktop&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="83" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostContext_1a09289a0a822e843e33491423bd760b17" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::apps::HostContext::css_variables</definition>
+        <argsstring></argsstring>
+        <name>css_variables</name>
+        <qualifiedname>cppmcp::apps::HostContext::css_variables</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="84" column="20" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/host/bridge.hpp" line="76" column="1" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="76" bodyend="85"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1apps_1_1HostContext_1a98162a56b9e1adc0033a93a42f0c6757" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostContext</scope><name>available_display_modes</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostContext_1a57535e8ca205eca6cddfa8be3f33aeaa" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostContext</scope><name>container_dimensions</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostContext_1a09289a0a822e843e33491423bd760b17" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostContext</scope><name>css_variables</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostContext_1a5db57bd154724cdca4156a2afdf528b9" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostContext</scope><name>display_mode</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostContext_1acb2fbed6e28e84f42460664a040489d2" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostContext</scope><name>locale</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostContext_1ab04f16d7277e1478a16ddb3581425711" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostContext</scope><name>platform</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostContext_1abd1d3cf46f02ebcb02a8b87e6c3a83d7" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostContext</scope><name>theme</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostContext_1a1ae2422d927fcfa91be3f0ae1ad61977" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostContext</scope><name>time_zone</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

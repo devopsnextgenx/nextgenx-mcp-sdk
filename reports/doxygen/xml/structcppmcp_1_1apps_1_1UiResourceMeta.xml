@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1apps_1_1UiResourceMeta" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::apps::UiResourceMeta</compoundname>
+    <includes refid="apps_2apps_8hpp" local="no">apps.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiResourceMeta_1aee6b40ef60fb1a55868272939215e89e" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1apps_1_1CspPolicy" kindref="compound">CspPolicy</ref></type>
+        <definition>CspPolicy cppmcp::apps::UiResourceMeta::csp</definition>
+        <argsstring></argsstring>
+        <name>csp</name>
+        <qualifiedname>cppmcp::apps::UiResourceMeta::csp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="31" column="15" bodyfile="cppmcp/apps/apps.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiResourceMeta_1a9dc8cd34f5b2bba61056199504b886c2" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1apps_1_1PermissionsPolicy" kindref="compound">PermissionsPolicy</ref></type>
+        <definition>PermissionsPolicy cppmcp::apps::UiResourceMeta::permissions</definition>
+        <argsstring></argsstring>
+        <name>permissions</name>
+        <qualifiedname>cppmcp::apps::UiResourceMeta::permissions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="32" column="23" bodyfile="cppmcp/apps/apps.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiResourceMeta_1aa028af5136853876f5f566b9f2b48005" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::UiResourceMeta::domain</definition>
+        <argsstring></argsstring>
+        <name>domain</name>
+        <qualifiedname>cppmcp::apps::UiResourceMeta::domain</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="33" column="17" bodyfile="cppmcp/apps/apps.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiResourceMeta_1a1165bc93bde979a3f89b410c43e6bb79" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::UiResourceMeta::prefers_border</definition>
+        <argsstring></argsstring>
+        <name>prefers_border</name>
+        <qualifiedname>cppmcp::apps::UiResourceMeta::prefers_border</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="34" column="10" bodyfile="cppmcp/apps/apps.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::apps::CspPolicy</label>
+        <link refid="structcppmcp_1_1apps_1_1CspPolicy"/>
+      </node>
+      <node id="3">
+        <label>cppmcp::apps::PermissionsPolicy</label>
+        <link refid="structcppmcp_1_1apps_1_1PermissionsPolicy"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::apps::UiResourceMeta</label>
+        <link refid="structcppmcp_1_1apps_1_1UiResourceMeta"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>csp</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>permissions</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/apps/apps.hpp" line="30" column="1" bodyfile="cppmcp/apps/apps.hpp" bodystart="30" bodyend="35"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1apps_1_1UiResourceMeta_1aee6b40ef60fb1a55868272939215e89e" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiResourceMeta</scope><name>csp</name></member>
+      <member refid="structcppmcp_1_1apps_1_1UiResourceMeta_1aa028af5136853876f5f566b9f2b48005" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiResourceMeta</scope><name>domain</name></member>
+      <member refid="structcppmcp_1_1apps_1_1UiResourceMeta_1a9dc8cd34f5b2bba61056199504b886c2" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiResourceMeta</scope><name>permissions</name></member>
+      <member refid="structcppmcp_1_1apps_1_1UiResourceMeta_1a1165bc93bde979a3f89b410c43e6bb79" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiResourceMeta</scope><name>prefers_border</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

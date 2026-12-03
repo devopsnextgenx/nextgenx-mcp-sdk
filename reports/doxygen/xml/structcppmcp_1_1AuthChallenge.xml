@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1AuthChallenge" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::AuthChallenge</compoundname>
+    <includes refid="http__client_8hpp" local="no">http_client.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1AuthChallenge_1a46a1179b49be847f3026b110906299c9" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AuthChallenge::scheme</definition>
+        <argsstring></argsstring>
+        <name>scheme</name>
+        <qualifiedname>cppmcp::AuthChallenge::scheme</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="28" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AuthChallenge_1a3ffa509b5f7470b7f43fd2a091f52d4b" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::string &gt;</type>
+        <definition>std::map&lt;std::string, std::string&gt; cppmcp::AuthChallenge::parameters</definition>
+        <argsstring></argsstring>
+        <name>parameters</name>
+        <qualifiedname>cppmcp::AuthChallenge::parameters</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="29" column="14" bodyfile="cppmcp/transport/http_client.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AuthChallenge_1a1b0d4787f99377ab1d094340d85a3737" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AuthChallenge::error</definition>
+        <argsstring></argsstring>
+        <name>error</name>
+        <qualifiedname>cppmcp::AuthChallenge::error</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="30" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AuthChallenge_1a42f67b40e6f9e880b5b65c1ddb1a3ecd" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AuthChallenge::scope</definition>
+        <argsstring></argsstring>
+        <name>scope</name>
+        <qualifiedname>cppmcp::AuthChallenge::scope</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="31" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AuthChallenge_1a1f39f56aa77440176c8e7838997bef63" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AuthChallenge::resource_metadata</definition>
+        <argsstring></argsstring>
+        <name>resource_metadata</name>
+        <qualifiedname>cppmcp::AuthChallenge::resource_metadata</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="32" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AuthChallenge_1a0cd1b9e544220b1448d9b04aa4f0ff76" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AuthChallenge::error_description</definition>
+        <argsstring></argsstring>
+        <name>error_description</name>
+        <qualifiedname>cppmcp::AuthChallenge::error_description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="33" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AuthChallenge_1a43dc2c64c5a42c67715012178379b2f3" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AuthChallenge::operation</definition>
+        <argsstring></argsstring>
+        <name>operation</name>
+        <qualifiedname>cppmcp::AuthChallenge::operation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="34" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http_client.hpp" line="27" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="27" bodyend="35"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1AuthChallenge_1a1b0d4787f99377ab1d094340d85a3737" prot="public" virt="non-virtual"><scope>cppmcp::AuthChallenge</scope><name>error</name></member>
+      <member refid="structcppmcp_1_1AuthChallenge_1a0cd1b9e544220b1448d9b04aa4f0ff76" prot="public" virt="non-virtual"><scope>cppmcp::AuthChallenge</scope><name>error_description</name></member>
+      <member refid="structcppmcp_1_1AuthChallenge_1a43dc2c64c5a42c67715012178379b2f3" prot="public" virt="non-virtual"><scope>cppmcp::AuthChallenge</scope><name>operation</name></member>
+      <member refid="structcppmcp_1_1AuthChallenge_1a3ffa509b5f7470b7f43fd2a091f52d4b" prot="public" virt="non-virtual"><scope>cppmcp::AuthChallenge</scope><name>parameters</name></member>
+      <member refid="structcppmcp_1_1AuthChallenge_1a1f39f56aa77440176c8e7838997bef63" prot="public" virt="non-virtual"><scope>cppmcp::AuthChallenge</scope><name>resource_metadata</name></member>
+      <member refid="structcppmcp_1_1AuthChallenge_1a46a1179b49be847f3026b110906299c9" prot="public" virt="non-virtual"><scope>cppmcp::AuthChallenge</scope><name>scheme</name></member>
+      <member refid="structcppmcp_1_1AuthChallenge_1a42f67b40e6f9e880b5b65c1ddb1a3ecd" prot="public" virt="non-virtual"><scope>cppmcp::AuthChallenge</scope><name>scope</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

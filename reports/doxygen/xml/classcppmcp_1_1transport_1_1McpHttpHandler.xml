@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1McpHttpHandler" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::transport::McpHttpHandler</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1McpHttpHandler_1aca8b27ac4a992bf0a0f893dae49f7c96" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref> &amp;</type>
+        <definition>Server&amp; cppmcp::transport::McpHttpHandler::server_</definition>
+        <argsstring></argsstring>
+        <name>server_</name>
+        <qualifiedname>cppmcp::transport::McpHttpHandler::server_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="253" column="12" bodyfile="cppmcp/transport/http.hpp" bodystart="253" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1McpHttpHandler_1a86127e926d11dc920031e62f14828ec9" prot="private" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" kindref="compound">HttpHandlerOptions</ref></type>
+        <definition>HttpHandlerOptions cppmcp::transport::McpHttpHandler::options_</definition>
+        <argsstring></argsstring>
+        <name>options_</name>
+        <qualifiedname>cppmcp::transport::McpHttpHandler::options_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="254" column="24" bodyfile="cppmcp/transport/http.hpp" bodystart="254" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1McpHttpHandler_1af67aaa52e45d9f6ff4bbf18eeeb1432e" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions" kindref="compound">OAuthResourceOptions</ref> &gt;</type>
+        <definition>std::optional&lt;OAuthResourceOptions&gt; cppmcp::transport::McpHttpHandler::oauth_</definition>
+        <argsstring></argsstring>
+        <name>oauth_</name>
+        <qualifiedname>cppmcp::transport::McpHttpHandler::oauth_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="255" column="19" bodyfile="cppmcp/transport/http.hpp" bodystart="255" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1McpHttpHandler_1a7a201a211d4ef42bcabbb0c3747d673e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::McpHttpHandler::McpHttpHandler</definition>
+        <argsstring>(Server &amp;server, HttpHandlerOptions options={}, std::optional&lt; OAuthResourceOptions &gt; oauth=std::nullopt)</argsstring>
+        <name>McpHttpHandler</name>
+        <qualifiedname>cppmcp::transport::McpHttpHandler::McpHttpHandler</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref> &amp;</type>
+          <declname>server</declname>
+        </param>
+        <param>
+          <type><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" kindref="compound">HttpHandlerOptions</ref></type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions" kindref="compound">OAuthResourceOptions</ref> &gt;</type>
+          <declname>oauth</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="247" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1McpHttpHandler_1af25c148afe7bf7feec0e08b4e17440f3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::McpHttpHandler::handle</definition>
+        <argsstring>(const std::shared_ptr&lt; IHttpExchange &gt; &amp;exchange) const</argsstring>
+        <name>handle</name>
+        <qualifiedname>cppmcp::transport::McpHttpHandler::handle</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::shared_ptr&lt; <ref refid="classcppmcp_1_1transport_1_1IHttpExchange" kindref="compound">IHttpExchange</ref> &gt; &amp;</type>
+          <declname>exchange</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="250" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="245" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="245" bodyend="256"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1transport_1_1McpHttpHandler_1af25c148afe7bf7feec0e08b4e17440f3" prot="public" virt="non-virtual"><scope>cppmcp::transport::McpHttpHandler</scope><name>handle</name></member>
+      <member refid="classcppmcp_1_1transport_1_1McpHttpHandler_1a7a201a211d4ef42bcabbb0c3747d673e" prot="public" virt="non-virtual"><scope>cppmcp::transport::McpHttpHandler</scope><name>McpHttpHandler</name></member>
+      <member refid="classcppmcp_1_1transport_1_1McpHttpHandler_1af67aaa52e45d9f6ff4bbf18eeeb1432e" prot="private" virt="non-virtual"><scope>cppmcp::transport::McpHttpHandler</scope><name>oauth_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1McpHttpHandler_1a86127e926d11dc920031e62f14828ec9" prot="private" virt="non-virtual"><scope>cppmcp::transport::McpHttpHandler</scope><name>options_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1McpHttpHandler_1aca8b27ac4a992bf0a0f893dae49f7c96" prot="private" virt="non-virtual"><scope>cppmcp::transport::McpHttpHandler</scope><name>server_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

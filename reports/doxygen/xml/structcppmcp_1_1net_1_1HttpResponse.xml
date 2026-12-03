@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1net_1_1HttpResponse" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::net::HttpResponse</compoundname>
+    <includes refid="network__policy_8hpp" local="no">network_policy.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1HttpResponse_1a5f87c78afaee76d9fc2c44dc6020be9d" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+        <definition>int cppmcp::net::HttpResponse::status</definition>
+        <argsstring></argsstring>
+        <name>status</name>
+        <qualifiedname>cppmcp::net::HttpResponse::status</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="31" column="9" bodyfile="cppmcp/net/network_policy.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1HttpResponse_1a7f36c72bbd1df81de6a80be405b2353b" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::string &gt;</type>
+        <definition>std::map&lt;std::string, std::string&gt; cppmcp::net::HttpResponse::headers</definition>
+        <argsstring></argsstring>
+        <name>headers</name>
+        <qualifiedname>cppmcp::net::HttpResponse::headers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="32" column="14" bodyfile="cppmcp/net/network_policy.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1HttpResponse_1a6cb44f6c4884a979c73c60caade70980" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::net::HttpResponse::body</definition>
+        <argsstring></argsstring>
+        <name>body</name>
+        <qualifiedname>cppmcp::net::HttpResponse::body</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="33" column="17" bodyfile="cppmcp/net/network_policy.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/net/network_policy.hpp" line="30" column="1" bodyfile="cppmcp/net/network_policy.hpp" bodystart="30" bodyend="34"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1net_1_1HttpResponse_1a6cb44f6c4884a979c73c60caade70980" prot="public" virt="non-virtual"><scope>cppmcp::net::HttpResponse</scope><name>body</name></member>
+      <member refid="structcppmcp_1_1net_1_1HttpResponse_1a7f36c72bbd1df81de6a80be405b2353b" prot="public" virt="non-virtual"><scope>cppmcp::net::HttpResponse</scope><name>headers</name></member>
+      <member refid="structcppmcp_1_1net_1_1HttpResponse_1a5f87c78afaee76d9fc2c44dc6020be9d" prot="public" virt="non-virtual"><scope>cppmcp::net::HttpResponse</scope><name>status</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

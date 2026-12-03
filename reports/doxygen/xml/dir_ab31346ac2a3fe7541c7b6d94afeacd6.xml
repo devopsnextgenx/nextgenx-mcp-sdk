@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_ab31346ac2a3fe7541c7b6d94afeacd6" kind="dir">
+    <compoundname>cppmcp/core</compoundname>
+    <innerfile refid="connection_8hpp">connection.hpp</innerfile>
+    <innerfile refid="json__rpc_8hpp">json_rpc.hpp</innerfile>
+    <innerfile refid="json__schema_8hpp">json_schema.hpp</innerfile>
+    <innerfile refid="limits_8hpp">limits.hpp</innerfile>
+    <innerfile refid="log_8hpp">log.hpp</innerfile>
+    <innerfile refid="meta_8hpp">meta.hpp</innerfile>
+    <innerfile refid="observability_8hpp">observability.hpp</innerfile>
+    <innerfile refid="request__state_8hpp">request_state.hpp</innerfile>
+    <innerfile refid="transport_8hpp">transport.hpp</innerfile>
+    <innerfile refid="uri__template_8hpp">uri_template.hpp</innerfile>
+    <innerfile refid="version_8hpp">version.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/"/>
+  </compounddef>
+</doxygen>

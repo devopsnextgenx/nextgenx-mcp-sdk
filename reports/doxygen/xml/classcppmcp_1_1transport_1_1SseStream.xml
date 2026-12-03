@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1SseStream" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::transport::SseStream</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseStream_1a8f1f93a117189cbc84d32f06afe0a9c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::transport::SseStream::~SseStream</definition>
+        <argsstring>()=default</argsstring>
+        <name>~SseStream</name>
+        <qualifiedname>cppmcp::transport::SseStream::~SseStream</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="74" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseStream_1a5062f7959dfb80ffbf369663f42d4149" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::transport::SseStream::write_event</definition>
+        <argsstring>(std::string_view data)=0</argsstring>
+        <name>write_event</name>
+        <qualifiedname>cppmcp::transport::SseStream::write_event</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="75" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseStream_1ab5e03403ec7a0534dfc139745b62131b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::transport::SseStream::write_named_event</definition>
+        <argsstring>(std::string_view event, std::string_view data)</argsstring>
+        <name>write_named_event</name>
+        <qualifiedname>cppmcp::transport::SseStream::write_named_event</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="76" column="18" bodyfile="cppmcp/transport/http.hpp" bodystart="76" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseStream_1a65d512b25aab9a02e67d6f6e8ed89727" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::transport::SseStream::write_comment</definition>
+        <argsstring>(std::string_view)</argsstring>
+        <name>write_comment</name>
+        <qualifiedname>cppmcp::transport::SseStream::write_comment</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="80" column="18" bodyfile="cppmcp/transport/http.hpp" bodystart="80" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseStream_1a1bcedd508c6b90d9799e2f245f6e7afa" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::transport::SseStream::close</definition>
+        <argsstring>()=0</argsstring>
+        <name>close</name>
+        <qualifiedname>cppmcp::transport::SseStream::close</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="81" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="72" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="72" bodyend="82"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1transport_1_1SseStream_1a1bcedd508c6b90d9799e2f245f6e7afa" prot="public" virt="pure-virtual"><scope>cppmcp::transport::SseStream</scope><name>close</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseStream_1a65d512b25aab9a02e67d6f6e8ed89727" prot="public" virt="virtual"><scope>cppmcp::transport::SseStream</scope><name>write_comment</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseStream_1a5062f7959dfb80ffbf369663f42d4149" prot="public" virt="pure-virtual"><scope>cppmcp::transport::SseStream</scope><name>write_event</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseStream_1ab5e03403ec7a0534dfc139745b62131b" prot="public" virt="virtual"><scope>cppmcp::transport::SseStream</scope><name>write_named_event</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseStream_1a8f1f93a117189cbc84d32f06afe0a9c8" prot="public" virt="virtual"><scope>cppmcp::transport::SseStream</scope><name>~SseStream</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,728 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="oauth__provider_8hpp" kind="file" language="C++">
+    <compoundname>oauth_provider.hpp</compoundname>
+    <includes local="no">chrono</includes>
+    <includes local="no">functional</includes>
+    <includes local="no">map</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">mutex</includes>
+    <includes local="no">optional</includes>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">string</includes>
+    <includes local="no">string_view</includes>
+    <includes local="no">tuple</includes>
+    <includes local="no">utility</includes>
+    <includes local="no">vector</includes>
+    <includes refid="scope__authorization_8hpp" local="yes">cppmcp/auth/scope_authorization.hpp</includes>
+    <includes refid="network__policy_8hpp" local="yes">cppmcp/net/network_policy.hpp</includes>
+    <includes refid="http__client_8hpp" local="yes">cppmcp/transport/http_client.hpp</includes>
+    <includedby refid="token__store__adapters_8hpp" local="yes">cppmcp/client/token_store_adapters.hpp</includedby>
+    <incdepgraph>
+      <node id="31">
+        <label>cppmcp/auth/auth_context.hpp</label>
+        <link refid="auth__context_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>cppmcp/auth/scope_authorization.hpp</label>
+        <link refid="scope__authorization_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>cppmcp/core/json_rpc.hpp</label>
+        <link refid="json__rpc_8hpp"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>cppmcp/core/json_schema.hpp</label>
+        <link refid="json__schema_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>cppmcp/core/limits.hpp</label>
+        <link refid="limits_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>cppmcp/core/meta.hpp</label>
+        <link refid="meta_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>cppmcp/core/observability.hpp</label>
+        <link refid="observability_8hpp"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
+        <label>cppmcp/core/request_state.hpp</label>
+        <link refid="request__state_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>cppmcp/core/transport.hpp</label>
+        <link refid="transport_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>cppmcp/core/version.hpp</label>
+        <link refid="version_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>cppmcp/net/network_policy.hpp</label>
+        <link refid="network__policy_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>cppmcp/sampling.hpp</label>
+        <link refid="sampling_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>cppmcp/server/tasks.hpp</label>
+        <link refid="server_2tasks_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>cppmcp/transport/http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>cppmcp/transport/http_server.hpp</label>
+        <link refid="http__server_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>atomic</label>
+      </node>
+      <node id="2">
+        <label>chrono</label>
+      </node>
+      <node id="23">
+        <label>condition_variable</label>
+      </node>
+      <node id="18">
+        <label>cstddef</label>
+      </node>
+      <node id="27">
+        <label>cstdint</label>
+      </node>
+      <node id="30">
+        <label>deque</label>
+      </node>
+      <node id="3">
+        <label>functional</label>
+      </node>
+      <node id="24">
+        <label>future</label>
+      </node>
+      <node id="4">
+        <label>map</label>
+      </node>
+      <node id="5">
+        <label>memory</label>
+      </node>
+      <node id="6">
+        <label>mutex</label>
+      </node>
+      <node id="16">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="7">
+        <label>optional</label>
+      </node>
+      <node id="25">
+        <label>queue</label>
+      </node>
+      <node id="15">
+        <label>set</label>
+      </node>
+      <node id="8">
+        <label>stdexcept</label>
+      </node>
+      <node id="35">
+        <label>stop_token</label>
+      </node>
+      <node id="9">
+        <label>string</label>
+      </node>
+      <node id="10">
+        <label>string_view</label>
+      </node>
+      <node id="20">
+        <label>thread</label>
+      </node>
+      <node id="11">
+        <label>tuple</label>
+      </node>
+      <node id="12">
+        <label>utility</label>
+      </node>
+      <node id="28">
+        <label>variant</label>
+      </node>
+      <node id="13">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp/client/token_store_adapters.hpp</label>
+        <link refid="token__store__adapters_8hpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structcppmcp_1_1client_1_1OAuthClientRegistration" prot="public">cppmcp::client::OAuthClientRegistration</innerclass>
+    <innerclass refid="structcppmcp_1_1client_1_1OAuthToken" prot="public">cppmcp::client::OAuthToken</innerclass>
+    <innerclass refid="structcppmcp_1_1client_1_1OAuthTokenKey" prot="public">cppmcp::client::OAuthTokenKey</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1ITokenStore" prot="public">cppmcp::client::ITokenStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1MemoryTokenStore" prot="public">cppmcp::client::MemoryTokenStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1FileTokenStore" prot="public">cppmcp::client::FileTokenStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1ClientRegistrationStore" prot="public">cppmcp::client::ClientRegistrationStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1OAuthError" prot="public">cppmcp::client::OAuthError</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1IClientInfoPrompt" prot="public">cppmcp::client::IClientInfoPrompt</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1IUserAgentLauncher" prot="public">cppmcp::client::IUserAgentLauncher</innerclass>
+    <innerclass refid="structcppmcp_1_1client_1_1OAuthProviderOptions" prot="public">cppmcp::client::OAuthProviderOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1OAuthProvider" prot="public">cppmcp::client::OAuthProvider</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1client">cppmcp::client</innernamespace>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" prot="public" static="no">
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <param><defname>name</defname></param>
+        <param><defname>reason_text</defname></param>
+        <initializer>    class name final : public OAuthError {                       \
+    public:                                                       \
+        explicit name(std::string message = reason_text)         \
+            : OAuthError(reason_text, std::move(message)) {}      \
+    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="118" column="9" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="118" bodyend="123"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;chrono&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;functional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;map&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mutex&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdexcept&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string_view&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;tuple&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;utility&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="scope__authorization_8hpp" kindref="compound">cppmcp/auth/scope_authorization.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="network__policy_8hpp" kindref="compound">cppmcp/net/network_policy.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="http__client_8hpp" kindref="compound">cppmcp/transport/http_client.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1client" kindref="compound">cppmcp::client</ref><sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="structcppmcp_1_1client_1_1OAuthClientRegistration" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref><sp/>{</highlight></codeline>
+<codeline lineno="24" refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab76de00f39aa6ec5ab7702708b833fec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab76de00f39aa6ec5ab7702708b833fec" kindref="member">client_id</ref>;</highlight></codeline>
+<codeline lineno="25" refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab5fd8581fd1c05e65c837c7855ab0a95" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab5fd8581fd1c05e65c837c7855ab0a95" kindref="member">client_secret</ref>;</highlight></codeline>
+<codeline lineno="26" refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab59bdf364d0f33d68f6a2dfa436db681" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab59bdf364d0f33d68f6a2dfa436db681" kindref="member">token_endpoint_auth_method</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;none&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29" refid="structcppmcp_1_1client_1_1OAuthToken" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1client_1_1OAuthToken" kindref="compound">OAuthToken</ref><sp/>{</highlight></codeline>
+<codeline lineno="30" refid="structcppmcp_1_1client_1_1OAuthToken_1ac9dfae917c231131cca06fd6b30f1d4b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthToken_1ac9dfae917c231131cca06fd6b30f1d4b" kindref="member">access_token</ref>;</highlight></codeline>
+<codeline lineno="31" refid="structcppmcp_1_1client_1_1OAuthToken_1a507968deaa7c9833cd8f04ca561ff041" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthToken_1a507968deaa7c9833cd8f04ca561ff041" kindref="member">token_type</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Bearer&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="32" refid="structcppmcp_1_1client_1_1OAuthToken_1a4103896dc4325991bd619985ce52dab4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthToken_1a4103896dc4325991bd619985ce52dab4" kindref="member">refresh_token</ref>;</highlight></codeline>
+<codeline lineno="33" refid="structcppmcp_1_1client_1_1OAuthToken_1a7a7e00436fe6b9d3d13f292a525d5af9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref><sp/><ref refid="structcppmcp_1_1client_1_1OAuthToken_1a7a7e00436fe6b9d3d13f292a525d5af9" kindref="member">scopes</ref>;</highlight></codeline>
+<codeline lineno="34" refid="structcppmcp_1_1client_1_1OAuthToken_1af06062ad367981725316a8338fe64a10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::system_clock::time_point<sp/><ref refid="structcppmcp_1_1client_1_1OAuthToken_1af06062ad367981725316a8338fe64a10" kindref="member">expires_at</ref>{};</highlight></codeline>
+<codeline lineno="35"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="structcppmcp_1_1client_1_1OAuthTokenKey" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref><sp/>{</highlight></codeline>
+<codeline lineno="38" refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a380603b4e50b41f5afd70e7e50e08e64" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a380603b4e50b41f5afd70e7e50e08e64" kindref="member">issuer</ref>;</highlight></codeline>
+<codeline lineno="39" refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a14436e194ac097e1a351df773d1b69c4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a14436e194ac097e1a351df773d1b69c4" kindref="member">resource</ref>;</highlight></codeline>
+<codeline lineno="40" refid="structcppmcp_1_1client_1_1OAuthTokenKey_1afb47c62ecb3690aff0241c94c5fead7c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey_1afb47c62ecb3690aff0241c94c5fead7c" kindref="member">client_id</ref>;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a441ed3469d2617c44ac8226e4e219fe7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a441ed3469d2617c44ac8226e4e219fe7" kindref="member">operator&lt;</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">left</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">right</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::tie(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">left</ref>.issuer,<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">left</ref>.resource,<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">left</ref>.client_id)<sp/>&lt;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::tie(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">right</ref>.issuer,<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">right</ref>.resource,<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">right</ref>.client_id);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48" refid="classcppmcp_1_1client_1_1ITokenStore" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1client_1_1ITokenStore" kindref="compound">ITokenStore</ref><sp/>{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="50" refid="classcppmcp_1_1client_1_1ITokenStore_1ad4f0515b561ba033204ed2536e2fc12e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1ITokenStore_1ad4f0515b561ba033204ed2536e2fc12e" kindref="member">~ITokenStore</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="51" refid="classcppmcp_1_1client_1_1ITokenStore_1a16cf31dc46bd21b2918a3900871d6772" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::optional&lt;OAuthToken&gt;<sp/><ref refid="classcppmcp_1_1client_1_1ITokenStore_1a16cf31dc46bd21b2918a3900871d6772" kindref="member">get</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="52" refid="classcppmcp_1_1client_1_1ITokenStore_1a026c2a8850cfb437b9c8c03b95e41464" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1ITokenStore_1a026c2a8850cfb437b9c8c03b95e41464" kindref="member">put</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthToken" kindref="compound">OAuthToken</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="53" refid="classcppmcp_1_1client_1_1ITokenStore_1aabeff8c8ceaa581693ceef953986289f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1ITokenStore_1aabeff8c8ceaa581693ceef953986289f" kindref="member">erase</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="54" refid="classcppmcp_1_1client_1_1ITokenStore_1a70ad5346b32ea2653a5449466580df3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::optional&lt;OAuthClientRegistration&gt;<sp/><ref refid="classcppmcp_1_1client_1_1ITokenStore_1a70ad5346b32ea2653a5449466580df3d" kindref="member">get_registration</ref>(</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>issuer)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="56" refid="classcppmcp_1_1client_1_1ITokenStore_1a96d361a5b9ec6764fa7bf7bd3e2a72de" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1ITokenStore_1a96d361a5b9ec6764fa7bf7bd3e2a72de" kindref="member">put_registration</ref>(std::string<sp/>issuer,</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">registration</ref>)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60" refid="classcppmcp_1_1client_1_1MemoryTokenStore" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1client_1_1MemoryTokenStore" kindref="compound">MemoryTokenStore</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">final</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1ITokenStore" kindref="compound">ITokenStore</ref><sp/>{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="62" refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a06be509451120eb1ded426454d7d7a09" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::optional&lt;OAuthToken&gt;<sp/><ref refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a06be509451120eb1ded426454d7d7a09" kindref="member">get</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="63" refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ad6aef9c3295ed2e4dee57ff9f595d13d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ad6aef9c3295ed2e4dee57ff9f595d13d" kindref="member">put</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthToken" kindref="compound">OAuthToken</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="64" refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ac135ab0457c2b65f899151215076f897" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ac135ab0457c2b65f899151215076f897" kindref="member">erase</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="65" refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ac0f4869af13a51902b0d9e57c229d1a8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::optional&lt;OAuthClientRegistration&gt;<sp/><ref refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ac0f4869af13a51902b0d9e57c229d1a8" kindref="member">get_registration</ref>(</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>issuer)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="67" refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a6d01a2b4c929c575b9b39c921f1dd3c8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a6d01a2b4c929c575b9b39c921f1dd3c8" kindref="member">put_registration</ref>(std::string<sp/>issuer,</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">registration</ref>)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::mutex<sp/>mutex_;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;OAuthTokenKey,<sp/>OAuthToken&gt;<sp/>tokens_;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>OAuthClientRegistration&gt;<sp/>registrations_;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76" refid="classcppmcp_1_1client_1_1FileTokenStore" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1client_1_1FileTokenStore" kindref="compound">FileTokenStore</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">final</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1ITokenStore" kindref="compound">ITokenStore</ref><sp/>{</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="78" refid="classcppmcp_1_1client_1_1FileTokenStore_1a8ec301765a7c93de17b99d020814e128" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1FileTokenStore_1a8ec301765a7c93de17b99d020814e128" kindref="member">FileTokenStore</ref>(std::string<sp/>path,<sp/>std::string<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">encryption_key_env</ref><sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="79" refid="classcppmcp_1_1client_1_1FileTokenStore_1a4ffd3ea34af58fa8b684661f8250c816" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::optional&lt;OAuthToken&gt;<sp/><ref refid="classcppmcp_1_1client_1_1FileTokenStore_1a4ffd3ea34af58fa8b684661f8250c816" kindref="member">get</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="80" refid="classcppmcp_1_1client_1_1FileTokenStore_1a85cf4fe40a623a3cc997cdeeff47d189" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1FileTokenStore_1a85cf4fe40a623a3cc997cdeeff47d189" kindref="member">put</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthToken" kindref="compound">OAuthToken</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="81" refid="classcppmcp_1_1client_1_1FileTokenStore_1addbcfc56c693e10fc578f32df15cb65c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1FileTokenStore_1addbcfc56c693e10fc578f32df15cb65c" kindref="member">erase</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">key</ref>)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="82" refid="classcppmcp_1_1client_1_1FileTokenStore_1a8473e71700ee44b407d242e729aa65c1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::optional&lt;OAuthClientRegistration&gt;<sp/><ref refid="classcppmcp_1_1client_1_1FileTokenStore_1a8473e71700ee44b407d242e729aa65c1" kindref="member">get_registration</ref>(</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>issuer)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="84" refid="classcppmcp_1_1client_1_1FileTokenStore_1ac7e17d753b798fbb3571ac6c12912111" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1FileTokenStore_1ac7e17d753b798fbb3571ac6c12912111" kindref="member">put_registration</ref>(std::string<sp/>issuer,</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">registration</ref>)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>load();</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>save_locked()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>path_;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>encryption_key_env_;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::mutex<sp/>mutex_;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;OAuthTokenKey,<sp/>OAuthToken&gt;<sp/>tokens_;</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>OAuthClientRegistration&gt;<sp/>registrations_;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98" refid="classcppmcp_1_1client_1_1ClientRegistrationStore" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1client_1_1ClientRegistrationStore" kindref="compound">ClientRegistrationStore</ref><sp/>{</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="100" refid="classcppmcp_1_1client_1_1ClientRegistrationStore_1af55fc471db62d6ca04153f714a85d9ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1ClientRegistrationStore_1af55fc471db62d6ca04153f714a85d9ae" kindref="member">put</ref>(std::string<sp/>issuer,<sp/><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">registration</ref>);</highlight></codeline>
+<codeline lineno="101" refid="classcppmcp_1_1client_1_1ClientRegistrationStore_1a3d5694af9bfc564d5763fb11f1849e1e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::optional&lt;OAuthClientRegistration&gt;<sp/><ref refid="classcppmcp_1_1client_1_1ClientRegistrationStore_1a3d5694af9bfc564d5763fb11f1849e1e" kindref="member">get</ref>(</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>issuer)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::mutex<sp/>mutex_;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>OAuthClientRegistration&gt;<sp/>entries_;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109" refid="classcppmcp_1_1client_1_1OAuthError" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1client_1_1OAuthError" kindref="compound">OAuthError</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>std::runtime_error<sp/>{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="111" refid="classcppmcp_1_1client_1_1OAuthError_1a7485fa7db41622299ece527bd374dab0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1client_1_1OAuthError_1a7485fa7db41622299ece527bd374dab0" kindref="member">OAuthError</ref>(std::string<sp/><ref refid="classcppmcp_1_1client_1_1OAuthError_1ae7e246157b0b2e9d8f35e773fc4ddaab" kindref="member">reason</ref>,<sp/>std::string<sp/>message);</highlight></codeline>
+<codeline lineno="112" refid="classcppmcp_1_1client_1_1OAuthError_1ae7e246157b0b2e9d8f35e773fc4ddaab" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/><ref refid="classcppmcp_1_1client_1_1OAuthError_1ae7e246157b0b2e9d8f35e773fc4ddaab" kindref="member">reason</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">private</ref>:</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>reason_;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118" refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CPPMCP_OAUTH_ERROR(name,<sp/>reason_text)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="119"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>class<sp/>name<sp/>final<sp/>:<sp/>public<sp/>OAuthError<sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="120"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>public:<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="121"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>explicit<sp/>name(std::string<sp/>message<sp/>=<sp/>reason_text)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="122"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>OAuthError(reason_text,<sp/>std::move(message))<sp/>{}<sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="123"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>}</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125" refid="namespacecppmcp_1_1client_1a58cffd23dbd077c8e695c068e820ea19" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">PkceUnsupported</ref>,<sp/></highlight><highlight class="stringliteral">&quot;pkce_unsupported&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="126" refid="namespacecppmcp_1_1client_1a000d6db2183c0280462f614a371b8fae" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">IssuerMismatch</ref>,<sp/></highlight><highlight class="stringliteral">&quot;issuer_mismatch&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="127" refid="namespacecppmcp_1_1client_1abd5d74d7477a7a048d76d092888d17af" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">IssMismatch</ref>,<sp/></highlight><highlight class="stringliteral">&quot;iss_mismatch&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="128" refid="namespacecppmcp_1_1client_1a9499d9d3a1e2b62c8656309cb6ddedc2" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">IssMissing</ref>,<sp/></highlight><highlight class="stringliteral">&quot;iss_missing&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="129" refid="namespacecppmcp_1_1client_1af56b65939bc5b2cc2d8cbeca6c62c679" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">StateMismatch</ref>,<sp/></highlight><highlight class="stringliteral">&quot;state_mismatch&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="130" refid="namespacecppmcp_1_1client_1acd444ee816bc4f0fe9241c8c512c1c54" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">ResourceMismatch</ref>,<sp/></highlight><highlight class="stringliteral">&quot;resource_mismatch&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="131" refid="namespacecppmcp_1_1client_1a6298bed4365151207bbdf72b8b9c5ccf" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">NoRegistrationMethod</ref>,<sp/></highlight><highlight class="stringliteral">&quot;no_registration&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="132" refid="namespacecppmcp_1_1client_1aa48a386c62fc8284cf35c933b5444474" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">StepUpLimitExceeded</ref>,<sp/></highlight><highlight class="stringliteral">&quot;stepup_limit&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="133" refid="namespacecppmcp_1_1client_1a7ccdde05c00c3d9e95e6992ca1e2ae04" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">PrmMissing</ref>,<sp/></highlight><highlight class="stringliteral">&quot;prm_missing&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="134" refid="namespacecppmcp_1_1client_1a2182acbac92f9665178af0c6f90e1be5" refkind="member"><highlight class="normal"><ref refid="oauth__provider_8hpp_1ae182c912a37c39677666958fb9f4ccd4" kindref="member">CPPMCP_OAUTH_ERROR</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">UserCancelled</ref>,<sp/></highlight><highlight class="stringliteral">&quot;user_cancelled&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight><highlight class="preprocessor">#undef<sp/>CPPMCP_OAUTH_ERROR</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138" refid="classcppmcp_1_1client_1_1IClientInfoPrompt" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1client_1_1IClientInfoPrompt" kindref="compound">IClientInfoPrompt</ref><sp/>{</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="140" refid="classcppmcp_1_1client_1_1IClientInfoPrompt_1a4dc303261cc82346eab814dda246597e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1IClientInfoPrompt_1a4dc303261cc82346eab814dda246597e" kindref="member">~IClientInfoPrompt</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="141" refid="classcppmcp_1_1client_1_1IClientInfoPrompt_1a1a835d63ca9ae6735537b683bb116f81" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref><sp/><ref refid="classcppmcp_1_1client_1_1IClientInfoPrompt_1a1a835d63ca9ae6735537b683bb116f81" kindref="member">prompt</ref>(std::string_view<sp/>issuer)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144" refid="classcppmcp_1_1client_1_1IUserAgentLauncher" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1client_1_1IUserAgentLauncher" kindref="compound">IUserAgentLauncher</ref><sp/>{</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="146" refid="classcppmcp_1_1client_1_1IUserAgentLauncher_1aecc25ec4213425a3d0a58d1f68464fd2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1IUserAgentLauncher_1aecc25ec4213425a3d0a58d1f68464fd2" kindref="member">~IUserAgentLauncher</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="147" refid="classcppmcp_1_1client_1_1IUserAgentLauncher_1a2c885221773755d9e84a8132c7544acc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1IUserAgentLauncher_1a2c885221773755d9e84a8132c7544acc" kindref="member">launch</ref>(std::string_view<sp/>authorization_url)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight></codeline>
+<codeline lineno="150" refid="structcppmcp_1_1client_1_1OAuthProviderOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions" kindref="compound">OAuthProviderOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="151" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1ab58ae1b8fc1913ad1e266ba0a9ebc478" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1ab58ae1b8fc1913ad1e266ba0a9ebc478" kindref="member">resource_url</ref>;</highlight></codeline>
+<codeline lineno="152" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a836599ae38fe36dd6273f78efbda418f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a836599ae38fe36dd6273f78efbda418f" kindref="member">client_id</ref>;</highlight></codeline>
+<codeline lineno="153" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a50b437b2d9d7eb792c74ee9d38dacee3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a50b437b2d9d7eb792c74ee9d38dacee3" kindref="member">client_secret</ref>;</highlight></codeline>
+<codeline lineno="154" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a603d92bbb48b7a0e33477099b817a792" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a603d92bbb48b7a0e33477099b817a792" kindref="member">client_secret_auth_method</ref>;</highlight></codeline>
+<codeline lineno="155" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a5a7a31b4afe8f9a06aaf6937bf35ffb5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a5a7a31b4afe8f9a06aaf6937bf35ffb5" kindref="member">cimd_url</ref>;</highlight></codeline>
+<codeline lineno="156" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aa2c6e814c2e752dabd04f675332a20a8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>client_name<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;cppmcp-client&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="157" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aa54437eb5cea6ce08dcab664b3fa2521" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>grant_type<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;authorization_code&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="158" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a10357b2dfae214d2155dd68ae1d5a25b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a10357b2dfae214d2155dd68ae1d5a25b" kindref="member">private_key_file</ref>;</highlight></codeline>
+<codeline lineno="159" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a7f4bb8ebba811099be192d57f348da45" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>private_key_algorithm<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;ES256&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="160" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9a1adde97c547d4091128b0b100c6094" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9a1adde97c547d4091128b0b100c6094" kindref="member">private_key_kid</ref>;</highlight></codeline>
+<codeline lineno="161" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a323d2faccb534e008d4648079c8c5cc0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>launcher<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;xdg-open&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="162" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a17a34677541c45cbe208494d3e57a305" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">short</highlight><highlight class="normal"><sp/>redirect_port<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="163" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aae2f01f1c8f288dc4b341258ac918a5e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enable_dcr<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="164" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1ad0dae5ac89f8674b72b75c57d998709a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>allow_insecure_loopback<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="165" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9ad18c44127def151e79dfa6803793b8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>step_up_limit<sp/>=<sp/>3;</highlight></codeline>
+<codeline lineno="166" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a76ec679f697609ba19dc7fb66fb37b50" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref><sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a76ec679f697609ba19dc7fb66fb37b50" kindref="member">requested_scopes</ref>;</highlight></codeline>
+<codeline lineno="167" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9b1402a7fb9dfeee5afad0d06a13c65c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1net_1_1NetworkPolicy" kindref="compound">net::NetworkPolicy</ref><sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9b1402a7fb9dfeee5afad0d06a13c65c" kindref="member">network_policy</ref>;</highlight></codeline>
+<codeline lineno="168" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a0400b48b66163d8fd45d9563e159b4a9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;ITokenStore&gt;<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a0400b48b66163d8fd45d9563e159b4a9" kindref="member">token_store</ref>;</highlight></codeline>
+<codeline lineno="169" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a96c1f36302fa8e9f8b0cfa48d8acc68c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;ClientRegistrationStore&gt;<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a96c1f36302fa8e9f8b0cfa48d8acc68c" kindref="member">registrations</ref>;</highlight></codeline>
+<codeline lineno="170" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aae40880c2bd3cf74af3c0ad30c95badd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;IClientInfoPrompt&gt;<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aae40880c2bd3cf74af3c0ad30c95badd" kindref="member">registration_prompt</ref>;</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;std::string(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;)&gt;</highlight></codeline>
+<codeline lineno="172" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a64eaef13fc5ae4b0ac0b3e7e0b463c3b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a64eaef13fc5ae4b0ac0b3e7e0b463c3b" kindref="member">authorization_server_selector</ref>;</highlight></codeline>
+<codeline lineno="173" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1af1e9ec5588346e99c42370b67407d1dd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;IUserAgentLauncher&gt;<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1af1e9ec5588346e99c42370b67407d1dd" kindref="member">user_agent_launcher</ref>;</highlight></codeline>
+<codeline lineno="174" refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1ab1227eb9b1c7b7ea947c939c42731a4d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;void(std::string_view)&gt;<sp/><ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1ab1227eb9b1c7b7ea947c939c42731a4d" kindref="member">event_handler</ref>;</highlight></codeline>
+<codeline lineno="175"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177" refid="classcppmcp_1_1client_1_1OAuthProvider" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1client_1_1OAuthProvider" kindref="compound">OAuthProvider</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">final</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1IAuthProvider" kindref="compound">IAuthProvider</ref><sp/>{</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="179" refid="classcppmcp_1_1client_1_1OAuthProvider_1a01033e5858388b7869f12fc667df3003" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider_1a01033e5858388b7869f12fc667df3003" kindref="member">OAuthProvider</ref>(<ref refid="structcppmcp_1_1client_1_1OAuthProviderOptions" kindref="compound">OAuthProviderOptions</ref><sp/>options);</highlight></codeline>
+<codeline lineno="180" refid="classcppmcp_1_1client_1_1OAuthProvider_1a534dbf0395e3482b066e8ff56894e0d2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider_1a534dbf0395e3482b066e8ff56894e0d2" kindref="member">~OAuthProvider</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="181" refid="classcppmcp_1_1client_1_1OAuthProvider_1ab65611277db711701abb7b5b46ce5cf5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider_1ab65611277db711701abb7b5b46ce5cf5" kindref="member">OAuthProvider</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider" kindref="compound">OAuthProvider</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="182" refid="classcppmcp_1_1client_1_1OAuthProvider_1a56f4c7fd0190439579e99d48c6b75445" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider" kindref="compound">OAuthProvider</ref>&amp;<sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider_1a56f4c7fd0190439579e99d48c6b75445" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider" kindref="compound">OAuthProvider</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight></codeline>
+<codeline lineno="184" refid="classcppmcp_1_1client_1_1OAuthProvider_1ad3970332afada50d1feaeb1854876142" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider_1ad3970332afada50d1feaeb1854876142" kindref="member">apply</ref>(<ref refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" kindref="member">transport::Headers</ref>&amp;<sp/>headers)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="185" refid="classcppmcp_1_1client_1_1OAuthProvider_1a04b405de90adf785dcb6a0fe6da2c181" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1a358c59360e284886a44a6d333951f21c" kindref="member">AuthAction</ref><sp/><ref refid="classcppmcp_1_1client_1_1OAuthProvider_1a04b405de90adf785dcb6a0fe6da2c181" kindref="member">on_challenge</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref>&amp;<sp/>challenge)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">Impl;</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;Impl&gt;<sp/>impl_;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp::client</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/client/oauth_provider.hpp"/>
+  </compounddef>
+</doxygen>

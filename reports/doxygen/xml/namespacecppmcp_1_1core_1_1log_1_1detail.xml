@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1core_1_1log_1_1detail" kind="namespace" language="C++">
+    <compoundname>cppmcp::core::log::detail</compoundname>
+    <innerclass refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State" prot="public">cppmcp::core::log::detail::State</innerclass>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespacecppmcp_1_1core_1_1log_1_1detail_1ae1190d34ddf51356fe08620d58e7f200" prot="public" static="no" constexpr="yes" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">constexpr</ref> std::size_t</type>
+        <definition>constexpr std::size_t cppmcp::core::log::detail::kMaxMessageBytes</definition>
+        <argsstring></argsstring>
+        <name>kMaxMessageBytes</name>
+        <qualifiedname>cppmcp::core::log::detail::kMaxMessageBytes</qualifiedname>
+        <initializer>= 8192</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="74" column="23" bodyfile="cppmcp/core/log.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1_1detail_1a30b0f75830b63d27911ab6292e4ff150" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+        <definition>Level cppmcp::core::log::detail::level_from_env</definition>
+        <argsstring>(Level fallback)</argsstring>
+        <name>level_from_env</name>
+        <qualifiedname>cppmcp::core::log::detail::level_from_env</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+          <declname>fallback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="76" column="14" bodyfile="cppmcp/core/log.hpp" bodystart="76" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1_1detail_1a29af8a45762b44deddae29203398718f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State" kindref="compound">State</ref> &amp;</type>
+        <definition>State &amp; cppmcp::core::log::detail::state</definition>
+        <argsstring>()</argsstring>
+        <name>state</name>
+        <qualifiedname>cppmcp::core::log::detail::state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="124" column="14" bodyfile="cppmcp/core/log.hpp" bodystart="124" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1_1detail_1ab00f4b370e8fd96425a59a056fab7359" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+        <definition>int cppmcp::core::log::detail::process_id</definition>
+        <argsstring>()</argsstring>
+        <name>process_id</name>
+        <qualifiedname>cppmcp::core::log::detail::process_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="129" column="12" bodyfile="cppmcp/core/log.hpp" bodystart="129" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1_1detail_1a1771aeef0a88e44cc8896c5abe7a77ff" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+        <definition>int cppmcp::core::log::detail::thread_number</definition>
+        <argsstring>()</argsstring>
+        <name>thread_number</name>
+        <qualifiedname>cppmcp::core::log::detail::thread_number</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="138" column="12" bodyfile="cppmcp/core/log.hpp" bodystart="138" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1_1detail_1a80ead566ab299c318339706a6686f599" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::log::detail::timestamp_now</definition>
+        <argsstring>()</argsstring>
+        <name>timestamp_now</name>
+        <qualifiedname>cppmcp::core::log::detail::timestamp_now</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="144" column="20" bodyfile="cppmcp/core/log.hpp" bodystart="144" bodyend="161"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1_1detail_1ad7349ee7e8c9d06901660237d08aee92" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string_view</type>
+        <definition>std::string_view cppmcp::core::log::detail::base_name</definition>
+        <argsstring>(std::string_view path)</argsstring>
+        <name>base_name</name>
+        <qualifiedname>cppmcp::core::log::detail::base_name</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="163" column="25" bodyfile="cppmcp/core/log.hpp" bodystart="163" bodyend="166"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1_1detail_1a5204e4a4b924bdd44404dd70f6f02f7f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::log::detail::short_function_name</definition>
+        <argsstring>(std::string_view pretty)</argsstring>
+        <name>short_function_name</name>
+        <qualifiedname>cppmcp::core::log::detail::short_function_name</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>pretty</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="169" column="20" bodyfile="cppmcp/core/log.hpp" bodystart="169" bodyend="196"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/log.hpp" line="71" column="1"/>
+  </compounddef>
+</doxygen>

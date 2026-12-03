@@ -1,0 +1,13 @@
+<map id="cppmcp/client/tasks.hpp" name="cppmcp/client/tasks.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="147,5,327,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,72,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,33,85,76,83,71,205,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="97,79,183,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,33,169,72,166,68,220,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="208,79,267,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="240,31,240,65,235,65,235,31"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="291,79,359,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="253,29,302,68,299,72,250,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="384,79,531,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="273,28,410,72,408,77,272,33"/>
+</map>

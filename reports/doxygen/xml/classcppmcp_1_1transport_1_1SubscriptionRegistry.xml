@@ -1,0 +1,444 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1SubscriptionRegistry" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::transport::SubscriptionRegistry</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aa72ee3886df61104952259babf3ec6cf" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;Impl&gt; cppmcp::transport::SubscriptionRegistry::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="242" column="21" bodyfile="cppmcp/transport/http.hpp" bodystart="242" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aabbbffe24bb9924b511544170baf7aeb" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::SubscriptionRegistry::SubscriptionRegistry</definition>
+        <argsstring>(std::size_t global_limit=1024, std::size_t per_peer_limit=32, std::size_t queue_max_bytes=1024 *1024)</argsstring>
+        <name>SubscriptionRegistry</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::SubscriptionRegistry</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>global_limit</declname>
+          <defval>1024</defval>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>per_peer_limit</declname>
+          <defval>32</defval>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>queue_max_bytes</declname>
+          <defval>1024 *1024</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="210" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ae9ad8efadb082cd988d7216864256b5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::SubscriptionRegistry::~SubscriptionRegistry</definition>
+        <argsstring>()</argsstring>
+        <name>~SubscriptionRegistry</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::~SubscriptionRegistry</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="213" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a3cb45bddc193f64927609e9d0826bcd6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::SubscriptionRegistry::SubscriptionRegistry</definition>
+        <argsstring>(const SubscriptionRegistry &amp;)=delete</argsstring>
+        <name>SubscriptionRegistry</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::SubscriptionRegistry</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" kindref="compound">SubscriptionRegistry</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="214" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a92e01936beef5da34df2ef3a875e7956" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" kindref="compound">SubscriptionRegistry</ref> &amp;</type>
+        <definition>SubscriptionRegistry &amp; cppmcp::transport::SubscriptionRegistry::operator=</definition>
+        <argsstring>(const SubscriptionRegistry &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::operator=</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" kindref="compound">SubscriptionRegistry</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="215" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ac25bba59abf2fa225dc3dd6f83d27ab5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t cppmcp::transport::SubscriptionRegistry::subscribe</definition>
+        <argsstring>(std::string peer, nlohmann::json subscription_id, SubscriptionFilter filter)</argsstring>
+        <name>subscribe</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::subscribe</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>peer</declname>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>subscription_id</declname>
+        </param>
+        <param>
+          <type><ref refid="structcppmcp_1_1transport_1_1SubscriptionFilter" kindref="compound">SubscriptionFilter</ref></type>
+          <declname>filter</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="217" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1af162427604b0146d7e880f5cfe75798c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23f" kindref="member">SubscriptionReadStatus</ref></type>
+        <definition>SubscriptionReadStatus cppmcp::transport::SubscriptionRegistry::next</definition>
+        <argsstring>(std::uint64_t subscriber_id, nlohmann::json &amp;event, std::chrono::milliseconds timeout)</argsstring>
+        <name>next</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::next</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>subscriber_id</declname>
+        </param>
+        <param>
+          <type>nlohmann::json &amp;</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>std::chrono::milliseconds</type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="219" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a804742f4240634dd4288a25aa552dbd9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::unsubscribe</definition>
+        <argsstring>(std::uint64_t subscriber_id)</argsstring>
+        <name>unsubscribe</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::unsubscribe</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>subscriber_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="221" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a5f36a29f0cc67700f5ef657902439abe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::notify_tools_list_changed</definition>
+        <argsstring>()</argsstring>
+        <name>notify_tools_list_changed</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::notify_tools_list_changed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="222" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a9898e8fe3383d58e81de3632bb78856d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::notify_prompts_list_changed</definition>
+        <argsstring>()</argsstring>
+        <name>notify_prompts_list_changed</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::notify_prompts_list_changed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="223" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a5a543c9943876c5bc48bd87cd0ac1a67" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::notify_resources_list_changed</definition>
+        <argsstring>()</argsstring>
+        <name>notify_resources_list_changed</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::notify_resources_list_changed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="224" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a86ae5aecc66e36de0362e513de52d82e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::notify_resource_updated</definition>
+        <argsstring>(std::string_view uri)</argsstring>
+        <name>notify_resource_updated</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::notify_resource_updated</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>uri</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="225" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a55a868498340c590e0e4b53c984d5a88" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::notify_task_updated</definition>
+        <argsstring>(const nlohmann::json &amp;task)</argsstring>
+        <name>notify_task_updated</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::notify_task_updated</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>task</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="226" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ab9e0988c09abdd84be20bd248746dbd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::register_legacy_session</definition>
+        <argsstring>(std::string session_id, bool tools_list_changed, bool prompts_list_changed=false, bool resources_list_changed=false)</argsstring>
+        <name>register_legacy_session</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::register_legacy_session</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>session_id</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>tools_list_changed</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>prompts_list_changed</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>resources_list_changed</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="227" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a7bd0b1f87f8100328d765dae1c4137ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::SubscriptionRegistry::subscribe_legacy_resource</definition>
+        <argsstring>(std::string_view session_id, std::string uri, bool on)</argsstring>
+        <name>subscribe_legacy_resource</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::subscribe_legacy_resource</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>session_id</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>uri</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>on</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="230" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aac621d9305bfe7073d58bff5a8e0efcf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::remove_legacy_session</definition>
+        <argsstring>(std::string_view session_id)</argsstring>
+        <name>remove_legacy_session</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::remove_legacy_session</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>session_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="231" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a3c0c6fb0d1b40eda29dabdb2d24d8063" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken" kindref="compound">LegacyStreamToken</ref></type>
+        <definition>LegacyStreamToken cppmcp::transport::SubscriptionRegistry::open_legacy_stream</definition>
+        <argsstring>(std::string_view session_id)</argsstring>
+        <name>open_legacy_stream</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::open_legacy_stream</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>session_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="232" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a074cbf14d86823766c703224254ee727" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23f" kindref="member">SubscriptionReadStatus</ref></type>
+        <definition>SubscriptionReadStatus cppmcp::transport::SubscriptionRegistry::next_legacy_stream</definition>
+        <argsstring>(const LegacyStreamToken &amp;token, nlohmann::json &amp;event, std::chrono::milliseconds timeout)</argsstring>
+        <name>next_legacy_stream</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::next_legacy_stream</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken" kindref="compound">LegacyStreamToken</ref> &amp;</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>nlohmann::json &amp;</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>std::chrono::milliseconds</type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="233" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aa058368c3e17d709fca1c9ab4b42c170" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::close_legacy_stream</definition>
+        <argsstring>(const LegacyStreamToken &amp;token)</argsstring>
+        <name>close_legacy_stream</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::close_legacy_stream</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken" kindref="compound">LegacyStreamToken</ref> &amp;</type>
+          <declname>token</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="236" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a239e1c704f35f36963bb956d28ca3823" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SubscriptionRegistry::close_all</definition>
+        <argsstring>()</argsstring>
+        <name>close_all</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::close_all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="237" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a15e35158f17fab2110d548804ab20333" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::SubscriptionRegistry::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>cppmcp::transport::SubscriptionRegistry::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="238" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="208" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="208" bodyend="243"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a239e1c704f35f36963bb956d28ca3823" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>close_all</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aa058368c3e17d709fca1c9ab4b42c170" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>close_legacy_stream</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aa72ee3886df61104952259babf3ec6cf" prot="private" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>impl_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1af162427604b0146d7e880f5cfe75798c" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>next</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a074cbf14d86823766c703224254ee727" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>next_legacy_stream</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a9898e8fe3383d58e81de3632bb78856d" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>notify_prompts_list_changed</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a86ae5aecc66e36de0362e513de52d82e" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>notify_resource_updated</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a5a543c9943876c5bc48bd87cd0ac1a67" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>notify_resources_list_changed</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a55a868498340c590e0e4b53c984d5a88" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>notify_task_updated</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a5f36a29f0cc67700f5ef657902439abe" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>notify_tools_list_changed</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a3c0c6fb0d1b40eda29dabdb2d24d8063" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>open_legacy_stream</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a92e01936beef5da34df2ef3a875e7956" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>operator=</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ab9e0988c09abdd84be20bd248746dbd0" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>register_legacy_session</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aac621d9305bfe7073d58bff5a8e0efcf" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>remove_legacy_session</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a15e35158f17fab2110d548804ab20333" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>size</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ac25bba59abf2fa225dc3dd6f83d27ab5" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>subscribe</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a7bd0b1f87f8100328d765dae1c4137ec" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>subscribe_legacy_resource</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aabbbffe24bb9924b511544170baf7aeb" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>SubscriptionRegistry</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a3cb45bddc193f64927609e9d0826bcd6" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>SubscriptionRegistry</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a804742f4240634dd4288a25aa552dbd9" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>unsubscribe</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ae9ad8efadb082cd988d7216864256b5f" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionRegistry</scope><name>~SubscriptionRegistry</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

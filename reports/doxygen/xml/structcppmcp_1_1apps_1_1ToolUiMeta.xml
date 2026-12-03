@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1apps_1_1ToolUiMeta" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::apps::ToolUiMeta</compoundname>
+    <includes refid="apps_2apps_8hpp" local="no">apps.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1ToolUiMeta_1ae2b941b2d007576722aaa4e443167806" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::ToolUiMeta::resource_uri</definition>
+        <argsstring></argsstring>
+        <name>resource_uri</name>
+        <qualifiedname>cppmcp::apps::ToolUiMeta::resource_uri</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="38" column="17" bodyfile="cppmcp/apps/apps.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1ToolUiMeta_1ace21d702556d484a0416c98ad4e7ad37" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::apps::ToolUiMeta::visibility</definition>
+        <argsstring></argsstring>
+        <name>visibility</name>
+        <qualifiedname>cppmcp::apps::ToolUiMeta::visibility</qualifiedname>
+        <initializer>= {&quot;model&quot;, &quot;app&quot;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="39" column="17" bodyfile="cppmcp/apps/apps.hpp" bodystart="39" bodyend="39"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/apps.hpp" line="37" column="1" bodyfile="cppmcp/apps/apps.hpp" bodystart="37" bodyend="40"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1apps_1_1ToolUiMeta_1ae2b941b2d007576722aaa4e443167806" prot="public" virt="non-virtual"><scope>cppmcp::apps::ToolUiMeta</scope><name>resource_uri</name></member>
+      <member refid="structcppmcp_1_1apps_1_1ToolUiMeta_1ace21d702556d484a0416c98ad4e7ad37" prot="public" virt="non-virtual"><scope>cppmcp::apps::ToolUiMeta</scope><name>visibility</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

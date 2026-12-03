@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1transport_1_1StdioProcessSpec" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::transport::StdioProcessSpec</compoundname>
+    <includes refid="stdio_8hpp" local="no">stdio.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1StdioProcessSpec_1a927730b4165e3ea2d9aac2cba77b9886" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::StdioProcessSpec::command</definition>
+        <argsstring></argsstring>
+        <name>command</name>
+        <qualifiedname>cppmcp::transport::StdioProcessSpec::command</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="19" column="17" bodyfile="cppmcp/transport/stdio.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1StdioProcessSpec_1a383c2dc8f360a33e16a3b567d92a48af" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::StdioProcessSpec::args</definition>
+        <argsstring></argsstring>
+        <name>args</name>
+        <qualifiedname>cppmcp::transport::StdioProcessSpec::args</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="20" column="17" bodyfile="cppmcp/transport/stdio.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1StdioProcessSpec_1a6a9c9adc1b7dc7960eec45321a26d49d" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::StdioProcessSpec::env</definition>
+        <argsstring></argsstring>
+        <name>env</name>
+        <qualifiedname>cppmcp::transport::StdioProcessSpec::env</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="21" column="17" bodyfile="cppmcp/transport/stdio.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1StdioProcessSpec_1a89e4df7da552c0a5cb9aaf43c78cb797" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::StdioProcessSpec::cwd</definition>
+        <argsstring></argsstring>
+        <name>cwd</name>
+        <qualifiedname>cppmcp::transport::StdioProcessSpec::cwd</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="22" column="17" bodyfile="cppmcp/transport/stdio.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/stdio.hpp" line="18" column="1" bodyfile="cppmcp/transport/stdio.hpp" bodystart="18" bodyend="23"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1transport_1_1StdioProcessSpec_1a383c2dc8f360a33e16a3b567d92a48af" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioProcessSpec</scope><name>args</name></member>
+      <member refid="structcppmcp_1_1transport_1_1StdioProcessSpec_1a927730b4165e3ea2d9aac2cba77b9886" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioProcessSpec</scope><name>command</name></member>
+      <member refid="structcppmcp_1_1transport_1_1StdioProcessSpec_1a89e4df7da552c0a5cb9aaf43c78cb797" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioProcessSpec</scope><name>cwd</name></member>
+      <member refid="structcppmcp_1_1transport_1_1StdioProcessSpec_1a6a9c9adc1b7dc7960eec45321a26d49d" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioProcessSpec</scope><name>env</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

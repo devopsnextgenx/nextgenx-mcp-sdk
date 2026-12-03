@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1ClientCache_1_1Entry" kind="struct" language="C++" prot="private">
+    <compoundname>cppmcp::ClientCache::Entry</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1ClientCache_1_1Entry_1a89c046fed5291f124c2a7276b51fc22a" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ClientCache::Entry::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>cppmcp::ClientCache::Entry::value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="57" column="24" bodyfile="cppmcp/client.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ClientCache_1_1Entry_1a7b749ae99c4366f0af3d2fb540e0f5ea" prot="public" static="no" mutable="no">
+        <type>std::chrono::steady_clock::time_point</type>
+        <definition>std::chrono::steady_clock::time_point cppmcp::ClientCache::Entry::expires</definition>
+        <argsstring></argsstring>
+        <name>expires</name>
+        <qualifiedname>cppmcp::ClientCache::Entry::expires</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="58" column="47" bodyfile="cppmcp/client.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client.hpp" line="56" column="5" bodyfile="cppmcp/client.hpp" bodystart="56" bodyend="59"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1ClientCache_1_1Entry_1a7b749ae99c4366f0af3d2fb540e0f5ea" prot="public" virt="non-virtual"><scope>cppmcp::ClientCache::Entry</scope><name>expires</name></member>
+      <member refid="structcppmcp_1_1ClientCache_1_1Entry_1a89c046fed5291f124c2a7276b51fc22a" prot="public" virt="non-virtual"><scope>cppmcp::ClientCache::Entry</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

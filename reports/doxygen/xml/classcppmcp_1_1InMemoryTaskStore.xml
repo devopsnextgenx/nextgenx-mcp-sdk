@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1InMemoryTaskStore" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::InMemoryTaskStore</compoundname>
+    <basecompoundref refid="classcppmcp_1_1ITaskStore" prot="public" virt="non-virtual">cppmcp::ITaskStore</basecompoundref>
+    <includes refid="server_2tasks_8hpp" local="no">tasks.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1InMemoryTaskStore_1a106c8fefb8d01544f0ddec29a2baea40" prot="private" static="no" mutable="no">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::InMemoryTaskStore::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="77" column="16" bodyfile="cppmcp/server/tasks.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1InMemoryTaskStore_1a830363981106ef3b5869615e387e9f7b" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1TaskRecord" kindref="compound">TaskRecord</ref> &gt;</type>
+        <definition>std::vector&lt;TaskRecord&gt; cppmcp::InMemoryTaskStore::tasks_</definition>
+        <argsstring></argsstring>
+        <name>tasks_</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::tasks_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="78" column="17" bodyfile="cppmcp/server/tasks.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1InMemoryTaskStore_1a1ca443e7398c4ff06d8676fa2e4a3770" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::InMemoryTaskStore::create</definition>
+        <argsstring>(TaskRecord task, std::size_t max_global, std::size_t max_per_principal) override</argsstring>
+        <name>create</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::create</qualifiedname>
+        <reimplements refid="classcppmcp_1_1ITaskStore_1af3675dd202cf7e354792db5adf59a527">create</reimplements>
+        <param>
+          <type><ref refid="structcppmcp_1_1TaskRecord" kindref="compound">TaskRecord</ref></type>
+          <declname>task</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_global</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_per_principal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="60" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1InMemoryTaskStore_1a8b9055890e91539da6d3fa7794ce51d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1TaskRecord" kindref="compound">TaskRecord</ref> &gt;</type>
+        <definition>std::optional&lt; TaskRecord &gt; cppmcp::InMemoryTaskStore::get</definition>
+        <argsstring>(std::string_view task_id, std::string_view principal) override</argsstring>
+        <name>get</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::get</qualifiedname>
+        <reimplements refid="classcppmcp_1_1ITaskStore_1a57c3576c1571ff66644fc361c9a1fa9d">get</reimplements>
+        <param>
+          <type>std::string_view</type>
+          <declname>task_id</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>principal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="62" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1InMemoryTaskStore_1ac0d9e624c339b986ad723f988c3d3a66" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::InMemoryTaskStore::update</definition>
+        <argsstring>(std::string_view task_id, std::string_view principal, TaskStatus status, std::optional&lt; std::string &gt; status_message=std::nullopt, nlohmann::json input_requests=nlohmann::json::object(), nlohmann::json result=nullptr, nlohmann::json error=nullptr) override</argsstring>
+        <name>update</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::update</qualifiedname>
+        <reimplements refid="classcppmcp_1_1ITaskStore_1a4004df6c85aa14f0197978d540ea992a">update</reimplements>
+        <param>
+          <type>std::string_view</type>
+          <declname>task_id</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>principal</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032" kindref="member">TaskStatus</ref></type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; std::string &gt;</type>
+          <declname>status_message</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>input_requests</declname>
+          <defval>nlohmann::json::object()</defval>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>result</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>error</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="64" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1InMemoryTaskStore_1ac46f4cc0abab8206cd2c9609c32111be" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::InMemoryTaskStore::cancel</definition>
+        <argsstring>(std::string_view task_id, std::string_view principal) override</argsstring>
+        <name>cancel</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::cancel</qualifiedname>
+        <reimplements refid="classcppmcp_1_1ITaskStore_1af2933b0cfc8ba740457ac9c60b326430">cancel</reimplements>
+        <param>
+          <type>std::string_view</type>
+          <declname>task_id</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>principal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="70" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1InMemoryTaskStore_1ac4dc146d80343ddd34acc393c915854a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::InMemoryTaskStore::expire</definition>
+        <argsstring>() override</argsstring>
+        <name>expire</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::expire</qualifiedname>
+        <reimplements refid="classcppmcp_1_1ITaskStore_1acc536cbb3366c28d86fca28c32222692">expire</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="71" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classcppmcp_1_1InMemoryTaskStore_1a120f0cb56ad678a46f383d408fe8fa5f" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>static bool cppmcp::InMemoryTaskStore::terminal</definition>
+        <argsstring>(TaskStatus status) noexcept</argsstring>
+        <name>terminal</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::terminal</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032" kindref="member">TaskStatus</ref></type>
+          <declname>status</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="74" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1InMemoryTaskStore_1a1e601ec2c339ed12dadab1ba4fe6cd7e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>static void cppmcp::InMemoryTaskStore::touch</definition>
+        <argsstring>(TaskRecord &amp;task)</argsstring>
+        <name>touch</name>
+        <qualifiedname>cppmcp::InMemoryTaskStore::touch</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1TaskRecord" kindref="compound">TaskRecord</ref> &amp;</type>
+          <declname>task</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="75" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::ITaskStore</label>
+        <link refid="classcppmcp_1_1ITaskStore"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::InMemoryTaskStore</label>
+        <link refid="classcppmcp_1_1InMemoryTaskStore"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::ITaskStore</label>
+        <link refid="classcppmcp_1_1ITaskStore"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::InMemoryTaskStore</label>
+        <link refid="classcppmcp_1_1InMemoryTaskStore"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/server/tasks.hpp" line="58" column="1" bodyfile="cppmcp/server/tasks.hpp" bodystart="58" bodyend="79"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1ac46f4cc0abab8206cd2c9609c32111be" prot="public" virt="virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>cancel</name></member>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1a1ca443e7398c4ff06d8676fa2e4a3770" prot="public" virt="virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>create</name></member>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1ac4dc146d80343ddd34acc393c915854a" prot="public" virt="virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>expire</name></member>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1a8b9055890e91539da6d3fa7794ce51d4" prot="public" virt="virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>get</name></member>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1a106c8fefb8d01544f0ddec29a2baea40" prot="private" virt="non-virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1a830363981106ef3b5869615e387e9f7b" prot="private" virt="non-virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>tasks_</name></member>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1a120f0cb56ad678a46f383d408fe8fa5f" prot="private" virt="non-virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>terminal</name></member>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1a1e601ec2c339ed12dadab1ba4fe6cd7e" prot="private" virt="non-virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>touch</name></member>
+      <member refid="classcppmcp_1_1InMemoryTaskStore_1ac0d9e624c339b986ad723f988c3d3a66" prot="public" virt="virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>update</name></member>
+      <member refid="classcppmcp_1_1ITaskStore_1a5ef623c11e3f8fbc9898339f30d16552" prot="public" virt="virtual"><scope>cppmcp::InMemoryTaskStore</scope><name>~ITaskStore</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

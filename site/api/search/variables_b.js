@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['last_5fevent_5fid_0',['last_event_id',['../structcppmcp_1_1transport_1_1SseEvent.html#a6222885e994c8c559f6e12c618502dda',1,'cppmcp::transport::SseEvent']]],
+  ['last_5fupdated_5fat_1',['last_updated_at',['../structcppmcp_1_1TaskRecord.html#abcdbb4ee98242a57bfb7dbc1129e31f9',1,'cppmcp::TaskRecord']]],
+  ['launcher_2',['launcher',['../structcppmcp_1_1client_1_1OAuthProviderOptions.html#a323d2faccb534e008d4648079c8c5cc0',1,'cppmcp::client::OAuthProviderOptions']]],
+  ['legacy_5fmessages_5fpath_3',['legacy_messages_path',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a5c4937cf5a3a25b53bc1d72e4cea2b7e',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5fabsolute_5ftimeout_4',['legacy_sse_absolute_timeout',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#aa77a328119e2c42d3c7c6a06a71be0d8',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5fenabled_5',['legacy_sse_enabled',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a56d0d5b2bd6e19b0956ef0a40e7a8013',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5fendpoint_5forigin_6',['legacy_sse_endpoint_origin',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#abc6ae01053d62f68a3e991b0e3455bae',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5fidle_5ftimeout_7',['legacy_sse_idle_timeout',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a61ccda074d583c81bfb83af93040fdd4',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5fmax_5fmessage_5fbytes_8',['legacy_sse_max_message_bytes',['../structcppmcp_1_1ServerLimits.html#acaa69a9f998402b1e68af5702b87675b',1,'cppmcp::ServerLimits::legacy_sse_max_message_bytes'],['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a8621d82945c5b177425062449477d677',1,'cppmcp::transport::HttpHandlerOptions::legacy_sse_max_message_bytes']]],
+  ['legacy_5fsse_5fmax_5frequests_5fper_5fsecond_9',['legacy_sse_max_requests_per_second',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a484ae965baafa82921d9bf8e73d31431',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5fmax_5fsessions_10',['legacy_sse_max_sessions',['../structcppmcp_1_1ServerLimits.html#a4b0e5a06cdeb01fbe85879ba438906e1',1,'cppmcp::ServerLimits::legacy_sse_max_sessions'],['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a4e4c59cbeaa3f7ca40be88fc9c35c6d3',1,'cppmcp::transport::HttpHandlerOptions::legacy_sse_max_sessions']]],
+  ['legacy_5fsse_5fmax_5fstreams_11',['legacy_sse_max_streams',['../structcppmcp_1_1ServerLimits.html#a2fe104f3398d1d6cbd335e62a98325e2',1,'cppmcp::ServerLimits']]],
+  ['legacy_5fsse_5fonly_12',['legacy_sse_only',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#ad728b9f76f3b5829eee6a1b9dc0aa56f',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5foutbound_5fqueue_5fmax_5fbytes_13',['legacy_sse_outbound_queue_max_bytes',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#ad98ca9caca904f965ac82fe9d08fc682',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5fpath_14',['legacy_sse_path',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#ab6199467c2fed89b207b93b09fd07b23',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['legacy_5fsse_5fqueue_5fmax_5fbytes_15',['legacy_sse_queue_max_bytes',['../structcppmcp_1_1ServerLimits.html#a00fe2e591ae02102bf5f2715487538c2',1,'cppmcp::ServerLimits']]],
+  ['level_16',['level',['../structcppmcp_1_1core_1_1log_1_1detail_1_1State.html#a9e517d821b9cbcc6533790b60b3085e6',1,'cppmcp::core::log::detail::State']]],
+  ['limits_17',['limits',['../structcppmcp_1_1ServerOptions.html#ab33cbd13449129da576505ca5ba26930',1,'cppmcp::ServerOptions::limits'],['../structcppmcp_1_1transport_1_1HttpOptions.html#a0976680c0f49c34c1561169af85249d1',1,'cppmcp::transport::HttpOptions::limits']]],
+  ['locale_18',['locale',['../structcppmcp_1_1apps_1_1HostContext.html#acb2fbed6e28e84f42460664a040489d2',1,'cppmcp::apps::HostContext']]],
+  ['log_5flevel_19',['log_level',['../structcppmcp_1_1Client_1_1CallToolOptions.html#a526647dddfd75406078808cfbb2ef09c',1,'cppmcp::Client::CallToolOptions']]]
+];

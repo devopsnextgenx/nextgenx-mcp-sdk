@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1IExecutor" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::core::IExecutor</compoundname>
+    <derivedcompoundref refid="classcppmcp_1_1core_1_1ThreadPoolExecutor" prot="public" virt="non-virtual">cppmcp::core::ThreadPoolExecutor</derivedcompoundref>
+    <derivedcompoundref refid="classcppmcp_1_1transport_1_1AsioExecutor" prot="public" virt="non-virtual">cppmcp::transport::AsioExecutor</derivedcompoundref>
+    <includes refid="transport_8hpp" local="no">transport.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1IExecutor_1a064fa90c4063ca6159ebe4d80d761502" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::core::IExecutor::~IExecutor</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IExecutor</name>
+        <qualifiedname>cppmcp::core::IExecutor::~IExecutor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="69" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1IExecutor_1a18c5d713a27c146a5b19232bfd81f927" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::core::IExecutor::post</definition>
+        <argsstring>(std::function&lt; void()&gt;)=0</argsstring>
+        <name>post</name>
+        <qualifiedname>cppmcp::core::IExecutor::post</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a20def2041159c3e513d511d73416b231">post</reimplementedby>
+        <reimplementedby refid="classcppmcp_1_1transport_1_1AsioExecutor_1a9660615f6c573b7902de4c926dc681d0">post</reimplementedby>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>()&gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="70" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>cppmcp::core::IExecutor</label>
+        <link refid="classcppmcp_1_1core_1_1IExecutor"/>
+      </node>
+      <node id="2">
+        <label>cppmcp::core::ThreadPoolExecutor</label>
+        <link refid="classcppmcp_1_1core_1_1ThreadPoolExecutor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>cppmcp::transport::AsioExecutor</label>
+        <link refid="classcppmcp_1_1transport_1_1AsioExecutor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="cppmcp/core/transport.hpp" line="67" column="1" bodyfile="cppmcp/core/transport.hpp" bodystart="67" bodyend="71"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1IExecutor_1a18c5d713a27c146a5b19232bfd81f927" prot="public" virt="pure-virtual"><scope>cppmcp::core::IExecutor</scope><name>post</name></member>
+      <member refid="classcppmcp_1_1core_1_1IExecutor_1a064fa90c4063ca6159ebe4d80d761502" prot="public" virt="virtual"><scope>cppmcp::core::IExecutor</scope><name>~IExecutor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

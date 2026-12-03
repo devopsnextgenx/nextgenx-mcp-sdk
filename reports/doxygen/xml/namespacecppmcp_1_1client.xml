@@ -1,0 +1,246 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1client" kind="namespace" language="C++">
+    <compoundname>cppmcp::client</compoundname>
+    <innerclass refid="classcppmcp_1_1client_1_1ClientRegistrationStore" prot="public">cppmcp::client::ClientRegistrationStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1CredentialManagerTokenStore" prot="public">cppmcp::client::CredentialManagerTokenStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1FileTokenStore" prot="public">cppmcp::client::FileTokenStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1IClientInfoPrompt" prot="public">cppmcp::client::IClientInfoPrompt</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1ITokenStore" prot="public">cppmcp::client::ITokenStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1IUserAgentLauncher" prot="public">cppmcp::client::IUserAgentLauncher</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1KeychainTokenStore" prot="public">cppmcp::client::KeychainTokenStore</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1MemoryTokenStore" prot="public">cppmcp::client::MemoryTokenStore</innerclass>
+    <innerclass refid="structcppmcp_1_1client_1_1OAuthClientRegistration" prot="public">cppmcp::client::OAuthClientRegistration</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1OAuthError" prot="public">cppmcp::client::OAuthError</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1OAuthProvider" prot="public">cppmcp::client::OAuthProvider</innerclass>
+    <innerclass refid="structcppmcp_1_1client_1_1OAuthProviderOptions" prot="public">cppmcp::client::OAuthProviderOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1client_1_1OAuthToken" prot="public">cppmcp::client::OAuthToken</innerclass>
+    <innerclass refid="structcppmcp_1_1client_1_1OAuthTokenKey" prot="public">cppmcp::client::OAuthTokenKey</innerclass>
+    <innerclass refid="classcppmcp_1_1client_1_1SecretServiceTokenStore" prot="public">cppmcp::client::SecretServiceTokenStore</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1a294d3be0ebf42dc894b12b1ea6d73dcd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::client::parse_oauth_metadata_document</definition>
+        <argsstring>(std::string_view document)</argsstring>
+        <name>parse_oauth_metadata_document</name>
+        <qualifiedname>cppmcp::client::parse_oauth_metadata_document</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>document</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_metadata.hpp" line="10" column="17" declfile="cppmcp/client/oauth_metadata.hpp" declline="10" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1a58cffd23dbd077c8e695c068e820ea19" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(PkceUnsupported, &quot;pkce_unsupported&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">PkceUnsupported</ref></type>
+        </param>
+        <param>
+          <type>&quot;pkce_unsupported&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="125" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="125" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1a000d6db2183c0280462f614a371b8fae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(IssuerMismatch, &quot;issuer_mismatch&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">IssuerMismatch</ref></type>
+        </param>
+        <param>
+          <type>&quot;issuer_mismatch&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="126" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="126" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1abd5d74d7477a7a048d76d092888d17af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(IssMismatch, &quot;iss_mismatch&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">IssMismatch</ref></type>
+        </param>
+        <param>
+          <type>&quot;iss_mismatch&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="127" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="127" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1a9499d9d3a1e2b62c8656309cb6ddedc2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(IssMissing, &quot;iss_missing&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">IssMissing</ref></type>
+        </param>
+        <param>
+          <type>&quot;iss_missing&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="128" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="128" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1af56b65939bc5b2cc2d8cbeca6c62c679" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(StateMismatch, &quot;state_mismatch&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">StateMismatch</ref></type>
+        </param>
+        <param>
+          <type>&quot;state_mismatch&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="129" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="129" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1acd444ee816bc4f0fe9241c8c512c1c54" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(ResourceMismatch, &quot;resource_mismatch&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">ResourceMismatch</ref></type>
+        </param>
+        <param>
+          <type>&quot;resource_mismatch&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="130" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="130" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1a6298bed4365151207bbdf72b8b9c5ccf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(NoRegistrationMethod, &quot;no_registration&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">NoRegistrationMethod</ref></type>
+        </param>
+        <param>
+          <type>&quot;no_registration&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="131" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="131" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1aa48a386c62fc8284cf35c933b5444474" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(StepUpLimitExceeded, &quot;stepup_limit&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">StepUpLimitExceeded</ref></type>
+        </param>
+        <param>
+          <type>&quot;stepup_limit&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="132" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="132" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1a7ccdde05c00c3d9e95e6992ca1e2ae04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(PrmMissing, &quot;prm_missing&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">PrmMissing</ref></type>
+        </param>
+        <param>
+          <type>&quot;prm_missing&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="133" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="133" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1client_1a2182acbac92f9665178af0c6f90e1be5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::client::CPPMCP_OAUTH_ERROR</definition>
+        <argsstring>(UserCancelled, &quot;user_cancelled&quot;)</argsstring>
+        <name>CPPMCP_OAUTH_ERROR</name>
+        <qualifiedname>cppmcp::client::CPPMCP_OAUTH_ERROR</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">UserCancelled</ref></type>
+        </param>
+        <param>
+          <type>&quot;user_cancelled&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="134" column="1" declfile="cppmcp/client/oauth_provider.hpp" declline="134" declcolumn="1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/oauth_metadata.hpp" line="8" column="1"/>
+  </compounddef>
+</doxygen>

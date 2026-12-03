@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1RpcError" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::RpcError</compoundname>
+    <includes refid="json__rpc_8hpp" local="no">json_rpc.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RpcError_1a69a5d9dbea292f1cede192dbdc9cc2b9" prot="public" static="no" mutable="no">
+        <type>std::int32_t</type>
+        <definition>std::int32_t cppmcp::core::RpcError::code</definition>
+        <argsstring></argsstring>
+        <name>code</name>
+        <qualifiedname>cppmcp::core::RpcError::code</qualifiedname>
+        <briefdescription>
+<para>Standard or SDK-specific JSON-RPC error code. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="20" column="18" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RpcError_1a50de0b7ae9a93ce6eba0b4d00164898a" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::RpcError::message</definition>
+        <argsstring></argsstring>
+        <name>message</name>
+        <qualifiedname>cppmcp::core::RpcError::message</qualifiedname>
+        <briefdescription>
+<para>Human-readable diagnostic that must not contain secrets. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="22" column="17" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RpcError_1a691ab42decaf846123aa668ed64705f2" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &gt;</type>
+        <definition>std::optional&lt;Json&gt; cppmcp::core::RpcError::data</definition>
+        <argsstring></argsstring>
+        <name>data</name>
+        <qualifiedname>cppmcp::core::RpcError::data</qualifiedname>
+        <briefdescription>
+<para>Optional protocol-defined error detail. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="24" column="19" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A JSON-RPC error payload. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/json_rpc.hpp" line="18" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="18" bodyend="25"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1RpcError_1a69a5d9dbea292f1cede192dbdc9cc2b9" prot="public" virt="non-virtual"><scope>cppmcp::core::RpcError</scope><name>code</name></member>
+      <member refid="structcppmcp_1_1core_1_1RpcError_1a691ab42decaf846123aa668ed64705f2" prot="public" virt="non-virtual"><scope>cppmcp::core::RpcError</scope><name>data</name></member>
+      <member refid="structcppmcp_1_1core_1_1RpcError_1a50de0b7ae9a93ce6eba0b4d00164898a" prot="public" virt="non-virtual"><scope>cppmcp::core::RpcError</scope><name>message</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

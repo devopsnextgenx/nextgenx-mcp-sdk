@@ -1,0 +1,26 @@
+var oauth__provider_8hpp =
+[
+    [ "cppmcp::client::OAuthClientRegistration", "structcppmcp_1_1client_1_1OAuthClientRegistration.html", "structcppmcp_1_1client_1_1OAuthClientRegistration" ],
+    [ "cppmcp::client::OAuthToken", "structcppmcp_1_1client_1_1OAuthToken.html", "structcppmcp_1_1client_1_1OAuthToken" ],
+    [ "cppmcp::client::OAuthTokenKey", "structcppmcp_1_1client_1_1OAuthTokenKey.html", "structcppmcp_1_1client_1_1OAuthTokenKey" ],
+    [ "cppmcp::client::ITokenStore", "classcppmcp_1_1client_1_1ITokenStore.html", "classcppmcp_1_1client_1_1ITokenStore" ],
+    [ "cppmcp::client::MemoryTokenStore", "classcppmcp_1_1client_1_1MemoryTokenStore.html", "classcppmcp_1_1client_1_1MemoryTokenStore" ],
+    [ "cppmcp::client::FileTokenStore", "classcppmcp_1_1client_1_1FileTokenStore.html", "classcppmcp_1_1client_1_1FileTokenStore" ],
+    [ "cppmcp::client::ClientRegistrationStore", "classcppmcp_1_1client_1_1ClientRegistrationStore.html", "classcppmcp_1_1client_1_1ClientRegistrationStore" ],
+    [ "cppmcp::client::OAuthError", "classcppmcp_1_1client_1_1OAuthError.html", "classcppmcp_1_1client_1_1OAuthError" ],
+    [ "cppmcp::client::IClientInfoPrompt", "classcppmcp_1_1client_1_1IClientInfoPrompt.html", "classcppmcp_1_1client_1_1IClientInfoPrompt" ],
+    [ "cppmcp::client::IUserAgentLauncher", "classcppmcp_1_1client_1_1IUserAgentLauncher.html", "classcppmcp_1_1client_1_1IUserAgentLauncher" ],
+    [ "cppmcp::client::OAuthProviderOptions", "structcppmcp_1_1client_1_1OAuthProviderOptions.html", "structcppmcp_1_1client_1_1OAuthProviderOptions" ],
+    [ "cppmcp::client::OAuthProvider", "classcppmcp_1_1client_1_1OAuthProvider.html", "classcppmcp_1_1client_1_1OAuthProvider" ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#ae182c912a37c39677666958fb9f4ccd4", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#abd5d74d7477a7a048d76d092888d17af", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#a9499d9d3a1e2b62c8656309cb6ddedc2", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#a000d6db2183c0280462f614a371b8fae", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#a6298bed4365151207bbdf72b8b9c5ccf", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#a58cffd23dbd077c8e695c068e820ea19", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#a7ccdde05c00c3d9e95e6992ca1e2ae04", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#acd444ee816bc4f0fe9241c8c512c1c54", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#af56b65939bc5b2cc2d8cbeca6c62c679", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#aa48a386c62fc8284cf35c933b5444474", null ],
+    [ "CPPMCP_OAUTH_ERROR", "oauth__provider_8hpp.html#a2182acbac92f9665178af0c6f90e1be5", null ]
+];

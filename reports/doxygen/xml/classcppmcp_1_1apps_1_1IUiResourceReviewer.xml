@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1apps_1_1IUiResourceReviewer" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::apps::IUiResourceReviewer</compoundname>
+    <derivedcompoundref refid="classcppmcp_1_1apps_1_1LintUiResourceReviewer" prot="public" virt="non-virtual">cppmcp::apps::LintUiResourceReviewer</derivedcompoundref>
+    <includes refid="bridge_8hpp" local="no">bridge.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IUiResourceReviewer_1afd473816cd13d146c3db07327fac9f30" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::apps::IUiResourceReviewer::~IUiResourceReviewer</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IUiResourceReviewer</name>
+        <qualifiedname>cppmcp::apps::IUiResourceReviewer::~IUiResourceReviewer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="30" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IUiResourceReviewer_1aa1b6075d72b4d4422477c7c1a30198c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::apps::IUiResourceReviewer::review</definition>
+        <argsstring>(const UiLaunch &amp;launch)=0</argsstring>
+        <name>review</name>
+        <qualifiedname>cppmcp::apps::IUiResourceReviewer::review</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1apps_1_1LintUiResourceReviewer_1a6f818f2fa88007f9f0dfb4c1f1d4a243">review</reimplementedby>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1apps_1_1UiLaunch" kindref="compound">UiLaunch</ref> &amp;</type>
+          <declname>launch</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="31" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>cppmcp::apps::IUiResourceReviewer</label>
+        <link refid="classcppmcp_1_1apps_1_1IUiResourceReviewer"/>
+      </node>
+      <node id="2">
+        <label>cppmcp::apps::LintUiResourceReviewer</label>
+        <link refid="classcppmcp_1_1apps_1_1LintUiResourceReviewer"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="cppmcp/apps/host/bridge.hpp" line="28" column="1" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="28" bodyend="32"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1apps_1_1IUiResourceReviewer_1aa1b6075d72b4d4422477c7c1a30198c1" prot="public" virt="pure-virtual"><scope>cppmcp::apps::IUiResourceReviewer</scope><name>review</name></member>
+      <member refid="classcppmcp_1_1apps_1_1IUiResourceReviewer_1afd473816cd13d146c3db07327fac9f30" prot="public" virt="virtual"><scope>cppmcp::apps::IUiResourceReviewer</scope><name>~IUiResourceReviewer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

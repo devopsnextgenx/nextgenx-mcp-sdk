@@ -1,0 +1,244 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1HttpClientTransport" kind="class" language="C++" prot="private" final="yes">
+    <compoundname>cppmcp::transport::HttpClientTransport</compoundname>
+    <basecompoundref refid="classcppmcp_1_1core_1_1ITransport" prot="public" virt="non-virtual">cppmcp::core::ITransport</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1HttpClientTransport_1adfa98df906d39de135cffdb31e4d1d04" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;Impl&gt; cppmcp::transport::HttpClientTransport::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="143" column="21" bodyfile="cppmcp/transport/http_client.hpp" bodystart="143" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1afed292ef1d42b9a65d4b7eaa26386851" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::HttpClientTransport::HttpClientTransport</definition>
+        <argsstring>(HttpClientOptions options)</argsstring>
+        <name>HttpClientTransport</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::HttpClientTransport</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1HttpClientOptions" kindref="compound">HttpClientOptions</ref></type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="126" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1aae94ace29284c87ac97b19b41cab6820" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::HttpClientTransport::~HttpClientTransport</definition>
+        <argsstring>() override</argsstring>
+        <name>~HttpClientTransport</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::~HttpClientTransport</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="127" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1ad3a88d16849ff951202c8e195fe4fc75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::HttpClientTransport::start</definition>
+        <argsstring>() override</argsstring>
+        <name>start</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::start</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="129" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1a7e0704d6b5d134670026faf2479abe43" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::HttpClientTransport::send</definition>
+        <argsstring>(const core::Message &amp;message) override</argsstring>
+        <name>send</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::send</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="130" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1afa13bbf66186ba56ae4f85dcca148e2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::HttpClientTransport::close</definition>
+        <argsstring>() override</argsstring>
+        <name>close</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::close</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="131" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1a8d842aa4a7fda58ccf47ca90a5320a66" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a16c4e52f15d1deaa9da2a75d0ae841be" kindref="member">core::CancellationStrategy</ref></type>
+        <definition>core::CancellationStrategy cppmcp::transport::HttpClientTransport::cancellation_strategy</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>cancellation_strategy</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::cancellation_strategy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="132" column="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1aac1088ce03cc4f834fd91cf52a521423" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::HttpClientTransport::cancel_request</definition>
+        <argsstring>(const core::RequestId &amp;request_id) override</argsstring>
+        <name>cancel_request</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::cancel_request</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">core::RequestId</ref> &amp;</type>
+          <declname>request_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="133" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1a142cdef489450d7b69a56472222b085b" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::HttpClientTransport::is_modern</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_modern</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::is_modern</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="134" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1ae2c1c670b54372dca808830413fb3565" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::HttpClientTransport::is_legacy_sse</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_legacy_sse</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::is_legacy_sse</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="135" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1HttpClientTransport_1a6d1aa4842cfa87424dc75daad0746477" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::shared_ptr&lt; ListenHandle &gt;</type>
+        <definition>std::shared_ptr&lt; ListenHandle &gt; cppmcp::transport::HttpClientTransport::listen</definition>
+        <argsstring>(nlohmann::json filter, std::function&lt; void(const core::Notification &amp;)&gt; callback, ListenCallbacks callbacks={}, ListenOptions options={})</argsstring>
+        <name>listen</name>
+        <qualifiedname>cppmcp::transport::HttpClientTransport::listen</qualifiedname>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>filter</declname>
+        </param>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Notification" kindref="compound">core::Notification</ref> &amp;)&gt;</type>
+          <declname>callback</declname>
+        </param>
+        <param>
+          <type>ListenCallbacks</type>
+          <declname>callbacks</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>ListenOptions</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="136" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::core::ITransport</label>
+        <link refid="classcppmcp_1_1core_1_1ITransport"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::transport::HttpClientTransport</label>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::core::ITransport</label>
+        <link refid="classcppmcp_1_1core_1_1ITransport"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::transport::HttpClientTransport</label>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/transport/http_client.hpp" line="124" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="124" bodyend="144"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1aac1088ce03cc4f834fd91cf52a521423" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>cancel_request</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1a8d842aa4a7fda58ccf47ca90a5320a66" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>cancellation_strategy</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1afa13bbf66186ba56ae4f85dcca148e2c" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>close</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1afed292ef1d42b9a65d4b7eaa26386851" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>HttpClientTransport</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1adfa98df906d39de135cffdb31e4d1d04" prot="private" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>impl_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1ae2c1c670b54372dca808830413fb3565" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>is_legacy_sse</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1a142cdef489450d7b69a56472222b085b" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>is_modern</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1a6d1aa4842cfa87424dc75daad0746477" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>listen</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a3d45a0801352b6dc80818d54fca6f64d" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>on_close</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a04fb8a6a0337bd2637b051ffa88936c1" prot="protected" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>on_close_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a35712f5d68b6f4a8f0f1a1737b803a9a" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>on_error</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1aae7234f4b37c0f0bd8b4b2c2f9bf8271" prot="protected" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>on_error_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a61b90b703ad5424566abd192d947d184" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>on_message</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a8868e6d50e9761c632b9f1fb939c176f" prot="protected" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>on_message_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1afb4274433316f2723677d94d809f9b14" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>on_parse_error</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1ad803bc7a75a0b251549992e07061eba3" prot="protected" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>on_parse_error_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1a7e0704d6b5d134670026faf2479abe43" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>send</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1ad3a88d16849ff951202c8e195fe4fc75" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>start</name></member>
+      <member refid="classcppmcp_1_1transport_1_1HttpClientTransport_1aae94ace29284c87ac97b19b41cab6820" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>~HttpClientTransport</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a81b6b1d16351b2bfca9bbcc4127c1f0d" prot="public" virt="virtual"><scope>cppmcp::transport::HttpClientTransport</scope><name>~ITransport</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

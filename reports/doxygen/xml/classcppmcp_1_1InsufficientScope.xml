@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1InsufficientScope" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::InsufficientScope</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::runtime_error</basecompoundref>
+    <includes refid="http__client_8hpp" local="no">http_client.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1InsufficientScope_1a4ba2fbf7a584790c0788d0c7c0cdc4ff" prot="private" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref></type>
+        <definition>AuthChallenge cppmcp::InsufficientScope::challenge_</definition>
+        <argsstring></argsstring>
+        <name>challenge_</name>
+        <qualifiedname>cppmcp::InsufficientScope::challenge_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="86" column="19" bodyfile="cppmcp/transport/http_client.hpp" bodystart="86" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1InsufficientScope_1a6b77469a1e5bb0c3bf0fb4b213f17054" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::InsufficientScope::InsufficientScope</definition>
+        <argsstring>(AuthChallenge challenge)</argsstring>
+        <name>InsufficientScope</name>
+        <qualifiedname>cppmcp::InsufficientScope::InsufficientScope</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref></type>
+          <declname>challenge</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="82" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1InsufficientScope_1a0ee0de333eedb32b69460bebe1a9d61e" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref> &amp;</type>
+        <definition>const AuthChallenge &amp; cppmcp::InsufficientScope::challenge</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>challenge</name>
+        <qualifiedname>cppmcp::InsufficientScope::challenge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="83" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>cppmcp::InsufficientScope</label>
+        <link refid="classcppmcp_1_1InsufficientScope"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::runtime_error</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::InsufficientScope</label>
+        <link refid="classcppmcp_1_1InsufficientScope"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::runtime_error</label>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/transport/http_client.hpp" line="80" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="80" bodyend="87"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1InsufficientScope_1a0ee0de333eedb32b69460bebe1a9d61e" prot="public" virt="non-virtual"><scope>cppmcp::InsufficientScope</scope><name>challenge</name></member>
+      <member refid="classcppmcp_1_1InsufficientScope_1a4ba2fbf7a584790c0788d0c7c0cdc4ff" prot="private" virt="non-virtual"><scope>cppmcp::InsufficientScope</scope><name>challenge_</name></member>
+      <member refid="classcppmcp_1_1InsufficientScope_1a6b77469a1e5bb0c3bf0fb4b213f17054" prot="public" virt="non-virtual"><scope>cppmcp::InsufficientScope</scope><name>InsufficientScope</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

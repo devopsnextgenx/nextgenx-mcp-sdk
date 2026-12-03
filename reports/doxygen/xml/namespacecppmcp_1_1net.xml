@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1net" kind="namespace" language="C++">
+    <compoundname>cppmcp::net</compoundname>
+    <innerclass refid="classcppmcp_1_1net_1_1BlockedAddress" prot="public">cppmcp::net::BlockedAddress</innerclass>
+    <innerclass refid="structcppmcp_1_1net_1_1HttpResponse" prot="public">cppmcp::net::HttpResponse</innerclass>
+    <innerclass refid="structcppmcp_1_1net_1_1NetworkPolicy" prot="public">cppmcp::net::NetworkPolicy</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1net_1a420eb5030d4d75b5e6e44c65d2dcd48b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1net_1_1HttpResponse" kindref="compound">HttpResponse</ref></type>
+        <definition>HttpResponse cppmcp::net::fetch_http</definition>
+        <argsstring>(const std::string &amp;url, const NetworkPolicy &amp;policy, std::string method=&quot;GET&quot;, std::map&lt; std::string, std::string &gt; headers={}, std::string body={})</argsstring>
+        <name>fetch_http</name>
+        <qualifiedname>cppmcp::net::fetch_http</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>url</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1net_1_1NetworkPolicy" kindref="compound">NetworkPolicy</ref> &amp;</type>
+          <declname>policy</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>method</declname>
+          <defval>&quot;GET&quot;</defval>
+        </param>
+        <param>
+          <type>std::map&lt; std::string, std::string &gt;</type>
+          <declname>headers</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>body</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="36" column="14" declfile="cppmcp/net/network_policy.hpp" declline="36" declcolumn="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/net/network_policy.hpp" line="11" column="1"/>
+  </compounddef>
+</doxygen>

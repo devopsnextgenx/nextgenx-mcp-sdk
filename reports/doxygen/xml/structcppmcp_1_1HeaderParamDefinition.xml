@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1HeaderParamDefinition" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::HeaderParamDefinition</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1HeaderParamDefinition_1a82bc63147ccc9fd617379e1bf3104e8e" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::HeaderParamDefinition::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::HeaderParamDefinition::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="91" column="17" bodyfile="cppmcp/server.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HeaderParamDefinition_1aa7030f74f3b83ec4f9e1691bc7a937cb" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::HeaderParamDefinition::required</definition>
+        <argsstring></argsstring>
+        <name>required</name>
+        <qualifiedname>cppmcp::HeaderParamDefinition::required</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="92" column="10" bodyfile="cppmcp/server.hpp" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HeaderParamDefinition_1a7f6cc26e7d10a42344c719e7ed69ea79" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::HeaderParamDefinition::type</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>cppmcp::HeaderParamDefinition::type</qualifiedname>
+        <initializer>= &quot;string&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="93" column="17" bodyfile="cppmcp/server.hpp" bodystart="93" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="90" column="1" bodyfile="cppmcp/server.hpp" bodystart="90" bodyend="94"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1HeaderParamDefinition_1a82bc63147ccc9fd617379e1bf3104e8e" prot="public" virt="non-virtual"><scope>cppmcp::HeaderParamDefinition</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1HeaderParamDefinition_1aa7030f74f3b83ec4f9e1691bc7a937cb" prot="public" virt="non-virtual"><scope>cppmcp::HeaderParamDefinition</scope><name>required</name></member>
+      <member refid="structcppmcp_1_1HeaderParamDefinition_1a7f6cc26e7d10a42344c719e7ed69ea79" prot="public" virt="non-virtual"><scope>cppmcp::HeaderParamDefinition</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

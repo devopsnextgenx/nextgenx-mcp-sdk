@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_d75e70f95aa91bb7d2dad31ebb61f8c9" kind="dir">
+    <compoundname>cppmcp</compoundname>
+    <innerdir refid="dir_dd542c55d7180c6044a00742e4a658ea">cppmcp/apps</innerdir>
+    <innerdir refid="dir_71bdebed4605f2ba28487f8e5c72b175">cppmcp/auth</innerdir>
+    <innerdir refid="dir_5fba282d8cb68c8c3a9c67fae7d1cd2b">cppmcp/client</innerdir>
+    <innerdir refid="dir_ab31346ac2a3fe7541c7b6d94afeacd6">cppmcp/core</innerdir>
+    <innerdir refid="dir_6892d4a3efaa363d49edb15e7d11aa56">cppmcp/net</innerdir>
+    <innerdir refid="dir_c324b52f9a969ff296ae3c0dc788da10">cppmcp/server</innerdir>
+    <innerdir refid="dir_d0eb46d91d9845af87fe2512e23e3d4e">cppmcp/transport</innerdir>
+    <innerfile refid="client_8hpp">client.hpp</innerfile>
+    <innerfile refid="export_8hpp">export.hpp</innerfile>
+    <innerfile refid="sampling_8hpp">sampling.hpp</innerfile>
+    <innerfile refid="server_8hpp">server.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/"/>
+  </compounddef>
+</doxygen>

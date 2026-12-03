@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1ToolResult" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::ToolResult</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolResult::payload</definition>
+        <argsstring></argsstring>
+        <name>payload</name>
+        <qualifiedname>cppmcp::ToolResult::payload</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="116" column="20" bodyfile="cppmcp/server.hpp" bodystart="116" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolResult_1aeb83674e04cf5580d82c6bc6eb4910a1" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolResult::is_error</definition>
+        <argsstring></argsstring>
+        <name>is_error</name>
+        <qualifiedname>cppmcp::ToolResult::is_error</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="117" column="10" bodyfile="cppmcp/server.hpp" bodystart="117" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structcppmcp_1_1ToolResult_1af6bd6b66a4c708f3f04598683ff78a34" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref></type>
+        <definition>static ToolResult cppmcp::ToolResult::text</definition>
+        <argsstring>(std::string text)</argsstring>
+        <name>text</name>
+        <qualifiedname>cppmcp::ToolResult::text</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="119" column="23" bodyfile="cppmcp/server.hpp" bodystart="119" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ToolResult_1a4013de4d3ed062f60dad67acec923d9d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref></type>
+        <definition>static ToolResult cppmcp::ToolResult::structured</definition>
+        <argsstring>(nlohmann::json value, bool also_text=true)</argsstring>
+        <name>structured</name>
+        <qualifiedname>cppmcp::ToolResult::structured</qualifiedname>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>also_text</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="125" column="23" bodyfile="cppmcp/server.hpp" bodystart="125" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ToolResult_1a2a982e66729807a086c3806c08109dd2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref></type>
+        <definition>static ToolResult cppmcp::ToolResult::error_text</definition>
+        <argsstring>(std::string error)</argsstring>
+        <name>error_text</name>
+        <qualifiedname>cppmcp::ToolResult::error_text</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="136" column="23" bodyfile="cppmcp/server.hpp" bodystart="136" bodyend="141"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ToolResult_1a4f9dfe5b9ea4f5a3545a4bd42b69029f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1InputRequired" kindref="compound">InputRequired</ref></type>
+        <definition>static InputRequired cppmcp::ToolResult::input_required</definition>
+        <argsstring>(nlohmann::json input_requests, nlohmann::json private_state=nlohmann::json::object())</argsstring>
+        <name>input_required</name>
+        <qualifiedname>cppmcp::ToolResult::input_required</qualifiedname>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>input_requests</declname>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>private_state</declname>
+          <defval>nlohmann::json::object()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="142" column="26" bodyfile="cppmcp/server.hpp" bodystart="142" bodyend="145"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="115" column="1" bodyfile="cppmcp/server.hpp" bodystart="115" bodyend="146"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1ToolResult_1a2a982e66729807a086c3806c08109dd2" prot="public" virt="non-virtual"><scope>cppmcp::ToolResult</scope><name>error_text</name></member>
+      <member refid="structcppmcp_1_1ToolResult_1a4f9dfe5b9ea4f5a3545a4bd42b69029f" prot="public" virt="non-virtual"><scope>cppmcp::ToolResult</scope><name>input_required</name></member>
+      <member refid="structcppmcp_1_1ToolResult_1aeb83674e04cf5580d82c6bc6eb4910a1" prot="public" virt="non-virtual"><scope>cppmcp::ToolResult</scope><name>is_error</name></member>
+      <member refid="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" prot="public" virt="non-virtual"><scope>cppmcp::ToolResult</scope><name>payload</name></member>
+      <member refid="structcppmcp_1_1ToolResult_1a4013de4d3ed062f60dad67acec923d9d" prot="public" virt="non-virtual"><scope>cppmcp::ToolResult</scope><name>structured</name></member>
+      <member refid="structcppmcp_1_1ToolResult_1af6bd6b66a4c708f3f04598683ff78a34" prot="public" virt="non-virtual"><scope>cppmcp::ToolResult</scope><name>text</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

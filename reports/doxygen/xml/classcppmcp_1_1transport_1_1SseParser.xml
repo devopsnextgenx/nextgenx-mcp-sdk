@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1SseParser" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::transport::SseParser</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1a1c23bd751df06fe2b60db89a9303ca2a" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::SseParser::max_event_bytes_</definition>
+        <argsstring></argsstring>
+        <name>max_event_bytes_</name>
+        <qualifiedname>cppmcp::transport::SseParser::max_event_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="46" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1aa4c653c65c99a539496e89a1255ad364" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::SseParser::event_bytes_</definition>
+        <argsstring></argsstring>
+        <name>event_bytes_</name>
+        <qualifiedname>cppmcp::transport::SseParser::event_bytes_</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="47" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1a59e095ff99883c0f9bb405033080427c" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::SseParser::bom_prefix_</definition>
+        <argsstring></argsstring>
+        <name>bom_prefix_</name>
+        <qualifiedname>cppmcp::transport::SseParser::bom_prefix_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="48" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1a9f3c41519617d1a087055b12628f2920" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::SseParser::line_</definition>
+        <argsstring></argsstring>
+        <name>line_</name>
+        <qualifiedname>cppmcp::transport::SseParser::line_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="49" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1ab23a40dcc0745ff162e589399bd812ca" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::SseParser::data_</definition>
+        <argsstring></argsstring>
+        <name>data_</name>
+        <qualifiedname>cppmcp::transport::SseParser::data_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="50" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1aef35b886dc928e9ea8233c74a54a9466" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::SseParser::event_type_</definition>
+        <argsstring></argsstring>
+        <name>event_type_</name>
+        <qualifiedname>cppmcp::transport::SseParser::event_type_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="51" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1ac3d2a0300e800a9a4219166c4b52be9e" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::SseParser::last_event_id_</definition>
+        <argsstring></argsstring>
+        <name>last_event_id_</name>
+        <qualifiedname>cppmcp::transport::SseParser::last_event_id_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="52" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1a91fd2c515412ee2b885fbdac1208dc34" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; std::chrono::milliseconds &gt;</type>
+        <definition>std::optional&lt;std::chrono::milliseconds&gt; cppmcp::transport::SseParser::retry_</definition>
+        <argsstring></argsstring>
+        <name>retry_</name>
+        <qualifiedname>cppmcp::transport::SseParser::retry_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="53" column="19" bodyfile="cppmcp/transport/http.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1a0456d8d089c239efe428e4de33e829a9" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::SseParser::bom_complete_</definition>
+        <argsstring></argsstring>
+        <name>bom_complete_</name>
+        <qualifiedname>cppmcp::transport::SseParser::bom_complete_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="54" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1a7cb4a195bd7a7538a7417fd96b733302" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::SseParser::skip_lf_</definition>
+        <argsstring></argsstring>
+        <name>skip_lf_</name>
+        <qualifiedname>cppmcp::transport::SseParser::skip_lf_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="55" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1SseParser_1a0a14b88d477611633dc3da856882773b" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::SseParser::has_data_</definition>
+        <argsstring></argsstring>
+        <name>has_data_</name>
+        <qualifiedname>cppmcp::transport::SseParser::has_data_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="56" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseParser_1a06c9cecf53aa403e20bfac152356b1fa" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::SseParser::SseParser</definition>
+        <argsstring>(std::size_t max_event_bytes=1024 *1024)</argsstring>
+        <name>SseParser</name>
+        <qualifiedname>cppmcp::transport::SseParser::SseParser</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_event_bytes</declname>
+          <defval>1024 *1024</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="37" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseParser_1aba012c3cc27cc7740c97be14d87115b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1transport_1_1SseEvent" kindref="compound">SseEvent</ref> &gt;</type>
+        <definition>std::vector&lt; SseEvent &gt; cppmcp::transport::SseParser::feed</definition>
+        <argsstring>(std::string_view bytes)</argsstring>
+        <name>feed</name>
+        <qualifiedname>cppmcp::transport::SseParser::feed</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>bytes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="39" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseParser_1a190b490582df73ac4cef440cf58e5f85" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SseParser::reset</definition>
+        <argsstring>()</argsstring>
+        <name>reset</name>
+        <qualifiedname>cppmcp::transport::SseParser::reset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="40" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseParser_1a226015db50f9dbdc2cb57e24cb97e582" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SseParser::consume_byte</definition>
+        <argsstring>(char byte, std::vector&lt; SseEvent &gt; &amp;events)</argsstring>
+        <name>consume_byte</name>
+        <qualifiedname>cppmcp::transport::SseParser::consume_byte</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="structcppmcp_1_1transport_1_1SseEvent" kindref="compound">SseEvent</ref> &gt; &amp;</type>
+          <declname>events</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="43" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1SseParser_1a1da192b5f979262bb311db2680a82bba" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::SseParser::consume_line</definition>
+        <argsstring>(std::vector&lt; SseEvent &gt; &amp;events)</argsstring>
+        <name>consume_line</name>
+        <qualifiedname>cppmcp::transport::SseParser::consume_line</qualifiedname>
+        <param>
+          <type>std::vector&lt; <ref refid="structcppmcp_1_1transport_1_1SseEvent" kindref="compound">SseEvent</ref> &gt; &amp;</type>
+          <declname>events</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="44" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="35" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="35" bodyend="57"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a0456d8d089c239efe428e4de33e829a9" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>bom_complete_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a59e095ff99883c0f9bb405033080427c" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>bom_prefix_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a226015db50f9dbdc2cb57e24cb97e582" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>consume_byte</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a1da192b5f979262bb311db2680a82bba" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>consume_line</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1ab23a40dcc0745ff162e589399bd812ca" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>data_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1aa4c653c65c99a539496e89a1255ad364" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>event_bytes_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1aef35b886dc928e9ea8233c74a54a9466" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>event_type_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1aba012c3cc27cc7740c97be14d87115b4" prot="public" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>feed</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a0a14b88d477611633dc3da856882773b" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>has_data_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1ac3d2a0300e800a9a4219166c4b52be9e" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>last_event_id_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a9f3c41519617d1a087055b12628f2920" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>line_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a1c23bd751df06fe2b60db89a9303ca2a" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>max_event_bytes_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a190b490582df73ac4cef440cf58e5f85" prot="public" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>reset</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a91fd2c515412ee2b885fbdac1208dc34" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>retry_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a7cb4a195bd7a7538a7417fd96b733302" prot="private" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>skip_lf_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1SseParser_1a06c9cecf53aa403e20bfac152356b1fa" prot="public" virt="non-virtual"><scope>cppmcp::transport::SseParser</scope><name>SseParser</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

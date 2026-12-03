@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="scope__authorization_8hpp" kind="file" language="C++">
+    <compoundname>scope_authorization.hpp</compoundname>
+    <includes local="no">map</includes>
+    <includes local="no">functional</includes>
+    <includes local="no">set</includes>
+    <includes local="no">string</includes>
+    <includes local="no">string_view</includes>
+    <includes local="no">vector</includes>
+    <includes local="no">nlohmann/json.hpp</includes>
+    <includedby refid="oauth__provider_8hpp" local="yes">cppmcp/client/oauth_provider.hpp</includedby>
+    <includedby refid="server_8hpp" local="yes">cppmcp/server.hpp</includedby>
+    <includedby refid="server_2apps_8hpp" local="yes">cppmcp/server/apps.hpp</includedby>
+    <includedby refid="features_8hpp" local="yes">cppmcp/server/features.hpp</includedby>
+    <includedby refid="http_8hpp" local="yes">cppmcp/transport/http.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>cppmcp/auth/scope_authorization.hpp</label>
+        <link refid="scope__authorization_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>functional</label>
+      </node>
+      <node id="2">
+        <label>map</label>
+      </node>
+      <node id="8">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="4">
+        <label>set</label>
+      </node>
+      <node id="5">
+        <label>string</label>
+      </node>
+      <node id="6">
+        <label>string_view</label>
+      </node>
+      <node id="7">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="6">
+        <label>cppmcp/apps/host/bridge.hpp</label>
+        <link refid="bridge_8hpp"/>
+      </node>
+      <node id="1">
+        <label>cppmcp/auth/scope_authorization.hpp</label>
+        <link refid="scope__authorization_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>cppmcp/client.hpp</label>
+        <link refid="client_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>cppmcp/client/token_store_adapters.hpp</label>
+        <link refid="token__store__adapters_8hpp"/>
+      </node>
+      <node id="4">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cppmcp/server/apps.hpp</label>
+        <link refid="server_2apps_8hpp"/>
+      </node>
+      <node id="8">
+        <label>cppmcp/server/features.hpp</label>
+        <link refid="features_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>cppmcp/server/file_resource_provider.hpp</label>
+        <link refid="file__resource__provider_8hpp"/>
+      </node>
+      <node id="10">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>cppmcp/transport/http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structcppmcp_1_1auth_1_1RequestView" prot="public">cppmcp::auth::RequestView</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1ScopeHierarchy" prot="public">cppmcp::auth::ScopeHierarchy</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1auth">cppmcp::auth</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;map&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;functional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;set&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string_view&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nlohmann/json.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1auth" kindref="compound">cppmcp::auth</ref><sp/>{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref><sp/>=<sp/>std::set&lt;std::string&gt;;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="structcppmcp_1_1auth_1_1RequestView" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1auth_1_1RequestView" kindref="compound">RequestView</ref><sp/>{</highlight></codeline>
+<codeline lineno="18" refid="structcppmcp_1_1auth_1_1RequestView_1a76c8126347dc534235f56f39fef8f0dc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1auth_1_1RequestView_1a76c8126347dc534235f56f39fef8f0dc" kindref="member">method</ref>;</highlight></codeline>
+<codeline lineno="19" refid="structcppmcp_1_1auth_1_1RequestView_1a132a1a377db5043696f9db8537201df4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1auth_1_1RequestView_1a132a1a377db5043696f9db8537201df4" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="20" refid="structcppmcp_1_1auth_1_1RequestView_1a4e057860c974da0fdc9fb48ef70802d5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1auth_1_1RequestView_1a4e057860c974da0fdc9fb48ef70802d5" kindref="member">uri</ref>;</highlight></codeline>
+<codeline lineno="21" refid="structcppmcp_1_1auth_1_1RequestView_1abcfde580c02237c79a468d04449b669d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1auth_1_1RequestView_1abcfde580c02237c79a468d04449b669d" kindref="member">arguments</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="22" refid="structcppmcp_1_1auth_1_1RequestView_1a2bcd0827cc281b38a5fd06462d56ff7d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1auth_1_1RequestView_1a2bcd0827cc281b38a5fd06462d56ff7d" kindref="member">params</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="23"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25" refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">DynamicScopeRequirements</ref><sp/>=<sp/>std::function&lt;<ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1auth_1_1RequestView" kindref="compound">RequestView</ref>&amp;)&gt;;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="namespacecppmcp_1_1auth_1ac6ac4b87e7453c609de8f200f2e22e4f" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1auth_1ac6ac4b87e7453c609de8f200f2e22e4f" kindref="member">valid_scope_token</ref>(std::string_view<sp/>scope)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="28" refid="namespacecppmcp_1_1auth_1a277689918a83cac2052d419bd5ba0b3f" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref><sp/><ref refid="namespacecppmcp_1_1auth_1a277689918a83cac2052d419bd5ba0b3f" kindref="member">parse_scope_set</ref>(std::string_view<sp/>value);</highlight></codeline>
+<codeline lineno="29" refid="namespacecppmcp_1_1auth_1aa002c152aa9b1c8919edff71f7fa399a" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1auth_1aa002c152aa9b1c8919edff71f7fa399a" kindref="member">validate_scope_set</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref>&amp;<sp/>scopes);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31" refid="classcppmcp_1_1auth_1_1ScopeHierarchy" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1auth_1_1ScopeHierarchy" kindref="compound">ScopeHierarchy</ref><sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="33" refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1a68fb4566fdf47ab4dcd0d62aebf09acd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1a68fb4566fdf47ab4dcd0d62aebf09acd" kindref="member">add_implication</ref>(std::string<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">broader</ref>,<sp/>std::string<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">narrower</ref>);</highlight></codeline>
+<codeline lineno="34" refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1aa3bd3299e4c4b75255cc176401737d8d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1aa3bd3299e4c4b75255cc176401737d8d" kindref="member">satisfies</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">granted</ref>,</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>required)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="36" refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1a3fb0e6dcac072f38017a6df898d464d0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref><sp/><ref refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1a3fb0e6dcac072f38017a6df898d464d0" kindref="member">missing</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">granted</ref>,</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref>&amp;<sp/>required)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>ScopeSet&gt;<sp/>implications_;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp::auth</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/auth/scope_authorization.hpp"/>
+  </compounddef>
+</doxygen>

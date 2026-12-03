@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_6892d4a3efaa363d49edb15e7d11aa56" kind="dir">
+    <compoundname>cppmcp/net</compoundname>
+    <innerfile refid="network__policy_8hpp">network_policy.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/net/"/>
+  </compounddef>
+</doxygen>

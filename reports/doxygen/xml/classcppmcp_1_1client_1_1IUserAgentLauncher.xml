@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1client_1_1IUserAgentLauncher" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::client::IUserAgentLauncher</compoundname>
+    <includes refid="oauth__provider_8hpp" local="no">oauth_provider.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1IUserAgentLauncher_1aecc25ec4213425a3d0a58d1f68464fd2" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::client::IUserAgentLauncher::~IUserAgentLauncher</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IUserAgentLauncher</name>
+        <qualifiedname>cppmcp::client::IUserAgentLauncher::~IUserAgentLauncher</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="146" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1IUserAgentLauncher_1a2c885221773755d9e84a8132c7544acc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::client::IUserAgentLauncher::launch</definition>
+        <argsstring>(std::string_view authorization_url)=0</argsstring>
+        <name>launch</name>
+        <qualifiedname>cppmcp::client::IUserAgentLauncher::launch</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>authorization_url</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="147" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/oauth_provider.hpp" line="144" column="1" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="144" bodyend="148"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1client_1_1IUserAgentLauncher_1a2c885221773755d9e84a8132c7544acc" prot="public" virt="pure-virtual"><scope>cppmcp::client::IUserAgentLauncher</scope><name>launch</name></member>
+      <member refid="classcppmcp_1_1client_1_1IUserAgentLauncher_1aecc25ec4213425a3d0a58d1f68464fd2" prot="public" virt="virtual"><scope>cppmcp::client::IUserAgentLauncher</scope><name>~IUserAgentLauncher</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

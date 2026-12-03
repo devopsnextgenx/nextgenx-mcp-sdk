@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1ThreadPoolExecutor" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::core::ThreadPoolExecutor</compoundname>
+    <basecompoundref refid="classcppmcp_1_1core_1_1IExecutor" prot="public" virt="non-virtual">cppmcp::core::IExecutor</basecompoundref>
+    <includes refid="transport_8hpp" local="no">transport.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a9c426a64305beb1e80c71eb9f9e01b61" prot="private" static="no" mutable="no">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::core::ThreadPoolExecutor::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::core::ThreadPoolExecutor::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="127" column="16" bodyfile="cppmcp/core/transport.hpp" bodystart="127" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a040c16e430bb5580c460739d234cd049" prot="private" static="no" mutable="no">
+        <type>std::condition_variable</type>
+        <definition>std::condition_variable cppmcp::core::ThreadPoolExecutor::cv_</definition>
+        <argsstring></argsstring>
+        <name>cv_</name>
+        <qualifiedname>cppmcp::core::ThreadPoolExecutor::cv_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="128" column="29" bodyfile="cppmcp/core/transport.hpp" bodystart="128" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a8178332330e6ccd93c161112f81c479e" prot="private" static="no" mutable="no">
+        <type>std::queue&lt; std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>()&gt; &gt;</type>
+        <definition>std::queue&lt;std::function&lt;void()&gt; &gt; cppmcp::core::ThreadPoolExecutor::queue_</definition>
+        <argsstring></argsstring>
+        <name>queue_</name>
+        <qualifiedname>cppmcp::core::ThreadPoolExecutor::queue_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="129" column="16" bodyfile="cppmcp/core/transport.hpp" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1ThreadPoolExecutor_1ac3936da2a4643bcaba37d1d5662ff4bf" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::thread &gt;</type>
+        <definition>std::vector&lt;std::thread&gt; cppmcp::core::ThreadPoolExecutor::workers_</definition>
+        <argsstring></argsstring>
+        <name>workers_</name>
+        <qualifiedname>cppmcp::core::ThreadPoolExecutor::workers_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="130" column="17" bodyfile="cppmcp/core/transport.hpp" bodystart="130" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1ThreadPoolExecutor_1ad17d9bb90bf10f4e1820f88cc10e5685" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::ThreadPoolExecutor::shutdown_</definition>
+        <argsstring></argsstring>
+        <name>shutdown_</name>
+        <qualifiedname>cppmcp::core::ThreadPoolExecutor::shutdown_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="131" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="131" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a1386b21d99f21d7a5ee819f70fe6aeb7" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::ThreadPoolExecutor::ThreadPoolExecutor</definition>
+        <argsstring>(std::size_t workers=2)</argsstring>
+        <name>ThreadPoolExecutor</name>
+        <qualifiedname>cppmcp::core::ThreadPoolExecutor::ThreadPoolExecutor</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>workers</declname>
+          <defval>2</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="75" column="14" bodyfile="cppmcp/core/transport.hpp" bodystart="75" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a43486e7a93a37f83f240880715ea151d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::ThreadPoolExecutor::~ThreadPoolExecutor</definition>
+        <argsstring>() override</argsstring>
+        <name>~ThreadPoolExecutor</name>
+        <qualifiedname>cppmcp::core::ThreadPoolExecutor::~ThreadPoolExecutor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="99" column="5" bodyfile="cppmcp/core/transport.hpp" bodystart="99" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a20def2041159c3e513d511d73416b231" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::ThreadPoolExecutor::post</definition>
+        <argsstring>(std::function&lt; void()&gt; task) override</argsstring>
+        <name>post</name>
+        <qualifiedname>cppmcp::core::ThreadPoolExecutor::post</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1IExecutor_1a18c5d713a27c146a5b19232bfd81f927">post</reimplements>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>()&gt;</type>
+          <declname>task</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="112" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="112" bodyend="124"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::core::IExecutor</label>
+        <link refid="classcppmcp_1_1core_1_1IExecutor"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::core::ThreadPoolExecutor</label>
+        <link refid="classcppmcp_1_1core_1_1ThreadPoolExecutor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::core::IExecutor</label>
+        <link refid="classcppmcp_1_1core_1_1IExecutor"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::core::ThreadPoolExecutor</label>
+        <link refid="classcppmcp_1_1core_1_1ThreadPoolExecutor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/core/transport.hpp" line="73" column="1" bodyfile="cppmcp/core/transport.hpp" bodystart="73" bodyend="132"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a040c16e430bb5580c460739d234cd049" prot="private" virt="non-virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>cv_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a9c426a64305beb1e80c71eb9f9e01b61" prot="private" virt="non-virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a20def2041159c3e513d511d73416b231" prot="public" virt="virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>post</name></member>
+      <member refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a8178332330e6ccd93c161112f81c479e" prot="private" virt="non-virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>queue_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1ad17d9bb90bf10f4e1820f88cc10e5685" prot="private" virt="non-virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>shutdown_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a1386b21d99f21d7a5ee819f70fe6aeb7" prot="public" virt="non-virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>ThreadPoolExecutor</name></member>
+      <member refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1ac3936da2a4643bcaba37d1d5662ff4bf" prot="private" virt="non-virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>workers_</name></member>
+      <member refid="classcppmcp_1_1core_1_1IExecutor_1a064fa90c4063ca6159ebe4d80d761502" prot="public" virt="virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>~IExecutor</name></member>
+      <member refid="classcppmcp_1_1core_1_1ThreadPoolExecutor_1a43486e7a93a37f83f240880715ea151d" prot="public" virt="non-virtual"><scope>cppmcp::core::ThreadPoolExecutor</scope><name>~ThreadPoolExecutor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

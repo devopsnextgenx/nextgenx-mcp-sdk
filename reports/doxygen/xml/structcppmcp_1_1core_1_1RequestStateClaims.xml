@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1RequestStateClaims" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::RequestStateClaims</compoundname>
+    <includes refid="request__state_8hpp" local="no">request_state.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateClaims_1a38eafaf0b459aa560c4ed018ee388fb9" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::RequestStateClaims::method</definition>
+        <argsstring></argsstring>
+        <name>method</name>
+        <qualifiedname>cppmcp::core::RequestStateClaims::method</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="32" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateClaims_1af8efd83a3b60f9f9480e2f013b1002e8" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::RequestStateClaims::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::core::RequestStateClaims::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="33" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateClaims_1a57ed9e6ac7cd5726e18d34537683c836" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::RequestStateClaims::subject</definition>
+        <argsstring></argsstring>
+        <name>subject</name>
+        <qualifiedname>cppmcp::core::RequestStateClaims::subject</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="34" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateClaims_1a394a02f14c5dd993b08a27c44205ccc7" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::core::RequestStateClaims::private_payload</definition>
+        <argsstring></argsstring>
+        <name>private_payload</name>
+        <qualifiedname>cppmcp::core::RequestStateClaims::private_payload</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="35" column="20" bodyfile="cppmcp/core/request_state.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateClaims_1a2256f1ae8b31a0c37e34d37b94d81daa" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::core::RequestStateClaims::input_request_ids</definition>
+        <argsstring></argsstring>
+        <name>input_request_ids</name>
+        <qualifiedname>cppmcp::core::RequestStateClaims::input_request_ids</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="36" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateClaims_1a2a216ca1ef035992291502eb16684fc9" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::RequestStateClaims::round</definition>
+        <argsstring></argsstring>
+        <name>round</name>
+        <qualifiedname>cppmcp::core::RequestStateClaims::round</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="37" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateClaims_1a8aa6981bf6d29b50f7d291287ab7cce1" prot="public" static="no" mutable="no">
+        <type>std::int64_t</type>
+        <definition>std::int64_t cppmcp::core::RequestStateClaims::issued_at</definition>
+        <argsstring></argsstring>
+        <name>issued_at</name>
+        <qualifiedname>cppmcp::core::RequestStateClaims::issued_at</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="38" column="18" bodyfile="cppmcp/core/request_state.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateClaims_1a5f124c1e407a6c1be316f26cf69932fd" prot="public" static="no" mutable="no">
+        <type>std::int64_t</type>
+        <definition>std::int64_t cppmcp::core::RequestStateClaims::expires_at</definition>
+        <argsstring></argsstring>
+        <name>expires_at</name>
+        <qualifiedname>cppmcp::core::RequestStateClaims::expires_at</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="39" column="18" bodyfile="cppmcp/core/request_state.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/request_state.hpp" line="31" column="1" bodyfile="cppmcp/core/request_state.hpp" bodystart="31" bodyend="40"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1RequestStateClaims_1a5f124c1e407a6c1be316f26cf69932fd" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateClaims</scope><name>expires_at</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateClaims_1a2256f1ae8b31a0c37e34d37b94d81daa" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateClaims</scope><name>input_request_ids</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateClaims_1a8aa6981bf6d29b50f7d291287ab7cce1" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateClaims</scope><name>issued_at</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateClaims_1a38eafaf0b459aa560c4ed018ee388fb9" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateClaims</scope><name>method</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateClaims_1af8efd83a3b60f9f9480e2f013b1002e8" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateClaims</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateClaims_1a394a02f14c5dd993b08a27c44205ccc7" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateClaims</scope><name>private_payload</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateClaims_1a2a216ca1ef035992291502eb16684fc9" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateClaims</scope><name>round</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateClaims_1a57ed9e6ac7cd5726e18d34537683c836" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateClaims</scope><name>subject</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

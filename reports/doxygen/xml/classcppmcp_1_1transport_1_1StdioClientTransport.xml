@@ -1,0 +1,388 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1StdioClientTransport" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::transport::StdioClientTransport</compoundname>
+    <basecompoundref refid="classcppmcp_1_1core_1_1ITransport" prot="public" virt="non-virtual">cppmcp::core::ITransport</basecompoundref>
+    <includes refid="stdio_8hpp" local="no">stdio.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a9a727a632b489e40b59ee33dda045d44" prot="public" static="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(std::string)&gt;</type>
+        <definition>using cppmcp::transport::StdioClientTransport::ErrorCallback =  std::function&lt;void(std::string)&gt;</definition>
+        <argsstring></argsstring>
+        <name>ErrorCallback</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::ErrorCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="52" column="5" bodyfile="cppmcp/transport/stdio.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a4a2ce04a0f38785976af54b0fe9252dc" prot="private" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1transport_1_1StdioProcessSpec" kindref="compound">StdioProcessSpec</ref></type>
+        <definition>StdioProcessSpec cppmcp::transport::StdioClientTransport::spec_</definition>
+        <argsstring></argsstring>
+        <name>spec_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::spec_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="69" column="22" bodyfile="cppmcp/transport/stdio.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a6ee042f896f0d0eb89de675e105035eb" prot="private" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::transport::StdioClientTransport::shutdown_grace_</definition>
+        <argsstring></argsstring>
+        <name>shutdown_grace_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::shutdown_grace_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="70" column="31" bodyfile="cppmcp/transport/stdio.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a5249af20626dddc4109e4284e9097516" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a9a727a632b489e40b59ee33dda045d44" kindref="member">ErrorCallback</ref></type>
+        <definition>ErrorCallback cppmcp::transport::StdioClientTransport::error_callback_</definition>
+        <argsstring></argsstring>
+        <name>error_callback_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::error_callback_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="71" column="19" bodyfile="cppmcp/transport/stdio.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1ac81db95eed55e8e406de357cd8e70e3b" prot="private" static="no" mutable="no">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::transport::StdioClientTransport::output_mutex_</definition>
+        <argsstring></argsstring>
+        <name>output_mutex_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::output_mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="72" column="16" bodyfile="cppmcp/transport/stdio.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a71fd3ebd90e2525b195a4aef849a3193" prot="private" static="no" mutable="no">
+        <type>std::thread</type>
+        <definition>std::thread cppmcp::transport::StdioClientTransport::reader_thread_</definition>
+        <argsstring></argsstring>
+        <name>reader_thread_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::reader_thread_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="73" column="17" bodyfile="cppmcp/transport/stdio.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a9ab885ace64cab769ffa81612d866140" prot="private" static="no" mutable="no">
+        <type>std::atomic&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref> &gt;</type>
+        <definition>std::atomic&lt;bool&gt; cppmcp::transport::StdioClientTransport::running_</definition>
+        <argsstring></argsstring>
+        <name>running_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::running_</qualifiedname>
+        <initializer>{<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="74" column="17" bodyfile="cppmcp/transport/stdio.hpp" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1af119dddef6df796617997a32e931f079" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::StdioClientTransport::child_stderr_buffer_</definition>
+        <argsstring></argsstring>
+        <name>child_stderr_buffer_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::child_stderr_buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="75" column="17" bodyfile="cppmcp/transport/stdio.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a1243f8d14f4d135d20329e86827ca9e0" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+        <definition>int cppmcp::transport::StdioClientTransport::stdin_fd_</definition>
+        <argsstring></argsstring>
+        <name>stdin_fd_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::stdin_fd_</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="83" column="9" bodyfile="cppmcp/transport/stdio.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a9cd16eb65caa29a843581bd0636cd8f8" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+        <definition>int cppmcp::transport::StdioClientTransport::stdout_fd_</definition>
+        <argsstring></argsstring>
+        <name>stdout_fd_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::stdout_fd_</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="84" column="9" bodyfile="cppmcp/transport/stdio.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a598f1f3fe9b4dad778e1164cb4c3d92e" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+        <definition>int cppmcp::transport::StdioClientTransport::stderr_fd_</definition>
+        <argsstring></argsstring>
+        <name>stderr_fd_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::stderr_fd_</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="85" column="9" bodyfile="cppmcp/transport/stdio.hpp" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a500ec2ea8fe1b66f30c9fae604b22f9c" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">pid_t</ref></type>
+        <definition>pid_t cppmcp::transport::StdioClientTransport::child_pid_</definition>
+        <argsstring></argsstring>
+        <name>child_pid_</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::child_pid_</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="86" column="11" bodyfile="cppmcp/transport/stdio.hpp" bodystart="86" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a71eedd46624756abdb1397cb688aa24e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::StdioClientTransport::StdioClientTransport</definition>
+        <argsstring>(StdioProcessSpec spec, std::chrono::milliseconds shutdown_grace=std::chrono::milliseconds{2000}, ErrorCallback error_callback={})</argsstring>
+        <name>StdioClientTransport</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::StdioClientTransport</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1transport_1_1StdioProcessSpec" kindref="compound">StdioProcessSpec</ref></type>
+          <declname>spec</declname>
+        </param>
+        <param>
+          <type>std::chrono::milliseconds</type>
+          <declname>shutdown_grace</declname>
+          <defval>std::chrono::milliseconds{2000}</defval>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a9a727a632b489e40b59ee33dda045d44" kindref="member">ErrorCallback</ref></type>
+          <declname>error_callback</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="54" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1StdioClientTransport_1ae4bbef23f72489921796de84ff2442c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::StdioClientTransport::~StdioClientTransport</definition>
+        <argsstring>() override</argsstring>
+        <name>~StdioClientTransport</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::~StdioClientTransport</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="57" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a6767003aec06d36dcbccc51346841d28" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::StdioClientTransport::start</definition>
+        <argsstring>() override</argsstring>
+        <name>start</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::start</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1ITransport_1ac39ea589ccfd43a28887eb204e5f9eb1">start</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="59" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1StdioClientTransport_1aed71cbbb99f95b0dc55e805538a545b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::StdioClientTransport::send</definition>
+        <argsstring>(const cppmcp::core::Message &amp;message) override</argsstring>
+        <name>send</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::send</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1ITransport_1ab1c31962d88fa46aeb4a2c05387a36db">send</reimplements>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">cppmcp::core::Message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="60" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1StdioClientTransport_1acceb6026f9acfc6e3cada3b23c4c8e9e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::StdioClientTransport::close</definition>
+        <argsstring>() override</argsstring>
+        <name>close</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::close</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1ITransport_1ad664f3873be518d7f94bf2b4bc4b016c">close</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="61" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a785201478fbffd8dca1e5936e39c622f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::StdioClientTransport::running</definition>
+        <argsstring>() const</argsstring>
+        <name>running</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::running</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="63" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1StdioClientTransport_1a1d03df483591d2ae658c08d073fa1736" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::StdioClientTransport::read_loop</definition>
+        <argsstring>()</argsstring>
+        <name>read_loop</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::read_loop</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="66" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1StdioClientTransport_1ade826dcc7739c4afcec3851561301d5e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::StdioClientTransport::set_error_callback</definition>
+        <argsstring>(ErrorCallback callback)</argsstring>
+        <name>set_error_callback</name>
+        <qualifiedname>cppmcp::transport::StdioClientTransport::set_error_callback</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a9a727a632b489e40b59ee33dda045d44" kindref="member">ErrorCallback</ref></type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/stdio.hpp" line="67" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::core::ITransport</label>
+        <link refid="classcppmcp_1_1core_1_1ITransport"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::transport::StdioClientTransport</label>
+        <link refid="classcppmcp_1_1transport_1_1StdioClientTransport"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::core::ITransport</label>
+        <link refid="classcppmcp_1_1core_1_1ITransport"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::transport::StdioClientTransport</label>
+        <link refid="classcppmcp_1_1transport_1_1StdioClientTransport"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/transport/stdio.hpp" line="50" column="1" bodyfile="cppmcp/transport/stdio.hpp" bodystart="50" bodyend="88"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1aed97b1c16ac2e8242dba1cc196a459c1" prot="public" virt="virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>cancel_request</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a6dc5f727a13ce8d61413e95e07ffe61f" prot="public" virt="virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>cancellation_strategy</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a500ec2ea8fe1b66f30c9fae604b22f9c" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>child_pid_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1af119dddef6df796617997a32e931f079" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>child_stderr_buffer_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1acceb6026f9acfc6e3cada3b23c4c8e9e" prot="public" virt="virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>close</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a5249af20626dddc4109e4284e9097516" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>error_callback_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a9a727a632b489e40b59ee33dda045d44" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>ErrorCallback</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a3d45a0801352b6dc80818d54fca6f64d" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>on_close</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a04fb8a6a0337bd2637b051ffa88936c1" prot="protected" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>on_close_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a35712f5d68b6f4a8f0f1a1737b803a9a" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>on_error</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1aae7234f4b37c0f0bd8b4b2c2f9bf8271" prot="protected" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>on_error_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a61b90b703ad5424566abd192d947d184" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>on_message</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a8868e6d50e9761c632b9f1fb939c176f" prot="protected" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>on_message_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1afb4274433316f2723677d94d809f9b14" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>on_parse_error</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1ad803bc7a75a0b251549992e07061eba3" prot="protected" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>on_parse_error_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1ac81db95eed55e8e406de357cd8e70e3b" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>output_mutex_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a1d03df483591d2ae658c08d073fa1736" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>read_loop</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a71fd3ebd90e2525b195a4aef849a3193" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>reader_thread_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a785201478fbffd8dca1e5936e39c622f" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>running</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a9ab885ace64cab769ffa81612d866140" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>running_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1aed71cbbb99f95b0dc55e805538a545b3" prot="public" virt="virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>send</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1ade826dcc7739c4afcec3851561301d5e" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>set_error_callback</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a6ee042f896f0d0eb89de675e105035eb" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>shutdown_grace_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a4a2ce04a0f38785976af54b0fe9252dc" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>spec_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a6767003aec06d36dcbccc51346841d28" prot="public" virt="virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>start</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a598f1f3fe9b4dad778e1164cb4c3d92e" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>stderr_fd_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a1243f8d14f4d135d20329e86827ca9e0" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>stdin_fd_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a71eedd46624756abdb1397cb688aa24e" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>StdioClientTransport</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1a9cd16eb65caa29a843581bd0636cd8f8" prot="private" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>stdout_fd_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a81b6b1d16351b2bfca9bbcc4127c1f0d" prot="public" virt="virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>~ITransport</name></member>
+      <member refid="classcppmcp_1_1transport_1_1StdioClientTransport_1ae4bbef23f72489921796de84ff2442c1" prot="public" virt="non-virtual"><scope>cppmcp::transport::StdioClientTransport</scope><name>~StdioClientTransport</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

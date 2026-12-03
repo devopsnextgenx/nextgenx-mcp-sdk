@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['page_5fsize_0',['page_size',['../structcppmcp_1_1examples_1_1FeatureOptions.html#a2de4bb2902b153a31df5844f2c8b16ae',1,'cppmcp::examples::FeatureOptions']]],
+  ['parameters_1',['parameters',['../structcppmcp_1_1AuthChallenge.html#a3ffa509b5f7470b7f43fd2a091f52d4b',1,'cppmcp::AuthChallenge']]],
+  ['params_2',['params',['../structcppmcp_1_1auth_1_1RequestView.html#a2bcd0827cc281b38a5fd06462d56ff7d',1,'cppmcp::auth::RequestView::params'],['../structcppmcp_1_1core_1_1Request.html#a2afbb954cc019494e176b8a30cb2638d',1,'cppmcp::core::Request::params'],['../structcppmcp_1_1core_1_1Notification.html#a76196c3d979e4d0d2f704c7be3031495',1,'cppmcp::core::Notification::params'],['../structcppmcp_1_1core_1_1RequestStateBinding.html#a81d3642eef2d9f6d6b2430b51a5540e5',1,'cppmcp::core::RequestStateBinding::params'],['../structcppmcp_1_1SamplingRequest.html#a77bd1709ffbea31f5f0373b05e03d17c',1,'cppmcp::SamplingRequest::params']]],
+  ['path_3',['path',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a8fa2ae26f66db2217e8b5da071c1cbc4',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['payload_4',['payload',['../structcppmcp_1_1PromptResult.html#a49613b7e9ba1f9c3f630d8fb204c6774',1,'cppmcp::PromptResult::payload'],['../structcppmcp_1_1ReadResult.html#aec1eae54d19ee385b6c922077bbf1ef5',1,'cppmcp::ReadResult::payload'],['../structcppmcp_1_1ToolResult.html#a478adefdff3df1a0addf93c087a89d54',1,'cppmcp::ToolResult::payload']]],
+  ['peer_5',['peer',['../structcppmcp_1_1transport_1_1HttpRequest.html#a42805f41dc47d627927bf848f59d5f11',1,'cppmcp::transport::HttpRequest']]],
+  ['permissions_6',['permissions',['../structcppmcp_1_1apps_1_1UiResourceMeta.html#a9dc8cd34f5b2bba61056199504b886c2',1,'cppmcp::apps::UiResourceMeta']]],
+  ['ping_5finterval_7',['ping_interval',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a645a86aeea7a5ab59af22c90bc7d2aa2',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['platform_8',['platform',['../structcppmcp_1_1apps_1_1HostContext.html#ab04f16d7277e1478a16ddb3581425711',1,'cppmcp::apps::HostContext']]],
+  ['policy_9',['policy',['../structcppmcp_1_1HttpClientOptions.html#a3b8b847bba625a000bd7e323164890bc',1,'cppmcp::HttpClientOptions']]],
+  ['poll_5finterval_10',['poll_interval',['../structcppmcp_1_1TaskRecord.html#a513cbe69d944f04f843acfdca7adc54e',1,'cppmcp::TaskRecord']]],
+  ['port_11',['port',['../structcppmcp_1_1transport_1_1HttpOptions.html#a757a8fb3aa48f189a2046b8992a11d1f',1,'cppmcp::transport::HttpOptions']]],
+  ['prefers_5fborder_12',['prefers_border',['../structcppmcp_1_1apps_1_1UiResourceMeta.html#a1165bc93bde979a3f89b410c43e6bb79',1,'cppmcp::apps::UiResourceMeta']]],
+  ['principal_13',['principal',['../structcppmcp_1_1TaskRecord.html#aa9f1714b4b8fad5bd0d7c33fff46e521',1,'cppmcp::TaskRecord']]],
+  ['private_5fkey_5falgorithm_14',['private_key_algorithm',['../structcppmcp_1_1client_1_1OAuthProviderOptions.html#a7f4bb8ebba811099be192d57f348da45',1,'cppmcp::client::OAuthProviderOptions']]],
+  ['private_5fkey_5ffile_15',['private_key_file',['../structcppmcp_1_1client_1_1OAuthProviderOptions.html#a10357b2dfae214d2155dd68ae1d5a25b',1,'cppmcp::client::OAuthProviderOptions::private_key_file'],['../structcppmcp_1_1transport_1_1HttpTlsOptions.html#ad3f7d413b726bfdb68162430a74b4d7e',1,'cppmcp::transport::HttpTlsOptions::private_key_file']]],
+  ['private_5fkey_5fkid_16',['private_key_kid',['../structcppmcp_1_1client_1_1OAuthProviderOptions.html#a9a1adde97c547d4091128b0b100c6094',1,'cppmcp::client::OAuthProviderOptions']]],
+  ['private_5fpayload_17',['private_payload',['../structcppmcp_1_1core_1_1RequestStateBinding.html#a01cf19f9f90cf9b85e4b7bc7ff6c918a',1,'cppmcp::core::RequestStateBinding::private_payload'],['../structcppmcp_1_1core_1_1RequestStateClaims.html#a394a02f14c5dd993b08a27c44205ccc7',1,'cppmcp::core::RequestStateClaims::private_payload']]],
+  ['private_5fstate_18',['private_state',['../structcppmcp_1_1InputRequired.html#a0552ecfd8cd3804f84f8628501312386',1,'cppmcp::InputRequired']]],
+  ['prompts_5flist_5fchanged_19',['prompts_list_changed',['../structcppmcp_1_1transport_1_1SubscriptionFilter.html#ad587a2ed8f8e3c60b4816ae325177c74',1,'cppmcp::transport::SubscriptionFilter']]]
+];

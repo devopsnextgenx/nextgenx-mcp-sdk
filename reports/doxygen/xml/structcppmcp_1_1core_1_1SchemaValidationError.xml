@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1SchemaValidationError" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::SchemaValidationError</compoundname>
+    <includes refid="json__schema_8hpp" local="no">json_schema.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationError_1a8264a78e84e959674cfd1e2d9d2d1888" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::SchemaValidationError::instance_path</definition>
+        <argsstring></argsstring>
+        <name>instance_path</name>
+        <qualifiedname>cppmcp::core::SchemaValidationError::instance_path</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="24" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationError_1aff1945cd805bfaa611c96bce6e561c60" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::SchemaValidationError::message</definition>
+        <argsstring></argsstring>
+        <name>message</name>
+        <qualifiedname>cppmcp::core::SchemaValidationError::message</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="25" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/json_schema.hpp" line="23" column="1" bodyfile="cppmcp/core/json_schema.hpp" bodystart="23" bodyend="26"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationError_1a8264a78e84e959674cfd1e2d9d2d1888" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationError</scope><name>instance_path</name></member>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationError_1aff1945cd805bfaa611c96bce6e561c60" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationError</scope><name>message</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,382 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1client_1_1OAuthProviderOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::client::OAuthProviderOptions</compoundname>
+    <includes refid="oauth__provider_8hpp" local="no">oauth_provider.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1ab58ae1b8fc1913ad1e266ba0a9ebc478" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::resource_url</definition>
+        <argsstring></argsstring>
+        <name>resource_url</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::resource_url</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="151" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="151" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a836599ae38fe36dd6273f78efbda418f" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::client_id</definition>
+        <argsstring></argsstring>
+        <name>client_id</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::client_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="152" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a50b437b2d9d7eb792c74ee9d38dacee3" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::client_secret</definition>
+        <argsstring></argsstring>
+        <name>client_secret</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::client_secret</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="153" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a603d92bbb48b7a0e33477099b817a792" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::client_secret_auth_method</definition>
+        <argsstring></argsstring>
+        <name>client_secret_auth_method</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::client_secret_auth_method</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="154" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a5a7a31b4afe8f9a06aaf6937bf35ffb5" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::cimd_url</definition>
+        <argsstring></argsstring>
+        <name>cimd_url</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::cimd_url</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="155" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1aa2c6e814c2e752dabd04f675332a20a8" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::client_name</definition>
+        <argsstring></argsstring>
+        <name>client_name</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::client_name</qualifiedname>
+        <initializer>= &quot;cppmcp-<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">client&quot;</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="156" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1aa54437eb5cea6ce08dcab664b3fa2521" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::grant_type</definition>
+        <argsstring></argsstring>
+        <name>grant_type</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::grant_type</qualifiedname>
+        <initializer>= &quot;authorization_code&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="157" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a10357b2dfae214d2155dd68ae1d5a25b" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::private_key_file</definition>
+        <argsstring></argsstring>
+        <name>private_key_file</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::private_key_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="158" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a7f4bb8ebba811099be192d57f348da45" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::private_key_algorithm</definition>
+        <argsstring></argsstring>
+        <name>private_key_algorithm</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::private_key_algorithm</qualifiedname>
+        <initializer>= &quot;ES256&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="159" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9a1adde97c547d4091128b0b100c6094" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::private_key_kid</definition>
+        <argsstring></argsstring>
+        <name>private_key_kid</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::private_key_kid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="160" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a323d2faccb534e008d4648079c8c5cc0" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthProviderOptions::launcher</definition>
+        <argsstring></argsstring>
+        <name>launcher</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::launcher</qualifiedname>
+        <initializer>= &quot;xdg-<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">open&quot;</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="161" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a17a34677541c45cbe208494d3e57a305" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">unsigned</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">short</ref></type>
+        <definition>unsigned short cppmcp::client::OAuthProviderOptions::redirect_port</definition>
+        <argsstring></argsstring>
+        <name>redirect_port</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::redirect_port</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="162" column="20" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1aae2f01f1c8f288dc4b341258ac918a5e" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::client::OAuthProviderOptions::enable_dcr</definition>
+        <argsstring></argsstring>
+        <name>enable_dcr</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::enable_dcr</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="163" column="10" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1ad0dae5ac89f8674b72b75c57d998709a" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::client::OAuthProviderOptions::allow_insecure_loopback</definition>
+        <argsstring></argsstring>
+        <name>allow_insecure_loopback</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::allow_insecure_loopback</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="164" column="10" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9ad18c44127def151e79dfa6803793b8" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::client::OAuthProviderOptions::step_up_limit</definition>
+        <argsstring></argsstring>
+        <name>step_up_limit</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::step_up_limit</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="165" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="165" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a76ec679f697609ba19dc7fb66fb37b50" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::client::OAuthProviderOptions::requested_scopes</definition>
+        <argsstring></argsstring>
+        <name>requested_scopes</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::requested_scopes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="166" column="20" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="166" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9b1402a7fb9dfeee5afad0d06a13c65c" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1net_1_1NetworkPolicy" kindref="compound">net::NetworkPolicy</ref></type>
+        <definition>net::NetworkPolicy cppmcp::client::OAuthProviderOptions::network_policy</definition>
+        <argsstring></argsstring>
+        <name>network_policy</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::network_policy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="167" column="24" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="167" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a0400b48b66163d8fd45d9563e159b4a9" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1client_1_1ITokenStore" kindref="compound">ITokenStore</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;ITokenStore&gt; cppmcp::client::OAuthProviderOptions::token_store</definition>
+        <argsstring></argsstring>
+        <name>token_store</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::token_store</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="168" column="21" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="168" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a96c1f36302fa8e9f8b0cfa48d8acc68c" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1client_1_1ClientRegistrationStore" kindref="compound">ClientRegistrationStore</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;ClientRegistrationStore&gt; cppmcp::client::OAuthProviderOptions::registrations</definition>
+        <argsstring></argsstring>
+        <name>registrations</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::registrations</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="169" column="21" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="169" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1aae40880c2bd3cf74af3c0ad30c95badd" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1client_1_1IClientInfoPrompt" kindref="compound">IClientInfoPrompt</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;IClientInfoPrompt&gt; cppmcp::client::OAuthProviderOptions::registration_prompt</definition>
+        <argsstring></argsstring>
+        <name>registration_prompt</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::registration_prompt</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="170" column="21" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="170" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1a64eaef13fc5ae4b0ac0b3e7e0b463c3b" prot="public" static="no" mutable="no">
+        <type>std::function&lt; std::string(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; std::string &gt; &amp;)&gt;</type>
+        <definition>std::function&lt;std::string(const std::vector&lt;std::string&gt;&amp;)&gt; cppmcp::client::OAuthProviderOptions::authorization_server_selector</definition>
+        <argsstring></argsstring>
+        <name>authorization_server_selector</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::authorization_server_selector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="172" column="9" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="172" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1af1e9ec5588346e99c42370b67407d1dd" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1client_1_1IUserAgentLauncher" kindref="compound">IUserAgentLauncher</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;IUserAgentLauncher&gt; cppmcp::client::OAuthProviderOptions::user_agent_launcher</definition>
+        <argsstring></argsstring>
+        <name>user_agent_launcher</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::user_agent_launcher</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="173" column="21" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="173" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthProviderOptions_1ab1227eb9b1c7b7ea947c939c42731a4d" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(std::string_view)&gt;</type>
+        <definition>std::function&lt;void(std::string_view)&gt; cppmcp::client::OAuthProviderOptions::event_handler</definition>
+        <argsstring></argsstring>
+        <name>event_handler</name>
+        <qualifiedname>cppmcp::client::OAuthProviderOptions::event_handler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="174" column="19" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="174" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::client::OAuthProviderOptions</label>
+        <link refid="structcppmcp_1_1client_1_1OAuthProviderOptions"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>network_policy</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::net::NetworkPolicy</label>
+        <link refid="structcppmcp_1_1net_1_1NetworkPolicy"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/client/oauth_provider.hpp" line="150" column="1" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="150" bodyend="175"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1ad0dae5ac89f8674b72b75c57d998709a" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>allow_insecure_loopback</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a64eaef13fc5ae4b0ac0b3e7e0b463c3b" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>authorization_server_selector</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a5a7a31b4afe8f9a06aaf6937bf35ffb5" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>cimd_url</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a836599ae38fe36dd6273f78efbda418f" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>client_id</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aa2c6e814c2e752dabd04f675332a20a8" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>client_name</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a50b437b2d9d7eb792c74ee9d38dacee3" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>client_secret</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a603d92bbb48b7a0e33477099b817a792" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>client_secret_auth_method</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aae2f01f1c8f288dc4b341258ac918a5e" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>enable_dcr</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1ab1227eb9b1c7b7ea947c939c42731a4d" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>event_handler</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aa54437eb5cea6ce08dcab664b3fa2521" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>grant_type</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a323d2faccb534e008d4648079c8c5cc0" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>launcher</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9b1402a7fb9dfeee5afad0d06a13c65c" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>network_policy</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a7f4bb8ebba811099be192d57f348da45" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>private_key_algorithm</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a10357b2dfae214d2155dd68ae1d5a25b" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>private_key_file</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9a1adde97c547d4091128b0b100c6094" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>private_key_kid</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a17a34677541c45cbe208494d3e57a305" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>redirect_port</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1aae40880c2bd3cf74af3c0ad30c95badd" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>registration_prompt</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a96c1f36302fa8e9f8b0cfa48d8acc68c" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>registrations</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a76ec679f697609ba19dc7fb66fb37b50" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>requested_scopes</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1ab58ae1b8fc1913ad1e266ba0a9ebc478" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>resource_url</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a9ad18c44127def151e79dfa6803793b8" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>step_up_limit</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1a0400b48b66163d8fd45d9563e159b4a9" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>token_store</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthProviderOptions_1af1e9ec5588346e99c42370b67407d1dd" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthProviderOptions</scope><name>user_agent_launcher</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

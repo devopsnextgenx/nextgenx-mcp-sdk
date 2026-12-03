@@ -1,0 +1,594 @@
+{
+  "blocks": 135,
+  "compiled": 16,
+  "ran": 0,
+  "configured": 0,
+  "validated": 0,
+  "failed": 0,
+  "skipped": 119,
+  "by_page": {
+    "README.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/10_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/3B_AUDIT.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/3B_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/3B_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/3C_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/3D_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/3D_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/4_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/4_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/5B_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/5B_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/5_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/5_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/6_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/6_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/7_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/7_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/8_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/8_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/9_EVIDENCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/9_PROGRESS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/ABI_POLICY.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/APPS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/AUTH.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/CONFORMANCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/DECISIONS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/INTEROP.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/LEGACY_SSE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/LIMITS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/PACKAGING.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/PERFORMANCE.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/QUICKSTART_HTTP.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/SAMPLING_ROOTS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/SECURITY.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/SECURITY_REVIEW_9.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/SKILL.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/SPEC_NOTES.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/TASKS.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/THIRD_PARTY_LICENSES.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/THREAT_MODEL.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/api/index.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/compat/client-matrix.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/compat/spec-matrix.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/concepts/capabilities.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/concepts/errors.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/concepts/protocol-versions.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/concepts/transports.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/concepts-from-other-sdks.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/cookbook/index.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/faq.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/getting-started/first-client.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/getting-started/first-server.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/getting-started/install.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/auth/client-oauth.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/auth/private-key-jwt.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/auth/resource-server.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/auth/scopes.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/auth/token-stores.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/client/caching.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/client/calling-tools.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/client/connect.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/client/mrtr.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/client/sampling.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/client/subscriptions.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/client/tasks.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/operations/containers.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/operations/deployment.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/operations/limits.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/operations/observability.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/operations/reverse-proxy.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/operations/scaling.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/operations/shutdown.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/packaging.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/performance.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/security-checklist.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/apps.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/elicitation.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/progress-logging.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/prompts.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/resources.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/sampling-roots.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/subscriptions.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/tasks.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/server/tools.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/testing.md": {
+      "compiled": 1,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/transports/legacy-sse.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/transports/stdio.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/transports/streamable-http.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/guides/transports/tls.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/index.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/reference/cli-flags.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/reference/cmake-options.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/reference/error-codes.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/reference/limits.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/troubleshooting.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    },
+    "docs/tutorials/index.md": {
+      "compiled": 0,
+      "ran": 0,
+      "configured": 0,
+      "validated": 0
+    }
+  },
+  "failures": []
+}

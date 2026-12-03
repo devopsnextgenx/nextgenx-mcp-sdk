@@ -1,0 +1,35 @@
+var log_8hpp =
+[
+    [ "cppmcp::core::log::detail::State", "structcppmcp_1_1core_1_1log_1_1detail_1_1State.html", "structcppmcp_1_1core_1_1log_1_1detail_1_1State" ],
+    [ "CPPMCP_FUNC", "log_8hpp.html#a1faa3d03fd50d8a2060d6fee0e531b10", null ],
+    [ "CPPMCP_LOG", "log_8hpp.html#ae7505ababce76104b641ef08b7bff8ca", null ],
+    [ "CPPMCP_LOG_DEBUG", "log_8hpp.html#a0913ec92bd1d0288ffda7aeda29c34b7", null ],
+    [ "CPPMCP_LOG_ERROR", "log_8hpp.html#a19503aa286fdf8671b16d5393f65fc18", null ],
+    [ "CPPMCP_LOG_INFO", "log_8hpp.html#aac96e26580ffef13286138be7f15a249", null ],
+    [ "CPPMCP_LOG_TRACE", "log_8hpp.html#a6470352f949ee8b5a892bdb92651176c", null ],
+    [ "CPPMCP_LOG_WARN", "log_8hpp.html#a24fa479df285085b935c2b7234a233a4", null ],
+    [ "Level", "log_8hpp.html#a93ced710ebe9db69dd1cbee6d554237c", [
+      [ "trace", "log_8hpp.html#a93ced710ebe9db69dd1cbee6d554237ca04a75036e9d520bb983c5ed03b8d0182", null ],
+      [ "debug", "log_8hpp.html#a93ced710ebe9db69dd1cbee6d554237caad42f6697b035b7580e4fef93be20b4d", null ],
+      [ "info", "log_8hpp.html#a93ced710ebe9db69dd1cbee6d554237cacaf9b6b99962bf5c2264824231d7a40c", null ],
+      [ "warn", "log_8hpp.html#a93ced710ebe9db69dd1cbee6d554237ca1ea4c3ab05ee0c6d4de30740443769cb", null ],
+      [ "error", "log_8hpp.html#a93ced710ebe9db69dd1cbee6d554237cacb5e100e5a9a3e7f6d1fd97512215282", null ],
+      [ "off", "log_8hpp.html#a93ced710ebe9db69dd1cbee6d554237ca3262d48df5d75e3452f0f16b313b7808", null ]
+    ] ],
+    [ "base_name", "log_8hpp.html#ad7349ee7e8c9d06901660237d08aee92", null ],
+    [ "configure", "log_8hpp.html#afec5206209106c565d7e287eec83d282", null ],
+    [ "enabled", "log_8hpp.html#ac72a05fc82e5c2f01b49f7424a876ed2", null ],
+    [ "level", "log_8hpp.html#af6fe642f203d94c68ae9bdfae32f68a6", null ],
+    [ "level_from_env", "log_8hpp.html#a30b0f75830b63d27911ab6292e4ff150", null ],
+    [ "level_name", "log_8hpp.html#a1c63e7b87717e19970e4bb834631bb93", null ],
+    [ "parse_level", "log_8hpp.html#a5f1b66cf3599f38165b46f57f2144088", null ],
+    [ "process_id", "log_8hpp.html#ab00f4b370e8fd96425a59a056fab7359", null ],
+    [ "set_file", "log_8hpp.html#a3c21f607e6f969437cd6f5c42647678a", null ],
+    [ "set_level", "log_8hpp.html#a8a81f81de1880ce68ae4cacfc5659b6d", null ],
+    [ "short_function_name", "log_8hpp.html#a5204e4a4b924bdd44404dd70f6f02f7f", null ],
+    [ "state", "log_8hpp.html#a29af8a45762b44deddae29203398718f", null ],
+    [ "thread_number", "log_8hpp.html#a1771aeef0a88e44cc8896c5abe7a77ff", null ],
+    [ "timestamp_now", "log_8hpp.html#a80ead566ab299c318339706a6686f599", null ],
+    [ "write", "log_8hpp.html#a46cb7b7e88d01c7ffd0b225ee8c4a28f", null ],
+    [ "kMaxMessageBytes", "log_8hpp.html#ae1190d34ddf51356fe08620d58e7f200", null ]
+];

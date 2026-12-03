@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['task_5fmode_0',['task_mode',['../classcppmcp_1_1ToolBuilder.html#a3a73657273405f88739c2072475de812',1,'cppmcp::ToolBuilder']]],
+  ['task_5frecord_5fjson_1',['task_record_json',['../namespacecppmcp.html#a20ae5505e4b1afdbf352c679f19dd90f',1,'cppmcp']]],
+  ['task_5fstatus_5fname_2',['task_status_name',['../namespacecppmcp.html#a517d453f3716dcd51695cc87d7eaceef',1,'cppmcp']]],
+  ['task_5ftimestamp_5fnow_3',['task_timestamp_now',['../namespacecppmcp.html#a7b6069b4d2b8e77b15c600618c6b6f7e',1,'cppmcp']]],
+  ['teardown_4',['teardown',['../classcppmcp_1_1apps_1_1AppBridge.html#ae666ffaaee73078f505b5f9a72b1a20f',1,'cppmcp::apps::AppBridge']]],
+  ['template_5flisting_5fscope_5frequirements_5',['template_listing_scope_requirements',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#a2099d71e221fcb38c8f91f116cbe00eb',1,'cppmcp::examples::FeatureRegistry']]],
+  ['text_6',['text',['../structcppmcp_1_1SamplingResult.html#a81bab7b3406ffd39206d9af46b2bf16c',1,'cppmcp::SamplingResult::text()'],['../structcppmcp_1_1ToolResult.html#af6bd6b66a4c708f3f04598683ff78a34',1,'cppmcp::ToolResult::text()']]],
+  ['thread_5fnumber_7',['thread_number',['../namespacecppmcp_1_1core_1_1log_1_1detail.html#a1771aeef0a88e44cc8896c5abe7a77ff',1,'cppmcp::core::log::detail']]],
+  ['threadpoolexecutor_8',['ThreadPoolExecutor',['../classcppmcp_1_1core_1_1ThreadPoolExecutor.html#a1386b21d99f21d7a5ee819f70fe6aeb7',1,'cppmcp::core::ThreadPoolExecutor']]],
+  ['timestamp_5fnow_9',['timestamp_now',['../namespacecppmcp_1_1core_1_1log_1_1detail.html#a80ead566ab299c318339706a6686f599',1,'cppmcp::core::log::detail']]],
+  ['title_10',['title',['../classcppmcp_1_1examples_1_1ResourceTemplateBuilder.html#a64ca7665523ac04069d80a372d4b0357',1,'cppmcp::examples::ResourceTemplateBuilder::title()'],['../classcppmcp_1_1examples_1_1ResourceBuilder.html#a56555322cf72ae378927e25e4fa1e5f0',1,'cppmcp::examples::ResourceBuilder::title()'],['../classcppmcp_1_1examples_1_1PromptBuilder.html#a560217ce629e95fc11bf4d59a29c7a3c',1,'cppmcp::examples::PromptBuilder::title()'],['../classcppmcp_1_1AppBuilder.html#a8196bc0327257aa2082e3c819d4acbc9',1,'cppmcp::AppBuilder::title()']]],
+  ['to_5fjson_11',['to_json',['../structcppmcp_1_1InputRequired.html#a0cd8cd8e4ffd77365256ee48dc03b07a',1,'cppmcp::InputRequired::to_json()'],['../namespacecppmcp_1_1core.html#ae7bff8acb418d4d7fd193ffac573c7ad',1,'cppmcp::core::to_json()']]],
+  ['tool_5fheader_5fparams_12',['tool_header_params',['../classcppmcp_1_1Server.html#ad92ea144ddf535c2d61591b192559517',1,'cppmcp::Server']]],
+  ['tool_5fscope_5frequirements_13',['tool_scope_requirements',['../classcppmcp_1_1Server.html#a4d87dc2e988a55258f55471ec172e12c',1,'cppmcp::Server']]],
+  ['tool_5fui_5fmeta_5ffrom_5fjson_14',['tool_ui_meta_from_json',['../namespacecppmcp_1_1apps.html#aeb303f05bfc8f5dbb98782a7d0b9d600',1,'cppmcp::apps']]],
+  ['tool_5fui_5fmeta_5fto_5fjson_15',['tool_ui_meta_to_json',['../namespacecppmcp_1_1apps.html#a2ec60539d2fecc6c4b87e88094f9339c',1,'cppmcp::apps']]],
+  ['toolbuilder_16',['ToolBuilder',['../classcppmcp_1_1ToolBuilder.html#a71e12627041fbf3ce8ae8d4b60b6057e',1,'cppmcp::ToolBuilder']]],
+  ['toolcontext_17',['toolcontext',['../classcppmcp_1_1ToolContext.html#a48aaa5c706638bb0840e29ba855e6166',1,'cppmcp::ToolContext::ToolContext()=default'],['../classcppmcp_1_1ToolContext.html#a04f99a6db0d345efec1372087fed2035',1,'cppmcp::ToolContext::ToolContext(std::stop_token cancellation, std::function&lt; void(nlohmann::json)&gt; emitter, const nlohmann::json &amp;request_params=nlohmann::json::object(), std::chrono::milliseconds minimum_notification_interval=std::chrono::milliseconds(0), std::size_t maximum_notifications=100, nlohmann::json client_capabilities=nlohmann::json::object())']]],
+  ['tools_18',['tools',['../classcppmcp_1_1Server.html#ae816434214e6f153165add3e74df1477',1,'cppmcp::Server']]],
+  ['traceparent_19',['traceparent',['../namespacecppmcp_1_1core_1_1meta.html#a5730947fa413d8847428d7101eda2a53',1,'cppmcp::core::meta']]],
+  ['tracestate_20',['tracestate',['../namespacecppmcp_1_1core_1_1meta.html#a7ee302ed07bbbfbbf6f29bb2ed6851fa',1,'cppmcp::core::meta']]],
+  ['try_5fhandle_21',['try_handle',['../classcppmcp_1_1examples_1_1FeatureRegistry.html#aca535b26e75da92f34760ccb0f41de2a',1,'cppmcp::examples::FeatureRegistry']]]
+];

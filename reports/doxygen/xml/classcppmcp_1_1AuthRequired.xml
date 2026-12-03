@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1AuthRequired" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::AuthRequired</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::runtime_error</basecompoundref>
+    <includes refid="http__client_8hpp" local="no">http_client.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1AuthRequired_1ac9e3e09fe8dbd5a92893fcaca365bc63" prot="private" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref></type>
+        <definition>AuthChallenge cppmcp::AuthRequired::challenge_</definition>
+        <argsstring></argsstring>
+        <name>challenge_</name>
+        <qualifiedname>cppmcp::AuthRequired::challenge_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="77" column="19" bodyfile="cppmcp/transport/http_client.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1AuthRequired_1ac88f400b09dace10f22789b9c4787fbd" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::AuthRequired::AuthRequired</definition>
+        <argsstring>(AuthChallenge challenge)</argsstring>
+        <name>AuthRequired</name>
+        <qualifiedname>cppmcp::AuthRequired::AuthRequired</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref></type>
+          <declname>challenge</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="73" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AuthRequired_1a8b993d8408183f46aa7c805df3637b95" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref> &amp;</type>
+        <definition>const AuthChallenge &amp; cppmcp::AuthRequired::challenge</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>challenge</name>
+        <qualifiedname>cppmcp::AuthRequired::challenge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="74" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>cppmcp::AuthRequired</label>
+        <link refid="classcppmcp_1_1AuthRequired"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::runtime_error</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::AuthRequired</label>
+        <link refid="classcppmcp_1_1AuthRequired"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::runtime_error</label>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/transport/http_client.hpp" line="71" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="71" bodyend="78"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1AuthRequired_1ac88f400b09dace10f22789b9c4787fbd" prot="public" virt="non-virtual"><scope>cppmcp::AuthRequired</scope><name>AuthRequired</name></member>
+      <member refid="classcppmcp_1_1AuthRequired_1a8b993d8408183f46aa7c805df3637b95" prot="public" virt="non-virtual"><scope>cppmcp::AuthRequired</scope><name>challenge</name></member>
+      <member refid="classcppmcp_1_1AuthRequired_1ac9e3e09fe8dbd5a92893fcaca365bc63" prot="private" virt="non-virtual"><scope>cppmcp::AuthRequired</scope><name>challenge_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

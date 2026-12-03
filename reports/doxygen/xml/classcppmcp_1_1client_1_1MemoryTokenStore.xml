@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1client_1_1MemoryTokenStore" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::client::MemoryTokenStore</compoundname>
+    <basecompoundref refid="classcppmcp_1_1client_1_1ITokenStore" prot="public" virt="non-virtual">cppmcp::client::ITokenStore</basecompoundref>
+    <includes refid="oauth__provider_8hpp" local="no">oauth_provider.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1client_1_1MemoryTokenStore_1a73216d9edf16145070aeb67634ff719c" prot="private" static="no" mutable="yes">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::client::MemoryTokenStore::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::client::MemoryTokenStore::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="71" column="24" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1client_1_1MemoryTokenStore_1a6a6e7911c1e10a49d391da49f174f261" prot="private" static="no" mutable="no">
+        <type>std::map&lt; <ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref>, <ref refid="structcppmcp_1_1client_1_1OAuthToken" kindref="compound">OAuthToken</ref> &gt;</type>
+        <definition>std::map&lt;OAuthTokenKey, OAuthToken&gt; cppmcp::client::MemoryTokenStore::tokens_</definition>
+        <argsstring></argsstring>
+        <name>tokens_</name>
+        <qualifiedname>cppmcp::client::MemoryTokenStore::tokens_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="72" column="14" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1client_1_1MemoryTokenStore_1a023923ccc03bc740e6a57be4860e4146" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::string, <ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref> &gt;</type>
+        <definition>std::map&lt;std::string, OAuthClientRegistration&gt; cppmcp::client::MemoryTokenStore::registrations_</definition>
+        <argsstring></argsstring>
+        <name>registrations_</name>
+        <qualifiedname>cppmcp::client::MemoryTokenStore::registrations_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="73" column="14" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1MemoryTokenStore_1a06be509451120eb1ded426454d7d7a09" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1client_1_1OAuthToken" kindref="compound">OAuthToken</ref> &gt;</type>
+        <definition>std::optional&lt; OAuthToken &gt; cppmcp::client::MemoryTokenStore::get</definition>
+        <argsstring>(const OAuthTokenKey &amp;key) const override</argsstring>
+        <name>get</name>
+        <qualifiedname>cppmcp::client::MemoryTokenStore::get</qualifiedname>
+        <reimplements refid="classcppmcp_1_1client_1_1ITokenStore_1a16cf31dc46bd21b2918a3900871d6772">get</reimplements>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="62" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1MemoryTokenStore_1ad6aef9c3295ed2e4dee57ff9f595d13d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::client::MemoryTokenStore::put</definition>
+        <argsstring>(const OAuthTokenKey &amp;key, const OAuthToken &amp;token) override</argsstring>
+        <name>put</name>
+        <qualifiedname>cppmcp::client::MemoryTokenStore::put</qualifiedname>
+        <reimplements refid="classcppmcp_1_1client_1_1ITokenStore_1a026c2a8850cfb437b9c8c03b95e41464">put</reimplements>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1client_1_1OAuthToken" kindref="compound">OAuthToken</ref> &amp;</type>
+          <declname>token</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="63" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1MemoryTokenStore_1ac135ab0457c2b65f899151215076f897" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::client::MemoryTokenStore::erase</definition>
+        <argsstring>(const OAuthTokenKey &amp;key) override</argsstring>
+        <name>erase</name>
+        <qualifiedname>cppmcp::client::MemoryTokenStore::erase</qualifiedname>
+        <reimplements refid="classcppmcp_1_1client_1_1ITokenStore_1aabeff8c8ceaa581693ceef953986289f">erase</reimplements>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="64" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1MemoryTokenStore_1ac0f4869af13a51902b0d9e57c229d1a8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref> &gt;</type>
+        <definition>std::optional&lt; OAuthClientRegistration &gt; cppmcp::client::MemoryTokenStore::get_registration</definition>
+        <argsstring>(std::string_view issuer) const override</argsstring>
+        <name>get_registration</name>
+        <qualifiedname>cppmcp::client::MemoryTokenStore::get_registration</qualifiedname>
+        <reimplements refid="classcppmcp_1_1client_1_1ITokenStore_1a70ad5346b32ea2653a5449466580df3d">get_registration</reimplements>
+        <param>
+          <type>std::string_view</type>
+          <declname>issuer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="65" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1MemoryTokenStore_1a6d01a2b4c929c575b9b39c921f1dd3c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::client::MemoryTokenStore::put_registration</definition>
+        <argsstring>(std::string issuer, OAuthClientRegistration registration) override</argsstring>
+        <name>put_registration</name>
+        <qualifiedname>cppmcp::client::MemoryTokenStore::put_registration</qualifiedname>
+        <reimplements refid="classcppmcp_1_1client_1_1ITokenStore_1a96d361a5b9ec6764fa7bf7bd3e2a72de">put_registration</reimplements>
+        <param>
+          <type>std::string</type>
+          <declname>issuer</declname>
+        </param>
+        <param>
+          <type><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref></type>
+          <declname>registration</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="67" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::client::ITokenStore</label>
+        <link refid="classcppmcp_1_1client_1_1ITokenStore"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::client::MemoryTokenStore</label>
+        <link refid="classcppmcp_1_1client_1_1MemoryTokenStore"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::client::ITokenStore</label>
+        <link refid="classcppmcp_1_1client_1_1ITokenStore"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::client::MemoryTokenStore</label>
+        <link refid="classcppmcp_1_1client_1_1MemoryTokenStore"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/client/oauth_provider.hpp" line="60" column="1" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="60" bodyend="74"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ac135ab0457c2b65f899151215076f897" prot="public" virt="virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>erase</name></member>
+      <member refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a06be509451120eb1ded426454d7d7a09" prot="public" virt="virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>get</name></member>
+      <member refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ac0f4869af13a51902b0d9e57c229d1a8" prot="public" virt="virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>get_registration</name></member>
+      <member refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a73216d9edf16145070aeb67634ff719c" prot="private" virt="non-virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1client_1_1MemoryTokenStore_1ad6aef9c3295ed2e4dee57ff9f595d13d" prot="public" virt="virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>put</name></member>
+      <member refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a6d01a2b4c929c575b9b39c921f1dd3c8" prot="public" virt="virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>put_registration</name></member>
+      <member refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a023923ccc03bc740e6a57be4860e4146" prot="private" virt="non-virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>registrations_</name></member>
+      <member refid="classcppmcp_1_1client_1_1MemoryTokenStore_1a6a6e7911c1e10a49d391da49f174f261" prot="private" virt="non-virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>tokens_</name></member>
+      <member refid="classcppmcp_1_1client_1_1ITokenStore_1ad4f0515b561ba033204ed2536e2fc12e" prot="public" virt="virtual"><scope>cppmcp::client::MemoryTokenStore</scope><name>~ITokenStore</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1log_1_1detail_1_1State" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::log::detail::State</compoundname>
+    <includes refid="log_8hpp" local="no">log.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a2ff681bf38fa6ec0ebb2ec6f670eede2" prot="public" static="no" mutable="no">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::core::log::detail::State::mutex</definition>
+        <argsstring></argsstring>
+        <name>mutex</name>
+        <qualifiedname>cppmcp::core::log::detail::State::mutex</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="87" column="16" bodyfile="cppmcp/core/log.hpp" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a9e517d821b9cbcc6533790b60b3085e6" prot="public" static="no" mutable="no">
+        <type>std::atomic&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref> &gt;</type>
+        <definition>std::atomic&lt;int&gt; cppmcp::core::log::detail::State::level</definition>
+        <argsstring></argsstring>
+        <name>level</name>
+        <qualifiedname>cppmcp::core::log::detail::State::level</qualifiedname>
+        <initializer>{<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">static_cast</ref>&lt;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref>&gt;(<ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237ca1ea4c3ab05ee0c6d4de30740443769cb" kindref="member">Level::warn</ref>)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="88" column="17" bodyfile="cppmcp/core/log.hpp" bodystart="88" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a7f346a544e7cc812a77f75942a004fc3" prot="public" static="no" mutable="no">
+        <type>std::FILE *</type>
+        <definition>std::FILE* cppmcp::core::log::detail::State::sink</definition>
+        <argsstring></argsstring>
+        <name>sink</name>
+        <qualifiedname>cppmcp::core::log::detail::State::sink</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">stderr</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="89" column="15" bodyfile="cppmcp/core/log.hpp" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1ab7cc391b284f48e01fb35b58f326265a" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::log::detail::State::owns_sink</definition>
+        <argsstring></argsstring>
+        <name>owns_sink</name>
+        <qualifiedname>cppmcp::core::log::detail::State::owns_sink</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="90" column="10" bodyfile="cppmcp/core/log.hpp" bodystart="90" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a4877864a75cfbadf7f260a296a330b06" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::log::detail::State::State</definition>
+        <argsstring>()</argsstring>
+        <name>State</name>
+        <qualifiedname>cppmcp::core::log::detail::State::State</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="92" column="5" bodyfile="cppmcp/core/log.hpp" bodystart="92" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1aba82f741d7a98f228a99164594c59eaf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::log::detail::State::~State</definition>
+        <argsstring>()</argsstring>
+        <name>~State</name>
+        <qualifiedname>cppmcp::core::log::detail::State::~State</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="99" column="5" bodyfile="cppmcp/core/log.hpp" bodystart="99" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a0f60c4705500c91010b8a453d1f29375" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::log::detail::State::open_file</definition>
+        <argsstring>(const char *path)</argsstring>
+        <name>open_file</name>
+        <qualifiedname>cppmcp::core::log::detail::State::open_file</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="108" column="10" bodyfile="cppmcp/core/log.hpp" bodystart="108" bodyend="121"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/log.hpp" line="86" column="1" bodyfile="cppmcp/core/log.hpp" bodystart="86" bodyend="122"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a9e517d821b9cbcc6533790b60b3085e6" prot="public" virt="non-virtual"><scope>cppmcp::core::log::detail::State</scope><name>level</name></member>
+      <member refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a2ff681bf38fa6ec0ebb2ec6f670eede2" prot="public" virt="non-virtual"><scope>cppmcp::core::log::detail::State</scope><name>mutex</name></member>
+      <member refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a0f60c4705500c91010b8a453d1f29375" prot="public" virt="non-virtual"><scope>cppmcp::core::log::detail::State</scope><name>open_file</name></member>
+      <member refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1ab7cc391b284f48e01fb35b58f326265a" prot="public" virt="non-virtual"><scope>cppmcp::core::log::detail::State</scope><name>owns_sink</name></member>
+      <member refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a7f346a544e7cc812a77f75942a004fc3" prot="public" virt="non-virtual"><scope>cppmcp::core::log::detail::State</scope><name>sink</name></member>
+      <member refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1a4877864a75cfbadf7f260a296a330b06" prot="public" virt="non-virtual"><scope>cppmcp::core::log::detail::State</scope><name>State</name></member>
+      <member refid="structcppmcp_1_1core_1_1log_1_1detail_1_1State_1aba82f741d7a98f228a99164594c59eaf" prot="public" virt="non-virtual"><scope>cppmcp::core::log::detail::State</scope><name>~State</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

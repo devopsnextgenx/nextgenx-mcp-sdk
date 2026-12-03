@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="introspection__verifier_8hpp" kind="file" language="C++">
+    <compoundname>introspection_verifier.hpp</compoundname>
+    <includes local="no">chrono</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">string</includes>
+    <includes local="no">vector</includes>
+    <includes refid="auth__context_8hpp" local="yes">cppmcp/auth/auth_context.hpp</includes>
+    <includes refid="network__policy_8hpp" local="yes">cppmcp/net/network_policy.hpp</includes>
+    <incdepgraph>
+      <node id="6">
+        <label>cppmcp/auth/auth_context.hpp</label>
+        <link refid="auth__context_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>cppmcp/auth/introspection_verifier.hpp</label>
+        <link refid="introspection__verifier_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>cppmcp/net/network_policy.hpp</label>
+        <link refid="network__policy_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>chrono</label>
+      </node>
+      <node id="12">
+        <label>cstddef</label>
+      </node>
+      <node id="13">
+        <label>map</label>
+      </node>
+      <node id="3">
+        <label>memory</label>
+      </node>
+      <node id="10">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="7">
+        <label>set</label>
+      </node>
+      <node id="8">
+        <label>stdexcept</label>
+      </node>
+      <node id="4">
+        <label>string</label>
+      </node>
+      <node id="9">
+        <label>string_view</label>
+      </node>
+      <node id="5">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions" prot="public">cppmcp::auth::IntrospectionVerifierOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1IntrospectionVerifier" prot="public">cppmcp::auth::IntrospectionVerifier</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1auth">cppmcp::auth</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;chrono&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="auth__context_8hpp" kindref="compound">cppmcp/auth/auth_context.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="network__policy_8hpp" kindref="compound">cppmcp/net/network_policy.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1auth" kindref="compound">cppmcp::auth</ref><sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions" kindref="compound">IntrospectionVerifierOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="15" refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1abccb902644171c604cac3d9ab3ab380e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1abccb902644171c604cac3d9ab3ab380e" kindref="member">endpoint</ref>;</highlight></codeline>
+<codeline lineno="16" refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1aaa61389fefe2a0f396c4c0e3bbd0e919" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1aaa61389fefe2a0f396c4c0e3bbd0e919" kindref="member">client_id</ref>;</highlight></codeline>
+<codeline lineno="17" refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a86937d99a5f783312e3c806e7be55eb0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a86937d99a5f783312e3c806e7be55eb0" kindref="member">client_secret</ref>;</highlight></codeline>
+<codeline lineno="18" refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1ab1f6710f8f7b090b70bbdebd9d66e3f5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1ab1f6710f8f7b090b70bbdebd9d66e3f5" kindref="member">issuers</ref>;</highlight></codeline>
+<codeline lineno="19" refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1ad4ecde9109e4567759613d9ff25bfeb9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1ad4ecde9109e4567759613d9ff25bfeb9" kindref="member">resource</ref>;</highlight></codeline>
+<codeline lineno="20" refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a346ee5c614a6f6d805af6752f24a5985" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::seconds<sp/><ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a346ee5c614a6f6d805af6752f24a5985" kindref="member">cache_ttl</ref>{30};</highlight></codeline>
+<codeline lineno="21" refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a3df81729bd682d6a5d98c2ec51650bc7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1net_1_1NetworkPolicy" kindref="compound">net::NetworkPolicy</ref><sp/><ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions_1a3df81729bd682d6a5d98c2ec51650bc7" kindref="member">network_policy</ref>;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="classcppmcp_1_1auth_1_1IntrospectionVerifier" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier" kindref="compound">IntrospectionVerifier</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">final</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1ITokenVerifier" kindref="compound">ITokenVerifier</ref><sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="26" refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1a77107917d44ffb1f29ea5366a71eaec5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1a77107917d44ffb1f29ea5366a71eaec5" kindref="member">IntrospectionVerifier</ref>(<ref refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions" kindref="compound">IntrospectionVerifierOptions</ref><sp/>options);</highlight></codeline>
+<codeline lineno="27" refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1aef8c9ecabd2386d318e11c02207d827d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1aef8c9ecabd2386d318e11c02207d827d" kindref="member">~IntrospectionVerifier</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="28" refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1abe36b3ac484f3d7570fd74135c7e2ec4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1abe36b3ac484f3d7570fd74135c7e2ec4" kindref="member">IntrospectionVerifier</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier" kindref="compound">IntrospectionVerifier</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29" refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1a56b5bda803805f223c963cef6d562599" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier" kindref="compound">IntrospectionVerifier</ref>&amp;<sp/><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1a56b5bda803805f223c963cef6d562599" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier" kindref="compound">IntrospectionVerifier</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31" refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1a162c273d04220dd58cc106e2479b946b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">AuthContext</ref><sp/><ref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1a162c273d04220dd58cc106e2479b946b" kindref="member">verify</ref>(std::string_view<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>,</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>resource)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref>;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;Impl&gt;<sp/>impl_;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp::auth</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/auth/introspection_verifier.hpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,672 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1ServerLimits" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::ServerLimits</compoundname>
+    <includes refid="limits_8hpp" local="no">limits.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a0ea9f9f922cd3597e075956a7d9863be" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::max_http_header_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_http_header_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::max_http_header_bytes</qualifiedname>
+        <initializer>= 32 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="10" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a15a7e670ee729c57e06050532fb8339f" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::max_http_body_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_http_body_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::max_http_body_bytes</qualifiedname>
+        <initializer>= 16 * 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="11" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aea2622b26baf583b72dda2689cc33a0b" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::max_http_target_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_http_target_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::max_http_target_bytes</qualifiedname>
+        <initializer>= 8192</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="12" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a06c64d79844ed184d3795e16effc1f4c" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::ServerLimits::http_header_timeout</definition>
+        <argsstring></argsstring>
+        <name>http_header_timeout</name>
+        <qualifiedname>cppmcp::ServerLimits::http_header_timeout</qualifiedname>
+        <initializer>{5000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="13" column="31" bodyfile="cppmcp/core/limits.hpp" bodystart="13" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1af18bacabd6c041ce12da4e95b7603991" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::ServerLimits::http_body_timeout</definition>
+        <argsstring></argsstring>
+        <name>http_body_timeout</name>
+        <qualifiedname>cppmcp::ServerLimits::http_body_timeout</qualifiedname>
+        <initializer>{10000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="14" column="31" bodyfile="cppmcp/core/limits.hpp" bodystart="14" bodyend="14"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1ae47dc53d69fbd684d3e4ad98e48ca875" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::ServerLimits::http_idle_timeout</definition>
+        <argsstring></argsstring>
+        <name>http_idle_timeout</name>
+        <qualifiedname>cppmcp::ServerLimits::http_idle_timeout</qualifiedname>
+        <initializer>{30000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="15" column="31" bodyfile="cppmcp/core/limits.hpp" bodystart="15" bodyend="15"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aebba84c5e66e9d83bc010b30d7a3196c" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::max_connections</definition>
+        <argsstring></argsstring>
+        <name>max_connections</name>
+        <qualifiedname>cppmcp::ServerLimits::max_connections</qualifiedname>
+        <initializer>= 4096</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="16" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a2f62d71f2fca8abde2bc080938a64222" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::max_sessions</definition>
+        <argsstring></argsstring>
+        <name>max_sessions</name>
+        <qualifiedname>cppmcp::ServerLimits::max_sessions</qualifiedname>
+        <initializer>= 4096</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="17" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a65fbf320845961dc0ad03844f6f0d4d8" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::sse_queue_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>sse_queue_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::sse_queue_max_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="18" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1abc6c3478060acf740eab5549ccc49f89" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::sse_max_streams</definition>
+        <argsstring></argsstring>
+        <name>sse_max_streams</name>
+        <qualifiedname>cppmcp::ServerLimits::sse_max_streams</qualifiedname>
+        <initializer>= 4096</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="19" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1af129cb6ac803b0919ad2fd78c85b8df5" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::max_subscriptions</definition>
+        <argsstring></argsstring>
+        <name>max_subscriptions</name>
+        <qualifiedname>cppmcp::ServerLimits::max_subscriptions</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="20" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a61a553847bc09d89bb30fa1b88c731e2" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::max_subscription_selectors</definition>
+        <argsstring></argsstring>
+        <name>max_subscription_selectors</name>
+        <qualifiedname>cppmcp::ServerLimits::max_subscription_selectors</qualifiedname>
+        <initializer>= 16</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="21" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a320afb0ef4fff313a573821724133adc" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::task_max_per_principal</definition>
+        <argsstring></argsstring>
+        <name>task_max_per_principal</name>
+        <qualifiedname>cppmcp::ServerLimits::task_max_per_principal</qualifiedname>
+        <initializer>= 16</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="22" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a6f26ebeb2b8c283c13f926094cfa7cf2" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::task_max_global</definition>
+        <argsstring></argsstring>
+        <name>task_max_global</name>
+        <qualifiedname>cppmcp::ServerLimits::task_max_global</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="23" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a9565a37493cafbc3308f3e1b65aeb051" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::ServerLimits::task_ttl</definition>
+        <argsstring></argsstring>
+        <name>task_ttl</name>
+        <qualifiedname>cppmcp::ServerLimits::task_ttl</qualifiedname>
+        <initializer>{60000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="24" column="31" bodyfile="cppmcp/core/limits.hpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a6a102142c35ba9833e5b29fd013f366b" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::task_max_result_bytes</definition>
+        <argsstring></argsstring>
+        <name>task_max_result_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::task_max_result_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="25" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aefa16627a9697bf1dd1f296c72db8092" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::task_max_status_bytes</definition>
+        <argsstring></argsstring>
+        <name>task_max_status_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::task_max_status_bytes</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="26" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1ab953a707f81a851a5478bad912ed6613" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::schema_max_size_bytes</definition>
+        <argsstring></argsstring>
+        <name>schema_max_size_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::schema_max_size_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="27" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aa0adb7b58ae9454a98841ad952039183" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::schema_max_depth</definition>
+        <argsstring></argsstring>
+        <name>schema_max_depth</name>
+        <qualifiedname>cppmcp::ServerLimits::schema_max_depth</qualifiedname>
+        <initializer>= 64</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="28" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1afdadb875ae1505db261e11a8a762ddc9" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::schema_max_ref_depth</definition>
+        <argsstring></argsstring>
+        <name>schema_max_ref_depth</name>
+        <qualifiedname>cppmcp::ServerLimits::schema_max_ref_depth</qualifiedname>
+        <initializer>= 32</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="29" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a0af9f1b1185940a4daad359620bbbf0e" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::regex_max_input_bytes</definition>
+        <argsstring></argsstring>
+        <name>regex_max_input_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::regex_max_input_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="30" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1adc3cb6de3763df53cceaebfa585225df" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::uri_template_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>uri_template_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::uri_template_max_bytes</qualifiedname>
+        <initializer>= 8192</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="31" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a96119b258e9e5acbf9e04ca6ac7d9d86" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::cursor_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>cursor_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::cursor_max_bytes</qualifiedname>
+        <initializer>= 4096</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="32" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a980d771d0be78dfae60b8090284492ca" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::request_state_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>request_state_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::request_state_max_bytes</qualifiedname>
+        <initializer>= 8192</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="33" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aa1bb9cf06aa618d44f3814a883fc5096" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::resource_read_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>resource_read_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::resource_read_max_bytes</qualifiedname>
+        <initializer>= 16 * 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="34" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a12553f25663dc38107464f0955938cdb" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::jwks_cache_max_entries</definition>
+        <argsstring></argsstring>
+        <name>jwks_cache_max_entries</name>
+        <qualifiedname>cppmcp::ServerLimits::jwks_cache_max_entries</qualifiedname>
+        <initializer>= 128</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="35" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a3826c7ce9800af0017c2a503e78951e3" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::introspection_cache_max_entries</definition>
+        <argsstring></argsstring>
+        <name>introspection_cache_max_entries</name>
+        <qualifiedname>cppmcp::ServerLimits::introspection_cache_max_entries</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="36" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aa3cb762e3bd2c49ad5d6a2fb35a1aefa" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::jwt_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>jwt_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::jwt_max_bytes</qualifiedname>
+        <initializer>= 64 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="37" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1ab361be37a0364741b9b07344fb38e863" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::message_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>message_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::message_max_bytes</qualifiedname>
+        <initializer>= 16 * 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="38" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a9c3b964ff78bdd919901b99a5a25299d" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::sampling_max_requests</definition>
+        <argsstring></argsstring>
+        <name>sampling_max_requests</name>
+        <qualifiedname>cppmcp::ServerLimits::sampling_max_requests</qualifiedname>
+        <initializer>= 64</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="39" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aa5f95c3e26b9d7ff6f96448d918f71fa" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::roots_max_entries</definition>
+        <argsstring></argsstring>
+        <name>roots_max_entries</name>
+        <qualifiedname>cppmcp::ServerLimits::roots_max_entries</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="40" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aee69a0a819e2b69595cfa1610cdeac58" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::appbridge_message_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>appbridge_message_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::appbridge_message_max_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="41" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aaca93931568540d89f634032d75dde25" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::appbridge_rate_limit</definition>
+        <argsstring></argsstring>
+        <name>appbridge_rate_limit</name>
+        <qualifiedname>cppmcp::ServerLimits::appbridge_rate_limit</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="42" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a4b0e5a06cdeb01fbe85879ba438906e1" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::legacy_sse_max_sessions</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_max_sessions</name>
+        <qualifiedname>cppmcp::ServerLimits::legacy_sse_max_sessions</qualifiedname>
+        <initializer>= 128</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="43" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a00fe2e591ae02102bf5f2715487538c2" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::legacy_sse_queue_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_queue_max_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::legacy_sse_queue_max_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="44" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a2fe104f3398d1d6cbd335e62a98325e2" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::legacy_sse_max_streams</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_max_streams</name>
+        <qualifiedname>cppmcp::ServerLimits::legacy_sse_max_streams</qualifiedname>
+        <initializer>= 128</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="45" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1acaa69a9f998402b1e68af5702b87675b" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::legacy_sse_max_message_bytes</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_max_message_bytes</name>
+        <qualifiedname>cppmcp::ServerLimits::legacy_sse_max_message_bytes</qualifiedname>
+        <initializer>= 4 * 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="46" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1aae9593a77191e2de59f6a3ccebcc5f6a" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerLimits::notifications_max_per_request</definition>
+        <argsstring></argsstring>
+        <name>notifications_max_per_request</name>
+        <qualifiedname>cppmcp::ServerLimits::notifications_max_per_request</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="47" column="17" bodyfile="cppmcp/core/limits.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerLimits_1a4f37fbec19de6baa8e8546c517b4735b" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::ServerLimits::request_state_ttl</definition>
+        <argsstring></argsstring>
+        <name>request_state_ttl</name>
+        <qualifiedname>cppmcp::ServerLimits::request_state_ttl</qualifiedname>
+        <initializer>{600000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="48" column="31" bodyfile="cppmcp/core/limits.hpp" bodystart="48" bodyend="48"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structcppmcp_1_1ServerLimits_1a7c26a79878fb87f4fc63b639bba772fd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1ServerLimits" kindref="compound">ServerLimits</ref></type>
+        <definition>static ServerLimits cppmcp::ServerLimits::strict</definition>
+        <argsstring>()</argsstring>
+        <name>strict</name>
+        <qualifiedname>cppmcp::ServerLimits::strict</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="50" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="structcppmcp_1_1ServerLimits_1a177ad5ca6ad6cc50637b05939651df2a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1ServerLimits" kindref="compound">ServerLimits</ref></type>
+        <definition>static ServerLimits cppmcp::ServerLimits::permissive</definition>
+        <argsstring>()</argsstring>
+        <name>permissive</name>
+        <qualifiedname>cppmcp::ServerLimits::permissive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/limits.hpp" line="51" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/limits.hpp" line="9" column="1" bodyfile="cppmcp/core/limits.hpp" bodystart="9" bodyend="52"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1ServerLimits_1aee69a0a819e2b69595cfa1610cdeac58" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>appbridge_message_max_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aaca93931568540d89f634032d75dde25" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>appbridge_rate_limit</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a96119b258e9e5acbf9e04ca6ac7d9d86" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>cursor_max_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1af18bacabd6c041ce12da4e95b7603991" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>http_body_timeout</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a06c64d79844ed184d3795e16effc1f4c" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>http_header_timeout</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1ae47dc53d69fbd684d3e4ad98e48ca875" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>http_idle_timeout</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a3826c7ce9800af0017c2a503e78951e3" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>introspection_cache_max_entries</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a12553f25663dc38107464f0955938cdb" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>jwks_cache_max_entries</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aa3cb762e3bd2c49ad5d6a2fb35a1aefa" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>jwt_max_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1acaa69a9f998402b1e68af5702b87675b" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>legacy_sse_max_message_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a4b0e5a06cdeb01fbe85879ba438906e1" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>legacy_sse_max_sessions</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a2fe104f3398d1d6cbd335e62a98325e2" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>legacy_sse_max_streams</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a00fe2e591ae02102bf5f2715487538c2" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>legacy_sse_queue_max_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aebba84c5e66e9d83bc010b30d7a3196c" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>max_connections</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a15a7e670ee729c57e06050532fb8339f" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>max_http_body_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a0ea9f9f922cd3597e075956a7d9863be" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>max_http_header_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aea2622b26baf583b72dda2689cc33a0b" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>max_http_target_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a2f62d71f2fca8abde2bc080938a64222" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>max_sessions</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a61a553847bc09d89bb30fa1b88c731e2" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>max_subscription_selectors</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1af129cb6ac803b0919ad2fd78c85b8df5" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>max_subscriptions</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1ab361be37a0364741b9b07344fb38e863" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>message_max_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aae9593a77191e2de59f6a3ccebcc5f6a" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>notifications_max_per_request</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a177ad5ca6ad6cc50637b05939651df2a" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>permissive</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a0af9f1b1185940a4daad359620bbbf0e" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>regex_max_input_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a980d771d0be78dfae60b8090284492ca" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>request_state_max_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a4f37fbec19de6baa8e8546c517b4735b" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>request_state_ttl</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aa1bb9cf06aa618d44f3814a883fc5096" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>resource_read_max_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aa5f95c3e26b9d7ff6f96448d918f71fa" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>roots_max_entries</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a9c3b964ff78bdd919901b99a5a25299d" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>sampling_max_requests</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aa0adb7b58ae9454a98841ad952039183" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>schema_max_depth</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1afdadb875ae1505db261e11a8a762ddc9" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>schema_max_ref_depth</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1ab953a707f81a851a5478bad912ed6613" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>schema_max_size_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1abc6c3478060acf740eab5549ccc49f89" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>sse_max_streams</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a65fbf320845961dc0ad03844f6f0d4d8" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>sse_queue_max_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a7c26a79878fb87f4fc63b639bba772fd" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>strict</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a6f26ebeb2b8c283c13f926094cfa7cf2" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>task_max_global</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a320afb0ef4fff313a573821724133adc" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>task_max_per_principal</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a6a102142c35ba9833e5b29fd013f366b" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>task_max_result_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1aefa16627a9697bf1dd1f296c72db8092" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>task_max_status_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1a9565a37493cafbc3308f3e1b65aeb051" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>task_ttl</name></member>
+      <member refid="structcppmcp_1_1ServerLimits_1adc3cb6de3763df53cceaebfa585225df" prot="public" virt="non-virtual"><scope>cppmcp::ServerLimits</scope><name>uri_template_max_bytes</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

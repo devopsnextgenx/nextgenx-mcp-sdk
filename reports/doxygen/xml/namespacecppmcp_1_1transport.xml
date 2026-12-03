@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1transport" kind="namespace" language="C++">
+    <compoundname>cppmcp::transport</compoundname>
+    <innerclass refid="classcppmcp_1_1transport_1_1AsioExecutor" prot="public">cppmcp::transport::AsioExecutor</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1HttpClientTransport" prot="private">cppmcp::transport::HttpClientTransport</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" prot="public">cppmcp::transport::HttpHandlerOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1HttpOptions" prot="public">cppmcp::transport::HttpOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1HttpRequest" prot="public">cppmcp::transport::HttpRequest</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1HttpServerHandle" prot="public">cppmcp::transport::HttpServerHandle</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1HttpTlsOptions" prot="public">cppmcp::transport::HttpTlsOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1IHttpExchange" prot="public">cppmcp::transport::IHttpExchange</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1LegacyStreamToken" prot="public">cppmcp::transport::LegacyStreamToken</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1ListenCallbacks" prot="private">cppmcp::transport::ListenCallbacks</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1ListenHandle" prot="private">cppmcp::transport::ListenHandle</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1ListenOptions" prot="private">cppmcp::transport::ListenOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1McpHttpHandler" prot="public">cppmcp::transport::McpHttpHandler</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1OAuthResourceOptions" prot="public">cppmcp::transport::OAuthResourceOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1PeerInfo" prot="public">cppmcp::transport::PeerInfo</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1SseEvent" prot="public">cppmcp::transport::SseEvent</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1SseParser" prot="public">cppmcp::transport::SseParser</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1SseStream" prot="public">cppmcp::transport::SseStream</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1StdioClientTransport" prot="public">cppmcp::transport::StdioClientTransport</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1StdioProcessSpec" prot="public">cppmcp::transport::StdioProcessSpec</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1StdioServerTransport" prot="public">cppmcp::transport::StdioServerTransport</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1SubscriptionFilter" prot="public">cppmcp::transport::SubscriptionFilter</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1SubscriptionLimitError" prot="public">cppmcp::transport::SubscriptionLimitError</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" prot="public">cppmcp::transport::SubscriptionRegistry</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112b" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>HttpResponseMode</name>
+        <qualifiedname>cppmcp::transport::HttpResponseMode</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112ba2bd9c0ed00116be1258e0cc66617d7c8" prot="public">
+          <name>automatic</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112ba16f959d6a3c19f3cacfdea6ce6187a15" prot="public">
+          <name>json_only</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112ba952411a75c086e012e3ca75f55b44422" prot="public">
+          <name>sse_only</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="93" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="93" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>HttpMode</name>
+        <qualifiedname>cppmcp::transport::HttpMode</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701aae74ea4e2e865ed3fd60c18a06e69c65" prot="public">
+          <name>modern</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701a228c70bfc5589c58c044e03fff0e17eb" prot="public">
+          <name>legacy</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701a58ea30808cddb9aabed5fa82e95aac8b" prot="public">
+          <name>dual</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="99" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="99" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>TlsVersion</name>
+        <qualifiedname>cppmcp::transport::TlsVersion</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160a19640bc085d73d380771b141df331ae6" prot="public">
+          <name>tls_1_2</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160a87cd21d060bf206574ffc329085fa024" prot="public">
+          <name>tls_1_3</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="147" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="147" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23f" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>SubscriptionReadStatus</name>
+        <qualifiedname>cppmcp::transport::SubscriptionReadStatus</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa4119639092e62c55ea8be348e4d9260d" prot="public">
+          <name>event</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa90272dda245ae1fb3cf197e91a8689dc" prot="public">
+          <name>timeout</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa3a561116f0c9675a3c83d21fa365050d" prot="public">
+          <name>disconnected</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa5924f03a95ee6f7277e5bdd1e81b8fdc" prot="public">
+          <name>shutdown</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa0bd9f6dd716003f3818d15d2e211ee73" prot="public">
+          <name>overflow</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="190" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="190" bodyend="196"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" prot="public" static="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>using cppmcp::transport::Headers = typedef std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt;</definition>
+        <argsstring></argsstring>
+        <name>Headers</name>
+        <qualifiedname>cppmcp::transport::Headers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="26" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1transport_1ad0168f6f50a1e4ca9a132aba2ff9494e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::encode_mirrored_header_value</definition>
+        <argsstring>(std::string_view value)</argsstring>
+        <name>encode_mirrored_header_value</name>
+        <qualifiedname>cppmcp::transport::encode_mirrored_header_value</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="258" column="14" declfile="cppmcp/transport/http.hpp" declline="258" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1transport_1aa9b853ae1b3711e0529bba59d90670de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::decode_mirrored_header_value</definition>
+        <argsstring>(std::string_view value, std::string &amp;decoded)</argsstring>
+        <name>decode_mirrored_header_value</name>
+        <qualifiedname>cppmcp::transport::decode_mirrored_header_value</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>std::string &amp;</type>
+          <declname>decoded</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="259" column="7" declfile="cppmcp/transport/http.hpp" declline="259" declcolumn="7"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="36" column="1"/>
+  </compounddef>
+</doxygen>

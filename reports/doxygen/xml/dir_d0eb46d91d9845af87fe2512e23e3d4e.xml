@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_d0eb46d91d9845af87fe2512e23e3d4e" kind="dir">
+    <compoundname>cppmcp/transport</compoundname>
+    <innerfile refid="http_8hpp">http.hpp</innerfile>
+    <innerfile refid="http__client_8hpp">http_client.hpp</innerfile>
+    <innerfile refid="http__server_8hpp">http_server.hpp</innerfile>
+    <innerfile refid="stdio_8hpp">stdio.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/"/>
+  </compounddef>
+</doxygen>

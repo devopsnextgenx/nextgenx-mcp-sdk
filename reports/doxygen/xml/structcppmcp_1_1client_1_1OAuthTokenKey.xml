@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1client_1_1OAuthTokenKey" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::client::OAuthTokenKey</compoundname>
+    <includes refid="oauth__provider_8hpp" local="no">oauth_provider.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthTokenKey_1a380603b4e50b41f5afd70e7e50e08e64" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthTokenKey::issuer</definition>
+        <argsstring></argsstring>
+        <name>issuer</name>
+        <qualifiedname>cppmcp::client::OAuthTokenKey::issuer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="38" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthTokenKey_1a14436e194ac097e1a351df773d1b69c4" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthTokenKey::resource</definition>
+        <argsstring></argsstring>
+        <name>resource</name>
+        <qualifiedname>cppmcp::client::OAuthTokenKey::resource</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="39" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthTokenKey_1afb47c62ecb3690aff0241c94c5fead7c" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthTokenKey::client_id</definition>
+        <argsstring></argsstring>
+        <name>client_id</name>
+        <qualifiedname>cppmcp::client::OAuthTokenKey::client_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="40" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="structcppmcp_1_1client_1_1OAuthTokenKey_1a441ed3469d2617c44ac8226e4e219fe7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool operator&lt;</definition>
+        <argsstring>(const OAuthTokenKey &amp;left, const OAuthTokenKey &amp;right)</argsstring>
+        <name>operator&lt;</name>
+        <qualifiedname>cppmcp::client::OAuthTokenKey::operator&lt;</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref> &amp;</type>
+          <declname>left</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1client_1_1OAuthTokenKey" kindref="compound">OAuthTokenKey</ref> &amp;</type>
+          <declname>right</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="42" column="12" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="42" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/oauth_provider.hpp" line="37" column="1" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="37" bodyend="46"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1client_1_1OAuthTokenKey_1afb47c62ecb3690aff0241c94c5fead7c" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthTokenKey</scope><name>client_id</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a380603b4e50b41f5afd70e7e50e08e64" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthTokenKey</scope><name>issuer</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a441ed3469d2617c44ac8226e4e219fe7" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthTokenKey</scope><name>operator&lt;</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthTokenKey_1a14436e194ac097e1a351df773d1b69c4" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthTokenKey</scope><name>resource</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

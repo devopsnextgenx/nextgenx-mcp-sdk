@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1apps_1_1CspPolicy" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::apps::CspPolicy</compoundname>
+    <includes refid="apps_2apps_8hpp" local="no">apps.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1CspPolicy_1a02525ee019636eeacdedda74978a4310" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::apps::CspPolicy::connect_domains</definition>
+        <argsstring></argsstring>
+        <name>connect_domains</name>
+        <qualifiedname>cppmcp::apps::CspPolicy::connect_domains</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="17" column="17" bodyfile="cppmcp/apps/apps.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1CspPolicy_1a9cc0d8763e3f01ea62cc8f51d5e77152" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::apps::CspPolicy::resource_domains</definition>
+        <argsstring></argsstring>
+        <name>resource_domains</name>
+        <qualifiedname>cppmcp::apps::CspPolicy::resource_domains</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="18" column="17" bodyfile="cppmcp/apps/apps.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1CspPolicy_1a8f8c99d5cb7b327588d1c6496dde5e99" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::apps::CspPolicy::frame_domains</definition>
+        <argsstring></argsstring>
+        <name>frame_domains</name>
+        <qualifiedname>cppmcp::apps::CspPolicy::frame_domains</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="19" column="17" bodyfile="cppmcp/apps/apps.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1CspPolicy_1a0f923d70379c8d23ee0e9909d9a61db2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::apps::CspPolicy::base_uri_domains</definition>
+        <argsstring></argsstring>
+        <name>base_uri_domains</name>
+        <qualifiedname>cppmcp::apps::CspPolicy::base_uri_domains</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="20" column="17" bodyfile="cppmcp/apps/apps.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/apps.hpp" line="16" column="1" bodyfile="cppmcp/apps/apps.hpp" bodystart="16" bodyend="21"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1apps_1_1CspPolicy_1a0f923d70379c8d23ee0e9909d9a61db2" prot="public" virt="non-virtual"><scope>cppmcp::apps::CspPolicy</scope><name>base_uri_domains</name></member>
+      <member refid="structcppmcp_1_1apps_1_1CspPolicy_1a02525ee019636eeacdedda74978a4310" prot="public" virt="non-virtual"><scope>cppmcp::apps::CspPolicy</scope><name>connect_domains</name></member>
+      <member refid="structcppmcp_1_1apps_1_1CspPolicy_1a8f8c99d5cb7b327588d1c6496dde5e99" prot="public" virt="non-virtual"><scope>cppmcp::apps::CspPolicy</scope><name>frame_domains</name></member>
+      <member refid="structcppmcp_1_1apps_1_1CspPolicy_1a9cc0d8763e3f01ea62cc8f51d5e77152" prot="public" virt="non-virtual"><scope>cppmcp::apps::CspPolicy</scope><name>resource_domains</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

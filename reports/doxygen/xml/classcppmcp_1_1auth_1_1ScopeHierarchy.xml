@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1auth_1_1ScopeHierarchy" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::auth::ScopeHierarchy</compoundname>
+    <includes refid="scope__authorization_8hpp" local="no">scope_authorization.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1auth_1_1ScopeHierarchy_1a1a3bee28e87d0a169895a65f9d72dd89" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::string, <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref> &gt;</type>
+        <definition>std::map&lt;std::string, ScopeSet&gt; cppmcp::auth::ScopeHierarchy::implications_</definition>
+        <argsstring></argsstring>
+        <name>implications_</name>
+        <qualifiedname>cppmcp::auth::ScopeHierarchy::implications_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="40" column="14" bodyfile="cppmcp/auth/scope_authorization.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1ScopeHierarchy_1a68fb4566fdf47ab4dcd0d62aebf09acd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::auth::ScopeHierarchy::add_implication</definition>
+        <argsstring>(std::string broader, std::string narrower)</argsstring>
+        <name>add_implication</name>
+        <qualifiedname>cppmcp::auth::ScopeHierarchy::add_implication</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>broader</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>narrower</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="33" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1ScopeHierarchy_1aa3bd3299e4c4b75255cc176401737d8d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::auth::ScopeHierarchy::satisfies</definition>
+        <argsstring>(const ScopeSet &amp;granted, std::string_view required) const</argsstring>
+        <name>satisfies</name>
+        <qualifiedname>cppmcp::auth::ScopeHierarchy::satisfies</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref> &amp;</type>
+          <declname>granted</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>required</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="34" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1ScopeHierarchy_1a3fb0e6dcac072f38017a6df898d464d0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref></type>
+        <definition>ScopeSet cppmcp::auth::ScopeHierarchy::missing</definition>
+        <argsstring>(const ScopeSet &amp;granted, const ScopeSet &amp;required) const</argsstring>
+        <name>missing</name>
+        <qualifiedname>cppmcp::auth::ScopeHierarchy::missing</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref> &amp;</type>
+          <declname>granted</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref> &amp;</type>
+          <declname>required</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="36" column="15"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/auth/scope_authorization.hpp" line="31" column="1" bodyfile="cppmcp/auth/scope_authorization.hpp" bodystart="31" bodyend="41"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1a68fb4566fdf47ab4dcd0d62aebf09acd" prot="public" virt="non-virtual"><scope>cppmcp::auth::ScopeHierarchy</scope><name>add_implication</name></member>
+      <member refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1a1a3bee28e87d0a169895a65f9d72dd89" prot="private" virt="non-virtual"><scope>cppmcp::auth::ScopeHierarchy</scope><name>implications_</name></member>
+      <member refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1a3fb0e6dcac072f38017a6df898d464d0" prot="public" virt="non-virtual"><scope>cppmcp::auth::ScopeHierarchy</scope><name>missing</name></member>
+      <member refid="classcppmcp_1_1auth_1_1ScopeHierarchy_1aa3bd3299e4c4b75255cc176401737d8d" prot="public" virt="non-virtual"><scope>cppmcp::auth::ScopeHierarchy</scope><name>satisfies</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

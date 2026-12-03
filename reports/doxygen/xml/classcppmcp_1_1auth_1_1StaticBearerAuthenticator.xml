@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1auth_1_1StaticBearerAuthenticator" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::auth::StaticBearerAuthenticator</compoundname>
+    <basecompoundref refid="classcppmcp_1_1auth_1_1ITokenVerifier" prot="public" virt="non-virtual">cppmcp::auth::ITokenVerifier</basecompoundref>
+    <includes refid="auth__context_8hpp" local="no">auth_context.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1aea9d7d27b53ec65bfb34569598fb4567" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::StaticBearerAuthenticator::token_</definition>
+        <argsstring></argsstring>
+        <name>token_</name>
+        <qualifiedname>cppmcp::auth::StaticBearerAuthenticator::token_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="68" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1af615d60a79bbfa6fac6ec54b2a671910" prot="private" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">AuthContext</ref></type>
+        <definition>AuthContext cppmcp::auth::StaticBearerAuthenticator::context_</definition>
+        <argsstring></argsstring>
+        <name>context_</name>
+        <qualifiedname>cppmcp::auth::StaticBearerAuthenticator::context_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="69" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1ae321160422c9899f10a08c3db860ff27" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::auth::StaticBearerAuthenticator::StaticBearerAuthenticator</definition>
+        <argsstring>(std::string token, AuthContext context)</argsstring>
+        <name>StaticBearerAuthenticator</name>
+        <qualifiedname>cppmcp::auth::StaticBearerAuthenticator::StaticBearerAuthenticator</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type><ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">AuthContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="63" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1add8ac0fa0db4ecb3d0a9750cf2d61581" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">AuthContext</ref></type>
+        <definition>AuthContext cppmcp::auth::StaticBearerAuthenticator::verify</definition>
+        <argsstring>(std::string_view token, std::string_view resource) const override</argsstring>
+        <name>verify</name>
+        <qualifiedname>cppmcp::auth::StaticBearerAuthenticator::verify</qualifiedname>
+        <reimplements refid="classcppmcp_1_1auth_1_1ITokenVerifier_1a5dd93b16689c0f7eb70999197bebbda0">verify</reimplements>
+        <param>
+          <type>std::string_view</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="64" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::auth::ITokenVerifier</label>
+        <link refid="classcppmcp_1_1auth_1_1ITokenVerifier"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::auth::StaticBearerAuthenticator</label>
+        <link refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::auth::ITokenVerifier</label>
+        <link refid="classcppmcp_1_1auth_1_1ITokenVerifier"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::auth::StaticBearerAuthenticator</label>
+        <link refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/auth/auth_context.hpp" line="61" column="1" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="61" bodyend="70"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1af615d60a79bbfa6fac6ec54b2a671910" prot="private" virt="non-virtual"><scope>cppmcp::auth::StaticBearerAuthenticator</scope><name>context_</name></member>
+      <member refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1ae321160422c9899f10a08c3db860ff27" prot="public" virt="non-virtual"><scope>cppmcp::auth::StaticBearerAuthenticator</scope><name>StaticBearerAuthenticator</name></member>
+      <member refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1aea9d7d27b53ec65bfb34569598fb4567" prot="private" virt="non-virtual"><scope>cppmcp::auth::StaticBearerAuthenticator</scope><name>token_</name></member>
+      <member refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1add8ac0fa0db4ecb3d0a9750cf2d61581" prot="public" virt="virtual"><scope>cppmcp::auth::StaticBearerAuthenticator</scope><name>verify</name></member>
+      <member refid="classcppmcp_1_1auth_1_1ITokenVerifier_1a4103707d0c39f6d78036f7cd901aa0d6" prot="public" virt="virtual"><scope>cppmcp::auth::StaticBearerAuthenticator</scope><name>~ITokenVerifier</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

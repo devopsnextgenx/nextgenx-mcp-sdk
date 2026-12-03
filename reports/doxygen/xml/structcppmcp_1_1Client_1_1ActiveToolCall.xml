@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1Client_1_1ActiveToolCall" kind="struct" language="C++" prot="private">
+    <compoundname>cppmcp::Client::ActiveToolCall</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1ActiveToolCall_1a7c1f35625faae9080964ba1c9cd0ed43" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1Client_1_1CallToolOptions" kindref="compound">CallToolOptions</ref></type>
+        <definition>CallToolOptions cppmcp::Client::ActiveToolCall::options</definition>
+        <argsstring></argsstring>
+        <name>options</name>
+        <qualifiedname>cppmcp::Client::ActiveToolCall::options</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="163" column="25" bodyfile="cppmcp/client.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1ActiveToolCall_1adb04a4b0388dfa6714318a186e98bca6" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::Client::ActiveToolCall::input_requests</definition>
+        <argsstring></argsstring>
+        <name>input_requests</name>
+        <qualifiedname>cppmcp::Client::ActiveToolCall::input_requests</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="164" column="21" bodyfile="cppmcp/client.hpp" bodystart="164" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::Client::ActiveToolCall</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>options</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::Client::CallToolOptions</label>
+        <link refid="structcppmcp_1_1Client_1_1CallToolOptions"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/client.hpp" line="162" column="5" bodyfile="cppmcp/client.hpp" bodystart="162" bodyend="165"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1Client_1_1ActiveToolCall_1adb04a4b0388dfa6714318a186e98bca6" prot="public" virt="non-virtual"><scope>cppmcp::Client::ActiveToolCall</scope><name>input_requests</name></member>
+      <member refid="structcppmcp_1_1Client_1_1ActiveToolCall_1a7c1f35625faae9080964ba1c9cd0ed43" prot="public" virt="non-virtual"><scope>cppmcp::Client::ActiveToolCall</scope><name>options</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

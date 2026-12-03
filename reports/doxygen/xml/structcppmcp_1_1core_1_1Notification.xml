@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1Notification" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::Notification</compoundname>
+    <includes refid="json__rpc_8hpp" local="no">json_rpc.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1Notification_1ab16c1570a996fff0e0993c7096a07faa" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::Notification::method</definition>
+        <argsstring></argsstring>
+        <name>method</name>
+        <qualifiedname>cppmcp::core::Notification::method</qualifiedname>
+        <briefdescription>
+<para><ref refid="structcppmcp_1_1core_1_1Notification" kindref="compound">Notification</ref> method; notifications have no request identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="50" column="17" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1Notification_1a76196c3d979e4d0d2f704c7be3031495" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::Notification::params</definition>
+        <argsstring></argsstring>
+        <name>params</name>
+        <qualifiedname>cppmcp::core::Notification::params</qualifiedname>
+        <initializer>= Json::object()</initializer>
+        <briefdescription>
+<para><ref refid="structcppmcp_1_1core_1_1Notification" kindref="compound">Notification</ref> parameters; defaults to an empty object. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="52" column="10" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/json_rpc.hpp" line="48" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="48" bodyend="53"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1Notification_1ab16c1570a996fff0e0993c7096a07faa" prot="public" virt="non-virtual"><scope>cppmcp::core::Notification</scope><name>method</name></member>
+      <member refid="structcppmcp_1_1core_1_1Notification_1a76196c3d979e4d0d2f704c7be3031495" prot="public" virt="non-virtual"><scope>cppmcp::core::Notification</scope><name>params</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

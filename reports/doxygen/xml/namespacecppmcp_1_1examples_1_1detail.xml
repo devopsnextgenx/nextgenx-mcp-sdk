@@ -1,0 +1,442 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1examples_1_1detail" kind="namespace" language="C++">
+    <compoundname>cppmcp::examples::detail</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a2644f82e93a48d4cce48881e2ae41022" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::detail::iso8601</definition>
+        <argsstring>(std::chrono::system_clock::time_point tp)</argsstring>
+        <name>iso8601</name>
+        <qualifiedname>cppmcp::examples::detail::iso8601</qualifiedname>
+        <param>
+          <type>std::chrono::system_clock::time_point</type>
+          <declname>tp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="188" column="20" bodyfile="cppmcp/server/features.hpp" bodystart="188" bodyend="199"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a7c8b5b88ebaf1043252c8ff0b87fa53a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::detail::lower</definition>
+        <argsstring>(std::string value)</argsstring>
+        <name>lower</name>
+        <qualifiedname>cppmcp::examples::detail::lower</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="201" column="20" bodyfile="cppmcp/server/features.hpp" bodystart="201" bodyend="205"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a8eb2a4b0c81923b2cb6633b6ffe08280" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::detail::percent_decode</definition>
+        <argsstring>(std::string_view in)</argsstring>
+        <name>percent_decode</name>
+        <qualifiedname>cppmcp::examples::detail::percent_decode</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="207" column="20" bodyfile="cppmcp/server/features.hpp" bodystart="207" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a8e17657ebd896a0a51d2ff02693746f7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::optional&lt; std::map&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::optional&lt; std::map&lt; std::string, std::string &gt; &gt; cppmcp::examples::detail::match_uri_template</definition>
+        <argsstring>(std::string_view tmpl, std::string_view uri)</argsstring>
+        <name>match_uri_template</name>
+        <qualifiedname>cppmcp::examples::detail::match_uri_template</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>tmpl</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>uri</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="224" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="224" bodyend="237"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a85a01b3c08cad6ee220b42da23ba0817" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::detail::ok</definition>
+        <argsstring>(const core::Request &amp;request, Json result)</argsstring>
+        <name>ok</name>
+        <qualifiedname>cppmcp::examples::detail::ok</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="239" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="239" bodyend="241"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1ae49e68c1ffb8425b1b14a9a4f5db92a1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::detail::fail</definition>
+        <argsstring>(const core::Request &amp;request, std::int32_t code, std::string message, std::optional&lt; Json &gt; data=std::nullopt)</argsstring>
+        <name>fail</name>
+        <qualifiedname>cppmcp::examples::detail::fail</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>std::int32_t</type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &gt;</type>
+          <declname>data</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="243" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="243" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a4eb1321f01707fe42c8cc03bbe1d25a2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::detail::invalid_params</definition>
+        <argsstring>(const core::Request &amp;request, std::string message)</argsstring>
+        <name>invalid_params</name>
+        <qualifiedname>cppmcp::examples::detail::invalid_params</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="248" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="248" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a851a73c90697af1e8f72a86f323e5bf9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::detail::internal_error</definition>
+        <argsstring>(const core::Request &amp;request, std::string message)</argsstring>
+        <name>internal_error</name>
+        <qualifiedname>cppmcp::examples::detail::internal_error</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="253" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="253" bodyend="256"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1aaab94bb03d2a42626096ff77a016fc2b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t cppmcp::examples::detail::next_cursor_namespace</definition>
+        <argsstring>()</argsstring>
+        <name>next_cursor_namespace</name>
+        <qualifiedname>cppmcp::examples::detail::next_cursor_namespace</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="258" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="258" bodyend="261"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a20c19e12d809620f5d5f312ec8b1991f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::detail::base64url_encode</definition>
+        <argsstring>(std::string_view input)</argsstring>
+        <name>base64url_encode</name>
+        <qualifiedname>cppmcp::examples::detail::base64url_encode</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="263" column="20" bodyfile="cppmcp/server/features.hpp" bodystart="263" bodyend="280"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1ad99fc119a46e43e7c3f1c23effbdb559" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::optional&lt; std::string &gt;</type>
+        <definition>std::optional&lt; std::string &gt; cppmcp::examples::detail::base64url_decode</definition>
+        <argsstring>(std::string_view input)</argsstring>
+        <name>base64url_decode</name>
+        <qualifiedname>cppmcp::examples::detail::base64url_decode</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="282" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="282" bodyend="306"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1aad3bf77902b3f15ede1b1d238c1d94ff" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::uint32_t</type>
+        <definition>std::uint32_t cppmcp::examples::detail::cursor_checksum</definition>
+        <argsstring>(std::string_view value)</argsstring>
+        <name>cursor_checksum</name>
+        <qualifiedname>cppmcp::examples::detail::cursor_checksum</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="308" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="308" bodyend="315"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1aded9817a47bc0d254add3973662e6cba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::detail::encode_cursor</definition>
+        <argsstring>(std::uint64_t cursor_namespace, std::string_view kind, std::uint64_t sequence)</argsstring>
+        <name>encode_cursor</name>
+        <qualifiedname>cppmcp::examples::detail::encode_cursor</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>cursor_namespace</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>kind</declname>
+        </param>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>sequence</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="317" column="20" bodyfile="cppmcp/server/features.hpp" bodystart="317" bodyend="324"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a0c0dd6725771664b9394d95b6749c319" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::optional&lt; std::uint64_t &gt;</type>
+        <definition>std::optional&lt; std::uint64_t &gt; cppmcp::examples::detail::parse_cursor</definition>
+        <argsstring>(const Json &amp;params, std::uint64_t cursor_namespace, std::string_view expected_kind)</argsstring>
+        <name>parse_cursor</name>
+        <qualifiedname>cppmcp::examples::detail::parse_cursor</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>cursor_namespace</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>expected_kind</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="327" column="22" bodyfile="cppmcp/server/features.hpp" bodystart="327" bodyend="370"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a636ad07b47bfc706128da7c9bc132ea8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::examples::detail::page</definition>
+        <argsstring>(const std::vector&lt; Json &gt; &amp;items, const std::vector&lt; std::uint64_t &gt; &amp;sequences, std::uint64_t after_sequence, std::size_t page_size, const char *key, const char *cursor_kind, std::uint64_t cursor_namespace)</argsstring>
+        <name>page</name>
+        <qualifiedname>cppmcp::examples::detail::page</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &gt; &amp;</type>
+          <declname>items</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; std::uint64_t &gt; &amp;</type>
+          <declname>sequences</declname>
+        </param>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>after_sequence</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>page_size</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+          <declname>cursor_kind</declname>
+        </param>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>cursor_namespace</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="372" column="13" bodyfile="cppmcp/server/features.hpp" bodystart="372" bodyend="387"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a2d6f40e43e0de879877d484a2c1aa177" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::examples::detail::modern_request</definition>
+        <argsstring>(const Json &amp;params)</argsstring>
+        <name>modern_request</name>
+        <qualifiedname>cppmcp::examples::detail::modern_request</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="389" column="13" bodyfile="cppmcp/server/features.hpp" bodystart="389" bodyend="394"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a1e234464a167b7f3ed48006f9f03edb2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::examples::detail::complete_result</definition>
+        <argsstring>(const core::Request &amp;request, Json result, std::optional&lt; std::int64_t &gt; ttl_ms=std::nullopt, std::string cache_scope=&quot;public&quot;)</argsstring>
+        <name>complete_result</name>
+        <qualifiedname>cppmcp::examples::detail::complete_result</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; std::int64_t &gt;</type>
+          <declname>ttl_ms</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>cache_scope</declname>
+          <defval>&quot;public&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="396" column="13" bodyfile="cppmcp/server/features.hpp" bodystart="396" bodyend="408"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a8b91bb76fdc6a857f04c42836a6d0b39" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::detail::put_if</definition>
+        <argsstring>(Json &amp;target, const char *key, const std::string &amp;value)</argsstring>
+        <name>put_if</name>
+        <qualifiedname>cppmcp::examples::detail::put_if</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="410" column="13" bodyfile="cppmcp/server/features.hpp" bodystart="410" bodyend="412"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1_1detail_1a6db3c575fcd9263f140050fe3c084579" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::examples::detail::is_terminal</definition>
+        <argsstring>(const std::string &amp;status)</argsstring>
+        <name>is_terminal</name>
+        <qualifiedname>cppmcp::examples::detail::is_terminal</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>status</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="414" column="13" bodyfile="cppmcp/server/features.hpp" bodystart="414" bodyend="416"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/features.hpp" line="186" column="1"/>
+  </compounddef>
+</doxygen>

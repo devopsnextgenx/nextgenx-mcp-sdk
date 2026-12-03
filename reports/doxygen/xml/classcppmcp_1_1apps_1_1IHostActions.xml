@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1apps_1_1IHostActions" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::apps::IHostActions</compoundname>
+    <includes refid="bridge_8hpp" local="no">bridge.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IHostActions_1a09f82f56ddf07c5912827a99c52ba9b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::apps::IHostActions::~IHostActions</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IHostActions</name>
+        <qualifiedname>cppmcp::apps::IHostActions::~IHostActions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="95" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IHostActions_1a20821a302ecd1fdf50429a74619a6aad" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::apps::IHostActions::open_link</definition>
+        <argsstring>(const std::string &amp;url)=0</argsstring>
+        <name>open_link</name>
+        <qualifiedname>cppmcp::apps::IHostActions::open_link</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>url</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="96" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IHostActions_1a38d1846f6918dd753f7c7a65ed39c4d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::apps::IHostActions::send_message</definition>
+        <argsstring>(const nlohmann::json &amp;message)=0</argsstring>
+        <name>send_message</name>
+        <qualifiedname>cppmcp::apps::IHostActions::send_message</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="97" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IHostActions_1a5c91f3a6d41f63bdb819b4c356b98b29" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::apps::IHostActions::update_model_context</definition>
+        <argsstring>(const nlohmann::json &amp;context)=0</argsstring>
+        <name>update_model_context</name>
+        <qualifiedname>cppmcp::apps::IHostActions::update_model_context</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="98" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IHostActions_1a1c6e7b656dfed9ed148bfc564cfd5ea2" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::apps::IHostActions::request_display_mode</definition>
+        <argsstring>(const std::string &amp;mode)=0</argsstring>
+        <name>request_display_mode</name>
+        <qualifiedname>cppmcp::apps::IHostActions::request_display_mode</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>mode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="99" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IHostActions_1abb454ae962d71d3e847730524fa4a480" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::apps::IHostActions::on_size_changed</definition>
+        <argsstring>(const nlohmann::json &amp;size)=0</argsstring>
+        <name>on_size_changed</name>
+        <qualifiedname>cppmcp::apps::IHostActions::on_size_changed</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="100" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1IHostActions_1a32e048f8ee8dbf3925f96120c575f1d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::apps::IHostActions::log</definition>
+        <argsstring>(const std::string &amp;level, const nlohmann::json &amp;data)=0</argsstring>
+        <name>log</name>
+        <qualifiedname>cppmcp::apps::IHostActions::log</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="101" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/host/bridge.hpp" line="93" column="1" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="93" bodyend="102"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1apps_1_1IHostActions_1a32e048f8ee8dbf3925f96120c575f1d4" prot="public" virt="pure-virtual"><scope>cppmcp::apps::IHostActions</scope><name>log</name></member>
+      <member refid="classcppmcp_1_1apps_1_1IHostActions_1abb454ae962d71d3e847730524fa4a480" prot="public" virt="pure-virtual"><scope>cppmcp::apps::IHostActions</scope><name>on_size_changed</name></member>
+      <member refid="classcppmcp_1_1apps_1_1IHostActions_1a20821a302ecd1fdf50429a74619a6aad" prot="public" virt="pure-virtual"><scope>cppmcp::apps::IHostActions</scope><name>open_link</name></member>
+      <member refid="classcppmcp_1_1apps_1_1IHostActions_1a1c6e7b656dfed9ed148bfc564cfd5ea2" prot="public" virt="pure-virtual"><scope>cppmcp::apps::IHostActions</scope><name>request_display_mode</name></member>
+      <member refid="classcppmcp_1_1apps_1_1IHostActions_1a38d1846f6918dd753f7c7a65ed39c4d7" prot="public" virt="pure-virtual"><scope>cppmcp::apps::IHostActions</scope><name>send_message</name></member>
+      <member refid="classcppmcp_1_1apps_1_1IHostActions_1a5c91f3a6d41f63bdb819b4c356b98b29" prot="public" virt="pure-virtual"><scope>cppmcp::apps::IHostActions</scope><name>update_model_context</name></member>
+      <member refid="classcppmcp_1_1apps_1_1IHostActions_1a09f82f56ddf07c5912827a99c52ba9b2" prot="public" virt="virtual"><scope>cppmcp::apps::IHostActions</scope><name>~IHostActions</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

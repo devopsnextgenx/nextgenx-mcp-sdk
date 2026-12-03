@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1client_1_1IClientInfoPrompt" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::client::IClientInfoPrompt</compoundname>
+    <includes refid="oauth__provider_8hpp" local="no">oauth_provider.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1IClientInfoPrompt_1a4dc303261cc82346eab814dda246597e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::client::IClientInfoPrompt::~IClientInfoPrompt</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IClientInfoPrompt</name>
+        <qualifiedname>cppmcp::client::IClientInfoPrompt::~IClientInfoPrompt</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="140" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1IClientInfoPrompt_1a1a835d63ca9ae6735537b683bb116f81" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref></type>
+        <definition>virtual OAuthClientRegistration cppmcp::client::IClientInfoPrompt::prompt</definition>
+        <argsstring>(std::string_view issuer)=0</argsstring>
+        <name>prompt</name>
+        <qualifiedname>cppmcp::client::IClientInfoPrompt::prompt</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>issuer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="141" column="37"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/oauth_provider.hpp" line="138" column="1" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="138" bodyend="142"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1client_1_1IClientInfoPrompt_1a1a835d63ca9ae6735537b683bb116f81" prot="public" virt="pure-virtual"><scope>cppmcp::client::IClientInfoPrompt</scope><name>prompt</name></member>
+      <member refid="classcppmcp_1_1client_1_1IClientInfoPrompt_1a4dc303261cc82346eab814dda246597e" prot="public" virt="virtual"><scope>cppmcp::client::IClientInfoPrompt</scope><name>~IClientInfoPrompt</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

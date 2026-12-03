@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1Root" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::Root</compoundname>
+    <includes refid="sampling_8hpp" local="no">sampling.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1Root_1a46a429254b365ce47090449e0cb7ead5" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::Root::uri</definition>
+        <argsstring></argsstring>
+        <name>uri</name>
+        <qualifiedname>cppmcp::Root::uri</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="26" column="17" bodyfile="cppmcp/sampling.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Root_1aa8dbe40ad83331e496ee90af86fe09b5" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::string &gt;</type>
+        <definition>std::optional&lt;std::string&gt; cppmcp::Root::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::Root::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="27" column="19" bodyfile="cppmcp/sampling.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/sampling.hpp" line="25" column="1" bodyfile="cppmcp/sampling.hpp" bodystart="25" bodyend="28"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1Root_1aa8dbe40ad83331e496ee90af86fe09b5" prot="public" virt="non-virtual"><scope>cppmcp::Root</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1Root_1a46a429254b365ce47090449e0cb7ead5" prot="public" virt="non-virtual"><scope>cppmcp::Root</scope><name>uri</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

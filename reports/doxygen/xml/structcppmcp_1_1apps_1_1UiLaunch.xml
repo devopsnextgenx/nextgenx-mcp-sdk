@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1apps_1_1UiLaunch" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::apps::UiLaunch</compoundname>
+    <includes refid="bridge_8hpp" local="no">bridge.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiLaunch_1a532d46a360add199b3fc4b6a03033d9d" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::apps::UiLaunch::tool</definition>
+        <argsstring></argsstring>
+        <name>tool</name>
+        <qualifiedname>cppmcp::apps::UiLaunch::tool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="20" column="20" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiLaunch_1a55f9f332cabb6638ecc50141ca87f395" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::UiLaunch::resource_uri</definition>
+        <argsstring></argsstring>
+        <name>resource_uri</name>
+        <qualifiedname>cppmcp::apps::UiLaunch::resource_uri</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="21" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiLaunch_1ad4a5b80269269bfe104065e7f7310825" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::UiLaunch::html</definition>
+        <argsstring></argsstring>
+        <name>html</name>
+        <qualifiedname>cppmcp::apps::UiLaunch::html</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="22" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiLaunch_1a765838e7034086370dbf063b24974f12" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1apps_1_1UiResourceMeta" kindref="compound">UiResourceMeta</ref></type>
+        <definition>UiResourceMeta cppmcp::apps::UiLaunch::ui_meta</definition>
+        <argsstring></argsstring>
+        <name>ui_meta</name>
+        <qualifiedname>cppmcp::apps::UiLaunch::ui_meta</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="23" column="20" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiLaunch_1a33d88092a07c268ff567ca3bc2d59548" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::UiLaunch::effective_csp</definition>
+        <argsstring></argsstring>
+        <name>effective_csp</name>
+        <qualifiedname>cppmcp::apps::UiLaunch::effective_csp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="24" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1UiLaunch_1a95a66b964d640a12c99e1a476994505a" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::apps::UiLaunch::visibility</definition>
+        <argsstring></argsstring>
+        <name>visibility</name>
+        <qualifiedname>cppmcp::apps::UiLaunch::visibility</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="25" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>cppmcp::apps::CspPolicy</label>
+        <link refid="structcppmcp_1_1apps_1_1CspPolicy"/>
+      </node>
+      <node id="4">
+        <label>cppmcp::apps::PermissionsPolicy</label>
+        <link refid="structcppmcp_1_1apps_1_1PermissionsPolicy"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::apps::UiLaunch</label>
+        <link refid="structcppmcp_1_1apps_1_1UiLaunch"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>ui_meta</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::apps::UiResourceMeta</label>
+        <link refid="structcppmcp_1_1apps_1_1UiResourceMeta"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>csp</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>permissions</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/apps/host/bridge.hpp" line="19" column="1" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="19" bodyend="26"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1apps_1_1UiLaunch_1a33d88092a07c268ff567ca3bc2d59548" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiLaunch</scope><name>effective_csp</name></member>
+      <member refid="structcppmcp_1_1apps_1_1UiLaunch_1ad4a5b80269269bfe104065e7f7310825" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiLaunch</scope><name>html</name></member>
+      <member refid="structcppmcp_1_1apps_1_1UiLaunch_1a55f9f332cabb6638ecc50141ca87f395" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiLaunch</scope><name>resource_uri</name></member>
+      <member refid="structcppmcp_1_1apps_1_1UiLaunch_1a532d46a360add199b3fc4b6a03033d9d" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiLaunch</scope><name>tool</name></member>
+      <member refid="structcppmcp_1_1apps_1_1UiLaunch_1a765838e7034086370dbf063b24974f12" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiLaunch</scope><name>ui_meta</name></member>
+      <member refid="structcppmcp_1_1apps_1_1UiLaunch_1a95a66b964d640a12c99e1a476994505a" prot="public" virt="non-virtual"><scope>cppmcp::apps::UiLaunch</scope><name>visibility</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

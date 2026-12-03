@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1auth" kind="namespace" language="C++">
+    <compoundname>cppmcp::auth</compoundname>
+    <innerclass refid="structcppmcp_1_1auth_1_1AuthContext" prot="public">cppmcp::auth::AuthContext</innerclass>
+    <innerclass refid="structcppmcp_1_1auth_1_1ExchangedToken" prot="public">cppmcp::auth::ExchangedToken</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1IntrospectionVerifier" prot="public">cppmcp::auth::IntrospectionVerifier</innerclass>
+    <innerclass refid="structcppmcp_1_1auth_1_1IntrospectionVerifierOptions" prot="public">cppmcp::auth::IntrospectionVerifierOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1IRateLimiter" prot="public">cppmcp::auth::IRateLimiter</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1ITokenExchanger" prot="public">cppmcp::auth::ITokenExchanger</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1ITokenVerifier" prot="public">cppmcp::auth::ITokenVerifier</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1JwtVerifier" prot="public">cppmcp::auth::JwtVerifier</innerclass>
+    <innerclass refid="structcppmcp_1_1auth_1_1JwtVerifierOptions" prot="public">cppmcp::auth::JwtVerifierOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1auth_1_1RequestView" prot="public">cppmcp::auth::RequestView</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1ScopeHierarchy" prot="public">cppmcp::auth::ScopeHierarchy</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator" prot="public">cppmcp::auth::StaticBearerAuthenticator</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1TokenVerificationError" prot="public">cppmcp::auth::TokenVerificationError</innerclass>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" prot="public" static="no">
+        <type>std::set&lt; std::string &gt;</type>
+        <definition>using cppmcp::auth::ScopeSet = typedef std::set&lt;std::string&gt;</definition>
+        <argsstring></argsstring>
+        <name>ScopeSet</name>
+        <qualifiedname>cppmcp::auth::ScopeSet</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="15" column="1" bodyfile="cppmcp/auth/scope_authorization.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" prot="public" static="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1auth_1_1RequestView" kindref="compound">RequestView</ref> &amp;)&gt;</type>
+        <definition>using cppmcp::auth::DynamicScopeRequirements = typedef std::function&lt;ScopeSet(const RequestView&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>DynamicScopeRequirements</name>
+        <qualifiedname>cppmcp::auth::DynamicScopeRequirements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="25" column="1" bodyfile="cppmcp/auth/scope_authorization.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1auth_1ac6ac4b87e7453c609de8f200f2e22e4f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::auth::valid_scope_token</definition>
+        <argsstring>(std::string_view scope) noexcept</argsstring>
+        <name>valid_scope_token</name>
+        <qualifiedname>cppmcp::auth::valid_scope_token</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>scope</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="27" column="7" declfile="cppmcp/auth/scope_authorization.hpp" declline="27" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1auth_1a277689918a83cac2052d419bd5ba0b3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref></type>
+        <definition>ScopeSet cppmcp::auth::parse_scope_set</definition>
+        <argsstring>(std::string_view value)</argsstring>
+        <name>parse_scope_set</name>
+        <qualifiedname>cppmcp::auth::parse_scope_set</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="28" column="11" declfile="cppmcp/auth/scope_authorization.hpp" declline="28" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1auth_1aa002c152aa9b1c8919edff71f7fa399a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::auth::validate_scope_set</definition>
+        <argsstring>(const ScopeSet &amp;scopes)</argsstring>
+        <name>validate_scope_set</name>
+        <qualifiedname>cppmcp::auth::validate_scope_set</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">ScopeSet</ref> &amp;</type>
+          <declname>scopes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/scope_authorization.hpp" line="29" column="6" declfile="cppmcp/auth/scope_authorization.hpp" declline="29" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/auth/auth_context.hpp" line="13" column="1"/>
+  </compounddef>
+</doxygen>

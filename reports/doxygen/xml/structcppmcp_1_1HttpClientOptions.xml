@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1HttpClientOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::HttpClientOptions</compoundname>
+    <includes refid="http__client_8hpp" local="no">http_client.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1ac92849c38edf7dbbd378b72a879146ab" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::HttpClientOptions::url</definition>
+        <argsstring></argsstring>
+        <name>url</name>
+        <qualifiedname>cppmcp::HttpClientOptions::url</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="60" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1ae6042e4bf34e2b0ccca950a2bf2ac1c7" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::HttpClientOptions::client_capabilities</definition>
+        <argsstring></argsstring>
+        <name>client_capabilities</name>
+        <qualifiedname>cppmcp::HttpClientOptions::client_capabilities</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="61" column="20" bodyfile="cppmcp/transport/http_client.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1a3b8b847bba625a000bd7e323164890bc" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1ae895b807ad0d50337977ecb91fbc8666" kindref="member">NegotiationPolicy</ref></type>
+        <definition>NegotiationPolicy cppmcp::HttpClientOptions::policy</definition>
+        <argsstring></argsstring>
+        <name>policy</name>
+        <qualifiedname>cppmcp::HttpClientOptions::policy</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1ae895b807ad0d50337977ecb91fbc8666ad16d0d3f2f5a998e91538e1ea2ca6392" kindref="member">NegotiationPolicy::prefer_modern</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="62" column="23" bodyfile="cppmcp/transport/http_client.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1a803a56b59913507e12d2154d35c51e31" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::HttpClientOptions::connect_timeout</definition>
+        <argsstring></argsstring>
+        <name>connect_timeout</name>
+        <qualifiedname>cppmcp::HttpClientOptions::connect_timeout</qualifiedname>
+        <initializer>{5000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="63" column="31" bodyfile="cppmcp/transport/http_client.hpp" bodystart="63" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1a9975a5cc9ad8d844fa035e268d7c2560" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::HttpClientOptions::request_timeout</definition>
+        <argsstring></argsstring>
+        <name>request_timeout</name>
+        <qualifiedname>cppmcp::HttpClientOptions::request_timeout</qualifiedname>
+        <initializer>{15000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="64" column="31" bodyfile="cppmcp/transport/http_client.hpp" bodystart="64" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1a66aa7c509e251a92e76bae1fe0d29d51" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::HttpClientOptions::max_response_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_response_bytes</name>
+        <qualifiedname>cppmcp::HttpClientOptions::max_response_bytes</qualifiedname>
+        <initializer>= 16 * 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="65" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1a052bbae846f8ff1f499cee8e1d1f6c54" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::HttpClientOptions::ca_file</definition>
+        <argsstring></argsstring>
+        <name>ca_file</name>
+        <qualifiedname>cppmcp::HttpClientOptions::ca_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="66" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1a19870e0abc0eb4b6272c7848cdf941a1" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::HttpClientOptions::dangerous_disable_verification</definition>
+        <argsstring></argsstring>
+        <name>dangerous_disable_verification</name>
+        <qualifiedname>cppmcp::HttpClientOptions::dangerous_disable_verification</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="67" column="10" bodyfile="cppmcp/transport/http_client.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1HttpClientOptions_1a8f61711f010606d9fd125c44027ef2d6" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1IAuthProvider" kindref="compound">IAuthProvider</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;IAuthProvider&gt; cppmcp::HttpClientOptions::auth_provider</definition>
+        <argsstring></argsstring>
+        <name>auth_provider</name>
+        <qualifiedname>cppmcp::HttpClientOptions::auth_provider</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="68" column="21" bodyfile="cppmcp/transport/http_client.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http_client.hpp" line="59" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="59" bodyend="69"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1HttpClientOptions_1a8f61711f010606d9fd125c44027ef2d6" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>auth_provider</name></member>
+      <member refid="structcppmcp_1_1HttpClientOptions_1a052bbae846f8ff1f499cee8e1d1f6c54" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>ca_file</name></member>
+      <member refid="structcppmcp_1_1HttpClientOptions_1ae6042e4bf34e2b0ccca950a2bf2ac1c7" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>client_capabilities</name></member>
+      <member refid="structcppmcp_1_1HttpClientOptions_1a803a56b59913507e12d2154d35c51e31" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>connect_timeout</name></member>
+      <member refid="structcppmcp_1_1HttpClientOptions_1a19870e0abc0eb4b6272c7848cdf941a1" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>dangerous_disable_verification</name></member>
+      <member refid="structcppmcp_1_1HttpClientOptions_1a66aa7c509e251a92e76bae1fe0d29d51" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>max_response_bytes</name></member>
+      <member refid="structcppmcp_1_1HttpClientOptions_1a3b8b847bba625a000bd7e323164890bc" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>policy</name></member>
+      <member refid="structcppmcp_1_1HttpClientOptions_1a9975a5cc9ad8d844fa035e268d7c2560" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>request_timeout</name></member>
+      <member refid="structcppmcp_1_1HttpClientOptions_1ac92849c38edf7dbbd378b72a879146ab" prot="public" virt="non-virtual"><scope>cppmcp::HttpClientOptions</scope><name>url</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

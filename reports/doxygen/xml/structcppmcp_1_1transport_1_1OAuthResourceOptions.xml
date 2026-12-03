@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1transport_1_1OAuthResourceOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::transport::OAuthResourceOptions</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ab6cc685863104569c5192d61cc9ba035" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::OAuthResourceOptions::resource</definition>
+        <argsstring></argsstring>
+        <name>resource</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::resource</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="106" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a79b96bdbea69b964500cb461253c95c7" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::OAuthResourceOptions::authorization_servers</definition>
+        <argsstring></argsstring>
+        <name>authorization_servers</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::authorization_servers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="107" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a2a5e5eb6da343b40ec7e47a587ebe117" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::OAuthResourceOptions::scopes_supported</definition>
+        <argsstring></argsstring>
+        <name>scopes_supported</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::scopes_supported</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="108" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ad5bd3b2cbb3f73d67a81f3b896251e5c" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::OAuthResourceOptions::resource_name</definition>
+        <argsstring></argsstring>
+        <name>resource_name</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::resource_name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="109" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a208ca5db68758e2a515df8d093ad6238" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::OAuthResourceOptions::resource_documentation</definition>
+        <argsstring></argsstring>
+        <name>resource_documentation</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::resource_documentation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="110" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ade8d8f32d12b59338cd9f1e95945bd14" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::OAuthResourceOptions::bearer_methods_supported</definition>
+        <argsstring></argsstring>
+        <name>bearer_methods_supported</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::bearer_methods_supported</qualifiedname>
+        <initializer>{&quot;header&quot;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="111" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="111" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a2e7b030a65439ecb2c34a68f8604cbe7" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::OAuthResourceOptions::omit_resource_metadata_parameter</definition>
+        <argsstring></argsstring>
+        <name>omit_resource_metadata_parameter</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::omit_resource_metadata_parameter</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="112" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1addaabefad288921f5d81bee09df38e74" prot="public" static="no" mutable="no">
+        <type>std::chrono::seconds</type>
+        <definition>std::chrono::seconds cppmcp::transport::OAuthResourceOptions::jwks_min_refresh</definition>
+        <argsstring></argsstring>
+        <name>jwks_min_refresh</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::jwks_min_refresh</qualifiedname>
+        <initializer>{10}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="113" column="26" bodyfile="cppmcp/transport/http.hpp" bodystart="113" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a61394f9c88db70f0ff6d69b8104339b6" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::OAuthResourceOptions::filter_listings</definition>
+        <argsstring></argsstring>
+        <name>filter_listings</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::filter_listings</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="114" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a3dba0b5b870dd0ff6e295468e1b83224" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::transport::OAuthResourceOptions::required_scopes</definition>
+        <argsstring></argsstring>
+        <name>required_scopes</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::required_scopes</qualifiedname>
+        <initializer>{&quot;mcp:use&quot;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="115" column="20" bodyfile="cppmcp/transport/http.hpp" bodystart="115" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a802ccf65b3c844f57875424174172c49" prot="public" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1auth_1_1ScopeHierarchy" kindref="compound">auth::ScopeHierarchy</ref></type>
+        <definition>auth::ScopeHierarchy cppmcp::transport::OAuthResourceOptions::scope_hierarchy</definition>
+        <argsstring></argsstring>
+        <name>scope_hierarchy</name>
+        <qualifiedname>cppmcp::transport::OAuthResourceOptions::scope_hierarchy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="116" column="26" bodyfile="cppmcp/transport/http.hpp" bodystart="116" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::auth::ScopeHierarchy</label>
+        <link refid="classcppmcp_1_1auth_1_1ScopeHierarchy"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::transport::OAuthResourceOptions</label>
+        <link refid="structcppmcp_1_1transport_1_1OAuthResourceOptions"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>scope_hierarchy</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/transport/http.hpp" line="105" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="105" bodyend="117"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a79b96bdbea69b964500cb461253c95c7" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>authorization_servers</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ade8d8f32d12b59338cd9f1e95945bd14" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>bearer_methods_supported</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a61394f9c88db70f0ff6d69b8104339b6" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>filter_listings</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1addaabefad288921f5d81bee09df38e74" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>jwks_min_refresh</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a2e7b030a65439ecb2c34a68f8604cbe7" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>omit_resource_metadata_parameter</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a3dba0b5b870dd0ff6e295468e1b83224" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>required_scopes</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ab6cc685863104569c5192d61cc9ba035" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>resource</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a208ca5db68758e2a515df8d093ad6238" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>resource_documentation</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ad5bd3b2cbb3f73d67a81f3b896251e5c" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>resource_name</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a802ccf65b3c844f57875424174172c49" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>scope_hierarchy</name></member>
+      <member refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a2a5e5eb6da343b40ec7e47a587ebe117" prot="public" virt="non-virtual"><scope>cppmcp::transport::OAuthResourceOptions</scope><name>scopes_supported</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

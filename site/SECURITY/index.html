@@ -1,0 +1,3209 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++20 SDK for building MCP servers and clients">
+      
+      
+      
+        <link rel="canonical" href="https://devopsnextgenx.github.io/nextgenx-mcp-sdk/SECURITY/">
+      
+      
+        <link rel="prev" href="../SAMPLING_ROOTS/">
+      
+      
+        <link rel="next" href="../SPEC_NOTES/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Security - cppmcp SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#security-boundaries" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="cppmcp SDK" class="md-header__button md-logo" aria-label="cppmcp SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cppmcp SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Security
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/devopsnextgenx/nextgenx-mcp-sdk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="cppmcp SDK" class="md-nav__button md-logo" aria-label="cppmcp SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cppmcp SDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/devopsnextgenx/nextgenx-mcp-sdk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Getting started
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    First server
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    First client
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Concepts
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/protocol-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MCP and protocol versions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/transports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Transports
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Capabilities and negotiation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Errors
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts-from-other-sdks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Coming from other SDKs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Server guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Server guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tools
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/prompts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prompts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources and templates
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/subscriptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Subscriptions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Elicitation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/sampling-roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sampling and roots
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/apps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MCP Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/progress-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Progress and logging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Client guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Client guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connect
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/calling-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Call tools
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/mrtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Multi-round-trip requests
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sampling
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/subscriptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Subscriptions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Caching
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Transports
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Transports
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/transports/stdio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    stdio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/transports/streamable-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Streamable HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/transports/legacy-sse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Legacy HTTP+SSE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/transports/tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TLS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Authentication
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Authentication
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/resource-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resource server
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scopes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/client-oauth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Client OAuth
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/private-key-jwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    private_key_jwt
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/token-stores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Token stores
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Operations
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Operations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Deployment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/reverse-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reverse proxies
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/containers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Containers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scaling
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limits
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Observability
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/shutdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Shutdown
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Testing and security
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Testing and security
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Testing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/security-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Security checklist
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Performance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Packaging and integration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Compatibility
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            Compatibility
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compat/spec-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Specification matrix
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compat/client-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Client matrix
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Cookbook
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tutorials
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CLI flags
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cmake-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake options
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/error-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Error codes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limits
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Existing project references
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            Existing project references
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ABI_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ABI policy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AUTH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Authentication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONFORMANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conformance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Decisions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INTEROP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Interoperability evidence
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LEGACY_SSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Legacy SSE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LIMITS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limits
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PACKAGING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Packaging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PERFORMANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Performance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../QUICKSTART_HTTP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    HTTP quickstart
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SAMPLING_ROOTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sampling and roots
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Security
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Security
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      MCP Apps
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schema Validation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authenticated-requeststate" class="md-nav__link">
+    <span class="md-ellipsis">
+      Authenticated requestState
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-oauth-resource-server-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP OAuth resource-server boundary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      File resources
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      User Input
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tasks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sampling-and-roots" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sampling and roots
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-httpsse" class="md-nav__link">
+    <span class="md-ellipsis">
+      Legacy HTTP+SSE
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging-and-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Logging and Callbacks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transport-and-test-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Transport and Test Environment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-sandbox-and-uri-trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      File sandbox and URI trust boundaries
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SPEC_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Specification notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TASKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../THIRD_PARTY_LICENSES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Third-party licenses
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Threat model
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    FAQ
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      MCP Apps
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schema Validation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authenticated-requeststate" class="md-nav__link">
+    <span class="md-ellipsis">
+      Authenticated requestState
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-oauth-resource-server-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP OAuth resource-server boundary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      File resources
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      User Input
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tasks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sampling-and-roots" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sampling and roots
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-httpsse" class="md-nav__link">
+    <span class="md-ellipsis">
+      Legacy HTTP+SSE
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging-and-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Logging and Callbacks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transport-and-test-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Transport and Test Environment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-sandbox-and-uri-trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      File sandbox and URI trust boundaries
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="security-boundaries">Security Boundaries<a class="headerlink" href="#security-boundaries" title="Permanent link">&para;</a></h1>
+<h2 id="mcp-apps">MCP Apps<a class="headerlink" href="#mcp-apps" title="Permanent link">&para;</a></h2>
+<p>UI resources are untrusted HTML. Hosts should use a sandboxed iframe and derive
+its CSP from validated resource metadata, starting with <code>default-src 'none'</code>.
+Hosts may restrict further but must never loosen server declarations. CSP domain
+entries reject paths, credentials, keywords, control characters and non-HTTP(S)
+or WebSocket schemes.</p>
+<p>View communication is JSON-RPC over an embedder-provided channel, not direct host
+DOM access. Host bridges should allow only app-visible tools, only allowlisted
+resource URIs, and only <code>http</code>/<code>https</code> open-link targets after consent. Messages
+are bounded and rate-limited. Teardown is acknowledged and idempotent.</p>
+<h2 id="schema-validation">Schema Validation<a class="headerlink" href="#schema-validation" title="Permanent link">&para;</a></h2>
+<p>Tool input schemas are compiled at registration, must describe an object, and
+are checked on every invocation. Output schemas are compiled once and checked
+by default. A known tool with invalid arguments returns <code>isError: true</code>; invalid
+handler output returns a generic <code>-32603</code> without forwarding that output.
+Disabling output validation does not disable input validation.</p>
+<p>The default dialect is JSON Schema Draft 2020-12. Boolean schemas are supported
+by the validator; the tool input root must still be an object schema. Supported
+older dialect declarations are handled by jsoncons rather than reinterpreted
+as Draft 2020-12.</p>
+<p>Default limits are 1 MiB per schema, schema/instance depth 64, reference depth 64,
+and 4 MiB per serialized instance. External <code>$ref</code>, <code>$dynamicRef</code> and
+<code>$recursiveRef</code> are disabled, including file/HTTP references. Local JSON pointers
+and anchors are permitted; cycles and duplicate anchors are rejected. Embedded
+resources requiring duplicate anchors are excluded. This is a restricted profile,
+not an unrestricted schema-conformance claim.</p>
+<p>The jsoncons JSON Schema <code>pattern</code> and <code>patternProperties</code> keywords are patched
+at configure time to compile and match with pinned RE2 2023-03-01. RE2 provides
+linear-time matching and does not support constructs such as lookaround and
+backreferences; unsupported or malformed expressions fail during registration.
+The SDK also limits patterns to 512 bytes and matching input strings/property
+names to 1024 bytes to bound memory and total work. <code>regex_redos_budget</code> measures
+representative overlapping-alternation and nested-quantifier patterns against
+the configured budget.</p>
+<h2 id="authenticated-requeststate">Authenticated requestState<a class="headerlink" href="#authenticated-requeststate" title="Permanent link">&para;</a></h2>
+<p>Modern continuations use an opaque <code>requestState</code> string. The default codec
+authenticates it with HMAC-SHA256 using OpenSSL Crypto and checks the MAC with a
+constant-time comparison. Claims bind method, tool, original parameters,
+authenticated subject, requested input IDs, round count, issue time and expiry.
+Only <code>inputResponses</code> and <code>requestState</code> are excluded from parameter binding;
+clients must preserve the original arguments/metadata and use a new RPC ID.</p>
+<p>The token is authenticated, <strong>not encrypted</strong>. Its hex-encoded claims are readable.
+Never put credentials, access tokens or sensitive private application data in
+the continuation payload. The default token limit is 8192 bytes, TTL 600 seconds,
+and maximum input-round count ten.</p>
+<p>Without configuration each server generates a random process-local key. A
+restart invalidates outstanding tokens, and another instance cannot verify them.
+For a server pool, configure identical ordered <code>ServerOptions::request_state_keys</code>;
+the last key signs new tokens and every configured key can verify old tokens.
+Keep old keys only for the required expiry window. IDs are unique short ASCII
+identifiers, and secrets are exactly 64 hexadecimal characters. Load production
+secrets from protected configuration, not source control or command history.
+The example's <code>--request-state-key</code> flag is for local testing and is visible to
+process inspection.</p>
+<p>The default subject is <code>anonymous</code>. Multi-user HTTP deployments must provide
+<code>HttpHandlerOptions::request_state_subject</code> using an identity already verified
+by the authenticator, or supply <code>IRequestStateSubjectProvider</code>. Do not derive it
+from an unverified identity header or JSON metadata. Embedding adapters can set
+the trusted subject on <code>ToolContext</code>. A token issued for one subject cannot
+authorize continuation as another subject.</p>
+<p>Stateless authentication does not make a token single-use. Replaying a valid
+token for the same subject and original operation remains possible until expiry.
+Destructive handlers must implement idempotency or consume a durable nonce when
+one-time execution is required. Recheck authorization on every retry.</p>
+<p>Applications may inject their own <code>IRequestStateCodec</code>; they must preserve
+authentication, expiry, binding and resource limits themselves.</p>
+<h2 id="http-oauth-resource-server-boundary">HTTP OAuth resource-server boundary<a class="headerlink" href="#http-oauth-resource-server-boundary" title="Permanent link">&para;</a></h2>
+<p>The HTTP OAuth boundary is opt-in. When enabled, require Bearer credentials on
+every MCP endpoint request; never place an access token in a URL. <code>AuthContext</code>
+contains verified identity, audience, scopes and claims, but deliberately has
+no raw-token accessor. <code>ITokenExchanger</code> is the appropriate application-level
+boundary for obtaining a separate upstream token; do not forward the inbound
+MCP access token to another service.</p>
+<p>JWT algorithm confusion is prevented by an explicit allow-list in <code>JwtVerifier</code>
+(RS256, PS256, ES256 and
+EdDSA by default), requires key/algorithm type agreement and rejects <code>none</code>,
+HMAC algorithms and token-supplied key locations/material (<code>crit</code>, <code>jku</code>,
+<code>x5u</code>, <code>jwk</code>). It checks exact configured issuer strings, resource audience,
+expiration and optional time claims before returning an <code>AuthContext</code>. Keep the
+allow-list narrow and never add HMAC for a verifier that accepts RSA public
+keys.</p>
+<p>SSRF protection for JWKS, metadata and introspection fetches uses
+<code>cppmcp::net::NetworkPolicy</code>.
+The policy resolves once, validates every returned address, and connects to the
+resolved endpoint rather than resolving again at connect time. It blocks
+loopback/private/link-local/CGNAT and metadata ranges by default, disallows
+redirects, bounds response sizes and applies connect/read timeouts. TLS
+certificate and hostname verification remain enabled. The
+<code>--auth-insecure-http-for-testing</code> option permits HTTP only when all resolved
+destinations are loopback; it is for local fixtures, never deployment.</p>
+<p>JWKS refreshes are rate-limited for unknown key IDs. Cache behavior and the
+configured stale-key grace period matter in multi-instance deployments: each
+process has its own cache and rotation visibility. Introspection cache state
+is also process-local. Configure issuers and the resource audience identically
+across instances, monitor verifier failures without recording tokens, and allow
+the authorization server to recover before stale-key grace expires.</p>
+<p>Legacy HTTP sessions are bound to issuer, subject and client ID at initialize.
+Presenting a different principal does not reveal the session and is treated as
+not found. Sessions are not authentication credentials; every request still
+needs a valid bearer token. Scope authorization is checked after request
+parsing and before dispatch, and request-state continuation subjects use the
+authenticated issuer and subject. An optional <code>IRateLimiter</code> hook receives the
+peer key for failed authentication attempts and can reject them with HTTP 429;
+applications provide the limiter and its shared/distributed state.</p>
+<p>OAuth client credentials and tokens are separated by issuer; access-token
+entries are keyed by issuer, resource, and client ID. File storage is atomically
+replaced with restrictive permissions and can be AES-256-GCM encrypted using
+an environment-provided key. Do not copy token values into CLI arguments,
+logs, diagnostics, or telemetry. The loopback OAuth callback is one-shot and
+time-limited; it accepts only the callback route and returns a constant page.
+CIMD hosted on loopback is a test-only relaxation and must not be used as a
+production document URL.</p>
+<p>The HTTP client does not automatically follow network redirects. Its local
+<code>http-follow</code> test launcher follows only the exact loopback OAuth callback.
+Tokens are attached only to the configured MCP origin and are not sent to
+authorization-server endpoints or another origin.</p>
+<p>Long-lived HTTP streams are closed at the verified token's expiration.
+Applications and clients must reconnect with a valid token. Multi-instance
+deployments need a coordinated request-state key and must account for each
+process's independent JWKS and introspection caches.</p>
+<p>The project has no OS keychain adapter yet. Environment-variable encryption
+keys reduce accidental plaintext storage but do not replace managed key
+provisioning or rotation.</p>
+<h2 id="file-resources">File resources<a class="headerlink" href="#file-resources" title="Permanent link">&para;</a></h2>
+<p>The public file-resource provider opens paths relative to a pinned root
+directory and rejects symlinks on POSIX. On Windows, file reads fail closed by
+default because the current implementation cannot provide the same
+handle-relative no-follow guarantee. <code>allow_unsafe_windows_sandbox</code> is an
+explicit compatibility opt-in and does not provide equivalent confinement;
+do not enable it for untrusted resource paths.</p>
+<h2 id="user-input">User Input<a class="headerlink" href="#user-input" title="Permanent link">&para;</a></h2>
+<p>Form elicitation is for non-sensitive values only. Schemas are flat, with
+primitive fields or string-selection arrays. Obvious secret field names,
+password formats and write-only fields are rejected on the server and by the
+built-in form callback path. Applications remain responsible for never asking
+for passwords, tokens, recovery codes or other secrets through forms; field-name
+checks cannot infer every value's sensitivity.</p>
+<p>Use URL elicitation for sensitive interactions. Server URL requests require
+HTTPS; clients explicitly opt in with <code>allow_url_elicitation</code>. The SDK does not
+open URLs or grant consent automatically. Validate/present the destination and
+requested action. Generic <code>on_input</code> callbacks own their UI and safety policy.</p>
+<p>Accepted form responses are checked against the requested schema. Unknown IDs
+and invalid actions/content are rejected before invoking the handler. Decline
+and cancel are explicit results, not implicit approval.</p>
+<p>Modern requests advertise capabilities per request and use MRTR retries, never
+server-initiated RPC requests. Legacy HTTP uses negotiated session capabilities,
+server requests on the call's SSE stream and session-correlated response POSTs.
+Legacy waits default to 30 seconds, observe disconnects, and permit at most 32
+pending inputs per session. The stdio example uses worker dispatch so its reader
+can receive nested legacy responses.</p>
+<h2 id="tasks">Tasks<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h2>
+<p>Task IDs are generated with cryptographic randomness and bound to the verified
+<code>issuer|subject</code>, or <code>anonymous</code> without authentication. <code>tasks/get</code>,
+<code>tasks/update</code>, and <code>tasks/cancel</code> re-run request authentication and the base
+scope check. A missing or foreign ID is reported as <code>-32602</code> to avoid exposing
+task existence. The original tool-specific scopes are not re-evaluated after
+creation: task access is gated by the configured base MCP scope plus owner
+binding. Applications that need revocation tied to an original tool scope
+should implement that policy in a custom store or authorization layer.</p>
+<p>The default per-principal active-task quota is 16, the global cap is 1024, and
+the default TTL is 60 seconds. Results and status messages are size-bounded;
+the default task result/input bound is 1 MiB. The in-memory store is not
+durable across process restart. A production multi-instance deployment needs a
+durable shared <code>ITaskStore</code>, task-worker recovery, and routing that reaches the
+instance able to resume the work. Never place bearer tokens, API keys, or other
+credentials in task input, status messages, or results. Cancellation is
+cooperative and handlers must check their cancellation token.</p>
+<h2 id="sampling-and-roots">Sampling and roots<a class="headerlink" href="#sampling-and-roots" title="Permanent link">&para;</a></h2>
+<p>Sampling and roots are deprecated in protocol 2026-07-28. Sampling always
+requires an application-provided handler and explicit <code>ISamplingApprover</code>;
+there is no default approval. The human-in-the-loop approver must be able to
+deny, inspect, or edit requests in the UI. Sampling responses are untrusted and must pass role,
+content-type, stop-reason, and size validation before use. Tool-use requests
+need explicit <code>sampling.tools</code> capability and have a bounded iteration count.</p>
+<p>Roots are user-provided boundaries, not a filesystem sandbox. Only expose
+authorized <code>file:</code> URIs, validate their syntax and bounds, and enforce actual
+filesystem confinement in the resource/tool implementation.</p>
+<h2 id="legacy-httpsse">Legacy HTTP+SSE<a class="headerlink" href="#legacy-httpsse" title="Permanent link">&para;</a></h2>
+<p>The 2024-11-05 HTTP+SSE transport is deprecated. Its <code>endpoint</code> event is
+untrusted input. The client resolves relative endpoints against the SSE URL
+and requires an exact scheme/host/port match before sending any request or
+Authorization header; cross-origin and protocol-relative endpoints are
+rejected. The server validates Host and Origin on stream opens and message
+POSTs, authenticates every request, binds sessions to the authenticated
+principal, and treats the session ID only as a lookup key. Never treat a
+query-string <code>sessionId</code> as authentication.</p>
+<h2 id="logging-and-callbacks">Logging and Callbacks<a class="headerlink" href="#logging-and-callbacks" title="Permanent link">&para;</a></h2>
+<p>Modern logs require a per-request log level; legacy filtering follows
+<code>logging/setLevel</code>. Logging is deprecated in the 2026 protocol. Prefer stderr or
+an application telemetry system for operational diagnostics.</p>
+<p>Structured log redaction masks common credential fields and path/newline-bearing
+strings. Diagnostic stdio logs report frame sizes, not payloads. Tool exceptions
+and output-validation failures do not log/return arbitrary exception text.
+Redaction is not a DLP guarantee: keep secrets out of application logs/events.</p>
+<p>Notification count and emission interval are configurable. Progress requires a
+string/integer token, finite values and strictly increasing progress. Finished
+or cancelled contexts drop further emissions. The client generates/routes its
+own string tokens. Logging-enabled calls and legacy tool calls are serialized
+per client because their wire messages lack general per-call correlation.
+Callbacks are synchronous: do not make reentrant blocking calls on the same
+client. Timeouts cannot forcibly interrupt arbitrary user callback code; UI
+callbacks must honor application cancellation/deadlines.</p>
+<h2 id="transport-and-test-environment">Transport and Test Environment<a class="headerlink" href="#transport-and-test-environment" title="Permanent link">&para;</a></h2>
+<p>Bind locally by default. Remote deployments need TLS, authenticated principals,
+Host/Origin allowlists and appropriate proxy/body/header limits. Do not enable
+insecure remote mode or disable certificate checks in production. Handlers should
+produce explicit SDK results rather than pass through an untrusted object as a
+pre-serialized internal ToolResult marker.</p>
+<p>Ubuntu 25.04 is the requested development/test base and is out of security
+support. Do not publish it as a production runtime. Bounded fuzz and sanitizer
+runs are not proof that every input or concurrent schedule is safe.</p>
+<h2 id="file-sandbox-and-uri-trust-boundaries">File sandbox and URI trust boundaries<a class="headerlink" href="#file-sandbox-and-uri-trust-boundaries" title="Permanent link">&para;</a></h2>
+<p>The example's file-backed resource is opt-in and accepts a relative path from
+the <code>demo://files/{+path}</code> template only when <code>--resource-root</code> is configured.
+The path is percent-decoded once by template matching; the provider rejects
+residual encoded traversal, <code>.</code>/<code>..</code> or empty components, absolute and drive
+paths, UNC forms, backslashes, NUL/control bytes, hidden components, and paths
+over 4096 bytes. Reads are capped before and during I/O by
+<code>--max-resource-bytes</code>; only regular files are returned. Failures use a generic
+invalid-params error and do not reveal host paths or distinguish forbidden from
+missing files. Text is emitted only for valid UTF-8 with a text-like MIME type;
+other bytes are base64 blobs.</p>
+<p>On POSIX the provider opens the root and walks each component with <code>openat</code>,
+<code>O_NOFOLLOW</code>, and <code>O_DIRECTORY</code> for intermediate directories, then checks the
+opened file descriptor with <code>fstat</code> and performs bounded reads. This prevents
+symlink traversal and avoids a check-then-open race. The current Windows
+implementation uses canonical-path containment with standard filesystem
+streams; it does not provide equivalent handle-relative reparse-point/TOCTOU
+guarantees and should not be used as a hostile multi-user sandbox. A future
+Windows implementation must use no-follow handles and verify the final path
+from the opened handle before this guarantee can be claimed cross-platform.</p>
+<p>The example URI-template matcher has bounded, left-to-right matching and
+percent-decodes captures once. Do not treat URI template values as filesystem
+paths or authorization decisions; each consumer must validate its own
+canonicalized values. Template registration and matching currently cover the
+simple segment form plus the example's reserved path and form-query forms;
+this is not a claim of full RFC 6570 expansion/matching conformance.</p>
+<p>Modern listeners are bounded by global/per-peer listener limits, a per-listener
+maximum of 256 resource URIs, and a bounded event queue. Resource filters are
+canonicalized, deduplicated and limited to the first 256 distinct URIs; the
+acknowledgement reports the accepted set. Applications should handle limit
+errors and reconnects explicitly; no notification is delivered for an URI that
+was not accepted or a notification type that was not requested.</p>
+<p>Modern cache fields are emitted with a zero TTL for changing counter data and
+otherwise use the example's documented TTL. Applications should use <code>private</code>
+scope for authorization-dependent content; <code>public</code> is safe only when the
+result cannot vary by caller. Never share private cache entries across
+authorization identities, and do not cache MRTR continuations.</p>
+<p>TSan needs process-local ASLR/personality setup that Docker's default seccomp
+profile blocks here. The verification container uses
+<code>--security-opt seccomp=unconfined</code> only for isolated testing, with no published
+ports or host security-setting changes. Do not copy this setting into production
+container deployments. Sanitizer builds use static libraries; the regular gate
+also builds the shared libraries and verifies the installed consumer.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

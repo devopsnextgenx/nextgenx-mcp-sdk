@@ -1,0 +1,29 @@
+<map id="cppmcp/auth/scope_authorization.hpp" name="cppmcp/auth/scope_authorization.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="184,5,453,31"/>
+<area shape="rect" id="Node000002" href="$oauth__provider_8hpp.html" title=" " alt="" coords="5,313,160,353"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,37,209,54,160,78,115,111,96,131,80,153,71,173,65,194,64,239,70,280,79,312,73,314,65,281,58,239,60,194,66,171,75,151,92,127,111,107,158,73,207,49,254,32"/>
+<area shape="rect" id="Node000004" href="$server_8hpp.html" title=" " alt="" coords="246,79,391,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="321,44,321,79,316,79,316,44"/>
+<area shape="rect" id="Node000007" href="$server_2apps_8hpp.html" title=" " alt="" coords="359,233,540,258"/>
+<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="357,35,383,53,406,77,428,119,441,163,451,232,446,233,436,164,423,121,402,80,380,57,354,40"/>
+<area shape="rect" id="Node000008" href="$features_8hpp.html" title=" " alt="" coords="467,152,671,177"/>
+<area shape="poly" id="edge15_Node000001_Node000008" title=" " alt="" coords="361,34,449,76,510,115,556,150,553,154,507,120,447,81,359,38"/>
+<area shape="rect" id="Node000010" href="$http_8hpp.html" title=" " alt="" coords="89,152,284,177"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="286,40,260,58,235,80,209,119,193,153,189,151,205,116,231,77,257,54,283,36"/>
+<area shape="rect" id="Node000003" href="$token__store__adapters_8hpp.html" title=" " alt="" coords="5,401,160,441"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,367,85,401,80,401,80,367"/>
+<area shape="rect" id="Node000005" href="$client_8hpp.html" title=" " alt="" coords="235,321,376,346"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="320,118,309,321,303,320,315,118"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="339,113,441,231,437,234,335,116"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="373,105,529,149,528,154,371,110"/>
+<area shape="poly" id="edge10_Node000004_Node000010" title=" " alt="" coords="287,113,210,154,207,149,284,108"/>
+<area shape="rect" id="Node000006" href="$bridge_8hpp.html" title=" " alt="" coords="199,409,412,434"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="308,360,308,408,303,408,303,360"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="541,187,469,235,466,230,538,183"/>
+<area shape="rect" id="Node000009" href="$file__resource__provider_8hpp.html" title=" " alt="" coords="564,225,737,265"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="593,185,633,223,629,227,589,189"/>
+<area shape="rect" id="Node000011" href="$http__client_8hpp.html" title=" " alt="" coords="103,225,270,265"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="189,191,189,225,184,225,184,191"/>
+<area shape="poly" id="edge13_Node000011_Node000002" title=" " alt="" coords="155,276,107,315,104,311,151,272"/>
+<area shape="poly" id="edge12_Node000011_Node000005" title=" " alt="" coords="226,271,291,318,288,323,222,276"/>
+</map>

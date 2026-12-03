@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1client_1_1ClientRegistrationStore" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::client::ClientRegistrationStore</compoundname>
+    <includes refid="oauth__provider_8hpp" local="no">oauth_provider.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1client_1_1ClientRegistrationStore_1a9a67097205ab6c32718334cdf5bd83ea" prot="private" static="no" mutable="yes">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::client::ClientRegistrationStore::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::client::ClientRegistrationStore::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="105" column="24" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1client_1_1ClientRegistrationStore_1a44cd488ee9ebe1031dca321ee2efe7d6" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::string, <ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref> &gt;</type>
+        <definition>std::map&lt;std::string, OAuthClientRegistration&gt; cppmcp::client::ClientRegistrationStore::entries_</definition>
+        <argsstring></argsstring>
+        <name>entries_</name>
+        <qualifiedname>cppmcp::client::ClientRegistrationStore::entries_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="106" column="14" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1ClientRegistrationStore_1af55fc471db62d6ca04153f714a85d9ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::client::ClientRegistrationStore::put</definition>
+        <argsstring>(std::string issuer, OAuthClientRegistration registration)</argsstring>
+        <name>put</name>
+        <qualifiedname>cppmcp::client::ClientRegistrationStore::put</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>issuer</declname>
+        </param>
+        <param>
+          <type><ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref></type>
+          <declname>registration</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="100" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1client_1_1ClientRegistrationStore_1a3d5694af9bfc564d5763fb11f1849e1e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1client_1_1OAuthClientRegistration" kindref="compound">OAuthClientRegistration</ref> &gt;</type>
+        <definition>std::optional&lt; OAuthClientRegistration &gt; cppmcp::client::ClientRegistrationStore::get</definition>
+        <argsstring>(std::string_view issuer) const</argsstring>
+        <name>get</name>
+        <qualifiedname>cppmcp::client::ClientRegistrationStore::get</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>issuer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="101" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/oauth_provider.hpp" line="98" column="1" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="98" bodyend="107"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1client_1_1ClientRegistrationStore_1a44cd488ee9ebe1031dca321ee2efe7d6" prot="private" virt="non-virtual"><scope>cppmcp::client::ClientRegistrationStore</scope><name>entries_</name></member>
+      <member refid="classcppmcp_1_1client_1_1ClientRegistrationStore_1a3d5694af9bfc564d5763fb11f1849e1e" prot="public" virt="non-virtual"><scope>cppmcp::client::ClientRegistrationStore</scope><name>get</name></member>
+      <member refid="classcppmcp_1_1client_1_1ClientRegistrationStore_1a9a67097205ab6c32718334cdf5bd83ea" prot="private" virt="non-virtual"><scope>cppmcp::client::ClientRegistrationStore</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1client_1_1ClientRegistrationStore_1af55fc471db62d6ca04153f714a85d9ae" prot="public" virt="non-virtual"><scope>cppmcp::client::ClientRegistrationStore</scope><name>put</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

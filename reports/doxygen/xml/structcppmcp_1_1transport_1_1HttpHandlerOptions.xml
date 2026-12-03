@@ -1,0 +1,408 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1transport_1_1HttpHandlerOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::transport::HttpHandlerOptions</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a8fa2ae26f66db2217e8b5da071c1cbc4" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::HttpHandlerOptions::path</definition>
+        <argsstring></argsstring>
+        <name>path</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::path</qualifiedname>
+        <initializer>= &quot;/mcp&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="120" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a56d0d5b2bd6e19b0956ef0a40e7a8013" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::HttpHandlerOptions::legacy_sse_enabled</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_enabled</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_enabled</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="121" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ad728b9f76f3b5829eee6a1b9dc0aa56f" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::HttpHandlerOptions::legacy_sse_only</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_only</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_only</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="122" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ab6199467c2fed89b207b93b09fd07b23" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::HttpHandlerOptions::legacy_sse_path</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_path</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_path</qualifiedname>
+        <initializer>= &quot;/sse&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="123" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a5c4937cf5a3a25b53bc1d72e4cea2b7e" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::HttpHandlerOptions::legacy_messages_path</definition>
+        <argsstring></argsstring>
+        <name>legacy_messages_path</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_messages_path</qualifiedname>
+        <initializer>= &quot;/messages&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="124" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1abc6ae01053d62f68a3e991b0e3455bae" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::HttpHandlerOptions::legacy_sse_endpoint_origin</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_endpoint_origin</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_endpoint_origin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="125" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a61ccda074d583c81bfb83af93040fdd4" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::transport::HttpHandlerOptions::legacy_sse_idle_timeout</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_idle_timeout</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_idle_timeout</qualifiedname>
+        <initializer>{300000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="126" column="31" bodyfile="cppmcp/transport/http.hpp" bodystart="126" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1aa77a328119e2c42d3c7c6a06a71be0d8" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::transport::HttpHandlerOptions::legacy_sse_absolute_timeout</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_absolute_timeout</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_absolute_timeout</qualifiedname>
+        <initializer>{3600000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="127" column="31" bodyfile="cppmcp/transport/http.hpp" bodystart="127" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a4e4c59cbeaa3f7ca40be88fc9c35c6d3" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::HttpHandlerOptions::legacy_sse_max_sessions</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_max_sessions</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_max_sessions</qualifiedname>
+        <initializer>= 128</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="128" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="128" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ad98ca9caca904f965ac82fe9d08fc682" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::HttpHandlerOptions::legacy_sse_outbound_queue_max_bytes</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_outbound_queue_max_bytes</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_outbound_queue_max_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="129" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a8621d82945c5b177425062449477d677" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::HttpHandlerOptions::legacy_sse_max_message_bytes</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_max_message_bytes</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_max_message_bytes</qualifiedname>
+        <initializer>= 4 * 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="130" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="130" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a484ae965baafa82921d9bf8e73d31431" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::HttpHandlerOptions::legacy_sse_max_requests_per_second</definition>
+        <argsstring></argsstring>
+        <name>legacy_sse_max_requests_per_second</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::legacy_sse_max_requests_per_second</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="131" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="131" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a0bbd75827a96fcea8f05fa50eff18b84" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701" kindref="member">HttpMode</ref></type>
+        <definition>HttpMode cppmcp::transport::HttpHandlerOptions::mode</definition>
+        <argsstring></argsstring>
+        <name>mode</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::mode</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701a58ea30808cddb9aabed5fa82e95aac8b" kindref="member">HttpMode::dual</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="132" column="14" bodyfile="cppmcp/transport/http.hpp" bodystart="132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a83857f6d77591a02cdec2e216998779b" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112b" kindref="member">HttpResponseMode</ref></type>
+        <definition>HttpResponseMode cppmcp::transport::HttpHandlerOptions::response_mode</definition>
+        <argsstring></argsstring>
+        <name>response_mode</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::response_mode</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112ba2bd9c0ed00116be1258e0cc66617d7c8" kindref="member">HttpResponseMode::automatic</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="133" column="22" bodyfile="cppmcp/transport/http.hpp" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a645a86aeea7a5ab59af22c90bc7d2aa2" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::transport::HttpHandlerOptions::ping_interval</definition>
+        <argsstring></argsstring>
+        <name>ping_interval</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::ping_interval</qualifiedname>
+        <initializer>{500}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="134" column="31" bodyfile="cppmcp/transport/http.hpp" bodystart="134" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1aa69864e3c289dfa51ef17355cc0229a1" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::transport::HttpHandlerOptions::notification_min_interval</definition>
+        <argsstring></argsstring>
+        <name>notification_min_interval</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::notification_min_interval</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="135" column="31" bodyfile="cppmcp/transport/http.hpp" bodystart="135" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a34d3e73d9b6a3378d17551f5098a913b" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::HttpHandlerOptions::max_notifications_per_request</definition>
+        <argsstring></argsstring>
+        <name>max_notifications_per_request</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::max_notifications_per_request</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="136" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a54d6af1bd6a2c50202f85fc7098aa138" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::transport::HttpHandlerOptions::input_request_timeout</definition>
+        <argsstring></argsstring>
+        <name>input_request_timeout</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::input_request_timeout</qualifiedname>
+        <initializer>{30000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="137" column="31" bodyfile="cppmcp/transport/http.hpp" bodystart="137" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a9d5975d79477beeee657da21e9b3f0a1" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::HttpHandlerOptions::allowed_origins</definition>
+        <argsstring></argsstring>
+        <name>allowed_origins</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::allowed_origins</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="138" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a10a754600aa92c244ad696302c04acac" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::HttpHandlerOptions::allowed_hosts</definition>
+        <argsstring></argsstring>
+        <name>allowed_hosts</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::allowed_hosts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="139" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a2c42f5606b694c1c8028d1e138fa338f" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1transport_1_1HttpRequest" kindref="compound">HttpRequest</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;bool(const HttpRequest&amp;)&gt; cppmcp::transport::HttpHandlerOptions::authenticator</definition>
+        <argsstring></argsstring>
+        <name>authenticator</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::authenticator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="140" column="19" bodyfile="cppmcp/transport/http.hpp" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ac3b3c8a0187f4af03b38b1f2064615ba" prot="public" static="no" mutable="no">
+        <type>std::function&lt; std::string(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1transport_1_1HttpRequest" kindref="compound">HttpRequest</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;std::string(const HttpRequest&amp;)&gt; cppmcp::transport::HttpHandlerOptions::request_state_subject</definition>
+        <argsstring></argsstring>
+        <name>request_state_subject</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::request_state_subject</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="141" column="19" bodyfile="cppmcp/transport/http.hpp" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a74ad4695a95bc0f851ee2d9f1332de09" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1auth_1_1ITokenVerifier" kindref="compound">auth::ITokenVerifier</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const auth::ITokenVerifier&gt; cppmcp::transport::HttpHandlerOptions::token_verifier</definition>
+        <argsstring></argsstring>
+        <name>token_verifier</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::token_verifier</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="142" column="21" bodyfile="cppmcp/transport/http.hpp" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a6d297c9f81bd3f5b2875412d8b11f8ee" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1auth_1_1IRateLimiter" kindref="compound">auth::IRateLimiter</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const auth::IRateLimiter&gt; cppmcp::transport::HttpHandlerOptions::failed_auth_rate_limiter</definition>
+        <argsstring></argsstring>
+        <name>failed_auth_rate_limiter</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::failed_auth_rate_limiter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="143" column="21" bodyfile="cppmcp/transport/http.hpp" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1HttpHandlerOptions_1abca7bd6f63f7b4d5f21f442269daacac" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions" kindref="compound">OAuthResourceOptions</ref> &gt;</type>
+        <definition>std::optional&lt;OAuthResourceOptions&gt; cppmcp::transport::HttpHandlerOptions::oauth</definition>
+        <argsstring></argsstring>
+        <name>oauth</name>
+        <qualifiedname>cppmcp::transport::HttpHandlerOptions::oauth</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="144" column="19" bodyfile="cppmcp/transport/http.hpp" bodystart="144" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="119" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="119" bodyend="145"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a10a754600aa92c244ad696302c04acac" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>allowed_hosts</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a9d5975d79477beeee657da21e9b3f0a1" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>allowed_origins</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a2c42f5606b694c1c8028d1e138fa338f" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>authenticator</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a6d297c9f81bd3f5b2875412d8b11f8ee" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>failed_auth_rate_limiter</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a54d6af1bd6a2c50202f85fc7098aa138" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>input_request_timeout</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a5c4937cf5a3a25b53bc1d72e4cea2b7e" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_messages_path</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1aa77a328119e2c42d3c7c6a06a71be0d8" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_absolute_timeout</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a56d0d5b2bd6e19b0956ef0a40e7a8013" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_enabled</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1abc6ae01053d62f68a3e991b0e3455bae" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_endpoint_origin</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a61ccda074d583c81bfb83af93040fdd4" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_idle_timeout</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a8621d82945c5b177425062449477d677" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_max_message_bytes</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a484ae965baafa82921d9bf8e73d31431" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_max_requests_per_second</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a4e4c59cbeaa3f7ca40be88fc9c35c6d3" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_max_sessions</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ad728b9f76f3b5829eee6a1b9dc0aa56f" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_only</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ad98ca9caca904f965ac82fe9d08fc682" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_outbound_queue_max_bytes</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ab6199467c2fed89b207b93b09fd07b23" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>legacy_sse_path</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a34d3e73d9b6a3378d17551f5098a913b" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>max_notifications_per_request</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a0bbd75827a96fcea8f05fa50eff18b84" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>mode</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1aa69864e3c289dfa51ef17355cc0229a1" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>notification_min_interval</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1abca7bd6f63f7b4d5f21f442269daacac" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>oauth</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a8fa2ae26f66db2217e8b5da071c1cbc4" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>path</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a645a86aeea7a5ab59af22c90bc7d2aa2" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>ping_interval</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ac3b3c8a0187f4af03b38b1f2064615ba" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>request_state_subject</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a83857f6d77591a02cdec2e216998779b" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>response_mode</name></member>
+      <member refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a74ad4695a95bc0f851ee2d9f1332de09" prot="public" virt="non-virtual"><scope>cppmcp::transport::HttpHandlerOptions</scope><name>token_verifier</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

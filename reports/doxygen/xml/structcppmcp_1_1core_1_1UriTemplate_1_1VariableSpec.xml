@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1UriTemplate_1_1VariableSpec" kind="struct" language="C++" prot="private">
+    <compoundname>cppmcp::core::UriTemplate::VariableSpec</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1UriTemplate_1_1VariableSpec_1a0a13befccef7781d4f18ed5db5cba241" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::UriTemplate::VariableSpec::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::core::UriTemplate::VariableSpec::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="26" column="21" bodyfile="cppmcp/core/uri_template.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1UriTemplate_1_1VariableSpec_1ab7549f0b0de3eb03f03d8a7564ccd394" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::UriTemplate::VariableSpec::explode</definition>
+        <argsstring></argsstring>
+        <name>explode</name>
+        <qualifiedname>cppmcp::core::UriTemplate::VariableSpec::explode</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="27" column="14" bodyfile="cppmcp/core/uri_template.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1UriTemplate_1_1VariableSpec_1ac822f0b65acccc7a5a826836b8b947ca" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::size_t &gt;</type>
+        <definition>std::optional&lt;std::size_t&gt; cppmcp::core::UriTemplate::VariableSpec::prefix</definition>
+        <argsstring></argsstring>
+        <name>prefix</name>
+        <qualifiedname>cppmcp::core::UriTemplate::VariableSpec::prefix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="28" column="23" bodyfile="cppmcp/core/uri_template.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/uri_template.hpp" line="25" column="5" bodyfile="cppmcp/core/uri_template.hpp" bodystart="25" bodyend="29"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1UriTemplate_1_1VariableSpec_1ab7549f0b0de3eb03f03d8a7564ccd394" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate::VariableSpec</scope><name>explode</name></member>
+      <member refid="structcppmcp_1_1core_1_1UriTemplate_1_1VariableSpec_1a0a13befccef7781d4f18ed5db5cba241" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate::VariableSpec</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1core_1_1UriTemplate_1_1VariableSpec_1ac822f0b65acccc7a5a826836b8b947ca" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate::VariableSpec</scope><name>prefix</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

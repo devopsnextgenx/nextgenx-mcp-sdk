@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="limits_8hpp" kind="file" language="C++">
+    <compoundname>limits.hpp</compoundname>
+    <includes local="no">chrono</includes>
+    <includes local="no">cstddef</includes>
+    <includedby refid="server_8hpp" local="yes">cppmcp/server.hpp</includedby>
+    <includedby refid="http_8hpp" local="yes">cppmcp/transport/http.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>cppmcp/core/limits.hpp</label>
+        <link refid="limits_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>chrono</label>
+      </node>
+      <node id="3">
+        <label>cstddef</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>cppmcp/apps/host/bridge.hpp</label>
+        <link refid="bridge_8hpp"/>
+      </node>
+      <node id="3">
+        <label>cppmcp/client.hpp</label>
+        <link refid="client_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>cppmcp/client/token_store_adapters.hpp</label>
+        <link refid="token__store__adapters_8hpp"/>
+      </node>
+      <node id="1">
+        <label>cppmcp/core/limits.hpp</label>
+        <link refid="limits_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>cppmcp/server/apps.hpp</label>
+        <link refid="server_2apps_8hpp"/>
+      </node>
+      <node id="6">
+        <label>cppmcp/server/features.hpp</label>
+        <link refid="features_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cppmcp/server/file_resource_provider.hpp</label>
+        <link refid="file__resource__provider_8hpp"/>
+      </node>
+      <node id="8">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>cppmcp/transport/http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structcppmcp_1_1ServerLimits" prot="public">cppmcp::ServerLimits</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;chrono&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp" kindref="compound">cppmcp</ref><sp/>{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="structcppmcp_1_1ServerLimits" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1ServerLimits" kindref="compound">ServerLimits</ref><sp/>{</highlight></codeline>
+<codeline lineno="10" refid="structcppmcp_1_1ServerLimits_1a0ea9f9f922cd3597e075956a7d9863be" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a0ea9f9f922cd3597e075956a7d9863be" kindref="member">max_http_header_bytes</ref><sp/>=<sp/>32<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="11" refid="structcppmcp_1_1ServerLimits_1a15a7e670ee729c57e06050532fb8339f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a15a7e670ee729c57e06050532fb8339f" kindref="member">max_http_body_bytes</ref><sp/>=<sp/>16<sp/>*<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="12" refid="structcppmcp_1_1ServerLimits_1aea2622b26baf583b72dda2689cc33a0b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aea2622b26baf583b72dda2689cc33a0b" kindref="member">max_http_target_bytes</ref><sp/>=<sp/>8192;</highlight></codeline>
+<codeline lineno="13" refid="structcppmcp_1_1ServerLimits_1a06c64d79844ed184d3795e16effc1f4c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1ServerLimits_1a06c64d79844ed184d3795e16effc1f4c" kindref="member">http_header_timeout</ref>{5000};</highlight></codeline>
+<codeline lineno="14" refid="structcppmcp_1_1ServerLimits_1af18bacabd6c041ce12da4e95b7603991" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1ServerLimits_1af18bacabd6c041ce12da4e95b7603991" kindref="member">http_body_timeout</ref>{10000};</highlight></codeline>
+<codeline lineno="15" refid="structcppmcp_1_1ServerLimits_1ae47dc53d69fbd684d3e4ad98e48ca875" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1ServerLimits_1ae47dc53d69fbd684d3e4ad98e48ca875" kindref="member">http_idle_timeout</ref>{30000};</highlight></codeline>
+<codeline lineno="16" refid="structcppmcp_1_1ServerLimits_1aebba84c5e66e9d83bc010b30d7a3196c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aebba84c5e66e9d83bc010b30d7a3196c" kindref="member">max_connections</ref><sp/>=<sp/>4096;</highlight></codeline>
+<codeline lineno="17" refid="structcppmcp_1_1ServerLimits_1a2f62d71f2fca8abde2bc080938a64222" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a2f62d71f2fca8abde2bc080938a64222" kindref="member">max_sessions</ref><sp/>=<sp/>4096;</highlight></codeline>
+<codeline lineno="18" refid="structcppmcp_1_1ServerLimits_1a65fbf320845961dc0ad03844f6f0d4d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a65fbf320845961dc0ad03844f6f0d4d8" kindref="member">sse_queue_max_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="19" refid="structcppmcp_1_1ServerLimits_1abc6c3478060acf740eab5549ccc49f89" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1abc6c3478060acf740eab5549ccc49f89" kindref="member">sse_max_streams</ref><sp/>=<sp/>4096;</highlight></codeline>
+<codeline lineno="20" refid="structcppmcp_1_1ServerLimits_1af129cb6ac803b0919ad2fd78c85b8df5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1af129cb6ac803b0919ad2fd78c85b8df5" kindref="member">max_subscriptions</ref><sp/>=<sp/>1000;</highlight></codeline>
+<codeline lineno="21" refid="structcppmcp_1_1ServerLimits_1a61a553847bc09d89bb30fa1b88c731e2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a61a553847bc09d89bb30fa1b88c731e2" kindref="member">max_subscription_selectors</ref><sp/>=<sp/>16;</highlight></codeline>
+<codeline lineno="22" refid="structcppmcp_1_1ServerLimits_1a320afb0ef4fff313a573821724133adc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a320afb0ef4fff313a573821724133adc" kindref="member">task_max_per_principal</ref><sp/>=<sp/>16;</highlight></codeline>
+<codeline lineno="23" refid="structcppmcp_1_1ServerLimits_1a6f26ebeb2b8c283c13f926094cfa7cf2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a6f26ebeb2b8c283c13f926094cfa7cf2" kindref="member">task_max_global</ref><sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="24" refid="structcppmcp_1_1ServerLimits_1a9565a37493cafbc3308f3e1b65aeb051" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1ServerLimits_1a9565a37493cafbc3308f3e1b65aeb051" kindref="member">task_ttl</ref>{60000};</highlight></codeline>
+<codeline lineno="25" refid="structcppmcp_1_1ServerLimits_1a6a102142c35ba9833e5b29fd013f366b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a6a102142c35ba9833e5b29fd013f366b" kindref="member">task_max_result_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="26" refid="structcppmcp_1_1ServerLimits_1aefa16627a9697bf1dd1f296c72db8092" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aefa16627a9697bf1dd1f296c72db8092" kindref="member">task_max_status_bytes</ref><sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="27" refid="structcppmcp_1_1ServerLimits_1ab953a707f81a851a5478bad912ed6613" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1ab953a707f81a851a5478bad912ed6613" kindref="member">schema_max_size_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="28" refid="structcppmcp_1_1ServerLimits_1aa0adb7b58ae9454a98841ad952039183" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aa0adb7b58ae9454a98841ad952039183" kindref="member">schema_max_depth</ref><sp/>=<sp/>64;</highlight></codeline>
+<codeline lineno="29" refid="structcppmcp_1_1ServerLimits_1afdadb875ae1505db261e11a8a762ddc9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1afdadb875ae1505db261e11a8a762ddc9" kindref="member">schema_max_ref_depth</ref><sp/>=<sp/>32;</highlight></codeline>
+<codeline lineno="30" refid="structcppmcp_1_1ServerLimits_1a0af9f1b1185940a4daad359620bbbf0e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a0af9f1b1185940a4daad359620bbbf0e" kindref="member">regex_max_input_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="31" refid="structcppmcp_1_1ServerLimits_1adc3cb6de3763df53cceaebfa585225df" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1adc3cb6de3763df53cceaebfa585225df" kindref="member">uri_template_max_bytes</ref><sp/>=<sp/>8192;</highlight></codeline>
+<codeline lineno="32" refid="structcppmcp_1_1ServerLimits_1a96119b258e9e5acbf9e04ca6ac7d9d86" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a96119b258e9e5acbf9e04ca6ac7d9d86" kindref="member">cursor_max_bytes</ref><sp/>=<sp/>4096;</highlight></codeline>
+<codeline lineno="33" refid="structcppmcp_1_1ServerLimits_1a980d771d0be78dfae60b8090284492ca" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a980d771d0be78dfae60b8090284492ca" kindref="member">request_state_max_bytes</ref><sp/>=<sp/>8192;</highlight></codeline>
+<codeline lineno="34" refid="structcppmcp_1_1ServerLimits_1aa1bb9cf06aa618d44f3814a883fc5096" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aa1bb9cf06aa618d44f3814a883fc5096" kindref="member">resource_read_max_bytes</ref><sp/>=<sp/>16<sp/>*<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="35" refid="structcppmcp_1_1ServerLimits_1a12553f25663dc38107464f0955938cdb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a12553f25663dc38107464f0955938cdb" kindref="member">jwks_cache_max_entries</ref><sp/>=<sp/>128;</highlight></codeline>
+<codeline lineno="36" refid="structcppmcp_1_1ServerLimits_1a3826c7ce9800af0017c2a503e78951e3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a3826c7ce9800af0017c2a503e78951e3" kindref="member">introspection_cache_max_entries</ref><sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="37" refid="structcppmcp_1_1ServerLimits_1aa3cb762e3bd2c49ad5d6a2fb35a1aefa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aa3cb762e3bd2c49ad5d6a2fb35a1aefa" kindref="member">jwt_max_bytes</ref><sp/>=<sp/>64<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="38" refid="structcppmcp_1_1ServerLimits_1ab361be37a0364741b9b07344fb38e863" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1ab361be37a0364741b9b07344fb38e863" kindref="member">message_max_bytes</ref><sp/>=<sp/>16<sp/>*<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="39" refid="structcppmcp_1_1ServerLimits_1a9c3b964ff78bdd919901b99a5a25299d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a9c3b964ff78bdd919901b99a5a25299d" kindref="member">sampling_max_requests</ref><sp/>=<sp/>64;</highlight></codeline>
+<codeline lineno="40" refid="structcppmcp_1_1ServerLimits_1aa5f95c3e26b9d7ff6f96448d918f71fa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aa5f95c3e26b9d7ff6f96448d918f71fa" kindref="member">roots_max_entries</ref><sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="41" refid="structcppmcp_1_1ServerLimits_1aee69a0a819e2b69595cfa1610cdeac58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aee69a0a819e2b69595cfa1610cdeac58" kindref="member">appbridge_message_max_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="42" refid="structcppmcp_1_1ServerLimits_1aaca93931568540d89f634032d75dde25" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aaca93931568540d89f634032d75dde25" kindref="member">appbridge_rate_limit</ref><sp/>=<sp/>100;</highlight></codeline>
+<codeline lineno="43" refid="structcppmcp_1_1ServerLimits_1a4b0e5a06cdeb01fbe85879ba438906e1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a4b0e5a06cdeb01fbe85879ba438906e1" kindref="member">legacy_sse_max_sessions</ref><sp/>=<sp/>128;</highlight></codeline>
+<codeline lineno="44" refid="structcppmcp_1_1ServerLimits_1a00fe2e591ae02102bf5f2715487538c2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a00fe2e591ae02102bf5f2715487538c2" kindref="member">legacy_sse_queue_max_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="45" refid="structcppmcp_1_1ServerLimits_1a2fe104f3398d1d6cbd335e62a98325e2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1a2fe104f3398d1d6cbd335e62a98325e2" kindref="member">legacy_sse_max_streams</ref><sp/>=<sp/>128;</highlight></codeline>
+<codeline lineno="46" refid="structcppmcp_1_1ServerLimits_1acaa69a9f998402b1e68af5702b87675b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1acaa69a9f998402b1e68af5702b87675b" kindref="member">legacy_sse_max_message_bytes</ref><sp/>=<sp/>4<sp/>*<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="47" refid="structcppmcp_1_1ServerLimits_1aae9593a77191e2de59f6a3ccebcc5f6a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerLimits_1aae9593a77191e2de59f6a3ccebcc5f6a" kindref="member">notifications_max_per_request</ref><sp/>=<sp/>100;</highlight></codeline>
+<codeline lineno="48" refid="structcppmcp_1_1ServerLimits_1a4f37fbec19de6baa8e8546c517b4735b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1ServerLimits_1a4f37fbec19de6baa8e8546c517b4735b" kindref="member">request_state_ttl</ref>{600000};</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="structcppmcp_1_1ServerLimits_1a7c26a79878fb87f4fc63b639bba772fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ServerLimits" kindref="compound">ServerLimits</ref><sp/><ref refid="structcppmcp_1_1ServerLimits_1a7c26a79878fb87f4fc63b639bba772fd" kindref="member">strict</ref>();</highlight></codeline>
+<codeline lineno="51" refid="structcppmcp_1_1ServerLimits_1a177ad5ca6ad6cc50637b05939651df2a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ServerLimits" kindref="compound">ServerLimits</ref><sp/><ref refid="structcppmcp_1_1ServerLimits_1a177ad5ca6ad6cc50637b05939651df2a" kindref="member">permissive</ref>();</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/core/limits.hpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,841 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="server_8hpp" kind="file" language="C++">
+    <compoundname>server.hpp</compoundname>
+    <includes local="no">atomic</includes>
+    <includes local="no">chrono</includes>
+    <includes local="no">functional</includes>
+    <includes local="no">map</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">mutex</includes>
+    <includes local="no">optional</includes>
+    <includes local="no">stop_token</includes>
+    <includes local="no">string</includes>
+    <includes local="no">thread</includes>
+    <includes local="no">vector</includes>
+    <includes local="no">set</includes>
+    <includes local="no">nlohmann/json.hpp</includes>
+    <includes refid="auth__context_8hpp" local="yes">cppmcp/auth/auth_context.hpp</includes>
+    <includes refid="scope__authorization_8hpp" local="yes">cppmcp/auth/scope_authorization.hpp</includes>
+    <includes refid="json__rpc_8hpp" local="yes">cppmcp/core/json_rpc.hpp</includes>
+    <includes refid="json__schema_8hpp" local="yes">cppmcp/core/json_schema.hpp</includes>
+    <includes refid="meta_8hpp" local="yes">cppmcp/core/meta.hpp</includes>
+    <includes refid="limits_8hpp" local="yes">cppmcp/core/limits.hpp</includes>
+    <includes refid="observability_8hpp" local="yes">cppmcp/core/observability.hpp</includes>
+    <includes refid="request__state_8hpp" local="yes">cppmcp/core/request_state.hpp</includes>
+    <includes refid="version_8hpp" local="yes">cppmcp/core/version.hpp</includes>
+    <includes refid="sampling_8hpp" local="yes">cppmcp/sampling.hpp</includes>
+    <includes refid="server_2tasks_8hpp" local="yes">cppmcp/server/tasks.hpp</includes>
+    <includes refid="http__server_8hpp" local="yes">cppmcp/transport/http_server.hpp</includes>
+    <includedby refid="client_8hpp" local="yes">cppmcp/client.hpp</includedby>
+    <includedby refid="server_2apps_8hpp" local="yes">cppmcp/server/apps.hpp</includedby>
+    <includedby refid="features_8hpp" local="yes">cppmcp/server/features.hpp</includedby>
+    <includedby refid="http_8hpp" local="yes">cppmcp/transport/http.hpp</includedby>
+    <incdepgraph>
+      <node id="15">
+        <label>cppmcp/auth/auth_context.hpp</label>
+        <link refid="auth__context_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>cppmcp/auth/scope_authorization.hpp</label>
+        <link refid="scope__authorization_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>cppmcp/core/json_rpc.hpp</label>
+        <link refid="json__rpc_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>cppmcp/core/json_schema.hpp</label>
+        <link refid="json__schema_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>cppmcp/core/limits.hpp</label>
+        <link refid="limits_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>cppmcp/core/meta.hpp</label>
+        <link refid="meta_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>cppmcp/core/observability.hpp</label>
+        <link refid="observability_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>cppmcp/core/request_state.hpp</label>
+        <link refid="request__state_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>cppmcp/core/transport.hpp</label>
+        <link refid="transport_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>cppmcp/core/version.hpp</label>
+        <link refid="version_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>cppmcp/sampling.hpp</label>
+        <link refid="sampling_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>cppmcp/server/tasks.hpp</label>
+        <link refid="server_2tasks_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>cppmcp/transport/http_server.hpp</label>
+        <link refid="http__server_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>atomic</label>
+      </node>
+      <node id="3">
+        <label>chrono</label>
+      </node>
+      <node id="33">
+        <label>condition_variable</label>
+      </node>
+      <node id="23">
+        <label>cstddef</label>
+      </node>
+      <node id="20">
+        <label>cstdint</label>
+      </node>
+      <node id="4">
+        <label>functional</label>
+      </node>
+      <node id="34">
+        <label>future</label>
+      </node>
+      <node id="5">
+        <label>map</label>
+      </node>
+      <node id="6">
+        <label>memory</label>
+      </node>
+      <node id="7">
+        <label>mutex</label>
+      </node>
+      <node id="14">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="8">
+        <label>optional</label>
+      </node>
+      <node id="35">
+        <label>queue</label>
+      </node>
+      <node id="13">
+        <label>set</label>
+      </node>
+      <node id="16">
+        <label>stdexcept</label>
+      </node>
+      <node id="9">
+        <label>stop_token</label>
+      </node>
+      <node id="10">
+        <label>string</label>
+      </node>
+      <node id="17">
+        <label>string_view</label>
+      </node>
+      <node id="11">
+        <label>thread</label>
+      </node>
+      <node id="36">
+        <label>utility</label>
+      </node>
+      <node id="21">
+        <label>variant</label>
+      </node>
+      <node id="12">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>cppmcp/apps/host/bridge.hpp</label>
+        <link refid="bridge_8hpp"/>
+      </node>
+      <node id="2">
+        <label>cppmcp/client.hpp</label>
+        <link refid="client_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>cppmcp/client/token_store_adapters.hpp</label>
+        <link refid="token__store__adapters_8hpp"/>
+      </node>
+      <node id="1">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>cppmcp/server/apps.hpp</label>
+        <link refid="server_2apps_8hpp"/>
+      </node>
+      <node id="5">
+        <label>cppmcp/server/features.hpp</label>
+        <link refid="features_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>cppmcp/server/file_resource_provider.hpp</label>
+        <link refid="file__resource__provider_8hpp"/>
+      </node>
+      <node id="7">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>cppmcp/transport/http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structcppmcp_1_1ServerInfo" prot="public">cppmcp::ServerInfo</innerclass>
+    <innerclass refid="classcppmcp_1_1IRequestStateSubjectProvider" prot="public">cppmcp::IRequestStateSubjectProvider</innerclass>
+    <innerclass refid="structcppmcp_1_1ServerOptions" prot="public">cppmcp::ServerOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1ToolAnnotation" prot="public">cppmcp::ToolAnnotation</innerclass>
+    <innerclass refid="structcppmcp_1_1HeaderParamDefinition" prot="public">cppmcp::HeaderParamDefinition</innerclass>
+    <innerclass refid="structcppmcp_1_1InputRequired" prot="public">cppmcp::InputRequired</innerclass>
+    <innerclass refid="structcppmcp_1_1PromptResult" prot="public">cppmcp::PromptResult</innerclass>
+    <innerclass refid="structcppmcp_1_1ReadResult" prot="public">cppmcp::ReadResult</innerclass>
+    <innerclass refid="structcppmcp_1_1ToolResult" prot="public">cppmcp::ToolResult</innerclass>
+    <innerclass refid="structcppmcp_1_1ToolDefinition" prot="public">cppmcp::ToolDefinition</innerclass>
+    <innerclass refid="classcppmcp_1_1ToolBuilder" prot="public">cppmcp::ToolBuilder</innerclass>
+    <innerclass refid="classcppmcp_1_1ToolContext" prot="public">cppmcp::ToolContext</innerclass>
+    <innerclass refid="classcppmcp_1_1Server" prot="public">cppmcp::Server</innerclass>
+    <innerclass refid="structcppmcp_1_1Server_1_1CompiledToolSchemas" prot="private">cppmcp::Server::CompiledToolSchemas</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1transport">cppmcp::transport</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1examples">cppmcp::examples</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;atomic&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;chrono&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;functional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;map&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mutex&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stop_token&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;thread&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;set&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nlohmann/json.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="auth__context_8hpp" kindref="compound">cppmcp/auth/auth_context.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="scope__authorization_8hpp" kindref="compound">cppmcp/auth/scope_authorization.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="json__rpc_8hpp" kindref="compound">cppmcp/core/json_rpc.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="json__schema_8hpp" kindref="compound">cppmcp/core/json_schema.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="meta_8hpp" kindref="compound">cppmcp/core/meta.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="limits_8hpp" kindref="compound">cppmcp/core/limits.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="observability_8hpp" kindref="compound">cppmcp/core/observability.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="request__state_8hpp" kindref="compound">cppmcp/core/request_state.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="version_8hpp" kindref="compound">cppmcp/core/version.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="sampling_8hpp" kindref="compound">cppmcp/sampling.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="server_2tasks_8hpp" kindref="compound">cppmcp/server/tasks.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="http__server_8hpp" kindref="compound">cppmcp/transport/http_server.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp" kindref="compound">cppmcp</ref><sp/>{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">AppBuilder;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36" refid="namespacecppmcp_1_1transport" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">transport<sp/>{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1HttpOptions" kindref="compound">HttpOptions</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1McpHttpHandler" kindref="compound">McpHttpHandler</ref>;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" kindref="compound">SubscriptionRegistry</ref>;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>transport</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="namespacecppmcp_1_1examples" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">examples<sp/>{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry" kindref="compound">FeatureRegistry</ref>;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1examples_1_1PromptBuilder" kindref="compound">PromptBuilder</ref>;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1examples_1_1ResourceBuilder" kindref="compound">ResourceBuilder</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1examples_1_1ResourceTemplateBuilder" kindref="compound">ResourceTemplateBuilder</ref>;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>examples</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="structcppmcp_1_1ServerInfo" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1ServerInfo" kindref="compound">ServerInfo</ref><sp/>{</highlight></codeline>
+<codeline lineno="50" refid="structcppmcp_1_1ServerInfo_1a66a7d3c97c33255be4eaac87cb45fa6a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1ServerInfo_1a66a7d3c97c33255be4eaac87cb45fa6a" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="51" refid="structcppmcp_1_1ServerInfo_1a6bb65840a2a85bdb46cfa377e766690c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1ServerInfo_1a6bb65840a2a85bdb46cfa377e766690c" kindref="member">title</ref>;</highlight></codeline>
+<codeline lineno="52" refid="structcppmcp_1_1ServerInfo_1a2e16aaa45cf3f76c2ab7f4fd2f9a05b8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1ServerInfo_1a2e16aaa45cf3f76c2ab7f4fd2f9a05b8" kindref="member">version</ref>;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="classcppmcp_1_1IRequestStateSubjectProvider" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1IRequestStateSubjectProvider" kindref="compound">IRequestStateSubjectProvider</ref><sp/>{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="57" refid="classcppmcp_1_1IRequestStateSubjectProvider_1a9512acb6ddaf933cbd805d9ca2ffa480" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1IRequestStateSubjectProvider_1a9512acb6ddaf933cbd805d9ca2ffa480" kindref="member">~IRequestStateSubjectProvider</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="58" refid="classcppmcp_1_1IRequestStateSubjectProvider_1a8a91af67cf0e183b4a74f9992cb5ad57" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="classcppmcp_1_1IRequestStateSubjectProvider_1a8a91af67cf0e183b4a74f9992cb5ad57" kindref="member">subject</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref>&amp;<sp/>request)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61" refid="structcppmcp_1_1ServerOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1ServerOptions" kindref="compound">ServerOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="62" refid="structcppmcp_1_1ServerOptions_1ab33cbd13449129da576505ca5ba26930" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ServerLimits" kindref="compound">ServerLimits</ref><sp/><ref refid="structcppmcp_1_1ServerOptions_1ab33cbd13449129da576505ca5ba26930" kindref="member">limits</ref>;</highlight></codeline>
+<codeline lineno="63" refid="structcppmcp_1_1ServerOptions_1a90b7043c29b458556f7937c38365c0f6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits" kindref="compound">core::SchemaValidationLimits</ref><sp/><ref refid="structcppmcp_1_1ServerOptions_1a90b7043c29b458556f7937c38365c0f6" kindref="member">schema_limits</ref>;</highlight></codeline>
+<codeline lineno="64" refid="structcppmcp_1_1ServerOptions_1a8154f11e5e68bfa285f27b94b9651594" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;core::RequestStateKey&gt;<sp/><ref refid="structcppmcp_1_1ServerOptions_1a8154f11e5e68bfa285f27b94b9651594" kindref="member">request_state_keys</ref>;</highlight></codeline>
+<codeline lineno="65" refid="structcppmcp_1_1ServerOptions_1af1508e0b35bffba96b3c7e8f903b0aa7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::seconds<sp/><ref refid="structcppmcp_1_1ServerOptions_1af1508e0b35bffba96b3c7e8f903b0aa7" kindref="member">request_state_ttl</ref>{600};</highlight></codeline>
+<codeline lineno="66" refid="structcppmcp_1_1ServerOptions_1a8a7719532cc83fc76031972631158777" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerOptions_1a8a7719532cc83fc76031972631158777" kindref="member">max_request_state_bytes</ref><sp/>=<sp/>8192;</highlight></codeline>
+<codeline lineno="67" refid="structcppmcp_1_1ServerOptions_1af288b7daa17b25b9b22fbf02ec03aa8d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerOptions_1af288b7daa17b25b9b22fbf02ec03aa8d" kindref="member">max_mrtr_rounds</ref><sp/>=<sp/>10;</highlight></codeline>
+<codeline lineno="68" refid="structcppmcp_1_1ServerOptions_1ae8bcf6ef547e3b076ff5aafcb8e2e832" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;ITaskStore&gt;<sp/><ref refid="structcppmcp_1_1ServerOptions_1ae8bcf6ef547e3b076ff5aafcb8e2e832" kindref="member">task_store</ref><sp/>=<sp/>std::make_shared&lt;InMemoryTaskStore&gt;();</highlight></codeline>
+<codeline lineno="69" refid="structcppmcp_1_1ServerOptions_1ab79d1044253f7e6f99a432f290d847ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1ServerOptions_1ab79d1044253f7e6f99a432f290d847ae" kindref="member">task_ttl</ref>{60000};</highlight></codeline>
+<codeline lineno="70" refid="structcppmcp_1_1ServerOptions_1a769bf1b298db61842235fa0ad441d7e1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerOptions_1a769bf1b298db61842235fa0ad441d7e1" kindref="member">task_max_per_principal</ref><sp/>=<sp/>16;</highlight></codeline>
+<codeline lineno="71" refid="structcppmcp_1_1ServerOptions_1a10bf46e8fab1d7f866523c230cc810cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerOptions_1a10bf46e8fab1d7f866523c230cc810cf" kindref="member">task_max_global</ref><sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="72" refid="structcppmcp_1_1ServerOptions_1aaa06b67d367033814804eae64c450027" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerOptions_1aaa06b67d367033814804eae64c450027" kindref="member">task_max_result_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="73" refid="structcppmcp_1_1ServerOptions_1a22d4fb62c0ed7e90a13da432a5939c94" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerOptions_1a22d4fb62c0ed7e90a13da432a5939c94" kindref="member">task_max_status_message_bytes</ref><sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="74" refid="structcppmcp_1_1ServerOptions_1a54d20c6c87bc7af0b0550f00e48ebe12" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1ServerOptions_1a54d20c6c87bc7af0b0550f00e48ebe12" kindref="member">task_poll_interval</ref>{250};</highlight></codeline>
+<codeline lineno="75" refid="structcppmcp_1_1ServerOptions_1a2e53d7b5ecaf8ddcddd1ff0113c1b740" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1ServerOptions_1a2e53d7b5ecaf8ddcddd1ff0113c1b740" kindref="member">max_sampling_tool_iterations</ref><sp/>=<sp/>8;</highlight></codeline>
+<codeline lineno="76" refid="structcppmcp_1_1ServerOptions_1a4b8993d4ee9ea048237df154a8a3a65e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;const<sp/>core::IRequestStateCodec&gt;<sp/><ref refid="structcppmcp_1_1ServerOptions_1a4b8993d4ee9ea048237df154a8a3a65e" kindref="member">request_state_codec</ref>;</highlight></codeline>
+<codeline lineno="77" refid="structcppmcp_1_1ServerOptions_1a33a56c5dadda6b042e3fde64038e1151" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;const<sp/>IRequestStateSubjectProvider&gt;<sp/><ref refid="structcppmcp_1_1ServerOptions_1a33a56c5dadda6b042e3fde64038e1151" kindref="member">subject_provider</ref>;</highlight></codeline>
+<codeline lineno="78" refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770" kindref="member">AppsListing</ref><sp/>{<sp/><ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770af9f90eeaf400d228facde6bc48da5cfb" kindref="member">always</ref>,<sp/><ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770af11c177ae0a31aa44b0a2aa47abf6110" kindref="member">supported_only</ref><sp/>};</highlight></codeline>
+<codeline lineno="79" refid="structcppmcp_1_1ServerOptions_1a5dec4407455ceb91164a5087985adc22" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770" kindref="member">AppsListing</ref><sp/><ref refid="structcppmcp_1_1ServerOptions_1a5dec4407455ceb91164a5087985adc22" kindref="member">apps_listing</ref><sp/>=<sp/><ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770af9f90eeaf400d228facde6bc48da5cfb" kindref="member">AppsListing::always</ref>;</highlight></codeline>
+<codeline lineno="80" refid="structcppmcp_1_1ServerOptions_1a414f33d52e4a502b69c0deceff4ae206" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ServerOptions_1a414f33d52e4a502b69c0deceff4ae206" kindref="member">apps_emit_flat_alias</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83" refid="structcppmcp_1_1ToolAnnotation" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1ToolAnnotation" kindref="compound">ToolAnnotation</ref><sp/>{</highlight></codeline>
+<codeline lineno="84" refid="structcppmcp_1_1ToolAnnotation_1aa1079d1c98dbff64ceebb092d8ccc3c5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolAnnotation_1aa1079d1c98dbff64ceebb092d8ccc3c5" kindref="member">read_only_hint</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="85" refid="structcppmcp_1_1ToolAnnotation_1afd547ff75b4b1410422567d2fc32061f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolAnnotation_1afd547ff75b4b1410422567d2fc32061f" kindref="member">destructive_hint</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="86" refid="structcppmcp_1_1ToolAnnotation_1a0cc34400731ac4870172f8f46114cc6b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolAnnotation_1a0cc34400731ac4870172f8f46114cc6b" kindref="member">idempotent_hint</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="87" refid="structcppmcp_1_1ToolAnnotation_1aac741fc092b05130b615cf03d8d47379" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolAnnotation_1aac741fc092b05130b615cf03d8d47379" kindref="member">open_world_hint</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90" refid="structcppmcp_1_1HeaderParamDefinition" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1HeaderParamDefinition" kindref="compound">HeaderParamDefinition</ref><sp/>{</highlight></codeline>
+<codeline lineno="91" refid="structcppmcp_1_1HeaderParamDefinition_1a82bc63147ccc9fd617379e1bf3104e8e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1HeaderParamDefinition_1a82bc63147ccc9fd617379e1bf3104e8e" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="92" refid="structcppmcp_1_1HeaderParamDefinition_1aa7030f74f3b83ec4f9e1691bc7a937cb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1HeaderParamDefinition_1aa7030f74f3b83ec4f9e1691bc7a937cb" kindref="member">required</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="93" refid="structcppmcp_1_1HeaderParamDefinition_1a7f6cc26e7d10a42344c719e7ed69ea79" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1HeaderParamDefinition_1a7f6cc26e7d10a42344c719e7ed69ea79" kindref="member">type</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;string&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96" refid="structcppmcp_1_1InputRequired" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1InputRequired" kindref="compound">InputRequired</ref><sp/>{</highlight></codeline>
+<codeline lineno="97" refid="structcppmcp_1_1InputRequired_1a794153dc497a55b7b8ea7aef1c7de301" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1InputRequired_1a794153dc497a55b7b8ea7aef1c7de301" kindref="member">input_requests</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="98" refid="structcppmcp_1_1InputRequired_1a0552ecfd8cd3804f84f8628501312386" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1InputRequired_1a0552ecfd8cd3804f84f8628501312386" kindref="member">private_state</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100" refid="structcppmcp_1_1InputRequired_1a0cd8cd8e4ffd77365256ee48dc03b07a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1InputRequired_1a0cd8cd8e4ffd77365256ee48dc03b07a" kindref="member">to_json</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{{</highlight><highlight class="stringliteral">&quot;resultType&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;input_required&quot;</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight><highlight class="stringliteral">&quot;inputRequests&quot;</highlight><highlight class="normal">,<sp/><ref refid="structcppmcp_1_1InputRequired_1a794153dc497a55b7b8ea7aef1c7de301" kindref="member">input_requests</ref>},</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight><highlight class="stringliteral">&quot;privateState&quot;</highlight><highlight class="normal">,<sp/><ref refid="structcppmcp_1_1InputRequired_1a0552ecfd8cd3804f84f8628501312386" kindref="member">private_state</ref>}};</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="105"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="107" refid="structcppmcp_1_1PromptResult" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1PromptResult" kindref="compound">PromptResult</ref><sp/>{</highlight></codeline>
+<codeline lineno="108" refid="structcppmcp_1_1PromptResult_1a49613b7e9ba1f9c3f630d8fb204c6774" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1PromptResult_1a49613b7e9ba1f9c3f630d8fb204c6774" kindref="member">payload</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111" refid="structcppmcp_1_1ReadResult" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1ReadResult" kindref="compound">ReadResult</ref><sp/>{</highlight></codeline>
+<codeline lineno="112" refid="structcppmcp_1_1ReadResult_1aec1eae54d19ee385b6c922077bbf1ef5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1ReadResult_1aec1eae54d19ee385b6c922077bbf1ef5" kindref="member">payload</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="113"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115" refid="structcppmcp_1_1ToolResult" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref><sp/>{</highlight></codeline>
+<codeline lineno="116" refid="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" kindref="member">payload</ref>;</highlight></codeline>
+<codeline lineno="117" refid="structcppmcp_1_1ToolResult_1aeb83674e04cf5580d82c6bc6eb4910a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolResult_1aeb83674e04cf5580d82c6bc6eb4910a1" kindref="member">is_error</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119" refid="structcppmcp_1_1ToolResult_1af6bd6b66a4c708f3f04598683ff78a34" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref><sp/><ref refid="structcppmcp_1_1ToolResult_1af6bd6b66a4c708f3f04598683ff78a34" kindref="member">text</ref>(std::string<sp/><ref refid="structcppmcp_1_1ToolResult_1af6bd6b66a4c708f3f04598683ff78a34" kindref="member">text</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref>{nlohmann::json{{</highlight><highlight class="stringliteral">&quot;content&quot;</highlight><highlight class="normal">,<sp/>nlohmann::json::array(</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{{{</highlight><highlight class="stringliteral">&quot;type&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;text&quot;</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight><highlight class="stringliteral">&quot;text&quot;</highlight><highlight class="normal">,<sp/>std::move(<ref refid="structcppmcp_1_1ToolResult_1af6bd6b66a4c708f3f04598683ff78a34" kindref="member">text</ref>)}}})}},</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="125" refid="structcppmcp_1_1ToolResult_1a4013de4d3ed062f60dad67acec923d9d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref><sp/><ref refid="structcppmcp_1_1ToolResult_1a4013de4d3ed062f60dad67acec923d9d" kindref="member">structured</ref>(nlohmann::json<sp/>value,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">also_text</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" kindref="member">payload</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">also_text</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" kindref="member">payload</ref>[</highlight><highlight class="stringliteral">&quot;content&quot;</highlight><highlight class="normal">]<sp/>=<sp/>nlohmann::json::array(</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{{{</highlight><highlight class="stringliteral">&quot;type&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;text&quot;</highlight><highlight class="normal">},<sp/>{</highlight><highlight class="stringliteral">&quot;text&quot;</highlight><highlight class="normal">,<sp/>value.dump()}}});</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" kindref="member">payload</ref>[</highlight><highlight class="stringliteral">&quot;content&quot;</highlight><highlight class="normal">]<sp/>=<sp/>nlohmann::json::array();</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" kindref="member">payload</ref>[</highlight><highlight class="stringliteral">&quot;structuredContent&quot;</highlight><highlight class="normal">]<sp/>=<sp/>std::move(value);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref>{std::move(<ref refid="structcppmcp_1_1ToolResult_1a478adefdff3df1a0addf93c087a89d54" kindref="member">payload</ref>),<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="136" refid="structcppmcp_1_1ToolResult_1a2a982e66729807a086c3806c08109dd2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref><sp/><ref refid="structcppmcp_1_1ToolResult_1a2a982e66729807a086c3806c08109dd2" kindref="member">error_text</ref>(std::string<sp/>error)<sp/>{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref>{nlohmann::json{{</highlight><highlight class="stringliteral">&quot;content&quot;</highlight><highlight class="normal">,<sp/>nlohmann::json::array(</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{{{</highlight><highlight class="stringliteral">&quot;type&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;text&quot;</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight><highlight class="stringliteral">&quot;text&quot;</highlight><highlight class="normal">,<sp/>std::move(error)}}})}},</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="142" refid="structcppmcp_1_1ToolResult_1a4f9dfe5b9ea4f5a3545a4bd42b69029f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1InputRequired" kindref="compound">InputRequired</ref><sp/><ref refid="structcppmcp_1_1ToolResult_1a4f9dfe5b9ea4f5a3545a4bd42b69029f" kindref="member">input_required</ref>(nlohmann::json<sp/>input_requests,</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nlohmann::json<sp/>private_state<sp/>=<sp/>nlohmann::json::object())<sp/>{</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{std::move(input_requests),<sp/>std::move(private_state)};</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148" refid="namespacecppmcp_1a83dbf185a1d1324b516c01a475d39196" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1a83dbf185a1d1324b516c01a475d39196" kindref="member">ToolHandlerResult</ref><sp/>=<sp/>std::variant&lt;nlohmann::json,<sp/>ToolResult,<sp/>InputRequired&gt;;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref>;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref>;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153" refid="structcppmcp_1_1ToolDefinition" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1ToolDefinition" kindref="compound">ToolDefinition</ref><sp/>{</highlight></codeline>
+<codeline lineno="154" refid="structcppmcp_1_1ToolDefinition_1a54cd4da766f2b843894e3ed7f29016f7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1ToolDefinition_1a54cd4da766f2b843894e3ed7f29016f7" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="155" refid="structcppmcp_1_1ToolDefinition_1a153d66612314ee1c965ee23a1c710fc6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1ToolDefinition_1a153d66612314ee1c965ee23a1c710fc6" kindref="member">title</ref>;</highlight></codeline>
+<codeline lineno="156" refid="structcppmcp_1_1ToolDefinition_1a62adf0a59708ef7b845d14957006aaa7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1ToolDefinition_1a62adf0a59708ef7b845d14957006aaa7" kindref="member">description</ref>;</highlight></codeline>
+<codeline lineno="157" refid="structcppmcp_1_1ToolDefinition_1a1cbaa1b2c245c45fedc4e95d4f106332" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1ToolDefinition_1a1cbaa1b2c245c45fedc4e95d4f106332" kindref="member">input_schema</ref><sp/>=<sp/>nlohmann::json::object({{</highlight><highlight class="stringliteral">&quot;type&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;object&quot;</highlight><highlight class="normal">}});</highlight></codeline>
+<codeline lineno="158" refid="structcppmcp_1_1ToolDefinition_1ac502cfbdef7072a2c9c5ca9233e5e7aa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1ToolDefinition_1ac502cfbdef7072a2c9c5ca9233e5e7aa" kindref="member">output_schema</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="159" refid="structcppmcp_1_1ToolDefinition_1a1ca5ede1633b1cb350a3b1ca41786921" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ToolAnnotation" kindref="compound">ToolAnnotation</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1a1ca5ede1633b1cb350a3b1ca41786921" kindref="member">annotations</ref>;</highlight></codeline>
+<codeline lineno="160" refid="structcppmcp_1_1ToolDefinition_1aaaa71362a7976d70c80be65b0fcfed1f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1ToolDefinition_1aaaa71362a7976d70c80be65b0fcfed1f" kindref="member">meta</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="161" refid="structcppmcp_1_1ToolDefinition_1afcef1ec515ec33a13347b58b59b9b1b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1afcef1ec515ec33a13347b58b59b9b1b1" kindref="member">required_scopes</ref>{};</highlight></codeline>
+<codeline lineno="162" refid="structcppmcp_1_1ToolDefinition_1ac70121dcdfb0362b90ae2b0890ca00bc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1ac70121dcdfb0362b90ae2b0890ca00bc" kindref="member">dynamic_scope_requirements</ref>{};</highlight></codeline>
+<codeline lineno="163" refid="structcppmcp_1_1ToolDefinition_1af3a7712334a4aae988865175360f5541" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525" kindref="member">ToolTaskMode</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1af3a7712334a4aae988865175360f5541" kindref="member">task_mode</ref><sp/>=<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ac7561db7a418dd39b2201dfe110ab4a4" kindref="member">ToolTaskMode::never</ref>;</highlight></codeline>
+<codeline lineno="164" refid="structcppmcp_1_1ToolDefinition_1a57ffa45e96ae9e59834f85c5031ad437" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;<ref refid="namespacecppmcp_1a83dbf185a1d1324b516c01a475d39196" kindref="member">ToolHandlerResult</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;)&gt;<sp/><ref refid="structcppmcp_1_1ToolDefinition_1a57ffa45e96ae9e59834f85c5031ad437" kindref="member">handler</ref>;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166" refid="structcppmcp_1_1ToolDefinition_1aa28153c0cbdd6fd67df0ff5777387656" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1aa28153c0cbdd6fd67df0ff5777387656" kindref="member">header_param</ref>(std::string<sp/><ref refid="structcppmcp_1_1ToolDefinition_1a54cd4da766f2b843894e3ed7f29016f7" kindref="member">name</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>required<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">)<sp/>&amp;;</highlight></codeline>
+<codeline lineno="167" refid="structcppmcp_1_1ToolDefinition_1a12bfad79692775f5a3ddbc7020494f26" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1a12bfad79692775f5a3ddbc7020494f26" kindref="member">header_param</ref>(std::string<sp/><ref refid="structcppmcp_1_1ToolDefinition_1a54cd4da766f2b843894e3ed7f29016f7" kindref="member">name</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>required<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">)<sp/>&amp;&amp;;</highlight></codeline>
+<codeline lineno="168" refid="structcppmcp_1_1ToolDefinition_1aa08d2d42d1a224e0498f52e32ee4bff6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1aa08d2d42d1a224e0498f52e32ee4bff6" kindref="member">requires_scopes</ref>(<ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref><sp/>scopes)<sp/>&amp;;</highlight></codeline>
+<codeline lineno="169" refid="structcppmcp_1_1ToolDefinition_1afba4a95508413855401040e8e8afcfd5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1afba4a95508413855401040e8e8afcfd5" kindref="member">requires_scopes</ref>(<ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref><sp/>scopes)<sp/>&amp;&amp;;</highlight></codeline>
+<codeline lineno="170" refid="structcppmcp_1_1ToolDefinition_1aca8e4def5b249ce080bd8446a4b4a055" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1aca8e4def5b249ce080bd8446a4b4a055" kindref="member">requires_scopes</ref>(<ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">requirements</ref>)<sp/>&amp;;</highlight></codeline>
+<codeline lineno="171" refid="structcppmcp_1_1ToolDefinition_1a13d18da16155494c4ce333ef388b2f80" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/><ref refid="structcppmcp_1_1ToolDefinition_1a13d18da16155494c4ce333ef388b2f80" kindref="member">requires_scopes</ref>(<ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">requirements</ref>)<sp/>&amp;&amp;;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="174" refid="classcppmcp_1_1ToolBuilder" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/>{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="176" refid="classcppmcp_1_1ToolBuilder_1a71e12627041fbf3ce8ae8d4b60b6057e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolBuilder_1a71e12627041fbf3ce8ae8d4b60b6057e" kindref="member">ToolBuilder</ref>(<ref refid="structcppmcp_1_1ToolDefinition" kindref="compound">ToolDefinition</ref><sp/>tool);</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178" refid="classcppmcp_1_1ToolBuilder_1a86ad09b56ab256e24bbcf286d91af340" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolBuilder_1a86ad09b56ab256e24bbcf286d91af340" kindref="member">header_param</ref>(std::string<sp/>name,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>required<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="179" refid="classcppmcp_1_1ToolBuilder_1a762501325fea4015c4593aea08a85c8a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolBuilder_1a762501325fea4015c4593aea08a85c8a" kindref="member">requires_scopes</ref>(<ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref><sp/>scopes);</highlight></codeline>
+<codeline lineno="180" refid="classcppmcp_1_1ToolBuilder_1abbe3bde27796701a52a6245f95cabd56" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolBuilder_1abbe3bde27796701a52a6245f95cabd56" kindref="member">requires_scopes</ref>(<ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">requirements</ref>);</highlight></codeline>
+<codeline lineno="181" refid="classcppmcp_1_1ToolBuilder_1a109c1cc75e93a10aaac0518828de2c59" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolBuilder_1a109c1cc75e93a10aaac0518828de2c59" kindref="member">ui</ref>(std::string<sp/>resource_uri);</highlight></codeline>
+<codeline lineno="182" refid="classcppmcp_1_1ToolBuilder_1aced7cf93928d5e666b0d96839288ffc4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolBuilder_1aced7cf93928d5e666b0d96839288ffc4" kindref="member">visibility</ref>(std::vector&lt;std::string&gt;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">values</ref>);</highlight></codeline>
+<codeline lineno="183" refid="classcppmcp_1_1ToolBuilder_1a3a73657273405f88739c2072475de812" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolBuilder_1a3a73657273405f88739c2072475de812" kindref="member">task_mode</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525" kindref="member">ToolTaskMode</ref><sp/>mode);</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>validate_and_annotate();</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ToolDefinition" kindref="compound">ToolDefinition</ref><sp/>tool_;</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;HeaderParamDefinition&gt;<sp/>header_params_;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"></highlight></codeline>
+<codeline lineno="191" refid="classcppmcp_1_1ToolBuilder_1ac2055578ac48afabe5af487878450f68" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref>;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight></codeline>
+<codeline lineno="194" refid="classcppmcp_1_1ToolContext" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref><sp/>{</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="196" refid="classcppmcp_1_1ToolContext_1a48aaa5c706638bb0840e29ba855e6166" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolContext_1a48aaa5c706638bb0840e29ba855e6166" kindref="member">ToolContext</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="197" refid="classcppmcp_1_1ToolContext_1a04f99a6db0d345efec1372087fed2035" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolContext_1a04f99a6db0d345efec1372087fed2035" kindref="member">ToolContext</ref>(std::stop_token<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">cancellation</ref>,</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::function&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">(nlohmann::json)&gt;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">emitter</ref>,</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">request_params</ref><sp/>=<sp/>nlohmann::json::object(),</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">minimum_notification_interval</ref><sp/>=</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::chrono::milliseconds(0),</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">maximum_notifications</ref><sp/>=<sp/>100,</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="classcppmcp_1_1ToolContext_1a42fbcdd8f4d38382159eb14612a750d7" kindref="member">client_capabilities</ref><sp/>=<sp/>nlohmann::json::object());</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205" refid="classcppmcp_1_1ToolContext_1a6ec13870344e1cf2020f9edf3669fc0d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a6ec13870344e1cf2020f9edf3669fc0d" kindref="member">emit</ref>(nlohmann::json<sp/>event)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="206" refid="classcppmcp_1_1ToolContext_1a59f61253d4f2135c470ddcc1f6c2442a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a59f61253d4f2135c470ddcc1f6c2442a" kindref="member">report_progress</ref>(</highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a6529cf82760ce9ff7f8004501b659ca5" kindref="member">progress</ref>,<sp/>std::optional&lt;double&gt;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">total</ref><sp/>=<sp/>std::nullopt,</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::optional&lt;std::string&gt;<sp/>message<sp/>=<sp/>std::nullopt)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">deprecated</ref>(</highlight><highlight class="stringliteral">&quot;MCP<sp/>logging<sp/>is<sp/>deprecated<sp/>in<sp/>protocol<sp/>2026-07-28;<sp/>use<sp/>stderr<sp/>or<sp/>OpenTelemetry&quot;</highlight><highlight class="normal">)]]</highlight></codeline>
+<codeline lineno="209" refid="classcppmcp_1_1ToolContext_1a17d84b793efb4da1dbd670e17b971cf1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a17d84b793efb4da1dbd670e17b971cf1" kindref="member">log</ref>(std::string_view<sp/>level,<sp/>std::string<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">logger_name</ref>,</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nlohmann::json<sp/>data)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="211" refid="classcppmcp_1_1ToolContext_1ae67cd10ac7f500db03441dd97bfe9a88" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1ae67cd10ac7f500db03441dd97bfe9a88" kindref="member">set_log_level</ref>(std::string<sp/>level);</highlight></codeline>
+<codeline lineno="212" refid="classcppmcp_1_1ToolContext_1a7dfb0dab928066b9b1307c21e2e15039" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a7dfb0dab928066b9b1307c21e2e15039" kindref="member">finish</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="213" refid="classcppmcp_1_1ToolContext_1af0fdca1e3d99c9a732d2e6ffa5d424de" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolContext_1af0fdca1e3d99c9a732d2e6ffa5d424de" kindref="member">input_responses</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="214" refid="classcppmcp_1_1ToolContext_1a99042a09b1ebdca0851cd31f447683d7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a99042a09b1ebdca0851cd31f447683d7" kindref="member">set_input_responses</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">responses</ref>);</highlight></codeline>
+<codeline lineno="215" refid="classcppmcp_1_1ToolContext_1a44f976a91ac638da0033f630269b8a7c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/>std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classcppmcp_1_1ToolContext_1a44f976a91ac638da0033f630269b8a7c" kindref="member">request_state</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="216" refid="classcppmcp_1_1ToolContext_1acd9d37651aeed55c373f8664373f257b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1acd9d37651aeed55c373f8664373f257b" kindref="member">set_request_state</ref>(std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a6f1c016576de86807c6b00c1c0cd8974" kindref="member">state</ref>);</highlight></codeline>
+<codeline lineno="217" refid="classcppmcp_1_1ToolContext_1a6f1c016576de86807c6b00c1c0cd8974" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolContext_1a6f1c016576de86807c6b00c1c0cd8974" kindref="member">state</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="218" refid="classcppmcp_1_1ToolContext_1a670fb38f7fdb9c2a48a5c05ba42bc472" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a670fb38f7fdb9c2a48a5c05ba42bc472" kindref="member">set_state</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref><sp/><ref refid="classcppmcp_1_1ToolContext_1a6f1c016576de86807c6b00c1c0cd8974" kindref="member">state</ref>);</highlight></codeline>
+<codeline lineno="219" refid="classcppmcp_1_1ToolContext_1a42fbcdd8f4d38382159eb14612a750d7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref>&amp;<sp/><ref refid="classcppmcp_1_1ToolContext_1a42fbcdd8f4d38382159eb14612a750d7" kindref="member">client_capabilities</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="220" refid="classcppmcp_1_1ToolContext_1a3598c31008e11c57e873e0c13b7d5826" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a3598c31008e11c57e873e0c13b7d5826" kindref="member">set_client_capabilities</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">capabilities</ref>);</highlight></codeline>
+<codeline lineno="221" refid="classcppmcp_1_1ToolContext_1a6073573bdcfc79f4133a87efd5bce4a5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a6073573bdcfc79f4133a87efd5bce4a5" kindref="member">client_supports_ui</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="222" refid="classcppmcp_1_1ToolContext_1abff5b87823d6adbc7932d9d5ec0e16fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1abff5b87823d6adbc7932d9d5ec0e16fe" kindref="member">set_input_request_handler</ref>(std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">function</ref>&lt;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref>&amp;)&gt;<sp/>handler);</highlight></codeline>
+<codeline lineno="223" refid="classcppmcp_1_1ToolContext_1acdf591b6d0d7fa3ccbf9c5674f9a9953" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref><sp/><ref refid="classcppmcp_1_1ToolContext_1acdf591b6d0d7fa3ccbf9c5674f9a9953" kindref="member">request_input</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref>&amp;<sp/>request)<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref>;</highlight></codeline>
+<codeline lineno="224" refid="classcppmcp_1_1ToolContext_1a410f12213fa4326067b500166b66e35c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a410f12213fa4326067b500166b66e35c" kindref="member">can_request_input</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="225" refid="classcppmcp_1_1ToolContext_1a9e9f14de82b3d88b5d89ad3f6e18ea6d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a9e9f14de82b3d88b5d89ad3f6e18ea6d" kindref="member">set_request_subject</ref>(std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>subject);</highlight></codeline>
+<codeline lineno="226" refid="classcppmcp_1_1ToolContext_1afe7cb28d2b041cfd7032dbece5af29c7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/>std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classcppmcp_1_1ToolContext_1afe7cb28d2b041cfd7032dbece5af29c7" kindref="member">request_subject</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="227" refid="classcppmcp_1_1ToolContext_1a484267ddbd07581970c632b59f6a31a8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a484267ddbd07581970c632b59f6a31a8" kindref="member">set_auth_context</ref>(<ref refid="classcppmcp_1_1ToolContext_1a3f48e776fbdb40696f766f90d1632e5d" kindref="member">auth</ref>::AuthContext<sp/>context);</highlight></codeline>
+<codeline lineno="228" refid="classcppmcp_1_1ToolContext_1a3f48e776fbdb40696f766f90d1632e5d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="classcppmcp_1_1ToolContext_1a3f48e776fbdb40696f766f90d1632e5d" kindref="member">auth</ref>::AuthContext*<sp/><ref refid="classcppmcp_1_1ToolContext_1a3f48e776fbdb40696f766f90d1632e5d" kindref="member">auth</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="229" refid="classcppmcp_1_1ToolContext_1a0d5c77afe341100a37ee2de341a13c55" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a0d5c77afe341100a37ee2de341a13c55" kindref="member">cancelled</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="230" refid="classcppmcp_1_1ToolContext_1a8ded89fb95117d3cb2edbeec4934a5aa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">stop_token</ref><sp/><ref refid="classcppmcp_1_1ToolContext_1a8ded89fb95117d3cb2edbeec4934a5aa" kindref="member">cancellation_token</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="231" refid="classcppmcp_1_1ToolContext_1a5141c6c4bc67c75e53992b4a36727fc3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a5141c6c4bc67c75e53992b4a36727fc3" kindref="member">update_status</ref>(std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>message)<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref>;</highlight></codeline>
+<codeline lineno="232" refid="classcppmcp_1_1ToolContext_1a6529cf82760ce9ff7f8004501b659ca5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a6529cf82760ce9ff7f8004501b659ca5" kindref="member">progress</ref>(</highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>value,<sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">optional</ref>&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">total</ref><sp/>=<sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullopt</ref>,</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">optional</ref>&lt;std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&gt;<sp/>message<sp/>=<sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullopt</ref>)<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref>;</highlight></codeline>
+<codeline lineno="234" refid="classcppmcp_1_1ToolContext_1a4c2225d9fea2fbb19bc753e1da303b6b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a4c2225d9fea2fbb19bc753e1da303b6b" kindref="member">run_as_task</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="235" refid="classcppmcp_1_1ToolContext_1aa92151e9f3f89a454abc0fd877e24fd5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1aa92151e9f3f89a454abc0fd877e24fd5" kindref="member">requested_task</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="236" refid="classcppmcp_1_1ToolContext_1a39172522cb3111535fcd40347830bf7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1a39172522cb3111535fcd40347830bf7e" kindref="member">is_task</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="237" refid="classcppmcp_1_1ToolContext_1ae1908e0c2fd93403f4279c0dffb0aa97" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1ae1908e0c2fd93403f4279c0dffb0aa97" kindref="member">is_cancelled</ref>()<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="238" refid="classcppmcp_1_1ToolContext_1aa2ac09c67062028408746515fa82b4d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1ToolContext_1aa2ac09c67062028408746515fa82b4d6" kindref="member">complete</ref>(<ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref><sp/>result)<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref>;</highlight></codeline>
+<codeline lineno="239" refid="classcppmcp_1_1ToolContext_1a694ec183992f9d2c67ad2ff99f6e9b7f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1a358c59360e284886a44a6d333951f21cae11185b6e35c1b767174dc988aa0f179" kindref="member">fail</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref><sp/>error)<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref>;</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">deprecated</ref>(&quot;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Sampling</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">is</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">deprecated</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">in</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">protocol</ref><sp/>2026-07-28&quot;)]]</highlight></codeline>
+<codeline lineno="241" refid="classcppmcp_1_1ToolContext_1aedbd9cb429e892f5776a7913dcee33fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1SamplingResult" kindref="compound">SamplingResult</ref><sp/><ref refid="classcppmcp_1_1ToolContext_1aedbd9cb429e892f5776a7913dcee33fd" kindref="member">create_message</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="structcppmcp_1_1SamplingRequest" kindref="compound">SamplingRequest</ref>&amp;<sp/>request);</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">deprecated</ref>(&quot;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Roots</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">are</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">deprecated</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">in</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">protocol</ref><sp/>2026-07-28&quot;)]]</highlight></codeline>
+<codeline lineno="243" refid="classcppmcp_1_1ToolContext_1a27d3348a28cf4624d04ed933c102d965" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">vector</ref>&lt;<ref refid="structcppmcp_1_1Root" kindref="compound">Root</ref>&gt;<sp/><ref refid="classcppmcp_1_1ToolContext_1a27d3348a28cf4624d04ed933c102d965" kindref="member">list_roots</ref>();</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">private</ref>:</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">stop_token</ref><sp/>cancellation_;</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">function</ref>&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref>)&gt;<sp/>emitter_;</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">optional</ref>&lt;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nlohmann</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">json</ref>&gt;<sp/>progress_token_;</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">optional</ref>&lt;std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&gt;<sp/>log_level_;</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">chrono</ref>::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">milliseconds</ref><sp/>minimum_notification_interval_{0};</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>maximum_notifications_<sp/>=<sp/>100;</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::mutex<sp/>emission_mutex_;</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::size_t<sp/>notification_count_<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::optional&lt;double&gt;<sp/>last_progress_;</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::chrono::steady_clock::time_point<sp/>last_notification_{};</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>finished_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/>input_responses_<sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/>state_<sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/>internal_state_<sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>request_state_;</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/>client_capabilities_<sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;nlohmann::json(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;)&gt;<sp/>input_request_handler_;</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>request_subject_<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;anonymous&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;auth::AuthContext&gt;<sp/>auth_context_;</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(std::string)&gt;<sp/>task_status_updater_;</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032" kindref="member">TaskStatus</ref>,<sp/>nlohmann::json)&gt;<sp/>task_terminal_updater_;</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>requested_task_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>running_as_task_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>modern_protocol_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>sampling_request_index_<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>roots_request_index_<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>sampling_tool_iterations_<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>max_sampling_tool_iterations_<sp/>=<sp/>8;</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"></highlight></codeline>
+<codeline lineno="275" refid="classcppmcp_1_1ToolContext_1ac2055578ac48afabe5af487878450f68" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref>;</highlight></codeline>
+<codeline lineno="276"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"></highlight></codeline>
+<codeline lineno="278" refid="namespacecppmcp_1acf57338dacffb19c4b037899d80c7947" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1ToolContext" kindref="compound">TaskContext</ref><sp/>=<sp/><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref>;</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"></highlight></codeline>
+<codeline lineno="280" refid="namespacecppmcp_1a4f2307d5aca2eb028a5d1872a2af74ce" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1a4f2307d5aca2eb028a5d1872a2af74ce" kindref="member">ContextToolHandler</ref><sp/>=<sp/>std::function&lt;<ref refid="namespacecppmcp_1a83dbf185a1d1324b516c01a475d39196" kindref="member">ToolHandlerResult</ref>(</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;,<sp/><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref>&amp;)&gt;;</highlight></codeline>
+<codeline lineno="282" refid="namespacecppmcp_1a40ed43280bf5564f1953c183f4956bfd" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1a40ed43280bf5564f1953c183f4956bfd" kindref="member">RequestHandler</ref><sp/>=</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;<ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref>&amp;,<sp/><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref>&amp;)&gt;;</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"></highlight></codeline>
+<codeline lineno="285" refid="classcppmcp_1_1Server" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref><sp/>{</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="287" refid="classcppmcp_1_1Server_1aed9964dba14ac267764ef7ba9e9bf6a7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1aed9964dba14ac267764ef7ba9e9bf6a7" kindref="member">Server</ref>(<ref refid="structcppmcp_1_1ServerInfo" kindref="compound">ServerInfo</ref><sp/>info<sp/>=<sp/>{</highlight><highlight class="stringliteral">&quot;cppmcp&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;cppmcp&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;0.1.0&quot;</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits" kindref="compound">core::SchemaValidationLimits</ref><sp/>schema_limits<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="289" refid="classcppmcp_1_1Server_1a9baa959fe124d570da665ee4255af8d0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1Server_1a9baa959fe124d570da665ee4255af8d0" kindref="member">Server</ref>(<ref refid="structcppmcp_1_1ServerInfo" kindref="compound">ServerInfo</ref><sp/>info,<sp/><ref refid="structcppmcp_1_1ServerOptions" kindref="compound">ServerOptions</ref><sp/>options);</highlight></codeline>
+<codeline lineno="290" refid="classcppmcp_1_1Server_1a489b189dbaec03ebffdee320c35ce8d3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1Server_1a489b189dbaec03ebffdee320c35ce8d3" kindref="member">~Server</ref>();</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"></highlight></codeline>
+<codeline lineno="292" refid="classcppmcp_1_1Server_1afacca3c6218c008bd19ed1851ae0f90e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1afacca3c6218c008bd19ed1851ae0f90e" kindref="member">add_tool</ref>(<ref refid="structcppmcp_1_1ToolDefinition" kindref="compound">ToolDefinition</ref><sp/>tool);</highlight></codeline>
+<codeline lineno="293" refid="classcppmcp_1_1Server_1a0da6244cf6606860c3f0fb2257b28577" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1a0da6244cf6606860c3f0fb2257b28577" kindref="member">add_tool</ref>(<ref refid="structcppmcp_1_1ToolDefinition" kindref="compound">ToolDefinition</ref><sp/>tool,<sp/><ref refid="namespacecppmcp_1a4f2307d5aca2eb028a5d1872a2af74ce" kindref="member">ContextToolHandler</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">context_handler</ref>);</highlight></codeline>
+<codeline lineno="294" refid="classcppmcp_1_1Server_1a606506c93a40f526b869d2446d575c7c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1a606506c93a40f526b869d2446d575c7c" kindref="member">add_tool</ref>(<ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/>tool);</highlight></codeline>
+<codeline lineno="295" refid="classcppmcp_1_1Server_1af8df95ea5e929221587741f170670fb1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1af8df95ea5e929221587741f170670fb1" kindref="member">add_tool</ref>(<ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/>tool,<sp/><ref refid="namespacecppmcp_1a4f2307d5aca2eb028a5d1872a2af74ce" kindref="member">ContextToolHandler</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">context_handler</ref>);</highlight></codeline>
+<codeline lineno="296" refid="classcppmcp_1_1Server_1a9a56750d611a2df0447084396224162b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1examples_1_1PromptBuilder" kindref="compound">examples::PromptBuilder</ref><sp/><ref refid="classcppmcp_1_1Server_1a9a56750d611a2df0447084396224162b" kindref="member">prompt</ref>(std::string<sp/>name);</highlight></codeline>
+<codeline lineno="297" refid="classcppmcp_1_1Server_1afdae62a9dfab8833c443934d5e36e42e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1examples_1_1ResourceBuilder" kindref="compound">examples::ResourceBuilder</ref><sp/><ref refid="classcppmcp_1_1Server_1afdae62a9dfab8833c443934d5e36e42e" kindref="member">resource</ref>(std::string<sp/>uri);</highlight></codeline>
+<codeline lineno="298" refid="classcppmcp_1_1Server_1a239560f703431610bcc26fbb89dd9b16" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1examples_1_1ResourceTemplateBuilder" kindref="compound">examples::ResourceTemplateBuilder</ref><sp/><ref refid="classcppmcp_1_1Server_1a239560f703431610bcc26fbb89dd9b16" kindref="member">resource_template</ref>(std::string<sp/>uri_template);</highlight></codeline>
+<codeline lineno="299" refid="classcppmcp_1_1Server_1a7c50034bbf18a6c5ba21dbd29fed2544" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref><sp/><ref refid="classcppmcp_1_1Server_1a7c50034bbf18a6c5ba21dbd29fed2544" kindref="member">app</ref>(std::string<sp/>uri);</highlight></codeline>
+<codeline lineno="300" refid="classcppmcp_1_1Server_1a8a0605eea8388d13efc24c56ecdf1344" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref><sp/><ref refid="classcppmcp_1_1Server_1a8a0605eea8388d13efc24c56ecdf1344" kindref="member">app_tool</ref>(std::string<sp/>name);</highlight></codeline>
+<codeline lineno="301" refid="classcppmcp_1_1Server_1a83b8d0472779c119fbf7f0193d78004a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry" kindref="compound">examples::FeatureRegistry</ref>&amp;<sp/><ref refid="classcppmcp_1_1Server_1a83b8d0472779c119fbf7f0193d78004a" kindref="member">features</ref>();</highlight></codeline>
+<codeline lineno="302" refid="classcppmcp_1_1Server_1ab0d444d1972371254550447c6ae6da71" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1ab0d444d1972371254550447c6ae6da71" kindref="member">add_request_handler</ref>(std::string<sp/>method,<sp/><ref refid="namespacecppmcp_1a40ed43280bf5564f1953c183f4956bfd" kindref="member">RequestHandler</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="303" refid="classcppmcp_1_1Server_1a1a76fa1f04b65515182644d681c9dd9a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1a1a76fa1f04b65515182644d681c9dd9a" kindref="member">set_validate_output</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enabled)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="304" refid="classcppmcp_1_1Server_1a6feea6f7dee656237ed3d5ad99d8f538" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1a6feea6f7dee656237ed3d5ad99d8f538" kindref="member">has_tool</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="305" refid="classcppmcp_1_1Server_1ae816434214e6f153165add3e74df1477" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;ToolDefinition&gt;<sp/><ref refid="classcppmcp_1_1Server_1ae816434214e6f153165add3e74df1477" kindref="member">tools</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="306" refid="classcppmcp_1_1Server_1ad92ea144ddf535c2d61591b192559517" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;HeaderParamDefinition&gt;<sp/><ref refid="classcppmcp_1_1Server_1ad92ea144ddf535c2d61591b192559517" kindref="member">tool_header_params</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="307" refid="classcppmcp_1_1Server_1af1e7f7cf5c607c38a239bffee675aff1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref><sp/><ref refid="classcppmcp_1_1Server_1af1e7f7cf5c607c38a239bffee675aff1" kindref="member">required_tool_scopes</ref>(</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1auth_1_1RequestView" kindref="compound">auth::RequestView</ref>&amp;<sp/>request)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::vector&lt;std::pair&lt;std::string,<sp/>auth::ScopeSet&gt;&gt;</highlight></codeline>
+<codeline lineno="310" refid="classcppmcp_1_1Server_1a4d87dc2e988a55258f55471ec172e12c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1Server_1a4d87dc2e988a55258f55471ec172e12c" kindref="member">tool_scope_requirements</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"></highlight></codeline>
+<codeline lineno="312" refid="classcppmcp_1_1Server_1a0752dd5bce72b68523794f4429226e7a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="classcppmcp_1_1Server_1a0752dd5bce72b68523794f4429226e7a" kindref="member">discover</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="313" refid="classcppmcp_1_1Server_1a975803992dd3a53f40f1dbbf86beb6e7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref><sp/><ref refid="classcppmcp_1_1Server_1a975803992dd3a53f40f1dbbf86beb6e7" kindref="member">handle_message</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref>&amp;<sp/>message,<sp/><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref>*<sp/>context<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="314" refid="classcppmcp_1_1Server_1a4c4d7c185f1547541f1cdebd2a44c38d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref><sp/><ref refid="classcppmcp_1_1Server_1a4c4d7c185f1547541f1cdebd2a44c38d" kindref="member">handle_request</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref>&amp;<sp/>request,<sp/><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref>*<sp/>context<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="315" refid="classcppmcp_1_1Server_1a24ca88ec2454d94377901155bdbcf2fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref><sp/><ref refid="classcppmcp_1_1Server_1a24ca88ec2454d94377901155bdbcf2fb" kindref="member">handle_notification</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1Notification" kindref="compound">core::Notification</ref>&amp;<sp/>notification);</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight></codeline>
+<codeline lineno="317" refid="classcppmcp_1_1Server_1a3849feff711603c6b6760027405366ed" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1a3849feff711603c6b6760027405366ed" kindref="member">notify_tools_list_changed</ref>();</highlight></codeline>
+<codeline lineno="318" refid="classcppmcp_1_1Server_1ae74db7bd9504f4febb85c4d4887ff682" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1ae74db7bd9504f4febb85c4d4887ff682" kindref="member">notify_prompts_list_changed</ref>();</highlight></codeline>
+<codeline lineno="319" refid="classcppmcp_1_1Server_1a7a05daa993b46bd483b8469162797b8c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1a7a05daa993b46bd483b8469162797b8c" kindref="member">notify_resources_list_changed</ref>();</highlight></codeline>
+<codeline lineno="320" refid="classcppmcp_1_1Server_1ad2bea9c0c748a9fa235977bef736c773" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1ad2bea9c0c748a9fa235977bef736c773" kindref="member">notify_resource_updated</ref>(std::string<sp/>uri);</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"></highlight></codeline>
+<codeline lineno="322" refid="classcppmcp_1_1Server_1ae5bedec1c00ad1355f37ef05797bb066" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1Server_1ae5bedec1c00ad1355f37ef05797bb066" kindref="member">run_http</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions" kindref="compound">transport::HttpOptions</ref>&amp;<sp/>options);</highlight></codeline>
+<codeline lineno="323" refid="classcppmcp_1_1Server_1a6625cbcdf78c5e2c25a0b2607c7f2085" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;transport::HttpServerHandle&gt;<sp/><ref refid="classcppmcp_1_1Server_1a6625cbcdf78c5e2c25a0b2607c7f2085" kindref="member">start_http</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions" kindref="compound">transport::HttpOptions</ref>&amp;<sp/>options);</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"></highlight></codeline>
+<codeline lineno="325"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">CompiledToolSchemas<sp/>{</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::shared_ptr&lt;const<sp/>core::ICompiledSchema&gt;<sp/>input;</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::shared_ptr&lt;const<sp/>core::ICompiledSchema&gt;<sp/>output;</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"></highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/>CompiledToolSchemas<sp/>compile_tool_schemas(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1ToolDefinition" kindref="compound">ToolDefinition</ref>&amp;<sp/>tool)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref><sp/>handle_registered_request(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref>&amp;<sp/>request,</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref>*<sp/>context,</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1a40ed43280bf5564f1953c183f4956bfd" kindref="member">RequestHandler</ref>&amp;<sp/>handler);</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>request_protocol_version(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">core::Json</ref>&amp;<sp/>params)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>request_method_name(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref>&amp;<sp/>request)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"></highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::mutex<sp/>mutex_;</highlight></codeline>
+<codeline lineno="339"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ServerInfo" kindref="compound">ServerInfo</ref><sp/>info_;</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>ToolDefinition&gt;<sp/>tools_;</highlight></codeline>
+<codeline lineno="341"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>ContextToolHandler&gt;<sp/>context_handlers_;</highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>std::vector&lt;HeaderParamDefinition&gt;&gt;<sp/>header_params_;</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>CompiledToolSchemas&gt;<sp/>compiled_tool_schemas_;</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>RequestHandler&gt;<sp/>request_handlers_;</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;core::ISchemaValidator&gt;<sp/>schema_validator_;</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits" kindref="compound">core::SchemaValidationLimits</ref><sp/>schema_limits_;</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/>std::atomic_bool<sp/>validate_output_{</highlight><highlight class="keyword">true</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;std::string&gt;<sp/>legacy_log_level_;</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/>std::atomic&lt;std::shared_ptr&lt;const<sp/>core::IRequestStateCodec&gt;&gt;<sp/>request_state_codec_;</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;const<sp/>IRequestStateSubjectProvider&gt;<sp/>subject_provider_;</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>max_mrtr_rounds_<sp/>=<sp/>10;</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/>legacy_client_capabilities_<sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770" kindref="member">ServerOptions::AppsListing</ref><sp/>apps_listing_<sp/>=<sp/><ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770af9f90eeaf400d228facde6bc48da5cfb" kindref="member">ServerOptions::AppsListing::always</ref>;</highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>apps_emit_flat_alias_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;ITaskStore&gt;<sp/>task_store_<sp/>=<sp/>std::make_shared&lt;InMemoryTaskStore&gt;();</highlight></codeline>
+<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/>task_ttl_{60000};</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>task_max_per_principal_<sp/>=<sp/>16;</highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>task_max_global_<sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="359"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>task_max_result_bytes_<sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>task_max_status_message_bytes_<sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="361"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/>task_poll_interval_{250};</highlight></codeline>
+<codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>max_sampling_tool_iterations_<sp/>=<sp/>8;</highlight></codeline>
+<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">TaskExecution</ref>;</highlight></codeline>
+<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>std::shared_ptr&lt;TaskExecution&gt;&gt;<sp/>task_executions_;</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::jthread&gt;<sp/>task_workers_;</highlight></codeline>
+<codeline lineno="366"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>execute_task(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::shared_ptr&lt;TaskExecution&gt;&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">execution</ref>,</highlight></codeline>
+<codeline lineno="367"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nlohmann::json<sp/>input_responses<sp/>=<sp/>nlohmann::json::object());</highlight></codeline>
+<codeline lineno="368"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>notify_task_status_change(std::string_view<sp/>task_id,</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>principal);</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/><sp/><sp/>std::set&lt;std::string&gt;<sp/>app_resources_;</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;transport::SubscriptionRegistry&gt;<sp/>subscriptions_;</highlight></codeline>
+<codeline lineno="372"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;examples::FeatureRegistry&gt;<sp/>feature_registry_;</highlight></codeline>
+<codeline lineno="373"><highlight class="normal"></highlight></codeline>
+<codeline lineno="374" refid="classcppmcp_1_1Server_1a692981bf3806dfa4dedc2cd137e32ad2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1McpHttpHandler" kindref="compound">transport::McpHttpHandler</ref>;</highlight></codeline>
+<codeline lineno="375" refid="classcppmcp_1_1Server_1aa861356572d1a968519235c24844d7b2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref>;</highlight></codeline>
+<codeline lineno="376"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"></highlight></codeline>
+<codeline lineno="378"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/server.hpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,141,144,167"/>
+<area shape="rect" id="Node000001" href="$classcppmcp_1_1AuthRequired.html" title=" " alt="" coords="221,5,391,31"/>
+<area shape="poly" id="edge22_Node000000_Node000001" title=" " alt="" coords="92,129,133,83,161,59,191,40,220,28,222,33,193,44,164,64,137,87,96,132"/>
+<area shape="rect" id="Node000002" href="$classcppmcp_1_1InsufficientScope.html" title=" " alt="" coords="210,55,402,80"/>
+<area shape="poly" id="edge23_Node000000_Node000002" title=" " alt="" coords="107,132,146,110,191,90,234,77,235,83,193,95,148,115,109,137"/>
+<area shape="rect" id="Node000003" href="$classcppmcp_1_1auth_1_1TokenVerificationError.html" title=" " alt="" coords="192,105,420,145"/>
+<area shape="poly" id="edge24_Node000000_Node000003" title=" " alt="" coords="158,141,191,137,192,142,158,146"/>
+<area shape="rect" id="Node000004" href="$classcppmcp_1_1client_1_1OAuthError.html" title=" " alt="" coords="208,169,404,195"/>
+<area shape="poly" id="edge25_Node000000_Node000004" title=" " alt="" coords="158,161,208,167,207,173,158,167"/>
+<area shape="rect" id="Node000005" href="$classcppmcp_1_1net_1_1BlockedAddress.html" title=" " alt="" coords="199,219,413,244"/>
+<area shape="poly" id="edge26_Node000000_Node000005" title=" " alt="" coords="114,170,193,203,239,216,237,221,191,209,112,175"/>
+<area shape="rect" id="Node000006" href="$classcppmcp_1_1transport_1_1SubscriptionLimitError.html" title=" " alt="" coords="223,269,389,309"/>
+<area shape="poly" id="edge27_Node000000_Node000006" title=" " alt="" coords="98,175,140,215,193,253,223,266,221,271,191,258,137,219,95,179"/>
+</map>

@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1auth_1_1ExchangedToken" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::auth::ExchangedToken</compoundname>
+    <includes refid="auth__context_8hpp" local="no">auth_context.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1ExchangedToken_1a48737f3f6331b1da417ba5a2ef5e44c7" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::ExchangedToken::access_token</definition>
+        <argsstring></argsstring>
+        <name>access_token</name>
+        <qualifiedname>cppmcp::auth::ExchangedToken::access_token</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="46" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1ExchangedToken_1aff1a5f225a0be47da5487b68498f7cc9" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::ExchangedToken::token_type</definition>
+        <argsstring></argsstring>
+        <name>token_type</name>
+        <qualifiedname>cppmcp::auth::ExchangedToken::token_type</qualifiedname>
+        <initializer>= &quot;Bearer&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="47" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1ExchangedToken_1a5faa85f1ed24f5b3bcb3fb2a897896cf" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::ExchangedToken::resource</definition>
+        <argsstring></argsstring>
+        <name>resource</name>
+        <qualifiedname>cppmcp::auth::ExchangedToken::resource</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="48" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1ExchangedToken_1a5838783747f633d81c082e8b14679382" prot="public" static="no" mutable="no">
+        <type>std::set&lt; std::string &gt;</type>
+        <definition>std::set&lt;std::string&gt; cppmcp::auth::ExchangedToken::scopes</definition>
+        <argsstring></argsstring>
+        <name>scopes</name>
+        <qualifiedname>cppmcp::auth::ExchangedToken::scopes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="49" column="14" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1ExchangedToken_1a070cb394d73861c06b805d2a9db88681" prot="public" static="no" mutable="no">
+        <type>std::chrono::system_clock::time_point</type>
+        <definition>std::chrono::system_clock::time_point cppmcp::auth::ExchangedToken::expires_at</definition>
+        <argsstring></argsstring>
+        <name>expires_at</name>
+        <qualifiedname>cppmcp::auth::ExchangedToken::expires_at</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="50" column="43" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/auth/auth_context.hpp" line="45" column="1" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="45" bodyend="51"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1auth_1_1ExchangedToken_1a48737f3f6331b1da417ba5a2ef5e44c7" prot="public" virt="non-virtual"><scope>cppmcp::auth::ExchangedToken</scope><name>access_token</name></member>
+      <member refid="structcppmcp_1_1auth_1_1ExchangedToken_1a070cb394d73861c06b805d2a9db88681" prot="public" virt="non-virtual"><scope>cppmcp::auth::ExchangedToken</scope><name>expires_at</name></member>
+      <member refid="structcppmcp_1_1auth_1_1ExchangedToken_1a5faa85f1ed24f5b3bcb3fb2a897896cf" prot="public" virt="non-virtual"><scope>cppmcp::auth::ExchangedToken</scope><name>resource</name></member>
+      <member refid="structcppmcp_1_1auth_1_1ExchangedToken_1a5838783747f633d81c082e8b14679382" prot="public" virt="non-virtual"><scope>cppmcp::auth::ExchangedToken</scope><name>scopes</name></member>
+      <member refid="structcppmcp_1_1auth_1_1ExchangedToken_1aff1a5f225a0be47da5487b68498f7cc9" prot="public" virt="non-virtual"><scope>cppmcp::auth::ExchangedToken</scope><name>token_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

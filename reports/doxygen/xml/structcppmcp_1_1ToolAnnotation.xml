@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1ToolAnnotation" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::ToolAnnotation</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1ToolAnnotation_1aa1079d1c98dbff64ceebb092d8ccc3c5" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolAnnotation::read_only_hint</definition>
+        <argsstring></argsstring>
+        <name>read_only_hint</name>
+        <qualifiedname>cppmcp::ToolAnnotation::read_only_hint</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="84" column="10" bodyfile="cppmcp/server.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolAnnotation_1afd547ff75b4b1410422567d2fc32061f" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolAnnotation::destructive_hint</definition>
+        <argsstring></argsstring>
+        <name>destructive_hint</name>
+        <qualifiedname>cppmcp::ToolAnnotation::destructive_hint</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="85" column="10" bodyfile="cppmcp/server.hpp" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolAnnotation_1a0cc34400731ac4870172f8f46114cc6b" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolAnnotation::idempotent_hint</definition>
+        <argsstring></argsstring>
+        <name>idempotent_hint</name>
+        <qualifiedname>cppmcp::ToolAnnotation::idempotent_hint</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="86" column="10" bodyfile="cppmcp/server.hpp" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ToolAnnotation_1aac741fc092b05130b615cf03d8d47379" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolAnnotation::open_world_hint</definition>
+        <argsstring></argsstring>
+        <name>open_world_hint</name>
+        <qualifiedname>cppmcp::ToolAnnotation::open_world_hint</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="87" column="10" bodyfile="cppmcp/server.hpp" bodystart="87" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="83" column="1" bodyfile="cppmcp/server.hpp" bodystart="83" bodyend="88"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1ToolAnnotation_1afd547ff75b4b1410422567d2fc32061f" prot="public" virt="non-virtual"><scope>cppmcp::ToolAnnotation</scope><name>destructive_hint</name></member>
+      <member refid="structcppmcp_1_1ToolAnnotation_1a0cc34400731ac4870172f8f46114cc6b" prot="public" virt="non-virtual"><scope>cppmcp::ToolAnnotation</scope><name>idempotent_hint</name></member>
+      <member refid="structcppmcp_1_1ToolAnnotation_1aac741fc092b05130b615cf03d8d47379" prot="public" virt="non-virtual"><scope>cppmcp::ToolAnnotation</scope><name>open_world_hint</name></member>
+      <member refid="structcppmcp_1_1ToolAnnotation_1aa1079d1c98dbff64ceebb092d8ccc3c5" prot="public" virt="non-virtual"><scope>cppmcp::ToolAnnotation</scope><name>read_only_hint</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

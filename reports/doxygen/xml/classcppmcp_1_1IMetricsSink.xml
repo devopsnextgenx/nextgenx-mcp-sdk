@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1IMetricsSink" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::IMetricsSink</compoundname>
+    <includes refid="observability_8hpp" local="no">observability.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1IMetricsSink_1a48976ae9ee804f7ac1016348d2ca153f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::IMetricsSink::~IMetricsSink</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IMetricsSink</name>
+        <qualifiedname>cppmcp::IMetricsSink::~IMetricsSink</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="22" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1IMetricsSink_1a1aa7dcb0555af8f1d1f03e0595781a71" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::IMetricsSink::counter</definition>
+        <argsstring>(std::string_view name, std::uint64_t value, const std::map&lt; std::string, std::string &gt; &amp;labels={})=0</argsstring>
+        <name>counter</name>
+        <qualifiedname>cppmcp::IMetricsSink::counter</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::map&lt; std::string, std::string &gt; &amp;</type>
+          <declname>labels</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="23" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1IMetricsSink_1a789ee6059934a8d932c0700a47be4fb0" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::IMetricsSink::histogram</definition>
+        <argsstring>(std::string_view name, double value, const std::map&lt; std::string, std::string &gt; &amp;labels={})=0</argsstring>
+        <name>histogram</name>
+        <qualifiedname>cppmcp::IMetricsSink::histogram</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::map&lt; std::string, std::string &gt; &amp;</type>
+          <declname>labels</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="25" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/observability.hpp" line="20" column="1" bodyfile="cppmcp/core/observability.hpp" bodystart="20" bodyend="27"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1IMetricsSink_1a1aa7dcb0555af8f1d1f03e0595781a71" prot="public" virt="pure-virtual"><scope>cppmcp::IMetricsSink</scope><name>counter</name></member>
+      <member refid="classcppmcp_1_1IMetricsSink_1a789ee6059934a8d932c0700a47be4fb0" prot="public" virt="pure-virtual"><scope>cppmcp::IMetricsSink</scope><name>histogram</name></member>
+      <member refid="classcppmcp_1_1IMetricsSink_1a48976ae9ee804f7ac1016348d2ca153f" prot="public" virt="virtual"><scope>cppmcp::IMetricsSink</scope><name>~IMetricsSink</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

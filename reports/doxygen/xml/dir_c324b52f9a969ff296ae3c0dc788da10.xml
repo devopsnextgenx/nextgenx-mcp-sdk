@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_c324b52f9a969ff296ae3c0dc788da10" kind="dir">
+    <compoundname>cppmcp/server</compoundname>
+    <innerfile refid="server_2apps_8hpp">apps.hpp</innerfile>
+    <innerfile refid="features_8hpp">features.hpp</innerfile>
+    <innerfile refid="file__resource__provider_8hpp">file_resource_provider.hpp</innerfile>
+    <innerfile refid="server_2tasks_8hpp">tasks.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/"/>
+  </compounddef>
+</doxygen>

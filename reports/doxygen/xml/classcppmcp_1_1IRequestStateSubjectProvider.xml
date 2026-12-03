@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1IRequestStateSubjectProvider" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::IRequestStateSubjectProvider</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1IRequestStateSubjectProvider_1a9512acb6ddaf933cbd805d9ca2ffa480" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::IRequestStateSubjectProvider::~IRequestStateSubjectProvider</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IRequestStateSubjectProvider</name>
+        <qualifiedname>cppmcp::IRequestStateSubjectProvider::~IRequestStateSubjectProvider</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="57" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1IRequestStateSubjectProvider_1a8a91af67cf0e183b4a74f9992cb5ad57" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::string</type>
+        <definition>virtual std::string cppmcp::IRequestStateSubjectProvider::subject</definition>
+        <argsstring>(const core::Request &amp;request) const =0</argsstring>
+        <name>subject</name>
+        <qualifiedname>cppmcp::IRequestStateSubjectProvider::subject</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="58" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="55" column="1" bodyfile="cppmcp/server.hpp" bodystart="55" bodyend="59"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1IRequestStateSubjectProvider_1a8a91af67cf0e183b4a74f9992cb5ad57" prot="public" virt="pure-virtual"><scope>cppmcp::IRequestStateSubjectProvider</scope><name>subject</name></member>
+      <member refid="classcppmcp_1_1IRequestStateSubjectProvider_1a9512acb6ddaf933cbd805d9ca2ffa480" prot="public" virt="virtual"><scope>cppmcp::IRequestStateSubjectProvider</scope><name>~IRequestStateSubjectProvider</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1transport_1_1ListenOptions" kind="struct" language="C++" prot="private">
+    <compoundname>cppmcp::transport::ListenOptions</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1ListenOptions_1a129709cd3ed77b611af81b96c8ea4022" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::transport::ListenOptions::backoff_base</definition>
+        <argsstring></argsstring>
+        <name>backoff_base</name>
+        <qualifiedname>cppmcp::transport::ListenOptions::backoff_base</qualifiedname>
+        <initializer>{200}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="103" column="31" bodyfile="cppmcp/transport/http_client.hpp" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1ListenOptions_1a3b1e2ebb3bf503b97d95a3128378ac83" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::transport::ListenOptions::backoff_cap</definition>
+        <argsstring></argsstring>
+        <name>backoff_cap</name>
+        <qualifiedname>cppmcp::transport::ListenOptions::backoff_cap</qualifiedname>
+        <initializer>{5000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="104" column="31" bodyfile="cppmcp/transport/http_client.hpp" bodystart="104" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1ListenOptions_1a11c38bab922ffd8dfe2f6197abb98ee8" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::transport::ListenOptions::max_attempts</definition>
+        <argsstring></argsstring>
+        <name>max_attempts</name>
+        <qualifiedname>cppmcp::transport::ListenOptions::max_attempts</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="105" column="17" bodyfile="cppmcp/transport/http_client.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1ListenOptions_1a0c5c21d19d08ad76569c345a8bdd4b3f" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref></type>
+        <definition>double cppmcp::transport::ListenOptions::jitter_fraction</definition>
+        <argsstring></argsstring>
+        <name>jitter_fraction</name>
+        <qualifiedname>cppmcp::transport::ListenOptions::jitter_fraction</qualifiedname>
+        <initializer>= 0.2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="106" column="12" bodyfile="cppmcp/transport/http_client.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http_client.hpp" line="102" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="102" bodyend="107"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1transport_1_1ListenOptions_1a129709cd3ed77b611af81b96c8ea4022" prot="public" virt="non-virtual"><scope>cppmcp::transport::ListenOptions</scope><name>backoff_base</name></member>
+      <member refid="structcppmcp_1_1transport_1_1ListenOptions_1a3b1e2ebb3bf503b97d95a3128378ac83" prot="public" virt="non-virtual"><scope>cppmcp::transport::ListenOptions</scope><name>backoff_cap</name></member>
+      <member refid="structcppmcp_1_1transport_1_1ListenOptions_1a0c5c21d19d08ad76569c345a8bdd4b3f" prot="public" virt="non-virtual"><scope>cppmcp::transport::ListenOptions</scope><name>jitter_fraction</name></member>
+      <member refid="structcppmcp_1_1transport_1_1ListenOptions_1a11c38bab922ffd8dfe2f6197abb98ee8" prot="public" virt="non-virtual"><scope>cppmcp::transport::ListenOptions</scope><name>max_attempts</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

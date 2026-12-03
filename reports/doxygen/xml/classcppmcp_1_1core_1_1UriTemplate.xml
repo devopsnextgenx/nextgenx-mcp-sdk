@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1UriTemplate" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::core::UriTemplate</compoundname>
+    <includes refid="uri__template_8hpp" local="no">uri_template.hpp</includes>
+    <innerclass refid="structcppmcp_1_1core_1_1UriTemplate_1_1Expression" prot="private">cppmcp::core::UriTemplate::Expression</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1UriTemplate_1_1Part" prot="private">cppmcp::core::UriTemplate::Part</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1UriTemplate_1_1VariableSpec" prot="private">cppmcp::core::UriTemplate::VariableSpec</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classcppmcp_1_1core_1_1UriTemplate_1af841694a98950bb2e0d0ac215d0749df" prot="public" static="no">
+        <type>std::map&lt; std::string, nlohmann::json &gt;</type>
+        <definition>using cppmcp::core::UriTemplate::Variables =  std::map&lt;std::string, nlohmann::json&gt;</definition>
+        <argsstring></argsstring>
+        <name>Variables</name>
+        <qualifiedname>cppmcp::core::UriTemplate::Variables</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="16" column="5" bodyfile="cppmcp/core/uri_template.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1UriTemplate_1ae891b68d3fc806ae5f06695096a0353c" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::UriTemplate::source_</definition>
+        <argsstring></argsstring>
+        <name>source_</name>
+        <qualifiedname>cppmcp::core::UriTemplate::source_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="44" column="17" bodyfile="cppmcp/core/uri_template.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1UriTemplate_1ae9bdc13f18b48def2a9da8d94143f84a" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; Part &gt;</type>
+        <definition>std::vector&lt;Part&gt; cppmcp::core::UriTemplate::parts_</definition>
+        <argsstring></argsstring>
+        <name>parts_</name>
+        <qualifiedname>cppmcp::core::UriTemplate::parts_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="45" column="17" bodyfile="cppmcp/core/uri_template.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1UriTemplate_1ae9d8ca270cd1d2ba798cfed73ad26676" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1core_1_1UriTemplate" kindref="compound">UriTemplate</ref></type>
+        <definition>static UriTemplate cppmcp::core::UriTemplate::parse</definition>
+        <argsstring>(std::string value)</argsstring>
+        <name>parse</name>
+        <qualifiedname>cppmcp::core::UriTemplate::parse</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="18" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1UriTemplate_1a518fa7f971a802aa8119b49f63fabe6e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::UriTemplate::expand</definition>
+        <argsstring>(const nlohmann::json &amp;variables) const</argsstring>
+        <name>expand</name>
+        <qualifiedname>cppmcp::core::UriTemplate::expand</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>variables</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="20" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1UriTemplate_1a568e2fee1be764b54da4e3976b20df16" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="classcppmcp_1_1core_1_1UriTemplate_1af841694a98950bb2e0d0ac215d0749df" kindref="member">Variables</ref> &gt;</type>
+        <definition>std::optional&lt; Variables &gt; cppmcp::core::UriTemplate::match</definition>
+        <argsstring>(std::string_view uri) const</argsstring>
+        <name>match</name>
+        <qualifiedname>cppmcp::core::UriTemplate::match</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>uri</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="21" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1UriTemplate_1a9b4d05c06e51f59672befab3b828f934" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+        <definition>const std::string &amp; cppmcp::core::UriTemplate::source</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>source</name>
+        <qualifiedname>cppmcp::core::UriTemplate::source</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="22" column="24" bodyfile="cppmcp/core/uri_template.hpp" bodystart="22" bodyend="22"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1UriTemplate_1a242639ed98413014aa3286d6d61bcf68" prot="private" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::UriTemplate::UriTemplate</definition>
+        <argsstring>(std::string source, std::vector&lt; Part &gt; parts)</argsstring>
+        <name>UriTemplate</name>
+        <qualifiedname>cppmcp::core::UriTemplate::UriTemplate</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; Part &gt;</type>
+          <declname>parts</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="41" column="14" bodyfile="cppmcp/core/uri_template.hpp" bodystart="41" bodyend="42"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/uri_template.hpp" line="14" column="1" bodyfile="cppmcp/core/uri_template.hpp" bodystart="14" bodyend="46"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1UriTemplate_1a518fa7f971a802aa8119b49f63fabe6e" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate</scope><name>expand</name></member>
+      <member refid="classcppmcp_1_1core_1_1UriTemplate_1a568e2fee1be764b54da4e3976b20df16" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate</scope><name>match</name></member>
+      <member refid="classcppmcp_1_1core_1_1UriTemplate_1ae9d8ca270cd1d2ba798cfed73ad26676" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate</scope><name>parse</name></member>
+      <member refid="classcppmcp_1_1core_1_1UriTemplate_1ae9bdc13f18b48def2a9da8d94143f84a" prot="private" virt="non-virtual"><scope>cppmcp::core::UriTemplate</scope><name>parts_</name></member>
+      <member refid="classcppmcp_1_1core_1_1UriTemplate_1a9b4d05c06e51f59672befab3b828f934" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate</scope><name>source</name></member>
+      <member refid="classcppmcp_1_1core_1_1UriTemplate_1ae891b68d3fc806ae5f06695096a0353c" prot="private" virt="non-virtual"><scope>cppmcp::core::UriTemplate</scope><name>source_</name></member>
+      <member refid="classcppmcp_1_1core_1_1UriTemplate_1a242639ed98413014aa3286d6d61bcf68" prot="private" virt="non-virtual"><scope>cppmcp::core::UriTemplate</scope><name>UriTemplate</name></member>
+      <member refid="classcppmcp_1_1core_1_1UriTemplate_1af841694a98950bb2e0d0ac215d0749df" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate</scope><name>Variables</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

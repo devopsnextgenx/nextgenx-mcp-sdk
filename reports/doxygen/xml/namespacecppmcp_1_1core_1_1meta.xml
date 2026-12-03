@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1core_1_1meta" kind="namespace" language="C++">
+    <compoundname>cppmcp::core::meta</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a58733ef73b24f8f6057545e11e095cf8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &gt;</type>
+        <definition>std::optional&lt; Json &gt; cppmcp::core::meta::get_optional</definition>
+        <argsstring>(const Json &amp;params, std::string_view key)</argsstring>
+        <name>get_optional</name>
+        <qualifiedname>cppmcp::core::meta::get_optional</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="15" column="23" bodyfile="cppmcp/core/meta.hpp" bodystart="15" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a7868c905e0098750bac94388751e98dd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::meta::get</definition>
+        <argsstring>(const Json &amp;params, std::string_view key, const Json &amp;fallback=Json())</argsstring>
+        <name>get</name>
+        <qualifiedname>cppmcp::core::meta::get</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>fallback</declname>
+          <defval><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref>()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="27" column="14" bodyfile="cppmcp/core/meta.hpp" bodystart="27" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a6d2c2f29079c04863229f5ed4f61a926" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::meta::get_string</definition>
+        <argsstring>(const Json &amp;params, std::string_view key, std::string_view fallback=&quot;&quot;)</argsstring>
+        <name>get_string</name>
+        <qualifiedname>cppmcp::core::meta::get_string</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>fallback</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="39" column="21" bodyfile="cppmcp/core/meta.hpp" bodystart="39" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a6a09dc502dacb937ffe3c215b2b7603c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::meta::get_meta</definition>
+        <argsstring>(const Json &amp;params)</argsstring>
+        <name>get_meta</name>
+        <qualifiedname>cppmcp::core::meta::get_meta</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="48" column="14" bodyfile="cppmcp/core/meta.hpp" bodystart="48" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a88d8c35bc811ba15b67c8ac624a4c905" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::meta::get_meta_value</definition>
+        <argsstring>(const Json &amp;params, std::string_view key, const Json &amp;fallback=Json())</argsstring>
+        <name>get_meta_value</name>
+        <qualifiedname>cppmcp::core::meta::get_meta_value</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>fallback</declname>
+          <defval><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref>()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="59" column="14" bodyfile="cppmcp/core/meta.hpp" bodystart="59" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a9e28959775689e91683725786b119518" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &gt;</type>
+        <definition>std::optional&lt; Json &gt; cppmcp::core::meta::get_meta_optional</definition>
+        <argsstring>(const Json &amp;params, std::string_view key)</argsstring>
+        <name>get_meta_optional</name>
+        <qualifiedname>cppmcp::core::meta::get_meta_optional</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="69" column="23" bodyfile="cppmcp/core/meta.hpp" bodystart="69" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a3cb39febf44b47a7476752604503918c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::meta::protocol_version</definition>
+        <argsstring>(const Json &amp;params, std::string_view fallback=&quot;&quot;)</argsstring>
+        <name>protocol_version</name>
+        <qualifiedname>cppmcp::core::meta::protocol_version</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>fallback</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="79" column="21" bodyfile="cppmcp/core/meta.hpp" bodystart="79" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1acaf5c40b8d1427036c2064607b8f1249" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::meta::client_capabilities</definition>
+        <argsstring>(const Json &amp;params)</argsstring>
+        <name>client_capabilities</name>
+        <qualifiedname>cppmcp::core::meta::client_capabilities</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="89" column="14" bodyfile="cppmcp/core/meta.hpp" bodystart="89" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1ae4171a6ed27ad22b6fca71650ab904f9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::meta::client_info</definition>
+        <argsstring>(const Json &amp;params)</argsstring>
+        <name>client_info</name>
+        <qualifiedname>cppmcp::core::meta::client_info</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="93" column="14" bodyfile="cppmcp/core/meta.hpp" bodystart="93" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1ac68a412e13b4b7ec60fb38eff613694a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::meta::log_level</definition>
+        <argsstring>(const Json &amp;params)</argsstring>
+        <name>log_level</name>
+        <qualifiedname>cppmcp::core::meta::log_level</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="97" column="14" bodyfile="cppmcp/core/meta.hpp" bodystart="97" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a676ef72d4fcd4f5b54570e615ccf4c58" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::meta::server_info</definition>
+        <argsstring>(const Json &amp;params)</argsstring>
+        <name>server_info</name>
+        <qualifiedname>cppmcp::core::meta::server_info</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="101" column="14" bodyfile="cppmcp/core/meta.hpp" bodystart="101" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a3ec740aa5f157e1a8ef47d7e4527d294" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::meta::progress_token</definition>
+        <argsstring>(const Json &amp;params, std::string_view fallback=&quot;&quot;)</argsstring>
+        <name>progress_token</name>
+        <qualifiedname>cppmcp::core::meta::progress_token</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>fallback</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="105" column="21" bodyfile="cppmcp/core/meta.hpp" bodystart="105" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a5730947fa413d8847428d7101eda2a53" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::meta::traceparent</definition>
+        <argsstring>(const Json &amp;params, std::string_view fallback=&quot;&quot;)</argsstring>
+        <name>traceparent</name>
+        <qualifiedname>cppmcp::core::meta::traceparent</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>fallback</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="114" column="21" bodyfile="cppmcp/core/meta.hpp" bodystart="114" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1a7ee302ed07bbbfbbf6f29bb2ed6851fa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::meta::tracestate</definition>
+        <argsstring>(const Json &amp;params, std::string_view fallback=&quot;&quot;)</argsstring>
+        <name>tracestate</name>
+        <qualifiedname>cppmcp::core::meta::tracestate</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>fallback</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="123" column="21" bodyfile="cppmcp/core/meta.hpp" bodystart="123" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1meta_1ae0132ee1a05c139d420c6f5e7593371a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::meta::baggage</definition>
+        <argsstring>(const Json &amp;params, std::string_view fallback=&quot;&quot;)</argsstring>
+        <name>baggage</name>
+        <qualifiedname>cppmcp::core::meta::baggage</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>fallback</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/meta.hpp" line="132" column="21" bodyfile="cppmcp/core/meta.hpp" bodystart="132" bodyend="139"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/meta.hpp" line="13" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="jwt__verifier_8hpp" kind="file" language="C++">
+    <compoundname>jwt_verifier.hpp</compoundname>
+    <includes local="no">chrono</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">string</includes>
+    <includes local="no">vector</includes>
+    <includes refid="auth__context_8hpp" local="yes">cppmcp/auth/auth_context.hpp</includes>
+    <includes refid="network__policy_8hpp" local="yes">cppmcp/net/network_policy.hpp</includes>
+    <incdepgraph>
+      <node id="6">
+        <label>cppmcp/auth/auth_context.hpp</label>
+        <link refid="auth__context_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>cppmcp/auth/jwt_verifier.hpp</label>
+        <link refid="jwt__verifier_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>cppmcp/net/network_policy.hpp</label>
+        <link refid="network__policy_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>chrono</label>
+      </node>
+      <node id="12">
+        <label>cstddef</label>
+      </node>
+      <node id="13">
+        <label>map</label>
+      </node>
+      <node id="3">
+        <label>memory</label>
+      </node>
+      <node id="10">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="7">
+        <label>set</label>
+      </node>
+      <node id="8">
+        <label>stdexcept</label>
+      </node>
+      <node id="4">
+        <label>string</label>
+      </node>
+      <node id="9">
+        <label>string_view</label>
+      </node>
+      <node id="5">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structcppmcp_1_1auth_1_1JwtVerifierOptions" prot="public">cppmcp::auth::JwtVerifierOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1auth_1_1JwtVerifier" prot="public">cppmcp::auth::JwtVerifier</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1auth">cppmcp::auth</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;chrono&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="auth__context_8hpp" kindref="compound">cppmcp/auth/auth_context.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="network__policy_8hpp" kindref="compound">cppmcp/net/network_policy.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1auth" kindref="compound">cppmcp::auth</ref><sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions" kindref="compound">JwtVerifierOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="15" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a09e0131cded0d7a44b93724adacd45ba" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a09e0131cded0d7a44b93724adacd45ba" kindref="member">issuers</ref>;</highlight></codeline>
+<codeline lineno="16" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a7f2434e3e30ae6f85be6bbe59811ed64" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a7f2434e3e30ae6f85be6bbe59811ed64" kindref="member">accepted_audiences</ref>;</highlight></codeline>
+<codeline lineno="17" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a6d5033ef0317aeef86657a3a9a931231" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a6d5033ef0317aeef86657a3a9a931231" kindref="member">jwks_uri</ref>;</highlight></codeline>
+<codeline lineno="18" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a98e6ec0fa29dee1dd6b912b12899646c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::seconds<sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a98e6ec0fa29dee1dd6b912b12899646c" kindref="member">clock_skew</ref>{60};</highlight></codeline>
+<codeline lineno="19" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ac225c22b53cdcf1804e949139e35bba2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::seconds<sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ac225c22b53cdcf1804e949139e35bba2" kindref="member">min_jwks_refresh</ref>{10};</highlight></codeline>
+<codeline lineno="20" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ab12695a67efd750aae5e54c6d00293e0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::seconds<sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ab12695a67efd750aae5e54c6d00293e0" kindref="member">stale_key_grace</ref>{300};</highlight></codeline>
+<codeline lineno="21" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a392d149c7ed3f1b11f0cf298c6267f7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a392d149c7ed3f1b11f0cf298c6267f7e" kindref="member">max_token_bytes</ref><sp/>=<sp/>16<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="22" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0c0c243712963e6b60374b5cd14db01a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0c0c243712963e6b60374b5cd14db01a" kindref="member">require_subject</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="23" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0d40f2536b5434d142b8415db58803b5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0d40f2536b5434d142b8415db58803b5" kindref="member">require_access_token_type</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="24" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0d2b599ade0d23a6d98d3c15b3f215e0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0d2b599ade0d23a6d98d3c15b3f215e0" kindref="member">allowed_algorithms</ref>{</highlight><highlight class="stringliteral">&quot;RS256&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;PS256&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;ES256&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;EdDSA&quot;</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="25" refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ada1dfc7878883cec3686946234bc1eb9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1net_1_1NetworkPolicy" kindref="compound">net::NetworkPolicy</ref><sp/><ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ada1dfc7878883cec3686946234bc1eb9" kindref="member">network_policy</ref>;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="classcppmcp_1_1auth_1_1JwtVerifier" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1auth_1_1JwtVerifier" kindref="compound">JwtVerifier</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">final</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1ITokenVerifier" kindref="compound">ITokenVerifier</ref><sp/>{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="30" refid="classcppmcp_1_1auth_1_1JwtVerifier_1a1a61dc658281434ee44b03805ac5955d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1JwtVerifier_1a1a61dc658281434ee44b03805ac5955d" kindref="member">JwtVerifier</ref>(<ref refid="structcppmcp_1_1auth_1_1JwtVerifierOptions" kindref="compound">JwtVerifierOptions</ref><sp/>options);</highlight></codeline>
+<codeline lineno="31" refid="classcppmcp_1_1auth_1_1JwtVerifier_1aacbb6df96d540b6180042867823bae23" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1auth_1_1JwtVerifier_1aacbb6df96d540b6180042867823bae23" kindref="member">~JwtVerifier</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="32" refid="classcppmcp_1_1auth_1_1JwtVerifier_1a7d1934a3c698c2ba539f2a2e5cba4ce4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1auth_1_1JwtVerifier_1a7d1934a3c698c2ba539f2a2e5cba4ce4" kindref="member">JwtVerifier</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1JwtVerifier" kindref="compound">JwtVerifier</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="33" refid="classcppmcp_1_1auth_1_1JwtVerifier_1ab2a463f8153f6746ed23fec3779e720e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1auth_1_1JwtVerifier" kindref="compound">JwtVerifier</ref>&amp;<sp/><ref refid="classcppmcp_1_1auth_1_1JwtVerifier_1ab2a463f8153f6746ed23fec3779e720e" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1auth_1_1JwtVerifier" kindref="compound">JwtVerifier</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="classcppmcp_1_1auth_1_1JwtVerifier_1aac61fa882236c4d54933a40eb13722f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">AuthContext</ref><sp/><ref refid="classcppmcp_1_1auth_1_1JwtVerifier_1aac61fa882236c4d54933a40eb13722f0" kindref="member">verify</ref>(std::string_view<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>,</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>resource)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref>;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;Impl&gt;<sp/>impl_;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp::auth</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/auth/jwt_verifier.hpp"/>
+  </compounddef>
+</doxygen>

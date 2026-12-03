@@ -1,0 +1,117 @@
+site_name: cppmcp SDK
+site_description: C++20 SDK for building MCP servers and clients
+site_url: https://devopsnextgenx.github.io/nextgenx-mcp-sdk/
+repo_url: https://github.com/devopsnextgenx/nextgenx-mcp-sdk
+docs_dir: docs
+site_dir: site
+exclude_docs: |
+  *_EVIDENCE.md
+  *_PROGRESS.md
+  3B_AUDIT.md
+  SECURITY_REVIEW_9.md
+  SKILL.md
+theme:
+  name: material
+  features:
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+nav:
+  - Home: index.md
+  - Getting started:
+      - Install: getting-started/install.md
+      - First server: getting-started/first-server.md
+      - First client: getting-started/first-client.md
+  - Concepts:
+      - MCP and protocol versions: concepts/protocol-versions.md
+      - Transports: concepts/transports.md
+      - Capabilities and negotiation: concepts/capabilities.md
+      - Errors: concepts/errors.md
+      - Coming from other SDKs: concepts-from-other-sdks.md
+  - Server guides:
+      - Tools: guides/server/tools.md
+      - Prompts: guides/server/prompts.md
+      - Resources and templates: guides/server/resources.md
+      - Subscriptions: guides/server/subscriptions.md
+      - Elicitation: guides/server/elicitation.md
+      - Tasks: guides/server/tasks.md
+      - Sampling and roots: guides/server/sampling-roots.md
+      - MCP Apps: guides/server/apps.md
+      - Progress and logging: guides/server/progress-logging.md
+  - Client guides:
+      - Connect: guides/client/connect.md
+      - Call tools: guides/client/calling-tools.md
+      - Multi-round-trip requests: guides/client/mrtr.md
+      - Tasks: guides/client/tasks.md
+      - Sampling: guides/client/sampling.md
+      - Subscriptions: guides/client/subscriptions.md
+      - Caching: guides/client/caching.md
+  - Transports:
+      - stdio: guides/transports/stdio.md
+      - Streamable HTTP: guides/transports/streamable-http.md
+      - Legacy HTTP+SSE: guides/transports/legacy-sse.md
+      - TLS: guides/transports/tls.md
+  - Authentication:
+      - Resource server: guides/auth/resource-server.md
+      - Scopes: guides/auth/scopes.md
+      - Client OAuth: guides/auth/client-oauth.md
+      - private_key_jwt: guides/auth/private-key-jwt.md
+      - Token stores: guides/auth/token-stores.md
+  - Operations:
+      - Deployment: guides/operations/deployment.md
+      - Reverse proxies: guides/operations/reverse-proxy.md
+      - Containers: guides/operations/containers.md
+      - Scaling: guides/operations/scaling.md
+      - Limits: guides/operations/limits.md
+      - Observability: guides/operations/observability.md
+      - Shutdown: guides/operations/shutdown.md
+  - Testing and security:
+      - Testing: guides/testing.md
+      - Security checklist: guides/security-checklist.md
+      - Performance: guides/performance.md
+      - Packaging and integration: guides/packaging.md
+  - Compatibility:
+      - Specification matrix: compat/spec-matrix.md
+      - Client matrix: compat/client-matrix.md
+  - Cookbook: cookbook/index.md
+  - Tutorials: tutorials/index.md
+  - Reference:
+      - CLI flags: reference/cli-flags.md
+      - CMake options: reference/cmake-options.md
+      - Error codes: reference/error-codes.md
+      - Limits: reference/limits.md
+      - API reference: api/index.md
+  - Existing project references:
+      - ABI policy: ABI_POLICY.md
+      - Apps: APPS.md
+      - Authentication: AUTH.md
+      - Conformance: CONFORMANCE.md
+      - Decisions: DECISIONS.md
+      - Interoperability evidence: INTEROP.md
+      - Legacy SSE: LEGACY_SSE.md
+      - Limits: LIMITS.md
+      - Packaging: PACKAGING.md
+      - Performance: PERFORMANCE.md
+      - HTTP quickstart: QUICKSTART_HTTP.md
+      - Sampling and roots: SAMPLING_ROOTS.md
+      - Security: SECURITY.md
+      - Specification notes: SPEC_NOTES.md
+      - Tasks: TASKS.md
+      - Third-party licenses: THIRD_PARTY_LICENSES.md
+      - Threat model: THREAT_MODEL.md
+  - Troubleshooting: troubleshooting.md
+  - FAQ: faq.md

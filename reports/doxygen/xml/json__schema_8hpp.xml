@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="json__schema_8hpp" kind="file" language="C++">
+    <compoundname>json_schema.hpp</compoundname>
+    <includes local="no">cstddef</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">optional</includes>
+    <includes local="no">string</includes>
+    <includes local="no">nlohmann/json.hpp</includes>
+    <includedby refid="server_8hpp" local="yes">cppmcp/server.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>cppmcp/core/json_schema.hpp</label>
+        <link refid="json__schema_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cstddef</label>
+      </node>
+      <node id="3">
+        <label>memory</label>
+      </node>
+      <node id="6">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="4">
+        <label>optional</label>
+      </node>
+      <node id="5">
+        <label>string</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>cppmcp/apps/host/bridge.hpp</label>
+        <link refid="bridge_8hpp"/>
+      </node>
+      <node id="3">
+        <label>cppmcp/client.hpp</label>
+        <link refid="client_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>cppmcp/client/token_store_adapters.hpp</label>
+        <link refid="token__store__adapters_8hpp"/>
+      </node>
+      <node id="1">
+        <label>cppmcp/core/json_schema.hpp</label>
+        <link refid="json__schema_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>cppmcp/server/apps.hpp</label>
+        <link refid="server_2apps_8hpp"/>
+      </node>
+      <node id="6">
+        <label>cppmcp/server/features.hpp</label>
+        <link refid="features_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cppmcp/server/file_resource_provider.hpp</label>
+        <link refid="file__resource__provider_8hpp"/>
+      </node>
+      <node id="8">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>cppmcp/transport/http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structcppmcp_1_1core_1_1SchemaValidationLimits" prot="public">cppmcp::core::SchemaValidationLimits</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1SchemaValidationError" prot="public">cppmcp::core::SchemaValidationError</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1ICompiledSchema" prot="public">cppmcp::core::ICompiledSchema</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1ISchemaValidator" prot="public">cppmcp::core::ISchemaValidator</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1core">cppmcp::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nlohmann/json.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1core" kindref="compound">cppmcp::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="structcppmcp_1_1core_1_1SchemaValidationLimits" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits" kindref="compound">SchemaValidationLimits</ref><sp/>{</highlight></codeline>
+<codeline lineno="14" refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a96f84d85f37318719a11d63903a5d918" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a96f84d85f37318719a11d63903a5d918" kindref="member">max_schema_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="15" refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a715296d14dfeecd80bb8e646e7ffc056" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a715296d14dfeecd80bb8e646e7ffc056" kindref="member">max_schema_depth</ref><sp/>=<sp/>64;</highlight></codeline>
+<codeline lineno="16" refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a339a26ee0fbc3cc5eb475504a39461ab" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a339a26ee0fbc3cc5eb475504a39461ab" kindref="member">max_reference_depth</ref><sp/>=<sp/>64;</highlight></codeline>
+<codeline lineno="17" refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a27edda520b25a48de916b56d42f12b66" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a27edda520b25a48de916b56d42f12b66" kindref="member">max_instance_bytes</ref><sp/>=<sp/>4<sp/>*<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="18" refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a6bc93380d2d1a377363f6d254c497885" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a6bc93380d2d1a377363f6d254c497885" kindref="member">max_instance_depth</ref><sp/>=<sp/>64;</highlight></codeline>
+<codeline lineno="19" refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1afeb7a4ea82b9c0dde24a01871bffcc30" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1afeb7a4ea82b9c0dde24a01871bffcc30" kindref="member">max_pattern_bytes</ref><sp/>=<sp/>512;</highlight></codeline>
+<codeline lineno="20" refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a61fc52bb5591d93a035cd0c78a116181" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a61fc52bb5591d93a035cd0c78a116181" kindref="member">max_pattern_input_bytes</ref><sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="structcppmcp_1_1core_1_1SchemaValidationError" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1SchemaValidationError" kindref="compound">SchemaValidationError</ref><sp/>{</highlight></codeline>
+<codeline lineno="24" refid="structcppmcp_1_1core_1_1SchemaValidationError_1a8264a78e84e959674cfd1e2d9d2d1888" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationError_1a8264a78e84e959674cfd1e2d9d2d1888" kindref="member">instance_path</ref>;</highlight></codeline>
+<codeline lineno="25" refid="structcppmcp_1_1core_1_1SchemaValidationError_1aff1945cd805bfaa611c96bce6e561c60" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationError_1aff1945cd805bfaa611c96bce6e561c60" kindref="member">message</ref>;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="classcppmcp_1_1core_1_1ICompiledSchema" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1core_1_1ICompiledSchema" kindref="compound">ICompiledSchema</ref><sp/>{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="30" refid="classcppmcp_1_1core_1_1ICompiledSchema_1acc72ae8981c17cc624ff8d94fb6bb20c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1core_1_1ICompiledSchema_1acc72ae8981c17cc624ff8d94fb6bb20c" kindref="member">~ICompiledSchema</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="31" refid="classcppmcp_1_1core_1_1ICompiledSchema_1a9a16f8ba31c2b4b4b2dadec646370460" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::optional&lt;SchemaValidationError&gt;<sp/><ref refid="classcppmcp_1_1core_1_1ICompiledSchema_1a9a16f8ba31c2b4b4b2dadec646370460" kindref="member">validate</ref>(</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">instance</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="classcppmcp_1_1core_1_1ISchemaValidator" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1core_1_1ISchemaValidator" kindref="compound">ISchemaValidator</ref><sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="37" refid="classcppmcp_1_1core_1_1ISchemaValidator_1a79e1305f457ba2fbd2affb83d1a7b1d4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1core_1_1ISchemaValidator_1a79e1305f457ba2fbd2affb83d1a7b1d4" kindref="member">~ISchemaValidator</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="38" refid="classcppmcp_1_1core_1_1ISchemaValidator_1a71bf7511b292d852fbe5ce2dc2e89fbc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::shared_ptr&lt;const<sp/>ICompiledSchema&gt;<sp/><ref refid="classcppmcp_1_1core_1_1ISchemaValidator_1a71bf7511b292d852fbe5ce2dc2e89fbc" kindref="member">compile</ref>(</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">schema</ref>,</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits" kindref="compound">SchemaValidationLimits</ref>&amp;<sp/>limits<sp/>=<sp/>{})<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="namespacecppmcp_1_1core_1aa10c88741347386410b85c1a5465e626" refkind="member"><highlight class="normal">std::shared_ptr&lt;ISchemaValidator&gt;<sp/><ref refid="namespacecppmcp_1_1core_1aa10c88741347386410b85c1a5465e626" kindref="member">make_json_schema_validator</ref>();</highlight></codeline>
+<codeline lineno="44" refid="namespacecppmcp_1_1core_1a5fbfadd297b043c678084aab2d3dac38" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1core_1a5fbfadd297b043c678084aab2d3dac38" kindref="member">validate_elicitation_form_schema</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">schema</ref>);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp::core</highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/core/json_schema.hpp"/>
+  </compounddef>
+</doxygen>

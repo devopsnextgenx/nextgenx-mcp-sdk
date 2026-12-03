@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1Client_1_1CallToolOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::Client::CallToolOptions</compoundname>
+    <includes refid="client_8hpp" local="no">client.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1a526647dddfd75406078808cfbb2ef09c" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::Client::CallToolOptions::log_level</definition>
+        <argsstring></argsstring>
+        <name>log_level</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::log_level</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="72" column="21" bodyfile="cppmcp/client.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1af6dadd073d71335611b4ed51322fd598" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref>, std::optional&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref> &gt;, std::optional&lt; std::string &gt;)&gt;</type>
+        <definition>std::function&lt;void(double, std::optional&lt;double&gt;, std::optional&lt;std::string&gt;)&gt; cppmcp::Client::CallToolOptions::on_progress</definition>
+        <argsstring></argsstring>
+        <name>on_progress</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::on_progress</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="74" column="13" bodyfile="cppmcp/client.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1aeb2d02b30550c00430a1d2235eb88f8c" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+        <definition>std::function&lt;void(const std::string&amp;, const std::string&amp;, const nlohmann::json&amp;)&gt; cppmcp::Client::CallToolOptions::on_log</definition>
+        <argsstring></argsstring>
+        <name>on_log</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::on_log</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="76" column="13" bodyfile="cppmcp/client.hpp" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1a2d99e7311598f28f93e915a6852822f2" prot="public" static="no" mutable="no">
+        <type>std::function&lt; nlohmann::json(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+        <definition>std::function&lt;nlohmann::json(const std::string&amp;, const nlohmann::json&amp;)&gt; cppmcp::Client::CallToolOptions::on_elicit</definition>
+        <argsstring></argsstring>
+        <name>on_elicit</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::on_elicit</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="78" column="13" bodyfile="cppmcp/client.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1af9f152d2e00f275e5710f05af403db9d" prot="public" static="no" mutable="no">
+        <type>std::function&lt; nlohmann::json(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+        <definition>std::function&lt;nlohmann::json(const std::string&amp;, const nlohmann::json&amp;)&gt; cppmcp::Client::CallToolOptions::on_input</definition>
+        <argsstring></argsstring>
+        <name>on_input</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::on_input</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="80" column="13" bodyfile="cppmcp/client.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1ada14820156c4eb258ce82430135b40f6" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::Client::CallToolOptions::client_capabilities</definition>
+        <argsstring></argsstring>
+        <name>client_capabilities</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::client_capabilities</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="81" column="24" bodyfile="cppmcp/client.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1afb1900f2dc6276a755be7a02a8eff608" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::Client::CallToolOptions::allow_url_elicitation</definition>
+        <argsstring></argsstring>
+        <name>allow_url_elicitation</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::allow_url_elicitation</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="82" column="14" bodyfile="cppmcp/client.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1a1cc5411739f96f4e6374f25687137cf9" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::Client::CallToolOptions::enable_tasks</definition>
+        <argsstring></argsstring>
+        <name>enable_tasks</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::enable_tasks</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="83" column="14" bodyfile="cppmcp/client.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1a2387980f02b0770c94cab5d2f0e3c2ff" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::Client::CallToolOptions::max_rounds</definition>
+        <argsstring></argsstring>
+        <name>max_rounds</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::max_rounds</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="84" column="21" bodyfile="cppmcp/client.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Client_1_1CallToolOptions_1a31799aa4b15e7e4da4790afa64fa8382" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::Client::CallToolOptions::timeout</definition>
+        <argsstring></argsstring>
+        <name>timeout</name>
+        <qualifiedname>cppmcp::Client::CallToolOptions::timeout</qualifiedname>
+        <initializer>{5000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="85" column="35" bodyfile="cppmcp/client.hpp" bodystart="85" bodyend="85"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client.hpp" line="71" column="5" bodyfile="cppmcp/client.hpp" bodystart="71" bodyend="86"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1afb1900f2dc6276a755be7a02a8eff608" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>allow_url_elicitation</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1ada14820156c4eb258ce82430135b40f6" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>client_capabilities</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1a1cc5411739f96f4e6374f25687137cf9" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>enable_tasks</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1a526647dddfd75406078808cfbb2ef09c" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>log_level</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1a2387980f02b0770c94cab5d2f0e3c2ff" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>max_rounds</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1a2d99e7311598f28f93e915a6852822f2" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>on_elicit</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1af9f152d2e00f275e5710f05af403db9d" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>on_input</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1aeb2d02b30550c00430a1d2235eb88f8c" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>on_log</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1af6dadd073d71335611b4ed51322fd598" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>on_progress</name></member>
+      <member refid="structcppmcp_1_1Client_1_1CallToolOptions_1a31799aa4b15e7e4da4790afa64fa8382" prot="public" virt="non-virtual"><scope>cppmcp::Client::CallToolOptions</scope><name>timeout</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

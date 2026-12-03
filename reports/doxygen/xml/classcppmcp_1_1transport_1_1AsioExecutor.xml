@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1AsioExecutor" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::transport::AsioExecutor</compoundname>
+    <basecompoundref refid="classcppmcp_1_1core_1_1IExecutor" prot="public" virt="non-virtual">cppmcp::core::IExecutor</basecompoundref>
+    <includes refid="http__server_8hpp" local="no">http_server.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1transport_1_1AsioExecutor_1a781a741e8f16d7240610c30c03c82ec2" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;Impl&gt; cppmcp::transport::AsioExecutor::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>cppmcp::transport::AsioExecutor::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_server.hpp" line="49" column="21" bodyfile="cppmcp/transport/http_server.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1AsioExecutor_1aa6df2861a176b350f79e326047d5b3fc" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::AsioExecutor::AsioExecutor</definition>
+        <argsstring>(std::size_t workers=2)</argsstring>
+        <name>AsioExecutor</name>
+        <qualifiedname>cppmcp::transport::AsioExecutor::AsioExecutor</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>workers</declname>
+          <defval>2</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_server.hpp" line="39" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1AsioExecutor_1a81f75e0833cc3ecfb6e17c79de6c554a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::AsioExecutor::~AsioExecutor</definition>
+        <argsstring>() override</argsstring>
+        <name>~AsioExecutor</name>
+        <qualifiedname>cppmcp::transport::AsioExecutor::~AsioExecutor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_server.hpp" line="40" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1AsioExecutor_1a39c37b72d1e1c2c34764115998b9515b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::transport::AsioExecutor::AsioExecutor</definition>
+        <argsstring>(const AsioExecutor &amp;)=delete</argsstring>
+        <name>AsioExecutor</name>
+        <qualifiedname>cppmcp::transport::AsioExecutor::AsioExecutor</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1transport_1_1AsioExecutor" kindref="compound">AsioExecutor</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_server.hpp" line="42" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1AsioExecutor_1a195ae3c97b5df0f76f0f13de41ba4114" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1transport_1_1AsioExecutor" kindref="compound">AsioExecutor</ref> &amp;</type>
+        <definition>AsioExecutor &amp; cppmcp::transport::AsioExecutor::operator=</definition>
+        <argsstring>(const AsioExecutor &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>cppmcp::transport::AsioExecutor::operator=</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1transport_1_1AsioExecutor" kindref="compound">AsioExecutor</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_server.hpp" line="43" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1AsioExecutor_1a9660615f6c573b7902de4c926dc681d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::transport::AsioExecutor::post</definition>
+        <argsstring>(std::function&lt; void()&gt; task) override</argsstring>
+        <name>post</name>
+        <qualifiedname>cppmcp::transport::AsioExecutor::post</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1IExecutor_1a18c5d713a27c146a5b19232bfd81f927">post</reimplements>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>()&gt;</type>
+          <declname>task</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_server.hpp" line="45" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::core::IExecutor</label>
+        <link refid="classcppmcp_1_1core_1_1IExecutor"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::transport::AsioExecutor</label>
+        <link refid="classcppmcp_1_1transport_1_1AsioExecutor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::core::IExecutor</label>
+        <link refid="classcppmcp_1_1core_1_1IExecutor"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::transport::AsioExecutor</label>
+        <link refid="classcppmcp_1_1transport_1_1AsioExecutor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/transport/http_server.hpp" line="37" column="1" bodyfile="cppmcp/transport/http_server.hpp" bodystart="37" bodyend="50"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1transport_1_1AsioExecutor_1aa6df2861a176b350f79e326047d5b3fc" prot="public" virt="non-virtual"><scope>cppmcp::transport::AsioExecutor</scope><name>AsioExecutor</name></member>
+      <member refid="classcppmcp_1_1transport_1_1AsioExecutor_1a39c37b72d1e1c2c34764115998b9515b" prot="public" virt="non-virtual"><scope>cppmcp::transport::AsioExecutor</scope><name>AsioExecutor</name></member>
+      <member refid="classcppmcp_1_1transport_1_1AsioExecutor_1a781a741e8f16d7240610c30c03c82ec2" prot="private" virt="non-virtual"><scope>cppmcp::transport::AsioExecutor</scope><name>impl_</name></member>
+      <member refid="classcppmcp_1_1transport_1_1AsioExecutor_1a195ae3c97b5df0f76f0f13de41ba4114" prot="public" virt="non-virtual"><scope>cppmcp::transport::AsioExecutor</scope><name>operator=</name></member>
+      <member refid="classcppmcp_1_1transport_1_1AsioExecutor_1a9660615f6c573b7902de4c926dc681d0" prot="public" virt="virtual"><scope>cppmcp::transport::AsioExecutor</scope><name>post</name></member>
+      <member refid="classcppmcp_1_1transport_1_1AsioExecutor_1a81f75e0833cc3ecfb6e17c79de6c554a" prot="public" virt="non-virtual"><scope>cppmcp::transport::AsioExecutor</scope><name>~AsioExecutor</name></member>
+      <member refid="classcppmcp_1_1core_1_1IExecutor_1a064fa90c4063ca6159ebe4d80d761502" prot="public" virt="virtual"><scope>cppmcp::transport::AsioExecutor</scope><name>~IExecutor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1core_1_1log" kind="namespace" language="C++">
+    <compoundname>cppmcp::core::log</compoundname>
+    <innernamespace refid="namespacecppmcp_1_1core_1_1log_1_1detail">cppmcp::core::log::detail</innernamespace>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" prot="public" static="no" strong="yes">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+        <name>Level</name>
+        <qualifiedname>cppmcp::core::log::Level</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237ca04a75036e9d520bb983c5ed03b8d0182" prot="public">
+          <name>trace</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237caad42f6697b035b7580e4fef93be20b4d" prot="public">
+          <name>debug</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237cacaf9b6b99962bf5c2264824231d7a40c" prot="public">
+          <name>info</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237ca1ea4c3ab05ee0c6d4de30740443769cb" prot="public">
+          <name>warn</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237cacb5e100e5a9a3e7f6d1fd97512215282" prot="public">
+          <name>error</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237ca3262d48df5d75e3452f0f16b313b7808" prot="public">
+          <name>off</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="44" column="1" bodyfile="cppmcp/core/log.hpp" bodystart="44" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1a1c63e7b87717e19970e4bb834631bb93" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+        <definition>const char * cppmcp::core::log::level_name</definition>
+        <argsstring>(Level level)</argsstring>
+        <name>level_name</name>
+        <qualifiedname>cppmcp::core::log::level_name</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="46" column="19" bodyfile="cppmcp/core/log.hpp" bodystart="46" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1a5f1b66cf3599f38165b46f57f2144088" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+        <definition>Level cppmcp::core::log::parse_level</definition>
+        <argsstring>(std::string_view text, Level fallback)</argsstring>
+        <name>parse_level</name>
+        <qualifiedname>cppmcp::core::log::parse_level</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+          <declname>fallback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="58" column="14" bodyfile="cppmcp/core/log.hpp" bodystart="58" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1afec5206209106c565d7e287eec83d282" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::log::configure</definition>
+        <argsstring>(Level default_level)</argsstring>
+        <name>configure</name>
+        <qualifiedname>cppmcp::core::log::configure</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+          <declname>default_level</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="201" column="13" bodyfile="cppmcp/core/log.hpp" bodystart="201" bodyend="203"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1a8a81f81de1880ce68ae4cacfc5659b6d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::log::set_level</definition>
+        <argsstring>(Level level)</argsstring>
+        <name>set_level</name>
+        <qualifiedname>cppmcp::core::log::set_level</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="205" column="13" bodyfile="cppmcp/core/log.hpp" bodystart="205" bodyend="205"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1af6fe642f203d94c68ae9bdfae32f68a6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+        <definition>Level cppmcp::core::log::level</definition>
+        <argsstring>()</argsstring>
+        <name>level</name>
+        <qualifiedname>cppmcp::core::log::level</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="207" column="14" bodyfile="cppmcp/core/log.hpp" bodystart="207" bodyend="209"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1ac72a05fc82e5c2f01b49f7424a876ed2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::log::enabled</definition>
+        <argsstring>(Level candidate)</argsstring>
+        <name>enabled</name>
+        <qualifiedname>cppmcp::core::log::enabled</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+          <declname>candidate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="211" column="13" bodyfile="cppmcp/core/log.hpp" bodystart="211" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1a3c21f607e6f969437cd6f5c42647678a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::log::set_file</definition>
+        <argsstring>(const std::string &amp;path)</argsstring>
+        <name>set_file</name>
+        <qualifiedname>cppmcp::core::log::set_file</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="216" column="13" bodyfile="cppmcp/core/log.hpp" bodystart="216" bodyend="216"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1_1log_1a46cb7b7e88d01c7ffd0b225ee8c4a28f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::log::write</definition>
+        <argsstring>(Level level_value, const char *file, int line, const char *function, std::string_view message)</argsstring>
+        <name>write</name>
+        <qualifiedname>cppmcp::core::log::write</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1_1log_1a93ced710ebe9db69dd1cbee6d554237c" kindref="member">Level</ref></type>
+          <declname>level_value</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+          <declname>file</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+          <declname>line</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/log.hpp" line="219" column="13" bodyfile="cppmcp/core/log.hpp" bodystart="219" bodyend="271"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/log.hpp" line="42" column="1"/>
+  </compounddef>
+</doxygen>

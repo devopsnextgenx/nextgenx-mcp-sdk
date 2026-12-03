@@ -1,0 +1,21 @@
+<map id="cppmcp/server/tasks.hpp" name="cppmcp/server/tasks.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="326,5,511,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,72,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="346,33,86,81,85,76,345,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="97,79,167,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="373,33,181,81,180,75,372,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="192,79,269,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="389,33,275,76,273,71,388,28"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="293,79,357,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="405,33,353,72,350,68,402,29"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="381,79,456,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="421,31,421,65,416,65,416,31"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="480,79,539,104"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="435,29,485,68,482,72,432,33"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="563,79,661,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="451,28,569,71,567,76,449,33"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="685,79,747,104"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="470,28,672,76,670,81,469,33"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="772,79,919,104"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="488,28,764,74,763,79,487,33"/>
+</map>

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1ICompiledSchema" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::core::ICompiledSchema</compoundname>
+    <includes refid="json__schema_8hpp" local="no">json_schema.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1ICompiledSchema_1acc72ae8981c17cc624ff8d94fb6bb20c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::core::ICompiledSchema::~ICompiledSchema</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ICompiledSchema</name>
+        <qualifiedname>cppmcp::core::ICompiledSchema::~ICompiledSchema</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="30" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1ICompiledSchema_1a9a16f8ba31c2b4b4b2dadec646370460" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1core_1_1SchemaValidationError" kindref="compound">SchemaValidationError</ref> &gt;</type>
+        <definition>virtual std::optional&lt; SchemaValidationError &gt; cppmcp::core::ICompiledSchema::validate</definition>
+        <argsstring>(const nlohmann::json &amp;instance) const =0</argsstring>
+        <name>validate</name>
+        <qualifiedname>cppmcp::core::ICompiledSchema::validate</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>instance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="31" column="27"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/json_schema.hpp" line="28" column="1" bodyfile="cppmcp/core/json_schema.hpp" bodystart="28" bodyend="33"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1ICompiledSchema_1a9a16f8ba31c2b4b4b2dadec646370460" prot="public" virt="pure-virtual"><scope>cppmcp::core::ICompiledSchema</scope><name>validate</name></member>
+      <member refid="classcppmcp_1_1core_1_1ICompiledSchema_1acc72ae8981c17cc624ff8d94fb6bb20c" prot="public" virt="virtual"><scope>cppmcp::core::ICompiledSchema</scope><name>~ICompiledSchema</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

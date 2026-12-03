@@ -1,0 +1,729 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="http_8hpp" kind="file" language="C++">
+    <compoundname>http.hpp</compoundname>
+    <includes local="no">functional</includes>
+    <includes local="no">chrono</includes>
+    <includes local="no">condition_variable</includes>
+    <includes local="no">cstdint</includes>
+    <includes local="no">deque</includes>
+    <includes local="no">map</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">optional</includes>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">string</includes>
+    <includes local="no">string_view</includes>
+    <includes local="no">utility</includes>
+    <includes local="no">vector</includes>
+    <includes refid="auth__context_8hpp" local="yes">cppmcp/auth/auth_context.hpp</includes>
+    <includes refid="scope__authorization_8hpp" local="yes">cppmcp/auth/scope_authorization.hpp</includes>
+    <includes refid="limits_8hpp" local="yes">cppmcp/core/limits.hpp</includes>
+    <includes refid="observability_8hpp" local="yes">cppmcp/core/observability.hpp</includes>
+    <includes refid="server_8hpp" local="yes">cppmcp/server.hpp</includes>
+    <includedby refid="http__client_8hpp" local="yes">cppmcp/transport/http_client.hpp</includedby>
+    <incdepgraph>
+      <node id="15">
+        <label>cppmcp/auth/auth_context.hpp</label>
+        <link refid="auth__context_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>cppmcp/auth/scope_authorization.hpp</label>
+        <link refid="scope__authorization_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>cppmcp/core/json_rpc.hpp</label>
+        <link refid="json__rpc_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>cppmcp/core/json_schema.hpp</label>
+        <link refid="json__schema_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>cppmcp/core/limits.hpp</label>
+        <link refid="limits_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>cppmcp/core/meta.hpp</label>
+        <link refid="meta_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>cppmcp/core/observability.hpp</label>
+        <link refid="observability_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>cppmcp/core/request_state.hpp</label>
+        <link refid="request__state_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>cppmcp/core/transport.hpp</label>
+        <link refid="transport_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>cppmcp/core/version.hpp</label>
+        <link refid="version_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>cppmcp/sampling.hpp</label>
+        <link refid="sampling_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>cppmcp/server/tasks.hpp</label>
+        <link refid="server_2tasks_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>cppmcp/transport/http_server.hpp</label>
+        <link refid="http__server_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>atomic</label>
+      </node>
+      <node id="3">
+        <label>chrono</label>
+      </node>
+      <node id="4">
+        <label>condition_variable</label>
+      </node>
+      <node id="20">
+        <label>cstddef</label>
+      </node>
+      <node id="5">
+        <label>cstdint</label>
+      </node>
+      <node id="6">
+        <label>deque</label>
+      </node>
+      <node id="2">
+        <label>functional</label>
+      </node>
+      <node id="37">
+        <label>future</label>
+      </node>
+      <node id="7">
+        <label>map</label>
+      </node>
+      <node id="8">
+        <label>memory</label>
+      </node>
+      <node id="24">
+        <label>mutex</label>
+      </node>
+      <node id="17">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="9">
+        <label>optional</label>
+      </node>
+      <node id="38">
+        <label>queue</label>
+      </node>
+      <node id="16">
+        <label>set</label>
+      </node>
+      <node id="10">
+        <label>stdexcept</label>
+      </node>
+      <node id="25">
+        <label>stop_token</label>
+      </node>
+      <node id="11">
+        <label>string</label>
+      </node>
+      <node id="12">
+        <label>string_view</label>
+      </node>
+      <node id="26">
+        <label>thread</label>
+      </node>
+      <node id="13">
+        <label>utility</label>
+      </node>
+      <node id="28">
+        <label>variant</label>
+      </node>
+      <node id="14">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>cppmcp/apps/host/bridge.hpp</label>
+        <link refid="bridge_8hpp"/>
+      </node>
+      <node id="3">
+        <label>cppmcp/client.hpp</label>
+        <link refid="client_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>cppmcp/client/token_store_adapters.hpp</label>
+        <link refid="token__store__adapters_8hpp"/>
+      </node>
+      <node id="1">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp/transport/http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structcppmcp_1_1transport_1_1SseEvent" prot="public">cppmcp::transport::SseEvent</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1SseParser" prot="public">cppmcp::transport::SseParser</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1PeerInfo" prot="public">cppmcp::transport::PeerInfo</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1HttpRequest" prot="public">cppmcp::transport::HttpRequest</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1SseStream" prot="public">cppmcp::transport::SseStream</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1IHttpExchange" prot="public">cppmcp::transport::IHttpExchange</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1OAuthResourceOptions" prot="public">cppmcp::transport::OAuthResourceOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" prot="public">cppmcp::transport::HttpHandlerOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1HttpTlsOptions" prot="public">cppmcp::transport::HttpTlsOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1HttpOptions" prot="public">cppmcp::transport::HttpOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1SubscriptionFilter" prot="public">cppmcp::transport::SubscriptionFilter</innerclass>
+    <innerclass refid="structcppmcp_1_1transport_1_1LegacyStreamToken" prot="public">cppmcp::transport::LegacyStreamToken</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1SubscriptionLimitError" prot="public">cppmcp::transport::SubscriptionLimitError</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" prot="public">cppmcp::transport::SubscriptionRegistry</innerclass>
+    <innerclass refid="classcppmcp_1_1transport_1_1McpHttpHandler" prot="public">cppmcp::transport::McpHttpHandler</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1transport">cppmcp::transport</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;functional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;chrono&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;condition_variable&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;deque&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;map&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdexcept&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string_view&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;utility&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="auth__context_8hpp" kindref="compound">cppmcp/auth/auth_context.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="scope__authorization_8hpp" kindref="compound">cppmcp/auth/scope_authorization.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="limits_8hpp" kindref="compound">cppmcp/core/limits.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="observability_8hpp" kindref="compound">cppmcp/core/observability.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="server_8hpp" kindref="compound">cppmcp/server.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1transport" kindref="compound">cppmcp::transport</ref><sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" kindref="member">Headers</ref><sp/>=<sp/>std::vector&lt;std::pair&lt;std::string,<sp/>std::string&gt;&gt;;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="structcppmcp_1_1transport_1_1SseEvent" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1SseEvent" kindref="compound">SseEvent</ref><sp/>{</highlight></codeline>
+<codeline lineno="29" refid="structcppmcp_1_1transport_1_1SseEvent_1aeb264dadde6dc4e07c9c1ab46d2c87f5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/></highlight><highlight class="keyword">event</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;message&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="30" refid="structcppmcp_1_1transport_1_1SseEvent_1a84913dacc5d9084e995befd3c607639a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1SseEvent_1a84913dacc5d9084e995befd3c607639a" kindref="member">data</ref>;</highlight></codeline>
+<codeline lineno="31" refid="structcppmcp_1_1transport_1_1SseEvent_1a6222885e994c8c559f6e12c618502dda" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1SseEvent_1a6222885e994c8c559f6e12c618502dda" kindref="member">last_event_id</ref>;</highlight></codeline>
+<codeline lineno="32" refid="structcppmcp_1_1transport_1_1SseEvent_1aa903cc4536c5167719006312dc4140c9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;std::chrono::milliseconds&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1SseEvent_1aa903cc4536c5167719006312dc4140c9" kindref="member">retry</ref>;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="classcppmcp_1_1transport_1_1SseParser" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1SseParser" kindref="compound">SseParser</ref><sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="37" refid="classcppmcp_1_1transport_1_1SseParser_1a06c9cecf53aa403e20bfac152356b1fa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SseParser_1a06c9cecf53aa403e20bfac152356b1fa" kindref="member">SseParser</ref>(std::size_t<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">max_event_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="classcppmcp_1_1transport_1_1SseParser_1aba012c3cc27cc7740c97be14d87115b4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;SseEvent&gt;<sp/><ref refid="classcppmcp_1_1transport_1_1SseParser_1aba012c3cc27cc7740c97be14d87115b4" kindref="member">feed</ref>(std::string_view<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bytes</ref>);</highlight></codeline>
+<codeline lineno="40" refid="classcppmcp_1_1transport_1_1SseParser_1a190b490582df73ac4cef440cf58e5f85" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SseParser_1a190b490582df73ac4cef440cf58e5f85" kindref="member">reset</ref>();</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>consume_byte(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">byte</highlight><highlight class="normal">,<sp/>std::vector&lt;SseEvent&gt;&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">events</ref>);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>consume_line(std::vector&lt;SseEvent&gt;&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">events</ref>);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>max_event_bytes_;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>event_bytes_<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>bom_prefix_;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>line_;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>data_;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>event_type_;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>last_event_id_;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;std::chrono::milliseconds&gt;<sp/>retry_;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>bom_complete_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>skip_lf_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>has_data_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59" refid="structcppmcp_1_1transport_1_1PeerInfo" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1PeerInfo" kindref="compound">PeerInfo</ref><sp/>{</highlight></codeline>
+<codeline lineno="60" refid="structcppmcp_1_1transport_1_1PeerInfo_1af21b214de273139d510628b55ebf4daf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1PeerInfo_1af21b214de273139d510628b55ebf4daf" kindref="member">remote_address</ref>;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63" refid="structcppmcp_1_1transport_1_1HttpRequest" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1HttpRequest" kindref="compound">HttpRequest</ref><sp/>{</highlight></codeline>
+<codeline lineno="64" refid="structcppmcp_1_1transport_1_1HttpRequest_1a7ff40aecc75c3d6c8528b494baf37f38" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest_1a7ff40aecc75c3d6c8528b494baf37f38" kindref="member">method</ref>;</highlight></codeline>
+<codeline lineno="65" refid="structcppmcp_1_1transport_1_1HttpRequest_1aed53b4498ecf7d26671b3d0b0a6d7f2d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest_1aed53b4498ecf7d26671b3d0b0a6d7f2d" kindref="member">target</ref>;</highlight></codeline>
+<codeline lineno="66" refid="structcppmcp_1_1transport_1_1HttpRequest_1a66323c3b35654a36b7ff718721f61b5f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" kindref="member">Headers</ref><sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest_1a66323c3b35654a36b7ff718721f61b5f" kindref="member">headers</ref>;</highlight></codeline>
+<codeline lineno="67" refid="structcppmcp_1_1transport_1_1HttpRequest_1a76cb408ea8ca8792c7b484d3a1efe71c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest_1a76cb408ea8ca8792c7b484d3a1efe71c" kindref="member">body</ref>;</highlight></codeline>
+<codeline lineno="68" refid="structcppmcp_1_1transport_1_1HttpRequest_1a42805f41dc47d627927bf848f59d5f11" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1transport_1_1PeerInfo" kindref="compound">PeerInfo</ref><sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest_1a42805f41dc47d627927bf848f59d5f11" kindref="member">peer</ref>;</highlight></codeline>
+<codeline lineno="69" refid="structcppmcp_1_1transport_1_1HttpRequest_1a74428400abe16cfe65e47fd21256d9e7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest_1a74428400abe16cfe65e47fd21256d9e7" kindref="member">scheme</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;http&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72" refid="classcppmcp_1_1transport_1_1SseStream" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1SseStream" kindref="compound">SseStream</ref><sp/>{</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="74" refid="classcppmcp_1_1transport_1_1SseStream_1a8f1f93a117189cbc84d32f06afe0a9c8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SseStream_1a8f1f93a117189cbc84d32f06afe0a9c8" kindref="member">~SseStream</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="75" refid="classcppmcp_1_1transport_1_1SseStream_1a5062f7959dfb80ffbf369663f42d4149" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SseStream_1a5062f7959dfb80ffbf369663f42d4149" kindref="member">write_event</ref>(std::string_view<sp/>data)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="76" refid="classcppmcp_1_1transport_1_1SseStream_1ab5e03403ec7a0534dfc139745b62131b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SseStream_1ab5e03403ec7a0534dfc139745b62131b" kindref="member">write_named_event</ref>(std::string_view<sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa4119639092e62c55ea8be348e4d9260d" kindref="member">event</ref>,<sp/>std::string_view<sp/>data)<sp/>{</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>)<ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa4119639092e62c55ea8be348e4d9260d" kindref="member">event</ref>;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1transport_1_1SseStream_1a5062f7959dfb80ffbf369663f42d4149" kindref="member">write_event</ref>(data);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="80" refid="classcppmcp_1_1transport_1_1SseStream_1a65d512b25aab9a02e67d6f6e8ed89727" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SseStream_1a65d512b25aab9a02e67d6f6e8ed89727" kindref="member">write_comment</ref>(std::string_view)<sp/>{}</highlight></codeline>
+<codeline lineno="81" refid="classcppmcp_1_1transport_1_1SseStream_1a1bcedd508c6b90d9799e2f245f6e7afa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SseStream_1a1bcedd508c6b90d9799e2f245f6e7afa" kindref="member">close</ref>()<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84" refid="classcppmcp_1_1transport_1_1IHttpExchange" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1IHttpExchange" kindref="compound">IHttpExchange</ref><sp/>{</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="86" refid="classcppmcp_1_1transport_1_1IHttpExchange_1ad15e47f5c646ad1959bf232f3c487b00" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1IHttpExchange_1ad15e47f5c646ad1959bf232f3c487b00" kindref="member">~IHttpExchange</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="87" refid="classcppmcp_1_1transport_1_1IHttpExchange_1a78ce8566e7ea42787e31f7379a2603de" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest" kindref="compound">HttpRequest</ref>&amp;<sp/><ref refid="classcppmcp_1_1transport_1_1IHttpExchange_1a78ce8566e7ea42787e31f7379a2603de" kindref="member">request</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="88" refid="classcppmcp_1_1transport_1_1IHttpExchange_1adf73dd28cd11b50d4263b4e2f55429ed" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1IHttpExchange_1adf73dd28cd11b50d4263b4e2f55429ed" kindref="member">respond</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>status,<sp/><ref refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" kindref="member">Headers</ref><sp/>headers,<sp/>std::string<sp/>body)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="89" refid="classcppmcp_1_1transport_1_1IHttpExchange_1a6dc1ea0428513811e7b8b6e03cf9814e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SseStream" kindref="compound">SseStream</ref>&amp;<sp/><ref refid="classcppmcp_1_1transport_1_1IHttpExchange_1a6dc1ea0428513811e7b8b6e03cf9814e" kindref="member">begin_sse</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>status,<sp/><ref refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" kindref="member">Headers</ref><sp/>headers)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="90" refid="classcppmcp_1_1transport_1_1IHttpExchange_1aad609e0a1e2954984f501b86788d8ed3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1IHttpExchange_1aad609e0a1e2954984f501b86788d8ed3" kindref="member">on_disconnect</ref>(std::function&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">()&gt;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">callback</ref>)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93" refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112b" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112b" kindref="member">HttpResponseMode</ref><sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112ba2bd9c0ed00116be1258e0cc66617d7c8" kindref="member">automatic</ref>,</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112ba16f959d6a3c19f3cacfdea6ce6187a15" kindref="member">json_only</ref>,</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112ba952411a75c086e012e3ca75f55b44422" kindref="member">sse_only</ref>,</highlight></codeline>
+<codeline lineno="97"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99" refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701" kindref="member">HttpMode</ref><sp/>{</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701aae74ea4e2e865ed3fd60c18a06e69c65" kindref="member">modern</ref>,</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701a228c70bfc5589c58c044e03fff0e17eb" kindref="member">legacy</ref>,</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701a58ea30808cddb9aabed5fa82e95aac8b" kindref="member">dual</ref>,</highlight></codeline>
+<codeline lineno="103"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions" kindref="compound">OAuthResourceOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="106" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ab6cc685863104569c5192d61cc9ba035" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ab6cc685863104569c5192d61cc9ba035" kindref="member">resource</ref>;</highlight></codeline>
+<codeline lineno="107" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a79b96bdbea69b964500cb461253c95c7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a79b96bdbea69b964500cb461253c95c7" kindref="member">authorization_servers</ref>;</highlight></codeline>
+<codeline lineno="108" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a2a5e5eb6da343b40ec7e47a587ebe117" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a2a5e5eb6da343b40ec7e47a587ebe117" kindref="member">scopes_supported</ref>;</highlight></codeline>
+<codeline lineno="109" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ad5bd3b2cbb3f73d67a81f3b896251e5c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ad5bd3b2cbb3f73d67a81f3b896251e5c" kindref="member">resource_name</ref>;</highlight></codeline>
+<codeline lineno="110" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a208ca5db68758e2a515df8d093ad6238" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a208ca5db68758e2a515df8d093ad6238" kindref="member">resource_documentation</ref>;</highlight></codeline>
+<codeline lineno="111" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ade8d8f32d12b59338cd9f1e95945bd14" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1ade8d8f32d12b59338cd9f1e95945bd14" kindref="member">bearer_methods_supported</ref>{</highlight><highlight class="stringliteral">&quot;header&quot;</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="112" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a2e7b030a65439ecb2c34a68f8604cbe7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a2e7b030a65439ecb2c34a68f8604cbe7" kindref="member">omit_resource_metadata_parameter</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="113" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1addaabefad288921f5d81bee09df38e74" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::seconds<sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1addaabefad288921f5d81bee09df38e74" kindref="member">jwks_min_refresh</ref>{10};</highlight></codeline>
+<codeline lineno="114" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a61394f9c88db70f0ff6d69b8104339b6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a61394f9c88db70f0ff6d69b8104339b6" kindref="member">filter_listings</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="115" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a3dba0b5b870dd0ff6e295468e1b83224" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref><sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a3dba0b5b870dd0ff6e295468e1b83224" kindref="member">required_scopes</ref>{</highlight><highlight class="stringliteral">&quot;mcp:use&quot;</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="116" refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a802ccf65b3c844f57875424174172c49" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1auth_1_1ScopeHierarchy" kindref="compound">auth::ScopeHierarchy</ref><sp/><ref refid="structcppmcp_1_1transport_1_1OAuthResourceOptions_1a802ccf65b3c844f57875424174172c49" kindref="member">scope_hierarchy</ref>;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" kindref="compound">HttpHandlerOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="120" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a8fa2ae26f66db2217e8b5da071c1cbc4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a8fa2ae26f66db2217e8b5da071c1cbc4" kindref="member">path</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;/mcp&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="121" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a56d0d5b2bd6e19b0956ef0a40e7a8013" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a56d0d5b2bd6e19b0956ef0a40e7a8013" kindref="member">legacy_sse_enabled</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="122" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ad728b9f76f3b5829eee6a1b9dc0aa56f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ad728b9f76f3b5829eee6a1b9dc0aa56f" kindref="member">legacy_sse_only</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="123" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ab6199467c2fed89b207b93b09fd07b23" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ab6199467c2fed89b207b93b09fd07b23" kindref="member">legacy_sse_path</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;/sse&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="124" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a5c4937cf5a3a25b53bc1d72e4cea2b7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a5c4937cf5a3a25b53bc1d72e4cea2b7e" kindref="member">legacy_messages_path</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;/messages&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="125" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1abc6ae01053d62f68a3e991b0e3455bae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1abc6ae01053d62f68a3e991b0e3455bae" kindref="member">legacy_sse_endpoint_origin</ref>;</highlight></codeline>
+<codeline lineno="126" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a61ccda074d583c81bfb83af93040fdd4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a61ccda074d583c81bfb83af93040fdd4" kindref="member">legacy_sse_idle_timeout</ref>{300000};</highlight></codeline>
+<codeline lineno="127" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1aa77a328119e2c42d3c7c6a06a71be0d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1aa77a328119e2c42d3c7c6a06a71be0d8" kindref="member">legacy_sse_absolute_timeout</ref>{3600000};</highlight></codeline>
+<codeline lineno="128" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a4e4c59cbeaa3f7ca40be88fc9c35c6d3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a4e4c59cbeaa3f7ca40be88fc9c35c6d3" kindref="member">legacy_sse_max_sessions</ref><sp/>=<sp/>128;</highlight></codeline>
+<codeline lineno="129" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ad98ca9caca904f965ac82fe9d08fc682" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ad98ca9caca904f965ac82fe9d08fc682" kindref="member">legacy_sse_outbound_queue_max_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="130" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a8621d82945c5b177425062449477d677" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a8621d82945c5b177425062449477d677" kindref="member">legacy_sse_max_message_bytes</ref><sp/>=<sp/>4<sp/>*<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="131" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a484ae965baafa82921d9bf8e73d31431" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a484ae965baafa82921d9bf8e73d31431" kindref="member">legacy_sse_max_requests_per_second</ref><sp/>=<sp/>100;</highlight></codeline>
+<codeline lineno="132" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a0bbd75827a96fcea8f05fa50eff18b84" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701" kindref="member">HttpMode</ref><sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a0bbd75827a96fcea8f05fa50eff18b84" kindref="member">mode</ref><sp/>=<sp/><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701a58ea30808cddb9aabed5fa82e95aac8b" kindref="member">HttpMode::dual</ref>;</highlight></codeline>
+<codeline lineno="133" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a83857f6d77591a02cdec2e216998779b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112b" kindref="member">HttpResponseMode</ref><sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a83857f6d77591a02cdec2e216998779b" kindref="member">response_mode</ref><sp/>=<sp/><ref refid="namespacecppmcp_1_1transport_1a6de7b17645f5d6e7c80f06c7ccb7112ba2bd9c0ed00116be1258e0cc66617d7c8" kindref="member">HttpResponseMode::automatic</ref>;</highlight></codeline>
+<codeline lineno="134" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a645a86aeea7a5ab59af22c90bc7d2aa2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a645a86aeea7a5ab59af22c90bc7d2aa2" kindref="member">ping_interval</ref>{500};</highlight></codeline>
+<codeline lineno="135" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1aa69864e3c289dfa51ef17355cc0229a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1aa69864e3c289dfa51ef17355cc0229a1" kindref="member">notification_min_interval</ref>{0};</highlight></codeline>
+<codeline lineno="136" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a34d3e73d9b6a3378d17551f5098a913b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a34d3e73d9b6a3378d17551f5098a913b" kindref="member">max_notifications_per_request</ref><sp/>=<sp/>100;</highlight></codeline>
+<codeline lineno="137" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a54d6af1bd6a2c50202f85fc7098aa138" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a54d6af1bd6a2c50202f85fc7098aa138" kindref="member">input_request_timeout</ref>{30000};</highlight></codeline>
+<codeline lineno="138" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a9d5975d79477beeee657da21e9b3f0a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a9d5975d79477beeee657da21e9b3f0a1" kindref="member">allowed_origins</ref>;</highlight></codeline>
+<codeline lineno="139" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a10a754600aa92c244ad696302c04acac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a10a754600aa92c244ad696302c04acac" kindref="member">allowed_hosts</ref>;</highlight></codeline>
+<codeline lineno="140" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a2c42f5606b694c1c8028d1e138fa338f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest" kindref="compound">HttpRequest</ref>&amp;)&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a2c42f5606b694c1c8028d1e138fa338f" kindref="member">authenticator</ref>;</highlight></codeline>
+<codeline lineno="141" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ac3b3c8a0187f4af03b38b1f2064615ba" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;std::string(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest" kindref="compound">HttpRequest</ref>&amp;)&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1ac3b3c8a0187f4af03b38b1f2064615ba" kindref="member">request_state_subject</ref>;</highlight></codeline>
+<codeline lineno="142" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a74ad4695a95bc0f851ee2d9f1332de09" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;const<sp/>auth::ITokenVerifier&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a74ad4695a95bc0f851ee2d9f1332de09" kindref="member">token_verifier</ref>;</highlight></codeline>
+<codeline lineno="143" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a6d297c9f81bd3f5b2875412d8b11f8ee" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;const<sp/>auth::IRateLimiter&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1a6d297c9f81bd3f5b2875412d8b11f8ee" kindref="member">failed_auth_rate_limiter</ref>;</highlight></codeline>
+<codeline lineno="144" refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1abca7bd6f63f7b4d5f21f442269daacac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;OAuthResourceOptions&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions_1abca7bd6f63f7b4d5f21f442269daacac" kindref="member">oauth</ref>;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147" refid="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160" kindref="member">TlsVersion</ref><sp/>{</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160a19640bc085d73d380771b141df331ae6" kindref="member">tls_1_2</ref>,</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160a87cd21d060bf206574ffc329085fa024" kindref="member">tls_1_3</ref>,</highlight></codeline>
+<codeline lineno="150"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152" refid="structcppmcp_1_1transport_1_1HttpTlsOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1HttpTlsOptions" kindref="compound">HttpTlsOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="153" refid="structcppmcp_1_1transport_1_1HttpTlsOptions_1a685c08ab32b96fe969a64125635d126f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpTlsOptions_1a685c08ab32b96fe969a64125635d126f" kindref="member">cert_chain_file</ref>;</highlight></codeline>
+<codeline lineno="154" refid="structcppmcp_1_1transport_1_1HttpTlsOptions_1ad3f7d413b726bfdb68162430a74b4d7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpTlsOptions_1ad3f7d413b726bfdb68162430a74b4d7e" kindref="member">private_key_file</ref>;</highlight></codeline>
+<codeline lineno="155" refid="structcppmcp_1_1transport_1_1HttpTlsOptions_1a59b9c5d4fe248ef52dfa5409e98b427d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160" kindref="member">TlsVersion</ref><sp/><ref refid="structcppmcp_1_1transport_1_1HttpTlsOptions_1a59b9c5d4fe248ef52dfa5409e98b427d" kindref="member">min_version</ref><sp/>=<sp/><ref refid="namespacecppmcp_1_1transport_1a30edf4632e2e5883e58251a11d48e160a19640bc085d73d380771b141df331ae6" kindref="member">TlsVersion::tls_1_2</ref>;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158" refid="structcppmcp_1_1transport_1_1HttpOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1HttpOptions" kindref="compound">HttpOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="159" refid="structcppmcp_1_1transport_1_1HttpOptions_1a0976680c0f49c34c1561169af85249d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1ServerLimits" kindref="compound">ServerLimits</ref><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a0976680c0f49c34c1561169af85249d1" kindref="member">limits</ref>;</highlight></codeline>
+<codeline lineno="160" refid="structcppmcp_1_1transport_1_1HttpOptions_1a5046a4cd0ad0ea1522300e709e23e003" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a5046a4cd0ad0ea1522300e709e23e003" kindref="member">bind_address</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;127.0.0.1&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="161" refid="structcppmcp_1_1transport_1_1HttpOptions_1a757a8fb3aa48f189a2046b8992a11d1f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">short</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a757a8fb3aa48f189a2046b8992a11d1f" kindref="member">port</ref><sp/>=<sp/>8000;</highlight></codeline>
+<codeline lineno="162" refid="structcppmcp_1_1transport_1_1HttpOptions_1a7a3ed2a4b24fc005df666fb98e682905" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a7a3ed2a4b24fc005df666fb98e682905" kindref="member">bearer_token</ref>;</highlight></codeline>
+<codeline lineno="163" refid="structcppmcp_1_1transport_1_1HttpOptions_1a891df6992998aac27005e10c0e73dcab" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a891df6992998aac27005e10c0e73dcab" kindref="member">request_state_key</ref>;</highlight></codeline>
+<codeline lineno="164" refid="structcppmcp_1_1transport_1_1HttpOptions_1ac0cd476b26f856129085aee685bdd6f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1ac0cd476b26f856129085aee685bdd6f0" kindref="member">validate_output</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="165" refid="structcppmcp_1_1transport_1_1HttpOptions_1a062017f9af8ac24ce4550b48d67d3598" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a062017f9af8ac24ce4550b48d67d3598" kindref="member">allow_non_loopback</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="166" refid="structcppmcp_1_1transport_1_1HttpOptions_1a8cc185b76bf7357f8e157c06180d15cc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a8cc185b76bf7357f8e157c06180d15cc" kindref="member">allow_insecure_remote</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="167" refid="structcppmcp_1_1transport_1_1HttpOptions_1a791c3addf5a68576bfa284d3a2bfc44c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;HttpTlsOptions&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a791c3addf5a68576bfa284d3a2bfc44c" kindref="member">tls</ref>;</highlight></codeline>
+<codeline lineno="168" refid="structcppmcp_1_1transport_1_1HttpOptions_1a2542d323996e8857b7acfc3ce5ff2c4f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;OAuthResourceOptions&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a2542d323996e8857b7acfc3ce5ff2c4f" kindref="member">oauth</ref>;</highlight></codeline>
+<codeline lineno="169" refid="structcppmcp_1_1transport_1_1HttpOptions_1a2f15214315eacf266d603056f1ba6321" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701" kindref="member">HttpMode</ref><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a2f15214315eacf266d603056f1ba6321" kindref="member">mode</ref><sp/>=<sp/><ref refid="namespacecppmcp_1_1transport_1a28f84363433ead0d73520a83901cd701a58ea30808cddb9aabed5fa82e95aac8b" kindref="member">HttpMode::dual</ref>;</highlight></codeline>
+<codeline lineno="170" refid="structcppmcp_1_1transport_1_1HttpOptions_1a896b4c3a522c5365be0b6196c2660cb5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" kindref="compound">HttpHandlerOptions</ref><sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a896b4c3a522c5365be0b6196c2660cb5" kindref="member">handler</ref>;</highlight></codeline>
+<codeline lineno="171" refid="structcppmcp_1_1transport_1_1HttpOptions_1a0865d00f51b8e464b08621dd21770328" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;std::optional&lt;std::string&gt;(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1HttpRequest" kindref="compound">HttpRequest</ref>&amp;)&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a0865d00f51b8e464b08621dd21770328" kindref="member">route</ref>;</highlight></codeline>
+<codeline lineno="172" refid="structcppmcp_1_1transport_1_1HttpOptions_1a545a7a37012e34018050eed105a8af7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a545a7a37012e34018050eed105a8af7e" kindref="member">max_header_bytes</ref><sp/>=<sp/>32<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="173" refid="structcppmcp_1_1transport_1_1HttpOptions_1a00ae3ff379605a19492b270d2d2a65f5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a00ae3ff379605a19492b270d2d2a65f5" kindref="member">max_body_bytes</ref><sp/>=<sp/>16<sp/>*<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="174" refid="structcppmcp_1_1transport_1_1HttpOptions_1ae70605821ee5647470b7f70bb05126c8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1ae70605821ee5647470b7f70bb05126c8" kindref="member">sse_queue_max_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024;</highlight></codeline>
+<codeline lineno="175" refid="structcppmcp_1_1transport_1_1HttpOptions_1a599002014293d65af85e7210099b01c2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a599002014293d65af85e7210099b01c2" kindref="member">header_timeout</ref>{5000};</highlight></codeline>
+<codeline lineno="176" refid="structcppmcp_1_1transport_1_1HttpOptions_1a6b1f943a4a23d62e3e5c9ab371f0f0b9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a6b1f943a4a23d62e3e5c9ab371f0f0b9" kindref="member">body_timeout</ref>{10000};</highlight></codeline>
+<codeline lineno="177" refid="structcppmcp_1_1transport_1_1HttpOptions_1a17d85c970d9651cd8ee8479466615edf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a17d85c970d9651cd8ee8479466615edf" kindref="member">idle_timeout</ref>{30000};</highlight></codeline>
+<codeline lineno="178" refid="structcppmcp_1_1transport_1_1HttpOptions_1a5c00628694001c6cf483d52a9de6abf3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a5c00628694001c6cf483d52a9de6abf3" kindref="member">sse_keep_alive_interval</ref>{15000};</highlight></codeline>
+<codeline lineno="179" refid="structcppmcp_1_1transport_1_1HttpOptions_1a82d2c909462a9c986a47b89f4dc2ea1c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="structcppmcp_1_1transport_1_1HttpOptions_1a82d2c909462a9c986a47b89f4dc2ea1c" kindref="member">notify_interval</ref>{0};</highlight></codeline>
+<codeline lineno="180"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight></codeline>
+<codeline lineno="182" refid="structcppmcp_1_1transport_1_1SubscriptionFilter" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1SubscriptionFilter" kindref="compound">SubscriptionFilter</ref><sp/>{</highlight></codeline>
+<codeline lineno="183" refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a3d7d29226a85f6ca0e69608fd8e80d11" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a3d7d29226a85f6ca0e69608fd8e80d11" kindref="member">tools_list_changed</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="184" refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1ad587a2ed8f8e3c60b4816ae325177c74" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1ad587a2ed8f8e3c60b4816ae325177c74" kindref="member">prompts_list_changed</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="185" refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1afa812dc3f4b41a36204177211a5f1414" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1afa812dc3f4b41a36204177211a5f1414" kindref="member">resources_list_changed</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="186" refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a7742900fb741bbe55d60a909bd4d2247" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a7742900fb741bbe55d60a909bd4d2247" kindref="member">resource_subscriptions</ref>;</highlight></codeline>
+<codeline lineno="187" refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a67024a4c40e6be6f339448ce017510c0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a67024a4c40e6be6f339448ce017510c0" kindref="member">task_ids</ref>;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"></highlight></codeline>
+<codeline lineno="190" refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23f" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23f" kindref="member">SubscriptionReadStatus</ref><sp/>{</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa4119639092e62c55ea8be348e4d9260d" kindref="member">event</ref>,</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref>,</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa3a561116f0c9675a3c83d21fa365050d" kindref="member">disconnected</ref>,</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa5924f03a95ee6f7277e5bdd1e81b8fdc" kindref="member">shutdown</ref>,</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa0bd9f6dd716003f3818d15d2e211ee73" kindref="member">overflow</ref>,</highlight></codeline>
+<codeline lineno="196"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight></codeline>
+<codeline lineno="198" refid="structcppmcp_1_1transport_1_1LegacyStreamToken" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken" kindref="compound">LegacyStreamToken</ref><sp/>{</highlight></codeline>
+<codeline lineno="199" refid="structcppmcp_1_1transport_1_1LegacyStreamToken_1aa444c258efbdf46f4d6487dbfaab3ab3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken_1aa444c258efbdf46f4d6487dbfaab3ab3" kindref="member">session_id</ref>;</highlight></codeline>
+<codeline lineno="200" refid="structcppmcp_1_1transport_1_1LegacyStreamToken_1ac1a9fa665a9eff5678ea08f65717f963" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::uint64_t<sp/><ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken_1ac1a9fa665a9eff5678ea08f65717f963" kindref="member">stream_id</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="201"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"></highlight></codeline>
+<codeline lineno="203" refid="classcppmcp_1_1transport_1_1SubscriptionLimitError" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1SubscriptionLimitError" kindref="compound">SubscriptionLimitError</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>std::runtime_error<sp/>{</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">std::runtime_error::runtime_error;</highlight></codeline>
+<codeline lineno="206"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"></highlight></codeline>
+<codeline lineno="208" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" kindref="compound">SubscriptionRegistry</ref><sp/>{</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="210" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aabbbffe24bb9924b511544170baf7aeb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aabbbffe24bb9924b511544170baf7aeb" kindref="member">SubscriptionRegistry</ref>(std::size_t<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">global_limit</ref><sp/>=<sp/>1024,</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">per_peer_limit</ref><sp/>=<sp/>32,</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">queue_max_bytes</ref><sp/>=<sp/>1024<sp/>*<sp/>1024);</highlight></codeline>
+<codeline lineno="213" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ae9ad8efadb082cd988d7216864256b5f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ae9ad8efadb082cd988d7216864256b5f" kindref="member">~SubscriptionRegistry</ref>();</highlight></codeline>
+<codeline lineno="214" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a3cb45bddc193f64927609e9d0826bcd6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a3cb45bddc193f64927609e9d0826bcd6" kindref="member">SubscriptionRegistry</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" kindref="compound">SubscriptionRegistry</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="215" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a92e01936beef5da34df2ef3a875e7956" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" kindref="compound">SubscriptionRegistry</ref>&amp;<sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a92e01936beef5da34df2ef3a875e7956" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry" kindref="compound">SubscriptionRegistry</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight></codeline>
+<codeline lineno="217" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ac25bba59abf2fa225dc3dd6f83d27ab5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::uint64_t<sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ac25bba59abf2fa225dc3dd6f83d27ab5" kindref="member">subscribe</ref>(std::string<sp/>peer,<sp/>nlohmann::json<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">subscription_id</ref>,</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1transport_1_1SubscriptionFilter" kindref="compound">SubscriptionFilter</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">filter</ref>);</highlight></codeline>
+<codeline lineno="219" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1af162427604b0146d7e880f5cfe75798c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23f" kindref="member">SubscriptionReadStatus</ref><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1af162427604b0146d7e880f5cfe75798c" kindref="member">next</ref>(std::uint64_t<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">subscriber_id</ref>,<sp/>nlohmann::json&amp;<sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa4119639092e62c55ea8be348e4d9260d" kindref="member">event</ref>,</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref>);</highlight></codeline>
+<codeline lineno="221" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a804742f4240634dd4288a25aa552dbd9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a804742f4240634dd4288a25aa552dbd9" kindref="member">unsubscribe</ref>(std::uint64_t<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">subscriber_id</ref>);</highlight></codeline>
+<codeline lineno="222" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a5f36a29f0cc67700f5ef657902439abe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a5f36a29f0cc67700f5ef657902439abe" kindref="member">notify_tools_list_changed</ref>();</highlight></codeline>
+<codeline lineno="223" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a9898e8fe3383d58e81de3632bb78856d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a9898e8fe3383d58e81de3632bb78856d" kindref="member">notify_prompts_list_changed</ref>();</highlight></codeline>
+<codeline lineno="224" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a5a543c9943876c5bc48bd87cd0ac1a67" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a5a543c9943876c5bc48bd87cd0ac1a67" kindref="member">notify_resources_list_changed</ref>();</highlight></codeline>
+<codeline lineno="225" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a86ae5aecc66e36de0362e513de52d82e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a86ae5aecc66e36de0362e513de52d82e" kindref="member">notify_resource_updated</ref>(std::string_view<sp/>uri);</highlight></codeline>
+<codeline lineno="226" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a55a868498340c590e0e4b53c984d5a88" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a55a868498340c590e0e4b53c984d5a88" kindref="member">notify_task_updated</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">task</ref>);</highlight></codeline>
+<codeline lineno="227" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ab9e0988c09abdd84be20bd248746dbd0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1ab9e0988c09abdd84be20bd248746dbd0" kindref="member">register_legacy_session</ref>(std::string<sp/>session_id,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>tools_list_changed,</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>prompts_list_changed<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>resources_list_changed<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="230" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a7bd0b1f87f8100328d765dae1c4137ec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a7bd0b1f87f8100328d765dae1c4137ec" kindref="member">subscribe_legacy_resource</ref>(std::string_view<sp/>session_id,<sp/>std::string<sp/>uri,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">on</ref>);</highlight></codeline>
+<codeline lineno="231" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aac621d9305bfe7073d58bff5a8e0efcf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aac621d9305bfe7073d58bff5a8e0efcf" kindref="member">remove_legacy_session</ref>(std::string_view<sp/>session_id);</highlight></codeline>
+<codeline lineno="232" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a3c0c6fb0d1b40eda29dabdb2d24d8063" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken" kindref="compound">LegacyStreamToken</ref><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a3c0c6fb0d1b40eda29dabdb2d24d8063" kindref="member">open_legacy_stream</ref>(std::string_view<sp/>session_id);</highlight></codeline>
+<codeline lineno="233" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a074cbf14d86823766c703224254ee727" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23f" kindref="member">SubscriptionReadStatus</ref><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a074cbf14d86823766c703224254ee727" kindref="member">next_legacy_stream</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken" kindref="compound">LegacyStreamToken</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>,</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nlohmann::json&amp;<sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa4119639092e62c55ea8be348e4d9260d" kindref="member">event</ref>,</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::chrono::milliseconds<sp/><ref refid="namespacecppmcp_1_1transport_1a226331c5ed2ad0877f2eadb98ff1d23fa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref>);</highlight></codeline>
+<codeline lineno="236" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aa058368c3e17d709fca1c9ab4b42c170" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1aa058368c3e17d709fca1c9ab4b42c170" kindref="member">close_legacy_stream</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1transport_1_1LegacyStreamToken" kindref="compound">LegacyStreamToken</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>);</highlight></codeline>
+<codeline lineno="237" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a239e1c704f35f36963bb956d28ca3823" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a239e1c704f35f36963bb956d28ca3823" kindref="member">close_all</ref>();</highlight></codeline>
+<codeline lineno="238" refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a15e35158f17fab2110d548804ab20333" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::size_t<sp/><ref refid="classcppmcp_1_1transport_1_1SubscriptionRegistry_1a15e35158f17fab2110d548804ab20333" kindref="member">size</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"></highlight></codeline>
+<codeline lineno="240"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref>;</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;Impl&gt;<sp/>impl_;</highlight></codeline>
+<codeline lineno="243"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight></codeline>
+<codeline lineno="245" refid="classcppmcp_1_1transport_1_1McpHttpHandler" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1transport_1_1McpHttpHandler" kindref="compound">McpHttpHandler</ref><sp/>{</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="247" refid="classcppmcp_1_1transport_1_1McpHttpHandler_1a7a201a211d4ef42bcabbb0c3747d673e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1McpHttpHandler_1a7a201a211d4ef42bcabbb0c3747d673e" kindref="member">McpHttpHandler</ref>(<ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">server</ref>,<sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" kindref="compound">HttpHandlerOptions</ref><sp/>options<sp/>=<sp/>{},</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::optional&lt;OAuthResourceOptions&gt;<sp/>oauth<sp/>=<sp/>std::nullopt);</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"></highlight></codeline>
+<codeline lineno="250" refid="classcppmcp_1_1transport_1_1McpHttpHandler_1af25c148afe7bf7feec0e08b4e17440f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1transport_1_1McpHttpHandler_1af25c148afe7bf7feec0e08b4e17440f3" kindref="member">handle</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::shared_ptr&lt;IHttpExchange&gt;&amp;<sp/>exchange)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"></highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref>&amp;<sp/>server_;</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1transport_1_1HttpHandlerOptions" kindref="compound">HttpHandlerOptions</ref><sp/>options_;</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;OAuthResourceOptions&gt;<sp/>oauth_;</highlight></codeline>
+<codeline lineno="256"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"></highlight></codeline>
+<codeline lineno="258" refid="namespacecppmcp_1_1transport_1ad0168f6f50a1e4ca9a132aba2ff9494e" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::string<sp/><ref refid="namespacecppmcp_1_1transport_1ad0168f6f50a1e4ca9a132aba2ff9494e" kindref="member">encode_mirrored_header_value</ref>(std::string_view<sp/>value);</highlight></codeline>
+<codeline lineno="259" refid="namespacecppmcp_1_1transport_1aa9b853ae1b3711e0529bba59d90670de" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1transport_1aa9b853ae1b3711e0529bba59d90670de" kindref="member">decode_mirrored_header_value</ref>(std::string_view<sp/>value,<sp/>std::string&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">decoded</ref>);</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp::transport</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/transport/http.hpp"/>
+  </compounddef>
+</doxygen>

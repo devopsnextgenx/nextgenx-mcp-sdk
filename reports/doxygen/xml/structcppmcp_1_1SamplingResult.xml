@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1SamplingResult" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::SamplingResult</compoundname>
+    <includes refid="sampling_8hpp" local="no">sampling.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1SamplingResult_1a19b62153aec5cbfc3769c45439d5b946" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::SamplingResult::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>cppmcp::SamplingResult::value</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="19" column="20" bodyfile="cppmcp/sampling.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structcppmcp_1_1SamplingResult_1a81bab7b3406ffd39206d9af46b2bf16c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1SamplingResult" kindref="compound">SamplingResult</ref></type>
+        <definition>static SamplingResult cppmcp::SamplingResult::text</definition>
+        <argsstring>(std::string text, std::string model, std::string stop_reason=&quot;endTurn&quot;)</argsstring>
+        <name>text</name>
+        <qualifiedname>cppmcp::SamplingResult::text</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>model</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>stop_reason</declname>
+          <defval>&quot;endTurn&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="21" column="27"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/sampling.hpp" line="18" column="1" bodyfile="cppmcp/sampling.hpp" bodystart="18" bodyend="23"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1SamplingResult_1a81bab7b3406ffd39206d9af46b2bf16c" prot="public" virt="non-virtual"><scope>cppmcp::SamplingResult</scope><name>text</name></member>
+      <member refid="structcppmcp_1_1SamplingResult_1a19b62153aec5cbfc3769c45439d5b946" prot="public" virt="non-virtual"><scope>cppmcp::SamplingResult</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

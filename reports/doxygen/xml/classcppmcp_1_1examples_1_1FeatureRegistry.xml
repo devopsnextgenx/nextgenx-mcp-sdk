@@ -1,0 +1,1220 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1examples_1_1FeatureRegistry" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::examples::FeatureRegistry</compoundname>
+    <includes refid="features_8hpp" local="no">features.hpp</includes>
+    <innerclass refid="structcppmcp_1_1examples_1_1FeatureRegistry_1_1TaskRecord" prot="private">cppmcp::examples::FeatureRegistry::TaskRecord</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a6e9d3cce034f461d2d995c4618b3eed4" prot="public" static="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;, std::stop_token)&gt;</type>
+        <definition>using cppmcp::examples::FeatureRegistry::ToolExecutor =  std::function&lt;core::Message(const core::Request&amp;, std::stop_token)&gt;</definition>
+        <argsstring></argsstring>
+        <name>ToolExecutor</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::ToolExecutor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="627" column="5" bodyfile="cppmcp/server/features.hpp" bodystart="627" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classcppmcp_1_1examples_1_1FeatureRegistry_1af0f71be99188c8ebe6774adf6b998122" prot="public" static="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;method, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;params)&gt;</type>
+        <definition>using cppmcp::examples::FeatureRegistry::Notifier =  std::function&lt;void(const std::string&amp; method, const Json&amp; params)&gt;</definition>
+        <argsstring></argsstring>
+        <name>Notifier</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::Notifier</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="629" column="5" bodyfile="cppmcp/server/features.hpp" bodystart="629" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ae50750db923c99fc1e1ee87a436f4a45" prot="public" static="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">resource_kind</ref>)&gt;</type>
+        <definition>using cppmcp::examples::FeatureRegistry::ListChangedNotifier =  std::function&lt;void(const std::string&amp; resource_kind)&gt;</definition>
+        <argsstring></argsstring>
+        <name>ListChangedNotifier</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::ListChangedNotifier</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="630" column="5" bodyfile="cppmcp/server/features.hpp" bodystart="630" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1aa09fa0b15a60a93e6a14347b2828769b" prot="private" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1examples_1_1FeatureOptions" kindref="compound">FeatureOptions</ref></type>
+        <definition>FeatureOptions cppmcp::examples::FeatureRegistry::options_</definition>
+        <argsstring></argsstring>
+        <name>options_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::options_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1514" column="20" bodyfile="cppmcp/server/features.hpp" bodystart="1514" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1aaec6fe845e274b612e4043b71b744b12" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::uint64_t</type>
+        <definition>const std::uint64_t cppmcp::examples::FeatureRegistry::cursor_namespace_</definition>
+        <argsstring></argsstring>
+        <name>cursor_namespace_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::cursor_namespace_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1515" column="25" bodyfile="cppmcp/server/features.hpp" bodystart="1515" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a9074f05c5bd3f0e148ec21d7a1b858cd" prot="private" static="no" mutable="yes">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::examples::FeatureRegistry::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1516" column="24" bodyfile="cppmcp/server/features.hpp" bodystart="1516" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a1e83fa43a936adad8d8741a8c76fa03f" prot="private" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t cppmcp::examples::FeatureRegistry::next_registration_sequence_</definition>
+        <argsstring></argsstring>
+        <name>next_registration_sequence_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::next_registration_sequence_</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1517" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1517" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a0b9d1243fb2762c290addb8204726250" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1examples_1_1PromptDefinition" kindref="compound">PromptDefinition</ref> &gt;</type>
+        <definition>std::vector&lt;PromptDefinition&gt; cppmcp::examples::FeatureRegistry::prompts_</definition>
+        <argsstring></argsstring>
+        <name>prompts_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::prompts_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1518" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="1518" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1abd52f95183554336cb67f6972da1a0fb" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1examples_1_1ResourceDefinition" kindref="compound">ResourceDefinition</ref> &gt;</type>
+        <definition>std::vector&lt;ResourceDefinition&gt; cppmcp::examples::FeatureRegistry::resources_</definition>
+        <argsstring></argsstring>
+        <name>resources_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::resources_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1519" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="1519" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a61ade0267746f6ac891b49682b9d33fe" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1examples_1_1ResourceTemplateDefinition" kindref="compound">ResourceTemplateDefinition</ref> &gt;</type>
+        <definition>std::vector&lt;ResourceTemplateDefinition&gt; cppmcp::examples::FeatureRegistry::templates_</definition>
+        <argsstring></argsstring>
+        <name>templates_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::templates_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1520" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="1520" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a4fc95b1cc48eb2640f862bc32a65e37f" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::uint64_t &gt;</type>
+        <definition>std::map&lt;std::string, std::uint64_t&gt; cppmcp::examples::FeatureRegistry::prompt_sequences_</definition>
+        <argsstring></argsstring>
+        <name>prompt_sequences_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::prompt_sequences_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1521" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="1521" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a9e27b62a656fef2dde339cca9874ff15" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::uint64_t &gt;</type>
+        <definition>std::map&lt;std::string, std::uint64_t&gt; cppmcp::examples::FeatureRegistry::resource_sequences_</definition>
+        <argsstring></argsstring>
+        <name>resource_sequences_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::resource_sequences_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1522" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="1522" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1adc062f786c5fb21a43abb9666930a940" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::uint64_t &gt;</type>
+        <definition>std::map&lt;std::string, std::uint64_t&gt; cppmcp::examples::FeatureRegistry::template_sequences_</definition>
+        <argsstring></argsstring>
+        <name>template_sequences_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::template_sequences_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1523" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="1523" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1abb00ca6134f5d070de6b17e3cb106721" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::pair&lt; std::string, std::string &gt;, <ref refid="namespacecppmcp_1_1examples_1a6cae7baca316e0b4a9c760987370c372" kindref="member">CompletionFn</ref> &gt;</type>
+        <definition>std::map&lt;std::pair&lt;std::string, std::string&gt;, CompletionFn&gt; cppmcp::examples::FeatureRegistry::prompt_completions_</definition>
+        <argsstring></argsstring>
+        <name>prompt_completions_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::prompt_completions_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1524" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="1524" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a836769c4206fd45d02760832c3238a26" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::pair&lt; std::string, std::string &gt;, <ref refid="namespacecppmcp_1_1examples_1a6cae7baca316e0b4a9c760987370c372" kindref="member">CompletionFn</ref> &gt;</type>
+        <definition>std::map&lt;std::pair&lt;std::string, std::string&gt;, CompletionFn&gt; cppmcp::examples::FeatureRegistry::resource_completions_</definition>
+        <argsstring></argsstring>
+        <name>resource_completions_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::resource_completions_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1525" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="1525" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a07deaf65b13aaa0d9a8647e05bf0f71b" prot="private" static="no" mutable="no">
+        <type>std::set&lt; std::string &gt;</type>
+        <definition>std::set&lt;std::string&gt; cppmcp::examples::FeatureRegistry::subscriptions_</definition>
+        <argsstring></argsstring>
+        <name>subscriptions_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::subscriptions_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1526" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="1526" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1adf3f67122d97897faaca3d50fc29f0b6" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::shared_ptr&lt; TaskRecord &gt; &gt;</type>
+        <definition>std::map&lt;std::string, std::shared_ptr&lt;TaskRecord&gt; &gt; cppmcp::examples::FeatureRegistry::tasks_</definition>
+        <argsstring></argsstring>
+        <name>tasks_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::tasks_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1527" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="1527" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a76d1ccd67541a5a8643ebf8e2f81f8e6" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a6e9d3cce034f461d2d995c4618b3eed4" kindref="member">ToolExecutor</ref></type>
+        <definition>ToolExecutor cppmcp::examples::FeatureRegistry::executor_</definition>
+        <argsstring></argsstring>
+        <name>executor_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::executor_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1528" column="18" bodyfile="cppmcp/server/features.hpp" bodystart="1528" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a11e21c454ad99d5fa6834e5c11de2bc5" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry_1af0f71be99188c8ebe6774adf6b998122" kindref="member">Notifier</ref></type>
+        <definition>Notifier cppmcp::examples::FeatureRegistry::notifier_</definition>
+        <argsstring></argsstring>
+        <name>notifier_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::notifier_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1529" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="1529" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a55bc8673d8b5c19c7583f7a52edaf177" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ae50750db923c99fc1e1ee87a436f4a45" kindref="member">ListChangedNotifier</ref></type>
+        <definition>ListChangedNotifier cppmcp::examples::FeatureRegistry::list_changed_notifier_</definition>
+        <argsstring></argsstring>
+        <name>list_changed_notifier_</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::list_changed_notifier_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1530" column="25" bodyfile="cppmcp/server/features.hpp" bodystart="1530" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a53b4004b274a87f582cea5020d9c1be8" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::examples::FeatureRegistry::FeatureRegistry</definition>
+        <argsstring>(FeatureOptions options={})</argsstring>
+        <name>FeatureRegistry</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::FeatureRegistry</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1examples_1_1FeatureOptions" kindref="compound">FeatureOptions</ref></type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="632" column="14" bodyfile="cppmcp/server/features.hpp" bodystart="632" bodyend="633"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a257afe541867e483a08760e896891752" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::examples::FeatureRegistry::~FeatureRegistry</definition>
+        <argsstring>()</argsstring>
+        <name>~FeatureRegistry</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::~FeatureRegistry</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="634" column="5" bodyfile="cppmcp/server/features.hpp" bodystart="634" bodyend="634"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a63b1c5a37832358404cf13477ef8fe89" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::examples::FeatureRegistry::FeatureRegistry</definition>
+        <argsstring>(const FeatureRegistry &amp;)=delete</argsstring>
+        <name>FeatureRegistry</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::FeatureRegistry</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1examples_1_1FeatureRegistry" kindref="compound">FeatureRegistry</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="635" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1aafc2a90dd3573c3e1e4be703b8748648" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry" kindref="compound">FeatureRegistry</ref> &amp;</type>
+        <definition>FeatureRegistry &amp; cppmcp::examples::FeatureRegistry::operator=</definition>
+        <argsstring>(const FeatureRegistry &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::operator=</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1examples_1_1FeatureRegistry" kindref="compound">FeatureRegistry</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="636" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1acd1e8a91ac35f2da9bcdd19479e72c3e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::configure</definition>
+        <argsstring>(FeatureOptions options)</argsstring>
+        <name>configure</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::configure</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1examples_1_1FeatureOptions" kindref="compound">FeatureOptions</ref></type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="638" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="638" bodyend="644"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a6dde91bac3dd21c2281d4ac96d42946c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::add_prompt</definition>
+        <argsstring>(PromptDefinition prompt)</argsstring>
+        <name>add_prompt</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::add_prompt</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1examples_1_1PromptDefinition" kindref="compound">PromptDefinition</ref></type>
+          <declname>prompt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="647" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="647" bodyend="665"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a28ff67b51fa86d2808ee4765350f5130" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::add_resource</definition>
+        <argsstring>(ResourceDefinition resource)</argsstring>
+        <name>add_resource</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::add_resource</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1examples_1_1ResourceDefinition" kindref="compound">ResourceDefinition</ref></type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="666" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="666" bodyend="682"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a4e2b1d16701c3b3971ad2d15c63a6ec7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::add_resource_template</definition>
+        <argsstring>(ResourceTemplateDefinition tmpl)</argsstring>
+        <name>add_resource_template</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::add_resource_template</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1examples_1_1ResourceTemplateDefinition" kindref="compound">ResourceTemplateDefinition</ref></type>
+          <declname>tmpl</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="683" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="683" bodyend="703"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a1e5518a5b27f91e2385dfefa4aa040ff" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::examples::FeatureRegistry::remove_prompt</definition>
+        <argsstring>(std::string_view name)</argsstring>
+        <name>remove_prompt</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::remove_prompt</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="704" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="704" bodyend="720"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a449d6e7de261fa71da1e94c6ec121b5c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::examples::FeatureRegistry::remove_resource</definition>
+        <argsstring>(std::string_view uri)</argsstring>
+        <name>remove_resource</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::remove_resource</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>uri</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="721" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="721" bodyend="732"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a4b917e6a42b905af8d65c513a9c32dc0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::examples::FeatureRegistry::remove_resource_template</definition>
+        <argsstring>(std::string_view uri_template)</argsstring>
+        <name>remove_resource_template</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::remove_resource_template</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>uri_template</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="733" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="733" bodyend="751"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a781c2f5a3f1bad69dc9df797bea1f64c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::add_file_resource_template</definition>
+        <argsstring>(auth::ScopeSet required_scopes={})</argsstring>
+        <name>add_file_resource_template</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::add_file_resource_template</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+          <declname>required_scopes</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="752" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="752" bodyend="768"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a36a56aaf05a20258f812fada65b6eeac" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::add_prompt_completion</definition>
+        <argsstring>(std::string prompt, std::string argument, CompletionFn fn)</argsstring>
+        <name>add_prompt_completion</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::add_prompt_completion</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>prompt</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>argument</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1examples_1a6cae7baca316e0b4a9c760987370c372" kindref="member">CompletionFn</ref></type>
+          <declname>fn</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="769" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="769" bodyend="772"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a9237a98ea7e875b3d815895cd7808e14" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::examples::FeatureRegistry::required_prompt_scopes</definition>
+        <argsstring>(std::string_view name, const auth::RequestView &amp;request) const</argsstring>
+        <name>required_prompt_scopes</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::required_prompt_scopes</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1auth_1_1RequestView" kindref="compound">auth::RequestView</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="774" column="21" bodyfile="cppmcp/server/features.hpp" bodystart="774" bodyend="791"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1af6b85abae73c60263a8236cb1fdb7e53" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::examples::FeatureRegistry::required_resource_scopes</definition>
+        <argsstring>(std::string_view uri, const auth::RequestView &amp;request) const</argsstring>
+        <name>required_resource_scopes</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::required_resource_scopes</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>uri</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1auth_1_1RequestView" kindref="compound">auth::RequestView</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="793" column="21" bodyfile="cppmcp/server/features.hpp" bodystart="793" bodyend="831"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a948ac13f9ec4ec8b802c693ecf0698d6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::pair&lt; std::string, <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref> &gt; &gt;</type>
+        <definition>std::vector&lt; std::pair&lt; std::string, auth::ScopeSet &gt; &gt; cppmcp::examples::FeatureRegistry::prompt_listing_scope_requirements</definition>
+        <argsstring>() const</argsstring>
+        <name>prompt_listing_scope_requirements</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::prompt_listing_scope_requirements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="834" column="5" bodyfile="cppmcp/server/features.hpp" bodystart="834" bodyend="854"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ab67bb1518180a38ab008d86c3af7912b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::pair&lt; std::string, <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref> &gt; &gt;</type>
+        <definition>std::vector&lt; std::pair&lt; std::string, auth::ScopeSet &gt; &gt; cppmcp::examples::FeatureRegistry::resource_listing_scope_requirements</definition>
+        <argsstring>() const</argsstring>
+        <name>resource_listing_scope_requirements</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::resource_listing_scope_requirements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="857" column="5" bodyfile="cppmcp/server/features.hpp" bodystart="857" bodyend="876"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a2099d71e221fcb38c8f91f116cbe00eb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::pair&lt; std::string, <ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref> &gt; &gt;</type>
+        <definition>std::vector&lt; std::pair&lt; std::string, auth::ScopeSet &gt; &gt; cppmcp::examples::FeatureRegistry::template_listing_scope_requirements</definition>
+        <argsstring>() const</argsstring>
+        <name>template_listing_scope_requirements</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::template_listing_scope_requirements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="879" column="5" bodyfile="cppmcp/server/features.hpp" bodystart="879" bodyend="898"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a79e15bf58ee71c2b420bd51d0c0dca1c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::add_resource_completion</definition>
+        <argsstring>(std::string uri_template, std::string variable, CompletionFn fn)</argsstring>
+        <name>add_resource_completion</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::add_resource_completion</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>uri_template</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>variable</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1examples_1a6cae7baca316e0b4a9c760987370c372" kindref="member">CompletionFn</ref></type>
+          <declname>fn</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="900" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="900" bodyend="903"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ab4e1b1cabb1eca00b7c7a0d1d0e597b4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::set_tool_executor</definition>
+        <argsstring>(ToolExecutor executor)</argsstring>
+        <name>set_tool_executor</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::set_tool_executor</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a6e9d3cce034f461d2d995c4618b3eed4" kindref="member">ToolExecutor</ref></type>
+          <declname>executor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="904" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="904" bodyend="907"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a643bd103c8141a5770ba2ffa22bb8f37" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::set_notifier</definition>
+        <argsstring>(Notifier notifier)</argsstring>
+        <name>set_notifier</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::set_notifier</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry_1af0f71be99188c8ebe6774adf6b998122" kindref="member">Notifier</ref></type>
+          <declname>notifier</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="908" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="908" bodyend="911"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ad3bc5b305b37dccf2dd43255e1c20191" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::set_list_changed_notifier</definition>
+        <argsstring>(ListChangedNotifier notifier)</argsstring>
+        <name>set_list_changed_notifier</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::set_list_changed_notifier</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ae50750db923c99fc1e1ee87a436f4a45" kindref="member">ListChangedNotifier</ref></type>
+          <declname>notifier</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="912" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="912" bodyend="915"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a8070f517098dce6492e2daa67bd65840" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::shutdown</definition>
+        <argsstring>()</argsstring>
+        <name>shutdown</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::shutdown</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="918" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="918" bodyend="926"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a7f033cd4daa3d9914e464b203cc3a446" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::augment_discover</definition>
+        <argsstring>(Json &amp;result) const</argsstring>
+        <name>augment_discover</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::augment_discover</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="931" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="931" bodyend="948"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a8f9d0e7cc15916b9c69fde56eb6021b6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::resource_updated</definition>
+        <argsstring>(const std::string &amp;uri)</argsstring>
+        <name>resource_updated</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::resource_updated</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>uri</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="951" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="951" bodyend="959"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1aca535b26e75da92f34760ccb0f41de2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref> &gt;</type>
+        <definition>std::optional&lt; core::Message &gt; cppmcp::examples::FeatureRegistry::try_handle</definition>
+        <argsstring>(const core::Request &amp;request, ToolContext *context=nullptr)</argsstring>
+        <name>try_handle</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::try_handle</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> *</type>
+          <declname>context</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="962" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="962" bodyend="986"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a6ec69da4201d177cf7677c0edc4e7d69" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::emit_list_changed</definition>
+        <argsstring>(const std::string &amp;kind)</argsstring>
+        <name>emit_list_changed</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::emit_list_changed</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>kind</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="989" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="989" bodyend="996"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a4305b14c3eb159f2f087e4934d179463" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::prompts_list</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>prompts_list</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::prompts_list</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1028" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1028" bodyend="1057"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a736adf1ff86e7a1d8e0288b6871e286f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::prompts_get</definition>
+        <argsstring>(const core::Request &amp;request, ToolContext *context=nullptr)</argsstring>
+        <name>prompts_get</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::prompts_get</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> *</type>
+          <declname>context</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1059" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1059" bodyend="1097"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a9bfb0181431285a9cc992a2b504dda8b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::resources_list</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>resources_list</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::resources_list</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1110" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1110" bodyend="1135"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ac9fbf2caeb42feeaaf1d5e4cf5c79f69" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::templates_list</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>templates_list</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::templates_list</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1137" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1137" bodyend="1163"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ac54c66e2d609f9a60c38c1dc018a7cb2" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::resources_read</definition>
+        <argsstring>(const core::Request &amp;request, ToolContext *context=nullptr)</argsstring>
+        <name>resources_read</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::resources_read</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> *</type>
+          <declname>context</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1165" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1165" bodyend="1239"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ae7bca133a133a43ea1107841ce11705f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::subscribe</definition>
+        <argsstring>(const core::Request &amp;request, bool on)</argsstring>
+        <name>subscribe</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::subscribe</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>on</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1241" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1241" bodyend="1248"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a1dea3c0d189dd7c07116ee4aea41ca51" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::complete</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>complete</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::complete</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1251" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1251" bodyend="1299"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ad3526040cc2dc5666acca4f8daaddf47" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::purge_expired_locked</definition>
+        <argsstring>(std::vector&lt; std::shared_ptr&lt; TaskRecord &gt; &gt; &amp;graveyard)</argsstring>
+        <name>purge_expired_locked</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::purge_expired_locked</qualifiedname>
+        <param>
+          <type>std::vector&lt; std::shared_ptr&lt; TaskRecord &gt; &gt; &amp;</type>
+          <declname>graveyard</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1315" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="1315" bodyend="1331"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a7ad0bec78953b4303f0057c173e73164" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::shared_ptr&lt; TaskRecord &gt;</type>
+        <definition>std::shared_ptr&lt; TaskRecord &gt; cppmcp::examples::FeatureRegistry::find_task</definition>
+        <argsstring>(const std::string &amp;id)</argsstring>
+        <name>find_task</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::find_task</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1333" column="21" bodyfile="cppmcp/server/features.hpp" bodystart="1333" bodyend="1339"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a3f714c72edd1c42b67e4f4bc2d9efb36" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::emit_status</definition>
+        <argsstring>(const Json &amp;task)</argsstring>
+        <name>emit_status</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::emit_status</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;</type>
+          <declname>task</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1341" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="1341" bodyend="1348"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1adac3e166ebe438e14bd2450575bbef4b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::create_task</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>create_task</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::create_task</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1350" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1350" bodyend="1400"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1afa9e403f4494d7c8a993438edc6a2fe6" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::examples::FeatureRegistry::run_task</definition>
+        <argsstring>(TaskRecord &amp;record, const ToolExecutor &amp;executor, const core::Request &amp;request, std::stop_token token)</argsstring>
+        <name>run_task</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::run_task</qualifiedname>
+        <param>
+          <type>TaskRecord &amp;</type>
+          <declname>record</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a6e9d3cce034f461d2d995c4618b3eed4" kindref="member">ToolExecutor</ref> &amp;</type>
+          <declname>executor</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>std::stop_token</type>
+          <declname>token</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1402" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="1402" bodyend="1432"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1aeff280b07ac8a28a002f10445430e9e4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::tasks_get</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>tasks_get</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::tasks_get</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1434" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1434" bodyend="1439"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a4d610053e81cbe234704a1d6ce65f739" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::tasks_list</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>tasks_list</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::tasks_list</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1441" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1441" bodyend="1465"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a890e5767b50fa645eefdec9bca6785e4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::tasks_cancel</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>tasks_cancel</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::tasks_cancel</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1467" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1467" bodyend="1486"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1a626104988577193c7ccc68b44eabeb92" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref></type>
+        <definition>core::Message cppmcp::examples::FeatureRegistry::tasks_result</definition>
+        <argsstring>(const core::Request &amp;request)</argsstring>
+        <name>tasks_result</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::tasks_result</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1488" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="1488" bodyend="1512"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1ac29cbb2d7d43b705c5986ff5d0a62746" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+        <definition>static Json cppmcp::examples::FeatureRegistry::content_json</definition>
+        <argsstring>(const std::string &amp;uri, const std::string &amp;default_mime, const ResourceContent &amp;content)</argsstring>
+        <name>content_json</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::content_json</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>uri</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>default_mime</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1examples_1_1ResourceContent" kindref="compound">ResourceContent</ref> &amp;</type>
+          <declname>content</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1100" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="1100" bodyend="1108"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1examples_1_1FeatureRegistry_1add5909be4ca2dbc4cb1e4db2609d13ac" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>static std::string cppmcp::examples::FeatureRegistry::new_task_id</definition>
+        <argsstring>()</argsstring>
+        <name>new_task_id</name>
+        <qualifiedname>cppmcp::examples::FeatureRegistry::new_task_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1302" column="24" bodyfile="cppmcp/server/features.hpp" bodystart="1302" bodyend="1310"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/features.hpp" line="624" column="1" bodyfile="cppmcp/server/features.hpp" bodystart="624" bodyend="1531"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a781c2f5a3f1bad69dc9df797bea1f64c" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>add_file_resource_template</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a6dde91bac3dd21c2281d4ac96d42946c" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>add_prompt</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a36a56aaf05a20258f812fada65b6eeac" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>add_prompt_completion</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a28ff67b51fa86d2808ee4765350f5130" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>add_resource</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a79e15bf58ee71c2b420bd51d0c0dca1c" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>add_resource_completion</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a4e2b1d16701c3b3971ad2d15c63a6ec7" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>add_resource_template</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a7f033cd4daa3d9914e464b203cc3a446" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>augment_discover</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a1dea3c0d189dd7c07116ee4aea41ca51" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>complete</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1acd1e8a91ac35f2da9bcdd19479e72c3e" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>configure</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ac29cbb2d7d43b705c5986ff5d0a62746" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>content_json</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1adac3e166ebe438e14bd2450575bbef4b" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>create_task</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1aaec6fe845e274b612e4043b71b744b12" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>cursor_namespace_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a6ec69da4201d177cf7677c0edc4e7d69" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>emit_list_changed</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a3f714c72edd1c42b67e4f4bc2d9efb36" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>emit_status</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a76d1ccd67541a5a8643ebf8e2f81f8e6" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>executor_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a53b4004b274a87f582cea5020d9c1be8" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>FeatureRegistry</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a63b1c5a37832358404cf13477ef8fe89" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>FeatureRegistry</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a7ad0bec78953b4303f0057c173e73164" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>find_task</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a55bc8673d8b5c19c7583f7a52edaf177" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>list_changed_notifier_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ae50750db923c99fc1e1ee87a436f4a45" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>ListChangedNotifier</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a9074f05c5bd3f0e148ec21d7a1b858cd" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1add5909be4ca2dbc4cb1e4db2609d13ac" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>new_task_id</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a1e83fa43a936adad8d8741a8c76fa03f" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>next_registration_sequence_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1af0f71be99188c8ebe6774adf6b998122" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>Notifier</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a11e21c454ad99d5fa6834e5c11de2bc5" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>notifier_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1aafc2a90dd3573c3e1e4be703b8748648" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>operator=</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1aa09fa0b15a60a93e6a14347b2828769b" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>options_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1abb00ca6134f5d070de6b17e3cb106721" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>prompt_completions_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a948ac13f9ec4ec8b802c693ecf0698d6" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>prompt_listing_scope_requirements</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a4fc95b1cc48eb2640f862bc32a65e37f" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>prompt_sequences_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a0b9d1243fb2762c290addb8204726250" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>prompts_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a736adf1ff86e7a1d8e0288b6871e286f" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>prompts_get</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a4305b14c3eb159f2f087e4934d179463" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>prompts_list</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ad3526040cc2dc5666acca4f8daaddf47" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>purge_expired_locked</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a1e5518a5b27f91e2385dfefa4aa040ff" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>remove_prompt</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a449d6e7de261fa71da1e94c6ec121b5c" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>remove_resource</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a4b917e6a42b905af8d65c513a9c32dc0" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>remove_resource_template</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a9237a98ea7e875b3d815895cd7808e14" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>required_prompt_scopes</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1af6b85abae73c60263a8236cb1fdb7e53" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>required_resource_scopes</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a836769c4206fd45d02760832c3238a26" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>resource_completions_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ab67bb1518180a38ab008d86c3af7912b" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>resource_listing_scope_requirements</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a9e27b62a656fef2dde339cca9874ff15" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>resource_sequences_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a8f9d0e7cc15916b9c69fde56eb6021b6" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>resource_updated</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1abd52f95183554336cb67f6972da1a0fb" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>resources_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a9bfb0181431285a9cc992a2b504dda8b" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>resources_list</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ac54c66e2d609f9a60c38c1dc018a7cb2" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>resources_read</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1afa9e403f4494d7c8a993438edc6a2fe6" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>run_task</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ad3bc5b305b37dccf2dd43255e1c20191" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>set_list_changed_notifier</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a643bd103c8141a5770ba2ffa22bb8f37" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>set_notifier</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ab4e1b1cabb1eca00b7c7a0d1d0e597b4" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>set_tool_executor</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a8070f517098dce6492e2daa67bd65840" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>shutdown</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ae7bca133a133a43ea1107841ce11705f" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>subscribe</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a07deaf65b13aaa0d9a8647e05bf0f71b" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>subscriptions_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1adf3f67122d97897faaca3d50fc29f0b6" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>tasks_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a890e5767b50fa645eefdec9bca6785e4" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>tasks_cancel</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1aeff280b07ac8a28a002f10445430e9e4" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>tasks_get</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a4d610053e81cbe234704a1d6ce65f739" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>tasks_list</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a626104988577193c7ccc68b44eabeb92" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>tasks_result</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a2099d71e221fcb38c8f91f116cbe00eb" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>template_listing_scope_requirements</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1adc062f786c5fb21a43abb9666930a940" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>template_sequences_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a61ade0267746f6ac891b49682b9d33fe" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>templates_</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1ac9fbf2caeb42feeaaf1d5e4cf5c79f69" prot="private" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>templates_list</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a6e9d3cce034f461d2d995c4618b3eed4" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>ToolExecutor</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1aca535b26e75da92f34760ccb0f41de2a" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>try_handle</name></member>
+      <member refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a257afe541867e483a08760e896891752" prot="public" virt="non-virtual"><scope>cppmcp::examples::FeatureRegistry</scope><name>~FeatureRegistry</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1PromptResult" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::PromptResult</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1PromptResult_1a49613b7e9ba1f9c3f630d8fb204c6774" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::PromptResult::payload</definition>
+        <argsstring></argsstring>
+        <name>payload</name>
+        <qualifiedname>cppmcp::PromptResult::payload</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="108" column="20" bodyfile="cppmcp/server.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="107" column="1" bodyfile="cppmcp/server.hpp" bodystart="107" bodyend="109"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1PromptResult_1a49613b7e9ba1f9c3f630d8fb204c6774" prot="public" virt="non-virtual"><scope>cppmcp::PromptResult</scope><name>payload</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

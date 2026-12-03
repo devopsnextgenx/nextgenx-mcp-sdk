@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1VersionNegotiation" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::VersionNegotiation</compoundname>
+    <includes refid="version_8hpp" local="no">version.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1VersionNegotiation_1a8d1bf7f74e0740a16335c80a70698f5e" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1core_1_1ProtocolVersion" kindref="compound">ProtocolVersion</ref> &gt;</type>
+        <definition>std::optional&lt;ProtocolVersion&gt; cppmcp::core::VersionNegotiation::selected</definition>
+        <argsstring></argsstring>
+        <name>selected</name>
+        <qualifiedname>cppmcp::core::VersionNegotiation::selected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="29" column="19" bodyfile="cppmcp/core/version.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1VersionNegotiation_1a728f6d69681b8f84e8d0f6976c4c3382" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::core::VersionNegotiation::supported</definition>
+        <argsstring></argsstring>
+        <name>supported</name>
+        <qualifiedname>cppmcp::core::VersionNegotiation::supported</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="30" column="17" bodyfile="cppmcp/core/version.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1VersionNegotiation_1ad7e9477adbc253a6fbbab47c6cd6772b" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::VersionNegotiation::requested</definition>
+        <argsstring></argsstring>
+        <name>requested</name>
+        <qualifiedname>cppmcp::core::VersionNegotiation::requested</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="31" column="17" bodyfile="cppmcp/core/version.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/version.hpp" line="28" column="1" bodyfile="cppmcp/core/version.hpp" bodystart="28" bodyend="32"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1VersionNegotiation_1ad7e9477adbc253a6fbbab47c6cd6772b" prot="public" virt="non-virtual"><scope>cppmcp::core::VersionNegotiation</scope><name>requested</name></member>
+      <member refid="structcppmcp_1_1core_1_1VersionNegotiation_1a8d1bf7f74e0740a16335c80a70698f5e" prot="public" virt="non-virtual"><scope>cppmcp::core::VersionNegotiation</scope><name>selected</name></member>
+      <member refid="structcppmcp_1_1core_1_1VersionNegotiation_1a728f6d69681b8f84e8d0f6976c4c3382" prot="public" virt="non-virtual"><scope>cppmcp::core::VersionNegotiation</scope><name>supported</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

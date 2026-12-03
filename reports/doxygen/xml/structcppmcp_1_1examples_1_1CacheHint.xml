@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1examples_1_1CacheHint" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::examples::CacheHint</compoundname>
+    <includes refid="features_8hpp" local="no">features.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1CacheHint_1af22917b739568bb41ef1868921c55f11" prot="public" static="no" mutable="no">
+        <type>std::int64_t</type>
+        <definition>std::int64_t cppmcp::examples::CacheHint::ttl_ms</definition>
+        <argsstring></argsstring>
+        <name>ttl_ms</name>
+        <qualifiedname>cppmcp::examples::CacheHint::ttl_ms</qualifiedname>
+        <initializer>= 60&apos;000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="65" column="18" bodyfile="cppmcp/server/features.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1CacheHint_1a2c4e2cef83d0007e20d8eef8debf9728" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::CacheHint::scope</definition>
+        <argsstring></argsstring>
+        <name>scope</name>
+        <qualifiedname>cppmcp::examples::CacheHint::scope</qualifiedname>
+        <initializer>= &quot;public&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="66" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/features.hpp" line="64" column="1" bodyfile="cppmcp/server/features.hpp" bodystart="64" bodyend="67"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1examples_1_1CacheHint_1a2c4e2cef83d0007e20d8eef8debf9728" prot="public" virt="non-virtual"><scope>cppmcp::examples::CacheHint</scope><name>scope</name></member>
+      <member refid="structcppmcp_1_1examples_1_1CacheHint_1af22917b739568bb41ef1868921c55f11" prot="public" virt="non-virtual"><scope>cppmcp::examples::CacheHint</scope><name>ttl_ms</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

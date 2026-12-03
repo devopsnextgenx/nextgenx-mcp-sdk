@@ -1,0 +1,35 @@
+{
+  "documented": 20,
+  "total": 1125,
+  "coverage": 1.78,
+  "by_module": {
+    "core": {
+      "documented": 20,
+      "total": 229
+    },
+    "server": {
+      "documented": 0,
+      "total": 218
+    },
+    "client": {
+      "documented": 0,
+      "total": 103
+    },
+    "transports": {
+      "documented": 0,
+      "total": 202
+    },
+    "auth": {
+      "documented": 0,
+      "total": 63
+    },
+    "apps": {
+      "documented": 0,
+      "total": 82
+    },
+    "tasks": {
+      "documented": 0,
+      "total": 0
+    }
+  }
+}

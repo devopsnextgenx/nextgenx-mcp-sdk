@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1examples" kind="namespace" language="C++">
+    <compoundname>cppmcp::examples</compoundname>
+    <innerclass refid="structcppmcp_1_1examples_1_1CacheHint" prot="public">cppmcp::examples::CacheHint</innerclass>
+    <innerclass refid="structcppmcp_1_1examples_1_1FeatureOptions" prot="public">cppmcp::examples::FeatureOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1examples_1_1FeatureRegistry" prot="public">cppmcp::examples::FeatureRegistry</innerclass>
+    <innerclass refid="classcppmcp_1_1examples_1_1FileResourceProvider" prot="public">cppmcp::examples::FileResourceProvider</innerclass>
+    <innerclass refid="classcppmcp_1_1examples_1_1ICompletionProvider" prot="public">cppmcp::examples::ICompletionProvider</innerclass>
+    <innerclass refid="structcppmcp_1_1examples_1_1PromptArgument" prot="public">cppmcp::examples::PromptArgument</innerclass>
+    <innerclass refid="classcppmcp_1_1examples_1_1PromptBuilder" prot="public">cppmcp::examples::PromptBuilder</innerclass>
+    <innerclass refid="structcppmcp_1_1examples_1_1PromptDefinition" prot="public">cppmcp::examples::PromptDefinition</innerclass>
+    <innerclass refid="classcppmcp_1_1examples_1_1ResourceBuilder" prot="public">cppmcp::examples::ResourceBuilder</innerclass>
+    <innerclass refid="structcppmcp_1_1examples_1_1ResourceContent" prot="public">cppmcp::examples::ResourceContent</innerclass>
+    <innerclass refid="structcppmcp_1_1examples_1_1ResourceDefinition" prot="public">cppmcp::examples::ResourceDefinition</innerclass>
+    <innerclass refid="classcppmcp_1_1examples_1_1ResourceTemplateBuilder" prot="public">cppmcp::examples::ResourceTemplateBuilder</innerclass>
+    <innerclass refid="structcppmcp_1_1examples_1_1ResourceTemplateDefinition" prot="public">cppmcp::examples::ResourceTemplateDefinition</innerclass>
+    <innernamespace refid="namespacecppmcp_1_1examples_1_1detail">cppmcp::examples::detail</innernamespace>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" prot="public" static="no">
+        <type>nlohmann::json</type>
+        <definition>using cppmcp::examples::Json = typedef nlohmann::json</definition>
+        <argsstring></argsstring>
+        <name>Json</name>
+        <qualifiedname>cppmcp::examples::Json</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="58" column="1" bodyfile="cppmcp/server/features.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1_1examples_1a6cae7baca316e0b4a9c760987370c372" prot="public" static="no">
+        <type>std::function&lt; std::vector&lt; std::string &gt;(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;value, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;context)&gt;</type>
+        <definition>using cppmcp::examples::CompletionFn = typedef std::function&lt;std::vector&lt;std::string&gt;(const std::string&amp; value, const Json&amp; context)&gt;</definition>
+        <argsstring></argsstring>
+        <name>CompletionFn</name>
+        <qualifiedname>cppmcp::examples::CompletionFn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="137" column="1" bodyfile="cppmcp/server/features.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1_1examples_1a6cf26c43c1d56e0c7c1e237a1edd7b04" prot="public" static="no">
+        <type><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref></type>
+        <definition>using cppmcp::examples::CallContext = typedef ToolContext</definition>
+        <argsstring></argsstring>
+        <name>CallContext</name>
+        <qualifiedname>cppmcp::examples::CallContext</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="168" column="1" bodyfile="cppmcp/server/features.hpp" bodystart="168" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1a7576267afe41aeca94ed8c7a9219835a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1examples_1_1ICompletionProvider" kindref="compound">ICompletionProvider</ref> &gt;</type>
+        <definition>std::shared_ptr&lt; const ICompletionProvider &gt; cppmcp::examples::prefix_provider</definition>
+        <argsstring>(std::vector&lt; std::string &gt; values)</argsstring>
+        <name>prefix_provider</name>
+        <qualifiedname>cppmcp::examples::prefix_provider</qualifiedname>
+        <param>
+          <type>std::vector&lt; std::string &gt;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="147" column="24" bodyfile="cppmcp/server/features.hpp" bodystart="147" bodyend="166"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1examples_1a4c28a01ba9dfa385260b1aca743ef88f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1examples_1_1FeatureRegistry_1a6e9d3cce034f461d2d995c4618b3eed4" kindref="member">FeatureRegistry::ToolExecutor</ref></type>
+        <definition>FeatureRegistry::ToolExecutor cppmcp::examples::make_tool_executor</definition>
+        <argsstring>(Server &amp;server)</argsstring>
+        <name>make_tool_executor</name>
+        <qualifiedname>cppmcp::examples::make_tool_executor</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref> &amp;</type>
+          <declname>server</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="1794" column="38" bodyfile="cppmcp/server/features.hpp" bodystart="1794" bodyend="1801"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="42" column="1"/>
+  </compounddef>
+</doxygen>

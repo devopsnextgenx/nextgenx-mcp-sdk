@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1Request" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::Request</compoundname>
+    <includes refid="json__rpc_8hpp" local="no">json_rpc.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1Request_1a65b5c92fc0824dbebeb0fd39ec7ffba9" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref></type>
+        <definition>RequestId cppmcp::core::Request::id</definition>
+        <argsstring></argsstring>
+        <name>id</name>
+        <qualifiedname>cppmcp::core::Request::id</qualifiedname>
+        <briefdescription>
+<para><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">Request</ref> identifier echoed in its response. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="41" column="15" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1Request_1a08e2b508e5baa6b3fcc33f3f7e753098" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::Request::method</definition>
+        <argsstring></argsstring>
+        <name>method</name>
+        <qualifiedname>cppmcp::core::Request::method</qualifiedname>
+        <briefdescription>
+<para>Requested JSON-RPC method. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="43" column="17" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1Request_1a2afbb954cc019494e176b8a30cb2638d" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::Request::params</definition>
+        <argsstring></argsstring>
+        <name>params</name>
+        <qualifiedname>cppmcp::core::Request::params</qualifiedname>
+        <initializer>= Json::object()</initializer>
+        <briefdescription>
+<para>Method parameters; defaults to an empty object. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="45" column="10" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/json_rpc.hpp" line="39" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="39" bodyend="46"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1Request_1a65b5c92fc0824dbebeb0fd39ec7ffba9" prot="public" virt="non-virtual"><scope>cppmcp::core::Request</scope><name>id</name></member>
+      <member refid="structcppmcp_1_1core_1_1Request_1a08e2b508e5baa6b3fcc33f3f7e753098" prot="public" virt="non-virtual"><scope>cppmcp::core::Request</scope><name>method</name></member>
+      <member refid="structcppmcp_1_1core_1_1Request_1a2afbb954cc019494e176b8a30cb2638d" prot="public" virt="non-virtual"><scope>cppmcp::core::Request</scope><name>params</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

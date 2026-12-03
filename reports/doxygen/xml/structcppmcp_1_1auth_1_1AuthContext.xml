@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1auth_1_1AuthContext" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::auth::AuthContext</compoundname>
+    <includes refid="auth__context_8hpp" local="no">auth_context.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1a404c24b38d6879632c26260e19111e14" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::AuthContext::issuer</definition>
+        <argsstring></argsstring>
+        <name>issuer</name>
+        <qualifiedname>cppmcp::auth::AuthContext::issuer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="16" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1a4b7ce0d07aa34c7e9e8baf4e9303580b" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::AuthContext::subject</definition>
+        <argsstring></argsstring>
+        <name>subject</name>
+        <qualifiedname>cppmcp::auth::AuthContext::subject</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="17" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1a3803e87fc397ed933e801161ffb75bac" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::AuthContext::client_id</definition>
+        <argsstring></argsstring>
+        <name>client_id</name>
+        <qualifiedname>cppmcp::auth::AuthContext::client_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="18" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1abee18d1bff83648fa7b1ced125d548be" prot="public" static="no" mutable="no">
+        <type>std::set&lt; std::string &gt;</type>
+        <definition>std::set&lt;std::string&gt; cppmcp::auth::AuthContext::scopes</definition>
+        <argsstring></argsstring>
+        <name>scopes</name>
+        <qualifiedname>cppmcp::auth::AuthContext::scopes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="19" column="14" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1a529226caab5f4fb4500d9b8448f08486" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::auth::AuthContext::audience</definition>
+        <argsstring></argsstring>
+        <name>audience</name>
+        <qualifiedname>cppmcp::auth::AuthContext::audience</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="20" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1aa914abbde1dc12b0d4981c4193fe13de" prot="public" static="no" mutable="no">
+        <type>std::chrono::system_clock::time_point</type>
+        <definition>std::chrono::system_clock::time_point cppmcp::auth::AuthContext::expires_at</definition>
+        <argsstring></argsstring>
+        <name>expires_at</name>
+        <qualifiedname>cppmcp::auth::AuthContext::expires_at</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="21" column="43" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1a4be19869b152d43537b583ee7d01d9e0" prot="public" static="no" mutable="no">
+        <type>std::chrono::system_clock::time_point</type>
+        <definition>std::chrono::system_clock::time_point cppmcp::auth::AuthContext::issued_at</definition>
+        <argsstring></argsstring>
+        <name>issued_at</name>
+        <qualifiedname>cppmcp::auth::AuthContext::issued_at</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="22" column="43" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="22" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1aa79af15fed977657460b70b8d5d45b22" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::AuthContext::token_id</definition>
+        <argsstring></argsstring>
+        <name>token_id</name>
+        <qualifiedname>cppmcp::auth::AuthContext::token_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="23" column="17" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1AuthContext_1a9ce7f4f90c6b354c9427d28966c8f5a3" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::auth::AuthContext::claims</definition>
+        <argsstring></argsstring>
+        <name>claims</name>
+        <qualifiedname>cppmcp::auth::AuthContext::claims</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="24" column="20" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/auth/auth_context.hpp" line="15" column="1" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="15" bodyend="25"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1a529226caab5f4fb4500d9b8448f08486" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>audience</name></member>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1a9ce7f4f90c6b354c9427d28966c8f5a3" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>claims</name></member>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1a3803e87fc397ed933e801161ffb75bac" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>client_id</name></member>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1aa914abbde1dc12b0d4981c4193fe13de" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>expires_at</name></member>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1a4be19869b152d43537b583ee7d01d9e0" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>issued_at</name></member>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1a404c24b38d6879632c26260e19111e14" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>issuer</name></member>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1abee18d1bff83648fa7b1ced125d548be" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>scopes</name></member>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1a4b7ce0d07aa34c7e9e8baf4e9303580b" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>subject</name></member>
+      <member refid="structcppmcp_1_1auth_1_1AuthContext_1aa79af15fed977657460b70b8d5d45b22" prot="public" virt="non-virtual"><scope>cppmcp::auth::AuthContext</scope><name>token_id</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

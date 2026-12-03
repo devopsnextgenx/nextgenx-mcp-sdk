@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1AppBuilder" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::AppBuilder</compoundname>
+    <includes refid="server_2apps_8hpp" local="no">apps.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1AppBuilder_1a4fd07218d038dd0c72ed5e0d3e9fdbe6" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1Server" kindref="compound">cppmcp::Server</ref> *</type>
+        <definition>cppmcp::Server* cppmcp::AppBuilder::server_</definition>
+        <argsstring></argsstring>
+        <name>server_</name>
+        <qualifiedname>cppmcp::AppBuilder::server_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="48" column="20" bodyfile="cppmcp/server/apps.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1AppBuilder_1a7752251d8154f38ddb19c4794953aca7" prot="private" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1AppSpec" kindref="compound">AppSpec</ref></type>
+        <definition>AppSpec cppmcp::AppBuilder::spec_</definition>
+        <argsstring></argsstring>
+        <name>spec_</name>
+        <qualifiedname>cppmcp::AppBuilder::spec_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="49" column="13" bodyfile="cppmcp/server/apps.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1ab224144e5dda90841a4f28c24e1e87b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::AppBuilder::AppBuilder</definition>
+        <argsstring>(cppmcp::Server &amp;server, AppSpec spec)</argsstring>
+        <name>AppBuilder</name>
+        <qualifiedname>cppmcp::AppBuilder::AppBuilder</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1Server" kindref="compound">cppmcp::Server</ref> &amp;</type>
+          <declname>server</declname>
+        </param>
+        <param>
+          <type><ref refid="structcppmcp_1_1AppSpec" kindref="compound">AppSpec</ref></type>
+          <declname>spec</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="31" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1af2310bfc017d843c86d25670b5c75748" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::AppBuilder::~AppBuilder</definition>
+        <argsstring>()</argsstring>
+        <name>~AppBuilder</name>
+        <qualifiedname>cppmcp::AppBuilder::~AppBuilder</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="32" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1abe551e8c44b94678da244a0df0d9e5f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::html</definition>
+        <argsstring>(std::string value)</argsstring>
+        <name>html</name>
+        <qualifiedname>cppmcp::AppBuilder::html</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="34" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1aff6c2cc36f8f9fc87d2d833071a9c14d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::html_file</definition>
+        <argsstring>(std::string path)</argsstring>
+        <name>html_file</name>
+        <qualifiedname>cppmcp::AppBuilder::html_file</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="35" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1abc65b49890181557fbb7a2e46d4d4047" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::csp</definition>
+        <argsstring>(apps::CspPolicy value)</argsstring>
+        <name>csp</name>
+        <qualifiedname>cppmcp::AppBuilder::csp</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1apps_1_1CspPolicy" kindref="compound">apps::CspPolicy</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="36" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1a3c24ce48a632e879bf513ce74d360cbb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::permissions</definition>
+        <argsstring>(apps::PermissionsPolicy value)</argsstring>
+        <name>permissions</name>
+        <qualifiedname>cppmcp::AppBuilder::permissions</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1apps_1_1PermissionsPolicy" kindref="compound">apps::PermissionsPolicy</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="37" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1a57194f14b54799c5126f52d2883decd3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::domain</definition>
+        <argsstring>(std::string value)</argsstring>
+        <name>domain</name>
+        <qualifiedname>cppmcp::AppBuilder::domain</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="38" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1a650b9053ade8f95448d1be8ae8f7315c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::prefers_border</definition>
+        <argsstring>(bool value)</argsstring>
+        <name>prefers_border</name>
+        <qualifiedname>cppmcp::AppBuilder::prefers_border</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="39" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1a8196bc0327257aa2082e3c819d4acbc9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::title</definition>
+        <argsstring>(std::string value)</argsstring>
+        <name>title</name>
+        <qualifiedname>cppmcp::AppBuilder::title</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="40" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1a2c6a9f05cde11df6087dc8bcdadeea4d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::description</definition>
+        <argsstring>(std::string value)</argsstring>
+        <name>description</name>
+        <qualifiedname>cppmcp::AppBuilder::description</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="41" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1a95223bb4b14b416a84c8f19309151694" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::max_bytes</definition>
+        <argsstring>(std::size_t value)</argsstring>
+        <name>max_bytes</name>
+        <qualifiedname>cppmcp::AppBuilder::max_bytes</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="42" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1abe06d95bf3eb8d8367518b26accf563e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::requires_scopes</definition>
+        <argsstring>(auth::ScopeSet scopes)</argsstring>
+        <name>requires_scopes</name>
+        <qualifiedname>cppmcp::AppBuilder::requires_scopes</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+          <declname>scopes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="43" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1a4baf064345542f505e8598e4eb1178c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1AppBuilder" kindref="compound">AppBuilder</ref> &amp;</type>
+        <definition>AppBuilder &amp; cppmcp::AppBuilder::cache_hint</definition>
+        <argsstring>(examples::CacheHint value)</argsstring>
+        <name>cache_hint</name>
+        <qualifiedname>cppmcp::AppBuilder::cache_hint</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1examples_1_1CacheHint" kindref="compound">examples::CacheHint</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="44" column="16"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classcppmcp_1_1AppBuilder_1a599854a9d8d4978fc30c44dd3c615752" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::AppBuilder::register_app</definition>
+        <argsstring>()</argsstring>
+        <name>register_app</name>
+        <qualifiedname>cppmcp::AppBuilder::register_app</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="47" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/apps.hpp" line="29" column="1" bodyfile="cppmcp/server/apps.hpp" bodystart="29" bodyend="50"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1AppBuilder_1ab224144e5dda90841a4f28c24e1e87b4" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>AppBuilder</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a4baf064345542f505e8598e4eb1178c0" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>cache_hint</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1abc65b49890181557fbb7a2e46d4d4047" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>csp</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a2c6a9f05cde11df6087dc8bcdadeea4d" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>description</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a57194f14b54799c5126f52d2883decd3" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>domain</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1abe551e8c44b94678da244a0df0d9e5f7" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>html</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1aff6c2cc36f8f9fc87d2d833071a9c14d" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>html_file</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a95223bb4b14b416a84c8f19309151694" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>max_bytes</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a3c24ce48a632e879bf513ce74d360cbb" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>permissions</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a650b9053ade8f95448d1be8ae8f7315c" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>prefers_border</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a599854a9d8d4978fc30c44dd3c615752" prot="private" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>register_app</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1abe06d95bf3eb8d8367518b26accf563e" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>requires_scopes</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a4fd07218d038dd0c72ed5e0d3e9fdbe6" prot="private" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>server_</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a7752251d8154f38ddb19c4794953aca7" prot="private" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>spec_</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1a8196bc0327257aa2082e3c819d4acbc9" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>title</name></member>
+      <member refid="classcppmcp_1_1AppBuilder_1af2310bfc017d843c86d25670b5c75748" prot="public" virt="non-virtual"><scope>cppmcp::AppBuilder</scope><name>~AppBuilder</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

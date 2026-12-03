@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1ResultResponse" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::ResultResponse</compoundname>
+    <includes refid="json__rpc_8hpp" local="no">json_rpc.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1ResultResponse_1aa224e62e1211dae4d3ee8961e7e2c37c" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref></type>
+        <definition>RequestId cppmcp::core::ResultResponse::id</definition>
+        <argsstring></argsstring>
+        <name>id</name>
+        <qualifiedname>cppmcp::core::ResultResponse::id</qualifiedname>
+        <briefdescription>
+<para>Identifier of the request being answered. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="57" column="15" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1ResultResponse_1a48f58db651e758092c7eaa7d77ee6e26" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::ResultResponse::result</definition>
+        <argsstring></argsstring>
+        <name>result</name>
+        <qualifiedname>cppmcp::core::ResultResponse::result</qualifiedname>
+        <initializer>= Json::object()</initializer>
+        <briefdescription>
+<para>JSON-RPC result value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="59" column="10" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/json_rpc.hpp" line="55" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="55" bodyend="60"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1ResultResponse_1aa224e62e1211dae4d3ee8961e7e2c37c" prot="public" virt="non-virtual"><scope>cppmcp::core::ResultResponse</scope><name>id</name></member>
+      <member refid="structcppmcp_1_1core_1_1ResultResponse_1a48f58db651e758092c7eaa7d77ee6e26" prot="public" virt="non-virtual"><scope>cppmcp::core::ResultResponse</scope><name>result</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

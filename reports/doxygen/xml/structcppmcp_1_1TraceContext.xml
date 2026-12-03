@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1TraceContext" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::TraceContext</compoundname>
+    <includes refid="observability_8hpp" local="no">observability.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1TraceContext_1a17000a8790d5d95f78a1a1de047a1788" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::TraceContext::traceparent</definition>
+        <argsstring></argsstring>
+        <name>traceparent</name>
+        <qualifiedname>cppmcp::TraceContext::traceparent</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="30" column="17" bodyfile="cppmcp/core/observability.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TraceContext_1a58b97cd411cf3997cd271e67e1cefeec" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::TraceContext::tracestate</definition>
+        <argsstring></argsstring>
+        <name>tracestate</name>
+        <qualifiedname>cppmcp::TraceContext::tracestate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="31" column="17" bodyfile="cppmcp/core/observability.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1TraceContext_1a26cdf76c3a51e2483b2224ac45b36cd9" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::TraceContext::baggage</definition>
+        <argsstring></argsstring>
+        <name>baggage</name>
+        <qualifiedname>cppmcp::TraceContext::baggage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="32" column="17" bodyfile="cppmcp/core/observability.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/observability.hpp" line="29" column="1" bodyfile="cppmcp/core/observability.hpp" bodystart="29" bodyend="33"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1TraceContext_1a26cdf76c3a51e2483b2224ac45b36cd9" prot="public" virt="non-virtual"><scope>cppmcp::TraceContext</scope><name>baggage</name></member>
+      <member refid="structcppmcp_1_1TraceContext_1a17000a8790d5d95f78a1a1de047a1788" prot="public" virt="non-virtual"><scope>cppmcp::TraceContext</scope><name>traceparent</name></member>
+      <member refid="structcppmcp_1_1TraceContext_1a58b97cd411cf3997cd271e67e1cefeec" prot="public" virt="non-virtual"><scope>cppmcp::TraceContext</scope><name>tracestate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="json__rpc_8hpp" kind="file" language="C++">
+    <compoundname>json_rpc.hpp</compoundname>
+    <includes local="no">cstdint</includes>
+    <includes local="no">optional</includes>
+    <includes local="no">string</includes>
+    <includes local="no">string_view</includes>
+    <includes local="no">variant</includes>
+    <includes local="no">nlohmann/json.hpp</includes>
+    <includedby refid="connection_8hpp" local="yes">cppmcp/core/connection.hpp</includedby>
+    <includedby refid="transport_8hpp" local="yes">cppmcp/core/transport.hpp</includedby>
+    <includedby refid="version_8hpp" local="yes">cppmcp/core/version.hpp</includedby>
+    <includedby refid="server_8hpp" local="yes">cppmcp/server.hpp</includedby>
+    <includedby refid="features_8hpp" local="yes">cppmcp/server/features.hpp</includedby>
+    <includedby refid="stdio_8hpp" local="yes">cppmcp/transport/stdio.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>cppmcp/core/json_rpc.hpp</label>
+        <link refid="json__rpc_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cstdint</label>
+      </node>
+      <node id="7">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="3">
+        <label>optional</label>
+      </node>
+      <node id="4">
+        <label>string</label>
+      </node>
+      <node id="5">
+        <label>string_view</label>
+      </node>
+      <node id="6">
+        <label>variant</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>cppmcp/apps/host/bridge.hpp</label>
+        <link refid="bridge_8hpp"/>
+      </node>
+      <node id="3">
+        <label>cppmcp/client.hpp</label>
+        <link refid="client_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>cppmcp/client/token_store_adapters.hpp</label>
+        <link refid="token__store__adapters_8hpp"/>
+      </node>
+      <node id="2">
+        <label>cppmcp/core/connection.hpp</label>
+        <link refid="connection_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>cppmcp/core/json_rpc.hpp</label>
+        <link refid="json__rpc_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>cppmcp/core/transport.hpp</label>
+        <link refid="transport_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>cppmcp/core/version.hpp</label>
+        <link refid="version_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>cppmcp/server/apps.hpp</label>
+        <link refid="server_2apps_8hpp"/>
+      </node>
+      <node id="12">
+        <label>cppmcp/server/features.hpp</label>
+        <link refid="features_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>cppmcp/server/file_resource_provider.hpp</label>
+        <link refid="file__resource__provider_8hpp"/>
+      </node>
+      <node id="14">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>cppmcp/transport/http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>cppmcp/transport/http_server.hpp</label>
+        <link refid="http__server_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>cppmcp/transport/stdio.hpp</label>
+        <link refid="stdio_8hpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structcppmcp_1_1core_1_1RpcError" prot="public">cppmcp::core::RpcError</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1Request" prot="public">cppmcp::core::Request</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1Notification" prot="public">cppmcp::core::Notification</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1ResultResponse" prot="public">cppmcp::core::ResultResponse</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1ErrorResponse" prot="public">cppmcp::core::ErrorResponse</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1core">cppmcp::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string_view&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;variant&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nlohmann/json.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1core" kindref="compound">cppmcp::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref><sp/>=<sp/>nlohmann::json;</highlight></codeline>
+<codeline lineno="15" refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref><sp/>=<sp/>std::variant&lt;std::string,<sp/>std::int64_t&gt;;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="structcppmcp_1_1core_1_1RpcError" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref><sp/>{</highlight></codeline>
+<codeline lineno="20" refid="structcppmcp_1_1core_1_1RpcError_1a69a5d9dbea292f1cede192dbdc9cc2b9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::int32_t<sp/><ref refid="structcppmcp_1_1core_1_1RpcError_1a69a5d9dbea292f1cede192dbdc9cc2b9" kindref="member">code</ref>;</highlight></codeline>
+<codeline lineno="22" refid="structcppmcp_1_1core_1_1RpcError_1a50de0b7ae9a93ce6eba0b4d00164898a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RpcError_1a50de0b7ae9a93ce6eba0b4d00164898a" kindref="member">message</ref>;</highlight></codeline>
+<codeline lineno="24" refid="structcppmcp_1_1core_1_1RpcError_1a691ab42decaf846123aa668ed64705f2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;Json&gt;<sp/><ref refid="structcppmcp_1_1core_1_1RpcError_1a691ab42decaf846123aa668ed64705f2" kindref="member">data</ref>;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71" refkind="member"><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71" kindref="member">ErrorCode</ref><sp/>:<sp/>std::int32_t<sp/>{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a456e19aeafa334241c7ff3f589547f9d" kindref="member">parse_error</ref><sp/>=<sp/>-32700,</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a75e1a290623918967656121b50d5322b" kindref="member">invalid_request</ref><sp/>=<sp/>-32600,</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a42775ee0e814d0e076ff1988abfa29d7" kindref="member">method_not_found</ref><sp/>=<sp/>-32601,</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a3d1d7ba267a30a2329cc2ed969610bb6" kindref="member">invalid_params</ref><sp/>=<sp/>-32602,</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a3d9fd48f8a61d2ef1bcabffb3e2c2336" kindref="member">internal_error</ref><sp/>=<sp/>-32603,</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a5f243e236d9e6559dc01ba7b4107a2e2" kindref="member">header_mismatch</ref><sp/>=<sp/>-32020,</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a88bd75d10faf169ec0137dced7fea2e0" kindref="member">missing_required_client_capability</ref><sp/>=<sp/>-32021,</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a2bbaf48a16a288cf5d683a6db0d6c972" kindref="member">unsupported_protocol_version</ref><sp/>=<sp/>-32022,</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="structcppmcp_1_1core_1_1Request" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">Request</ref><sp/>{</highlight></codeline>
+<codeline lineno="41" refid="structcppmcp_1_1core_1_1Request_1a65b5c92fc0824dbebeb0fd39ec7ffba9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref><sp/><ref refid="structcppmcp_1_1core_1_1Request_1a65b5c92fc0824dbebeb0fd39ec7ffba9" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="43" refid="structcppmcp_1_1core_1_1Request_1a08e2b508e5baa6b3fcc33f3f7e753098" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1Request_1a08e2b508e5baa6b3fcc33f3f7e753098" kindref="member">method</ref>;</highlight></codeline>
+<codeline lineno="45" refid="structcppmcp_1_1core_1_1Request_1a2afbb954cc019494e176b8a30cb2638d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref><sp/><ref refid="structcppmcp_1_1core_1_1Request_1a2afbb954cc019494e176b8a30cb2638d" kindref="member">params</ref><sp/>=<sp/>Json::object();</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48" refid="structcppmcp_1_1core_1_1Notification" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1Notification" kindref="compound">Notification</ref><sp/>{</highlight></codeline>
+<codeline lineno="50" refid="structcppmcp_1_1core_1_1Notification_1ab16c1570a996fff0e0993c7096a07faa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1Notification_1ab16c1570a996fff0e0993c7096a07faa" kindref="member">method</ref>;</highlight></codeline>
+<codeline lineno="52" refid="structcppmcp_1_1core_1_1Notification_1a76196c3d979e4d0d2f704c7be3031495" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref><sp/><ref refid="structcppmcp_1_1core_1_1Notification_1a76196c3d979e4d0d2f704c7be3031495" kindref="member">params</ref><sp/>=<sp/>Json::object();</highlight></codeline>
+<codeline lineno="53"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="structcppmcp_1_1core_1_1ResultResponse" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1ResultResponse" kindref="compound">ResultResponse</ref><sp/>{</highlight></codeline>
+<codeline lineno="57" refid="structcppmcp_1_1core_1_1ResultResponse_1aa224e62e1211dae4d3ee8961e7e2c37c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref><sp/><ref refid="structcppmcp_1_1core_1_1ResultResponse_1aa224e62e1211dae4d3ee8961e7e2c37c" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="59" refid="structcppmcp_1_1core_1_1ResultResponse_1a48f58db651e758092c7eaa7d77ee6e26" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref><sp/><ref refid="structcppmcp_1_1core_1_1ResultResponse_1a48f58db651e758092c7eaa7d77ee6e26" kindref="member">result</ref><sp/>=<sp/>Json::object();</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62" refid="structcppmcp_1_1core_1_1ErrorResponse" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1ErrorResponse" kindref="compound">ErrorResponse</ref><sp/>{</highlight></codeline>
+<codeline lineno="64" refid="structcppmcp_1_1core_1_1ErrorResponse_1a0e63f0bf760eb078d56a925dc01a5527" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;RequestId&gt;<sp/><ref refid="structcppmcp_1_1core_1_1ErrorResponse_1a0e63f0bf760eb078d56a925dc01a5527" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="66" refid="structcppmcp_1_1core_1_1ErrorResponse_1a30e6624dc4e76f328b214a87565be477" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref><sp/><ref refid="structcppmcp_1_1core_1_1ErrorResponse_1a30e6624dc4e76f328b214a87565be477" kindref="member">error</ref>;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70" refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" refkind="member"><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref><sp/>=<sp/>std::variant&lt;Request,<sp/>Notification,<sp/>ResultResponse,<sp/>ErrorResponse&gt;;</highlight></codeline>
+<codeline lineno="72" refid="namespacecppmcp_1_1core_1a0ffc135c5452564cf1ca37d025dbd151" refkind="member"><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1core_1a0ffc135c5452564cf1ca37d025dbd151" kindref="member">ParseOutcome</ref><sp/>=<sp/>std::variant&lt;Message,<sp/>RpcError&gt;;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84" refid="namespacecppmcp_1_1core_1a3cbb14dc871565a8582715e84945e7c1" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1_1core_1a0ffc135c5452564cf1ca37d025dbd151" kindref="member">ParseOutcome</ref><sp/><ref refid="namespacecppmcp_1_1core_1a3cbb14dc871565a8582715e84945e7c1" kindref="member">parse_message</ref>(std::string_view<sp/>input,</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">allow_batch</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">)<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">noexcept</ref>;</highlight></codeline>
+<codeline lineno="94" refid="namespacecppmcp_1_1core_1ae7bff8acb418d4d7fd193ffac573c7ad" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref><sp/><ref refid="namespacecppmcp_1_1core_1ae7bff8acb418d4d7fd193ffac573c7ad" kindref="member">to_json</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref>&amp;<sp/>message);</highlight></codeline>
+<codeline lineno="103" refid="namespacecppmcp_1_1core_1ad6343e4fc350bf196ad43e2aa70253c1" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/>std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/><ref refid="namespacecppmcp_1_1core_1ad6343e4fc350bf196ad43e2aa70253c1" kindref="member">serialize_message</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref>&amp;<sp/>message);</highlight></codeline>
+<codeline lineno="113" refid="namespacecppmcp_1_1core_1a3a1cd7bd41d49ca8b59186d8a3b9ef1d" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref><sp/><ref refid="namespacecppmcp_1_1core_1a3a1cd7bd41d49ca8b59186d8a3b9ef1d" kindref="member">error_response</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref><sp/><ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref>&amp;<sp/><ref refid="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3aacb5e100e5a9a3e7f6d1fd97512215282" kindref="member">error</ref>,</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">optional</ref>&lt;<ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref>&gt;<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullopt</ref>);</highlight></codeline>
+<codeline lineno="126" refid="namespacecppmcp_1_1core_1aa1dee462d4b14c4b2257c3b8d5798cca" refkind="member"><highlight class="normal">[[<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nodiscard</ref>]]<sp/><ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref><sp/><ref refid="namespacecppmcp_1_1core_1aa1dee462d4b14c4b2257c3b8d5798cca" kindref="member">protocol_error</ref>(<ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71" kindref="member">ErrorCode</ref><sp/>code,<sp/>std::</highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>message,</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">optional</ref>&lt;<ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref>&gt;<sp/>data<sp/>=<sp/>std::<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullopt</ref>);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/core/json_rpc.hpp"/>
+  </compounddef>
+</doxygen>

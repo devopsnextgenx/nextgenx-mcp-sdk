@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1auth_1_1ITokenExchanger" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::auth::ITokenExchanger</compoundname>
+    <includes refid="auth__context_8hpp" local="no">auth_context.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1ITokenExchanger_1a9bbabde50a28ad0076f08c9fc2cee076" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::auth::ITokenExchanger::~ITokenExchanger</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ITokenExchanger</name>
+        <qualifiedname>cppmcp::auth::ITokenExchanger::~ITokenExchanger</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="55" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1ITokenExchanger_1ae4456594342cabc085ba93b5c93360ff" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structcppmcp_1_1auth_1_1ExchangedToken" kindref="compound">ExchangedToken</ref></type>
+        <definition>virtual ExchangedToken cppmcp::auth::ITokenExchanger::exchange</definition>
+        <argsstring>(const AuthContext &amp;subject, std::string_view resource, const std::set&lt; std::string &gt; &amp;scopes) const =0</argsstring>
+        <name>exchange</name>
+        <qualifiedname>cppmcp::auth::ITokenExchanger::exchange</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">AuthContext</ref> &amp;</type>
+          <declname>subject</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>resource</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::set&lt; std::string &gt; &amp;</type>
+          <declname>scopes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="56" column="28"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/auth/auth_context.hpp" line="53" column="1" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="53" bodyend="59"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1auth_1_1ITokenExchanger_1ae4456594342cabc085ba93b5c93360ff" prot="public" virt="pure-virtual"><scope>cppmcp::auth::ITokenExchanger</scope><name>exchange</name></member>
+      <member refid="classcppmcp_1_1auth_1_1ITokenExchanger_1a9bbabde50a28ad0076f08c9fc2cee076" prot="public" virt="virtual"><scope>cppmcp::auth::ITokenExchanger</scope><name>~ITokenExchanger</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

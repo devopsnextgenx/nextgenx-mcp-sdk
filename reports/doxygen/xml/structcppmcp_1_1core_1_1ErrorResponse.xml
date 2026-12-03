@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1ErrorResponse" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::ErrorResponse</compoundname>
+    <includes refid="json__rpc_8hpp" local="no">json_rpc.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1ErrorResponse_1a0e63f0bf760eb078d56a925dc01a5527" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref> &gt;</type>
+        <definition>std::optional&lt;RequestId&gt; cppmcp::core::ErrorResponse::id</definition>
+        <argsstring></argsstring>
+        <name>id</name>
+        <qualifiedname>cppmcp::core::ErrorResponse::id</qualifiedname>
+        <briefdescription>
+<para><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">Request</ref> identifier, or null when the request could not be identified. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="64" column="19" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1ErrorResponse_1a30e6624dc4e76f328b214a87565be477" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref></type>
+        <definition>RpcError cppmcp::core::ErrorResponse::error</definition>
+        <argsstring></argsstring>
+        <name>error</name>
+        <qualifiedname>cppmcp::core::ErrorResponse::error</qualifiedname>
+        <briefdescription>
+<para>Structured error information. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="66" column="14" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::core::ErrorResponse</label>
+        <link refid="structcppmcp_1_1core_1_1ErrorResponse"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>error</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::core::RpcError</label>
+        <link refid="structcppmcp_1_1core_1_1RpcError"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/core/json_rpc.hpp" line="62" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="62" bodyend="67"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1ErrorResponse_1a30e6624dc4e76f328b214a87565be477" prot="public" virt="non-virtual"><scope>cppmcp::core::ErrorResponse</scope><name>error</name></member>
+      <member refid="structcppmcp_1_1core_1_1ErrorResponse_1a0e63f0bf760eb078d56a925dc01a5527" prot="public" virt="non-virtual"><scope>cppmcp::core::ErrorResponse</scope><name>id</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

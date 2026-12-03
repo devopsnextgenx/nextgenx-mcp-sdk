@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1ClientCache" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::ClientCache</compoundname>
+    <includes refid="client_8hpp" local="no">client.hpp</includes>
+    <innerclass refid="structcppmcp_1_1ClientCache_1_1Entry" prot="private">cppmcp::ClientCache::Entry</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1ClientCache_1a9fc3e2b2b97fd843e5e063059ec7dfc4" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ClientCache::max_entries_</definition>
+        <argsstring></argsstring>
+        <name>max_entries_</name>
+        <qualifiedname>cppmcp::ClientCache::max_entries_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="61" column="17" bodyfile="cppmcp/client.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ClientCache_1a2b98ae4e4fecbdd007a3c33001cdb764" prot="private" static="no" mutable="yes">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::ClientCache::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::ClientCache::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="62" column="24" bodyfile="cppmcp/client.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ClientCache_1a453775714b69a41956f0a6813da8c650" prot="private" static="no" mutable="no">
+        <type>std::unordered_map&lt; std::string, Entry &gt;</type>
+        <definition>std::unordered_map&lt;std::string, Entry&gt; cppmcp::ClientCache::entries_</definition>
+        <argsstring></argsstring>
+        <name>entries_</name>
+        <qualifiedname>cppmcp::ClientCache::entries_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="63" column="24" bodyfile="cppmcp/client.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1ClientCache_1adfb5842481b0e3a8a0b0cc236cc105a4" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::ClientCache::ClientCache</definition>
+        <argsstring>(std::size_t max_entries=256)</argsstring>
+        <name>ClientCache</name>
+        <qualifiedname>cppmcp::ClientCache::ClientCache</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_entries</declname>
+          <defval>256</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="47" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ClientCache_1aee881d7ad9e391aa13648cc6aa7b9d74" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; nlohmann::json &gt;</type>
+        <definition>std::optional&lt; nlohmann::json &gt; cppmcp::ClientCache::get</definition>
+        <argsstring>(std::string_view key)</argsstring>
+        <name>get</name>
+        <qualifiedname>cppmcp::ClientCache::get</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="49" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ClientCache_1a0f6a2d4f9ad1857b1ca0466ca7c86a83" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ClientCache::put</definition>
+        <argsstring>(std::string key, nlohmann::json value, std::chrono::milliseconds ttl)</argsstring>
+        <name>put</name>
+        <qualifiedname>cppmcp::ClientCache::put</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>std::chrono::milliseconds</type>
+          <declname>ttl</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="50" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ClientCache_1a89357073f8dba515b2b6558a5b007f52" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ClientCache::erase</definition>
+        <argsstring>(std::string_view key)</argsstring>
+        <name>erase</name>
+        <qualifiedname>cppmcp::ClientCache::erase</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="51" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ClientCache_1ac3a328c0a7527bdeb2d1cd20537c8f55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ClientCache::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>cppmcp::ClientCache::clear</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="52" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ClientCache_1ae085893f2da78077a768eea437f7089e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ClientCache::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>cppmcp::ClientCache::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="53" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client.hpp" line="45" column="1" bodyfile="cppmcp/client.hpp" bodystart="45" bodyend="64"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1ClientCache_1ac3a328c0a7527bdeb2d1cd20537c8f55" prot="public" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>clear</name></member>
+      <member refid="classcppmcp_1_1ClientCache_1adfb5842481b0e3a8a0b0cc236cc105a4" prot="public" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>ClientCache</name></member>
+      <member refid="classcppmcp_1_1ClientCache_1a453775714b69a41956f0a6813da8c650" prot="private" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>entries_</name></member>
+      <member refid="classcppmcp_1_1ClientCache_1a89357073f8dba515b2b6558a5b007f52" prot="public" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>erase</name></member>
+      <member refid="classcppmcp_1_1ClientCache_1aee881d7ad9e391aa13648cc6aa7b9d74" prot="public" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>get</name></member>
+      <member refid="classcppmcp_1_1ClientCache_1a9fc3e2b2b97fd843e5e063059ec7dfc4" prot="private" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>max_entries_</name></member>
+      <member refid="classcppmcp_1_1ClientCache_1a2b98ae4e4fecbdd007a3c33001cdb764" prot="private" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1ClientCache_1a0f6a2d4f9ad1857b1ca0466ca7c86a83" prot="public" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>put</name></member>
+      <member refid="classcppmcp_1_1ClientCache_1ae085893f2da78077a768eea437f7089e" prot="public" virt="non-virtual"><scope>cppmcp::ClientCache</scope><name>size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

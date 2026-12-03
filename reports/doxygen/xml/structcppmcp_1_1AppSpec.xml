@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1AppSpec" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::AppSpec</compoundname>
+    <includes refid="server_2apps_8hpp" local="no">apps.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1a859a9b20b7fadb437644387f3ea199f9" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AppSpec::uri</definition>
+        <argsstring></argsstring>
+        <name>uri</name>
+        <qualifiedname>cppmcp::AppSpec::uri</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="18" column="17" bodyfile="cppmcp/server/apps.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1ac89447fb8727669cdcde4d2126724e7e" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AppSpec::html</definition>
+        <argsstring></argsstring>
+        <name>html</name>
+        <qualifiedname>cppmcp::AppSpec::html</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="19" column="17" bodyfile="cppmcp/server/apps.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1a680ee062ced131d938e5c54afb1d0dc5" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1apps_1_1UiResourceMeta" kindref="compound">apps::UiResourceMeta</ref></type>
+        <definition>apps::UiResourceMeta cppmcp::AppSpec::ui_meta</definition>
+        <argsstring></argsstring>
+        <name>ui_meta</name>
+        <qualifiedname>cppmcp::AppSpec::ui_meta</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="20" column="26" bodyfile="cppmcp/server/apps.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1a4dbb5c3ff6af8a11e8ba1b7f2a429dc1" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AppSpec::title</definition>
+        <argsstring></argsstring>
+        <name>title</name>
+        <qualifiedname>cppmcp::AppSpec::title</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="21" column="17" bodyfile="cppmcp/server/apps.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1ae110e5cfbd573c53aaa540d410e4eab1" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::AppSpec::description</definition>
+        <argsstring></argsstring>
+        <name>description</name>
+        <qualifiedname>cppmcp::AppSpec::description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="22" column="17" bodyfile="cppmcp/server/apps.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1add28395c08bf47871b2cf253ea71e871" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::AppSpec::max_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_bytes</name>
+        <qualifiedname>cppmcp::AppSpec::max_bytes</qualifiedname>
+        <initializer>= 8 * 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="23" column="17" bodyfile="cppmcp/server/apps.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1a7bebc2f03eff49958137c9dcab0343f5" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::AppSpec::required_scopes</definition>
+        <argsstring></argsstring>
+        <name>required_scopes</name>
+        <qualifiedname>cppmcp::AppSpec::required_scopes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="24" column="20" bodyfile="cppmcp/server/apps.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1af876c01338804741346ce8ffa9d3039b" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref></type>
+        <definition>auth::DynamicScopeRequirements cppmcp::AppSpec::dynamic_scope_requirements</definition>
+        <argsstring></argsstring>
+        <name>dynamic_scope_requirements</name>
+        <qualifiedname>cppmcp::AppSpec::dynamic_scope_requirements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="25" column="36" bodyfile="cppmcp/server/apps.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1AppSpec_1a08bf4fb916c5adfd1b305237607ea250" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1examples_1_1CacheHint" kindref="compound">examples::CacheHint</ref></type>
+        <definition>examples::CacheHint cppmcp::AppSpec::cache_hint</definition>
+        <argsstring></argsstring>
+        <name>cache_hint</name>
+        <qualifiedname>cppmcp::AppSpec::cache_hint</qualifiedname>
+        <initializer>{60&apos;000, &quot;private&quot;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="26" column="25" bodyfile="cppmcp/server/apps.hpp" bodystart="26" bodyend="26"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::AppSpec</label>
+        <link refid="structcppmcp_1_1AppSpec"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>ui_meta</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>cache_hint</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>cppmcp::apps::CspPolicy</label>
+        <link refid="structcppmcp_1_1apps_1_1CspPolicy"/>
+      </node>
+      <node id="4">
+        <label>cppmcp::apps::PermissionsPolicy</label>
+        <link refid="structcppmcp_1_1apps_1_1PermissionsPolicy"/>
+      </node>
+      <node id="2">
+        <label>cppmcp::apps::UiResourceMeta</label>
+        <link refid="structcppmcp_1_1apps_1_1UiResourceMeta"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>csp</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>permissions</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>cppmcp::examples::CacheHint</label>
+        <link refid="structcppmcp_1_1examples_1_1CacheHint"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/server/apps.hpp" line="17" column="1" bodyfile="cppmcp/server/apps.hpp" bodystart="17" bodyend="27"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1AppSpec_1a08bf4fb916c5adfd1b305237607ea250" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>cache_hint</name></member>
+      <member refid="structcppmcp_1_1AppSpec_1ae110e5cfbd573c53aaa540d410e4eab1" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>description</name></member>
+      <member refid="structcppmcp_1_1AppSpec_1af876c01338804741346ce8ffa9d3039b" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>dynamic_scope_requirements</name></member>
+      <member refid="structcppmcp_1_1AppSpec_1ac89447fb8727669cdcde4d2126724e7e" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>html</name></member>
+      <member refid="structcppmcp_1_1AppSpec_1add28395c08bf47871b2cf253ea71e871" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>max_bytes</name></member>
+      <member refid="structcppmcp_1_1AppSpec_1a7bebc2f03eff49958137c9dcab0343f5" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>required_scopes</name></member>
+      <member refid="structcppmcp_1_1AppSpec_1a4dbb5c3ff6af8a11e8ba1b7f2a429dc1" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>title</name></member>
+      <member refid="structcppmcp_1_1AppSpec_1a680ee062ced131d938e5c54afb1d0dc5" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>ui_meta</name></member>
+      <member refid="structcppmcp_1_1AppSpec_1a859a9b20b7fadb437644387f3ea199f9" prot="public" virt="non-virtual"><scope>cppmcp::AppSpec</scope><name>uri</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

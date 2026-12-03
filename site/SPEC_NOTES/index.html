@@ -1,0 +1,3596 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++20 SDK for building MCP servers and clients">
+      
+      
+      
+        <link rel="canonical" href="https://devopsnextgenx.github.io/nextgenx-mcp-sdk/SPEC_NOTES/">
+      
+      
+        <link rel="prev" href="../SECURITY/">
+      
+      
+        <link rel="next" href="../TASKS/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Specification notes - cppmcp SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mcp-specification-notes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="cppmcp SDK" class="md-header__button md-logo" aria-label="cppmcp SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cppmcp SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Specification notes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/devopsnextgenx/nextgenx-mcp-sdk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="cppmcp SDK" class="md-nav__button md-logo" aria-label="cppmcp SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cppmcp SDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/devopsnextgenx/nextgenx-mcp-sdk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Getting started
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    First server
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    First client
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Concepts
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/protocol-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MCP and protocol versions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/transports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Transports
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Capabilities and negotiation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Errors
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts-from-other-sdks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Coming from other SDKs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Server guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Server guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tools
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/prompts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prompts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources and templates
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/subscriptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Subscriptions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Elicitation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/sampling-roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sampling and roots
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/apps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MCP Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/server/progress-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Progress and logging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Client guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Client guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connect
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/calling-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Call tools
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/mrtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Multi-round-trip requests
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sampling
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/subscriptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Subscriptions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/client/caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Caching
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Transports
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Transports
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/transports/stdio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    stdio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/transports/streamable-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Streamable HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/transports/legacy-sse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Legacy HTTP+SSE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/transports/tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TLS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Authentication
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Authentication
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/resource-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resource server
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scopes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/client-oauth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Client OAuth
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/private-key-jwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    private_key_jwt
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/auth/token-stores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Token stores
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Operations
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Operations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Deployment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/reverse-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reverse proxies
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/containers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Containers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scaling
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limits
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Observability
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/operations/shutdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Shutdown
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Testing and security
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Testing and security
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Testing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/security-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Security checklist
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Performance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Packaging and integration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Compatibility
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            Compatibility
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compat/spec-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Specification matrix
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compat/client-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Client matrix
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Cookbook
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tutorials
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CLI flags
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cmake-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake options
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/error-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Error codes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limits
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Existing project references
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            Existing project references
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ABI_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ABI policy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AUTH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Authentication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONFORMANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conformance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Decisions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INTEROP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Interoperability evidence
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LEGACY_SSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Legacy SSE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LIMITS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limits
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PACKAGING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Packaging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PERFORMANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Performance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../QUICKSTART_HTTP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    HTTP quickstart
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SAMPLING_ROOTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sampling and roots
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Security
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Specification notes
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Specification notes
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sources-reviewed" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sources reviewed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-7-mcp-apps-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 7 MCP Apps decisions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-clarifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 4 Clarifications
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-specification-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 5 specification review
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocol-requirements-that-shape-the-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Protocol requirements that shape the implementation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protocol requirements that shape the implementation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modern-protocol-2026-07-28-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Modern protocol: 2026-07-28 and later
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#legacy-protocol-2025-11-25-and-earlier" class="md-nav__link">
+    <span class="md-ellipsis">
+      Legacy protocol: 2025-11-25 and earlier
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      Authorization
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authorization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-source-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 6 source review
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcp-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      MCP Apps
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-discrepancies-and-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prompt discrepancies and resolution
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 1 scope
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#streamable-http-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Streamable HTTP review
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-specification-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 4 specification review
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3d-transport-and-subscriptions-review-2026-10-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 3D transport and subscriptions review (2026-10-18)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-specification-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 8 specification review
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-sampling-and-roots" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 8 sampling and roots
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TASKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../THIRD_PARTY_LICENSES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Third-party licenses
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Threat model
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    FAQ
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sources-reviewed" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sources reviewed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-7-mcp-apps-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 7 MCP Apps decisions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-clarifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 4 Clarifications
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-specification-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 5 specification review
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocol-requirements-that-shape-the-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Protocol requirements that shape the implementation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protocol requirements that shape the implementation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modern-protocol-2026-07-28-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Modern protocol: 2026-07-28 and later
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#legacy-protocol-2025-11-25-and-earlier" class="md-nav__link">
+    <span class="md-ellipsis">
+      Legacy protocol: 2025-11-25 and earlier
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      Authorization
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authorization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-source-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 6 source review
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcp-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      MCP Apps
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-discrepancies-and-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prompt discrepancies and resolution
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 1 scope
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#streamable-http-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Streamable HTTP review
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-specification-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 4 specification review
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3d-transport-and-subscriptions-review-2026-10-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 3D transport and subscriptions review (2026-10-18)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-specification-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 8 specification review
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-sampling-and-roots" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 8 sampling and roots
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mcp-specification-notes">MCP specification notes<a class="headerlink" href="#mcp-specification-notes" title="Permanent link">&para;</a></h1>
+<p>This document records source-of-truth reviews for the implemented cppmcp
+phases. The specification, schema, RFCs, and extensions are versioned
+separately; re-check the relevant sources before extending the implementation.</p>
+<h2 id="sources-reviewed">Sources reviewed<a class="headerlink" href="#sources-reviewed" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP specification 2026-07-28</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">2026-07-28 changelog</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25">MCP specification 2025-11-25</a></li>
+<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2026-07-28/schema.json">2026-07-28 schema.json</a>, snapshotted at <a href="https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/schema/2026-07-28/schema.json">repository schema.json</a></li>
+<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2026-07-28/schema.ts">2026-07-28 schema.ts</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/extensions/apps">MCP Apps overview</a> and <a href="https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx">MCP Apps extension specification</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP authorization</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery">Authorization Server Discovery</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration">Client Registration</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations">Authorization Security Considerations</a></li>
+<li><a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/stable/oauth-client-credentials/2026-07-28/oauth-client-credentials.mdx">OAuth Client Credentials extension, 2026-07-28</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9728">RFC 9728</a>, <a href="https://datatracker.ietf.org/doc/html/rfc8414">RFC 8414</a>, <a href="https://datatracker.ietf.org/doc/html/rfc8707">RFC 8707</a>, <a href="https://datatracker.ietf.org/doc/html/rfc9207">RFC 9207</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7636">RFC 7636</a>, <a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1">OAuth 2.1 draft</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7662">RFC 7662</a>, and <a href="https://datatracker.ietf.org/doc/html/rfc7591">RFC 7591</a></li>
+<li><a href="https://github.com/modelcontextprotocol/conformance">MCP conformance suite</a></li>
+</ul>
+<h2 id="phase-7-mcp-apps-decisions">Phase 7 MCP Apps decisions<a class="headerlink" href="#phase-7-mcp-apps-decisions" title="Permanent link">&para;</a></h2>
+<p>The implementation follows the ext-apps 2026-01-26 model: nested <code>_meta.ui</code>
+is canonical, <code>ui://</code> resources use <code>text/html;profile=mcp-app</code>, and resource
+metadata is read from both resource listings and read contents. CSP and domain
+fields are treated as untrusted server declarations. The deprecated flat key
+is opt-in.</p>
+<p>The ext-apps host requirements say: “Host MUST construct CSP headers based on
+declared domains”; when CSP is omitted, the restrictive default includes
+<code>default-src 'none'</code>, <code>script-src 'self' 'unsafe-inline'</code>, and
+<code>style-src 'self' 'unsafe-inline'</code>. The SDK emits those inline allowances for
+single-document Views while retaining <code>default-src 'none'</code>; every external
+origin remains denied unless it appears in the corresponding validated
+declaration (<code>connectDomains</code>, <code>resourceDomains</code>, <code>frameDomains</code>, or
+<code>baseUriDomains</code>).</p>
+<p>The 2025-11-25 elicitation page says URL-mode requests require <code>mode</code>,
+<code>message</code>, <code>url</code>, and a unique <code>elicitationId</code>, and that servers MAY send
+<code>notifications/elicitation/complete</code> only to the initiating client. The
+versionless legacy continuation path validates HTTPS URLs and adds the
+elicitation ID before issuing the legacy request; the existing <code>elicit_url</code>
+test exercises successful continuation and the missing-capability
+<code>-32021</code> error. This SDK does not currently expose a completion-notification
+API, so sending <code>notifications/elicitation/complete</code> is deferred and is not
+claimed. The 2026-07-28 changelog removes the completion notification and
+<code>elicitationId</code> from the current-era MRTR model.</p>
+<p>Phase 7's reported baseline is 480 registered tests. Regular, ASan/UBSan, and
+TSan runs were reported green before Phase 8; the 480 count is the registered
+CTest count, not a count of individual sanitizer executions.</p>
+<h2 id="phase-4-clarifications">Phase 4 Clarifications<a class="headerlink" href="#phase-4-clarifications" title="Permanent link">&para;</a></h2>
+<p>The 2026-07-28 changelog removes <code>notifications/elicitation/complete</code> and the
+<code>elicitationId</code> field. Phase 4 URL elicitation therefore uses the current
+<code>inputRequests</code>/<code>inputResponses</code> MRTR flow; its legacy adapter may attach the
+legacy ID only when communicating with a negotiated pre-2026 peer.</p>
+<h2 id="phase-5-specification-review">Phase 5 specification review<a class="headerlink" href="#phase-5-specification-review" title="Permanent link">&para;</a></h2>
+<p>Re-read the 2026-07-28 <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts">prompts</a>,
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources">resources</a>,
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/completion">completion</a>,
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/pagination">pagination</a>,
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching">caching</a>,
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions">subscriptions</a>,
+and <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">changelog</a>
+pages, the <a href="https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/schema/2026-07-28/schema.json">2026 schema</a>, and the corresponding
+2025-11-25 prompts, resources, completion, pagination, and subscriptions
+definitions. The 2025 resources page continues to specify legacy
+<code>resources/subscribe</code> and <code>resources/unsubscribe</code>; the 2026 changelog replaces
+those with <code>subscriptions/listen</code>.</p>
+<p>The 2026 prompts page states: “Servers that declare the <code>prompts</code> capability
+<strong>MUST</strong> respond to <code>prompts/list</code> requests with the set of prompts currently
+available to the requesting client.” Its <code>prompts/list</code> example includes
+<code>resultType: "complete"</code>, <code>ttlMs</code>, and <code>cacheScope</code>; its <code>prompts/get</code> page
+allows MRTR <code>InputRequiredResult</code>. The schema's prompt argument map is open
+(<code>additionalProperties</code> is not set to false), so unknown prompt argument names
+are accepted and passed to the handler; required declared arguments remain
+enforced.</p>
+<p>The 2026 changelog says: “Require <code>ttlMs</code> and <code>cacheScope</code> fields on results
+returned by <code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, <code>resources/read</code>,
+and <code>resources/templates/list</code> via a new <code>CacheableResult</code> interface.”
+It also states: “Change resource not found error code from <code>-32002</code> to
+<code>-32602</code> (Invalid Params).” These requirements apply to modern wires. The
+2025-11-25 result shapes do not define either cache field or <code>resultType</code>, so
+the compatibility layer strips them on legacy responses.</p>
+<p>The 2026 caching page says: “Servers <strong>MUST</strong> provide a <code>ttlMs</code> value that is
+<code>&gt;= 0</code>.” It defines <code>"private"</code> results as reusable only within the same
+authorization context and explicitly says caches <strong>MUST NOT</strong> be shared across
+authorization contexts. It also says MRTR retries carrying <code>inputResponses</code> or
+<code>requestState</code> “<strong>MUST NOT</strong> be cached.” A zero TTL means immediately stale.
+The <code>CacheableResult</code> schema requires all of <code>resultType</code>, <code>ttlMs</code>, and
+<code>cacheScope</code>.</p>
+<p>The 2026 resources page states that URI templates use RFC 6570 and that
+<code>resources/read</code> returns resource contents. The modern <code>Mcp-Name</code> requirement
+is versioned in the changelog with the other standard MCP request headers;
+for <code>resources/read</code> the mirrored name is the request URI. Resource-not-found
+is therefore an error, never a successful empty <code>contents</code> result.
+The resources page says: “Resource templates allow servers to expose
+parameterized resources using URI templates” and links RFC 6570. It also says
+<code>resources/read</code> “supports caching,” and that servers “MAY respond to
+<code>resources/read</code> with an <code>InputRequiredResult</code>” using MRTR. The 2025-11-25
+resources page retains the legacy missing-resource code <code>-32002</code>; modern
+2026-07-28 follows the changelog's <code>-32602</code> change.</p>
+<p>The 2026 changelog says: “Replace the HTTP GET endpoint and
+<code>resources/subscribe</code>/<code>resources/unsubscribe</code> with <code>subscriptions/listen</code>.”
+The Subscriptions page says: “The server <strong>MUST NOT</strong> send notification types
+the client has not explicitly requested.” Its acknowledgement <code>notifications</code>
+field “reflects the subset the server agreed to honor”; unsupported types are
+omitted. Each acknowledgement and notification carries the originating
+JSON-RPC request ID under <code>io.modelcontextprotocol/subscriptionId</code>. Thus the
+schema does not require that every requested URI be accepted; the server's
+acknowledgement reports the accepted subset. The subscription filter names are
+<code>toolsListChanged</code>, <code>promptsListChanged</code>,
+<code>resourcesListChanged</code>, and <code>resourceSubscriptions</code>; notifications carry the
+listener's <code>io.modelcontextprotocol/subscriptionId</code> in <code>_meta</code>. Legacy
+resource subscribe/unsubscribe and update notifications remain session-scoped
+per the 2025 resources page.</p>
+<p>The same changelog says “All results now carry a required <code>resultType</code> field”
+for current-era results and defines <code>"complete"</code> for ordinary results. Its
+MRTR section describes <code>inputRequests</code> plus retry-time <code>inputResponses</code>.
+The 2026 schema confirms that <code>notifications/elicitation/complete</code> and
+<code>elicitationId</code> are absent; no current-era completion notification is sent.</p>
+<p>The checked-in 2026 schema defines <code>InputRequests</code> as an ID-keyed object, not an
+array. An <code>input_required</code> result has at least one of <code>inputRequests</code> or
+<code>requestState</code>; state-only continuation is valid. Retry the original parameters,
+echo the exact state string, attach ID-keyed responses, and use a different RPC
+ID. The state codec excludes the two continuation fields from its parameter
+digest, not arbitrary metadata or arguments.</p>
+<p>Form mode defaults to <code>form</code> when omitted. Its requested schema is flat and only
+for non-sensitive values. The 2026 URL form contains <code>mode</code>, <code>message</code> and <code>url</code>,
+not the legacy <code>elicitationId</code>. The legacy adapter adds that ID when issuing an
+actual legacy URL request. Clients declare specific form/URL capabilities.</p>
+<p>Missing required capability is <code>-32021</code> with <code>data.requiredCapabilities</code>. HTTP
+uses status 400 before headers are committed; errors discovered after a forced
+or emitting SSE stream starts remain on that response stream. Progress tokens
+can be strings or integers. Logging is deprecated, not removed; current-era
+logs are forbidden without the request's log-level opt-in.</p>
+<p>The validator implements a bounded schema profile over jsoncons. Rejection of
+external references, cycles/duplicate anchors and unsupported regex syntax is
+an explicit security policy, not a claim that those schemas are invalid under
+unrestricted Draft 2020-12. See <a href="../SECURITY/">SECURITY.md</a>.</p>
+<h2 id="protocol-requirements-that-shape-the-implementation">Protocol requirements that shape the implementation<a class="headerlink" href="#protocol-requirements-that-shape-the-implementation" title="Permanent link">&para;</a></h2>
+<h3 id="modern-protocol-2026-07-28-and-later">Modern protocol: 2026-07-28 and later<a class="headerlink" href="#modern-protocol-2026-07-28-and-later" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The protocol is stateless. There is no <code>initialize</code> handshake, negotiated
+  connection session, <code>Mcp-Session-Id</code>, or server-initiated JSON-RPC request.</li>
+<li>Every request carries <code>io.modelcontextprotocol/protocolVersion</code> and
+  <code>io.modelcontextprotocol/clientCapabilities</code> in <code>_meta</code>. Clients should also
+  identify themselves there; servers should return their identity in result
+  <code>_meta</code>. A server must implement <code>server/discover</code>.</li>
+<li>Modern version compatibility is decided independently per request. A server
+  rejects an unsupported version with <code>UnsupportedProtocolVersionError</code>.</li>
+<li>Error codes reserved by MCP are <code>-32020</code> (<code>HeaderMismatchError</code>), <code>-32021</code>
+  (<code>MissingRequiredClientCapabilityError</code>), and <code>-32022</code>
+  (<code>UnsupportedProtocolVersionError</code>). Resource-not-found is <code>-32602</code>; <code>-32002</code>
+  is not valid for a modern server.</li>
+<li>Results include <code>resultType</code> (<code>complete</code> or <code>input_required</code>). A client
+  interoperating with an older server treats a missing value as <code>complete</code>.
+  Multi Round-Trip Requests (MRTR) return input requests and are continued by
+  retrying the original operation with input responses and request state.</li>
+<li>Opt-in change events use <code>subscriptions/listen</code>; request-scoped progress and
+  logging notifications travel on the response stream for their originating
+  request. <code>notifications/message</code> is forbidden unless that request supplied
+  <code>io.modelcontextprotocol/logLevel</code>.</li>
+<li>Modern Streamable HTTP uses POST to one endpoint. <code>Mcp-Method</code> and <code>Mcp-Name</code>
+  are required and mirrored metadata must agree with the body. Modern SSE has
+  no event IDs or replay / <code>Last-Event-ID</code> semantics; a lost request stream is
+  retried as a new request with a new ID.</li>
+<li>Legacy Streamable HTTP retains session-bearing setup and <code>Last-Event-ID</code>
+  semantics for resumed SSE streams, while the modern path is stateless and
+  cannot replay messages by event ID.</li>
+<li>Cacheable list/read results carry <code>ttlMs</code> and <code>cacheScope</code>. Tool listing
+  should be deterministic. <code>inputSchema</code> and <code>outputSchema</code> permit JSON Schema
+  2020-12; reference resolution and composition must be bounded. <code>structuredContent</code>
+  is not restricted to an object.</li>
+<li>Capabilities can advertise extensions. Trace context (<code>traceparent</code>,
+  <code>tracestate</code>, and <code>baggage</code>) is carried in <code>_meta</code>.</li>
+</ul>
+<h3 id="legacy-protocol-2025-11-25-and-earlier">Legacy protocol: 2025-11-25 and earlier<a class="headerlink" href="#legacy-protocol-2025-11-25-and-earlier" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Legacy peers use <code>initialize</code> / <code>notifications/initialized</code>, negotiate a
+  protocol version at connection setup, and may use session-bearing Streamable
+  HTTP, server-initiated requests, ping, HTTP GET streams, and SSE replay.</li>
+<li>The compatibility layer must preserve the same application handlers while
+  adapting wire behavior. Support for individual historic versions must be
+  verified against their own schema and transport rules.</li>
+<li>The modern changelog deprecates features including roots, sampling, logging,
+  ping, and the elicitation completion notification. Their presence and
+  lifecycle must be checked feature-by-feature; “deprecated” does not by itself
+  mean a feature disappeared from every current schema.</li>
+</ul>
+<h3 id="authorization">Authorization<a class="headerlink" href="#authorization" title="Permanent link">&para;</a></h3>
+<ul>
+<li>HTTP authorization is optional for an MCP implementation. When used, MCP
+  servers act as OAuth resource servers and must expose Protected Resource
+  Metadata (RFC 9728). Clients use that metadata to discover authorization
+  servers and support OAuth Authorization Server Metadata (RFC 8414) and
+  OpenID Connect discovery.</li>
+<li>Client registration preference is pre-registration, then Client ID Metadata
+  Documents when advertised, then Dynamic Client Registration (RFC 7591) as a
+  deprecated compatibility fallback, then prompting. Authorization Code with
+  PKCE, a resource indicator (RFC 8707), and issuer validation (RFC 9207) are
+  part of the authorization flow.</li>
+<li>stdio credentials come from the environment instead of the HTTP OAuth flow.</li>
+</ul>
+<h4 id="phase-6-source-review">Phase 6 source review<a class="headerlink" href="#phase-6-source-review" title="Permanent link">&para;</a></h4>
+<p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">2026-07-28 authorization specification</a>
+states: “MCP servers <strong>MUST</strong> implement OAuth 2.0 Protected Resource Metadata
+(RFC 9728).” Its <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery">Authorization Server Discovery</a>
+page requires <code>authorization_servers</code> to contain at least one entry. It also
+requires clients to prefer a <code>resource_metadata</code> URL from <code>WWW-Authenticate</code>
+and otherwise try both the path-inserted and root PRM URIs.</p>
+<p>For issuer URLs with paths, the discovery document requires this exact order:
+path-inserted OAuth AS metadata; path-inserted OIDC configuration; then OIDC
+configuration appended to the issuer path. For pathless issuers, it requires
+OAuth AS metadata followed by OIDC configuration. The document says the
+metadata <code>issuer</code> “<strong>MUST</strong> be identical to the issuer identifier used to
+construct the well-known URL” and that mismatched metadata “<strong>MUST NOT</strong>” be
+used. Those are exact string identity checks, not URL normalization.</p>
+<p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration">client registration specification</a>
+gives the preference order as pre-registration, CIMD when advertised, DCR as a
+fallback, then prompting the user. It says CIMD documents “<strong>MUST</strong> include at
+least” <code>client_id</code>, <code>client_name</code>, and <code>redirect_uris</code>, with the <code>client_id</code>
+matching its URL exactly. DCR is deprecated for compatibility; local clients
+use <code>application_type: "native"</code>.</p>
+<p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations">authorization security considerations</a>
+state that MCP servers “<strong>MUST</strong> validate that tokens presented to them were
+specifically issued for their use,” all authorization-server endpoints “<strong>MUST</strong>
+be served over HTTPS,” and redirect URIs “<strong>MUST</strong> be either <code>localhost</code> or
+use HTTPS.” PKCE support is discovered from metadata; if
+<code>code_challenge_methods_supported</code> is absent, clients “<strong>MUST</strong> refuse to
+proceed.” The same text requires S256 when the client is technically capable.
+The <a href="https://www.rfc-editor.org/rfc/rfc8707.html">RFC 8707 resource indicator</a>
+therefore belongs on both the authorization and access-token requests.</p>
+<p>The <a href="https://datatracker.ietf.org/doc/html/rfc9207">RFC 9207 issuer-identification RFC</a>
+defines response parameter <code>iss</code> as a countermeasure to authorization-server
+mix-up. The MCP authorization text additionally requires state verification
+and issuer comparison before sending an authorization code to a token endpoint.
+The <a href="https://datatracker.ietf.org/doc/html/rfc7662">RFC 7662 introspection RFC</a>
+defines active-token metadata retrieval for opaque tokens. The
+<a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/stable/oauth-client-credentials/2026-07-28/oauth-client-credentials.mdx">OAuth Client Credentials extension</a>
+is optional; when adopted it requires baseline authorization compliance and
+pre-registered credentials, with no DCR in that flow.</p>
+<p>The <a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/stable/oauth-client-credentials/2026-07-28/oauth-client-credentials.mdx">client-credentials extension, revision 2026-07-28</a>
+labels the grant optional. It says client credentials are established out of
+band and DCR is not used for that grant. It describes private-key JWT as
+recommended and client-secret authentication in the request content; its
+metadata requirements name <code>private_key_jwt</code> or <code>client_secret_basic</code>. This
+wording does not fully align with the Phase 6 prompt's explicit request for
+Basic client authentication. The implementation supports the requested
+client-secret Basic path and secret-post where configured, but does not claim
+private-key JWT extension conformance; see <a href="../DECISIONS/">DECISIONS.md</a>.</p>
+<p>Representative source requirements quoted above: servers “MUST implement
+OAuth 2.0 Protected Resource Metadata”; <code>authorization_servers</code> “MUST contain
+at least one authorization server”; PKCE clients “MUST refuse to proceed” if
+the metadata does not advertise supported methods; and metadata <code>issuer</code> “MUST
+be identical” to the issuer identifier used to construct the well-known URL.
+These are normative requirements, not implementation suggestions. Re-check the
+dated MCP pages, RFCs, and extension revision before extending the flow.</p>
+<h3 id="mcp-apps">MCP Apps<a class="headerlink" href="#mcp-apps" title="Permanent link">&para;</a></h3>
+<ul>
+<li>MCP Apps is an extension, not part of the core protocol. Its resource URI is
+  declared as <code>_meta.ui.resourceUri</code>; the older flat <code>ui/resourceUri</code> key is
+  deprecated. The current HTML profile is <code>text/html;profile=mcp-app</code>.</li>
+<li>UI metadata communicates CSP/domain allowances and requested sandbox
+  permissions. Hosts enforce CSP, must not assume requested permissions are
+  granted, and enforce <code>visibility</code> for model- and app-originated tool calls.</li>
+<li>UI support is negotiated via the extension capability, and a tool still needs
+  useful non-UI output for hosts that do not support the extension.</li>
+</ul>
+<h2 id="prompt-discrepancies-and-resolution">Prompt discrepancies and resolution<a class="headerlink" href="#prompt-discrepancies-and-resolution" title="Permanent link">&para;</a></h2>
+<ol>
+<li>The 2026 error enum is not a general allocation to use freely: the schema
+   assigns exactly <code>-32020</code>, <code>-32021</code>, and <code>-32022</code> to the errors above. The
+   project uses those exact codes and names.</li>
+<li>The prompt describes all deprecated roots / sampling / logging behavior as
+   legacy-only. The current specification's deprecated-features registry still
+   defines roots, with its current-era request pattern using MRTR. Following the
+   live spec takes precedence: any feature retained by the current schema will
+   be implemented according to its current wire form, and deprecated status
+   will be made explicit in the API. Phase 1 does not implement these features.</li>
+<li>The prompt's description of extension negotiation as initialization-based
+   is only accurate for legacy peers. Modern protocol metadata and capabilities
+   are per request; current extension behavior must not depend on an
+   initialization handshake.</li>
+<li>The prompt permits compatibility probes on stdio. The modern stdio rules
+   define probing with <code>server/discover</code> before other calls for dual-era
+   clients; an unsupported-version error means “modern but different version,”
+   not “legacy.” Only an unrecognized error or timeout should trigger legacy
+   initialization.</li>
+<li>The current protocol allows extension result types and arbitrary JSON
+   <code>structuredContent</code>; the C++ API must not hard-code results to a fixed set
+   of content shapes.</li>
+</ol>
+<h2 id="phase-1-scope">Phase 1 scope<a class="headerlink" href="#phase-1-scope" title="Permanent link">&para;</a></h2>
+<p>The first phase establishes the C++20/CMake foundation, a pinned JSON
+dependency, the 2026 schema snapshot, strict JSON-RPC message parsing and
+serialization, protocol error codes, version-era identification and highest
+common-version selection, a schema-contract test, CI scaffolding, and a
+cross-platform Bash build/package entry point. It does not implement a
+transport, a full schema validator, server/client dispatch, or protocol
+features beyond the core message and version primitives.</p>
+<p>The schema snapshot is the official <code>schema/2026-07-28/schema.json</code>; its SHA-256
+is <code>e8c8ae56f7dd8eab465fb2740db54042761c4f9e0e19b23b98504cec27f4c91d</code>.</p>
+<h2 id="streamable-http-review">Streamable HTTP review<a class="headerlink" href="#streamable-http-review" title="Permanent link">&para;</a></h2>
+<p>The HTTP handler work re-read the versioned transport and lifecycle material:</p>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http">2026-07-28 Streamable HTTP</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">2025-11-25 transports</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/transports">2025-03-26 transports</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle">2025-11-25 lifecycle</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">2026-07-28 versioning and compatibility</a></li>
+</ul>
+<p>The current revision differs materially from the legacy transport:</p>
+<ul>
+<li>Modern Streamable HTTP is POST-only and has no session ID, GET event
+  endpoint, DELETE termination, <code>Last-Event-ID</code>, or stream replay. Legacy
+  2025-03-26 through 2025-11-25 retains those session and resumption rules.</li>
+<li>Current requests require <code>MCP-Protocol-Version</code> to match
+  <code>_meta["io.modelcontextprotocol/protocolVersion"]</code>, and require <code>Mcp-Method</code>.
+  <code>Mcp-Name</code> mirrors <code>params.name</code> for <code>tools/call</code> and <code>prompts/get</code>, and
+  <code>params.uri</code> for <code>resources/read</code>. Request <code>_meta</code> also requires an object
+  at <code>io.modelcontextprotocol/clientCapabilities</code>. Header names are
+  case-insensitive.</li>
+<li><code>Mcp-Name</code> and annotated <code>Mcp-Param-*</code> values use the case-sensitive
+  <code>=?base64?...?=</code> sentinel for values that are not safe plain ASCII, and for
+  plain values that themselves look like that sentinel.</li>
+<li>Missing, malformed, or mismatched mirrored headers use HTTP <code>400</code> with
+  JSON-RPC error <code>-32020</code> (<code>HeaderMismatch</code>); unsupported versions use HTTP
+  <code>400</code> with error <code>-32022</code> and <code>data.requested</code> / <code>data.supported</code>, as defined
+  by the current schema snapshot.</li>
+<li>The current transport page describes <code>202 Accepted</code> for an accepted
+  notification POST, but also states that the 2026-07-28 core defines no
+  client-to-server notifications over Streamable HTTP. The implementation
+  rejects such notifications rather than silently accepting unimplemented
+  methods. JSON-RPC responses are not valid client POST bodies in this
+  revision.</li>
+<li>Request-scoped SSE can carry related notifications followed by the final
+  response; <code>subscriptions/listen</code> is a distinct long-lived stream for opted-in
+  change notifications. Modern streams do not support event IDs or replay.</li>
+</ul>
+<p>The versioned transport page states: “The Streamable HTTP transport mirrors
+selected JSON-RPC body fields into HTTP headers so that intermediaries (load
+balancers, gateways, observability tooling) can route and inspect requests
+without parsing the body.” The body remains authoritative: for mirrored
+fields, mismatches are rejected with <code>400 Bad Request</code> and <code>HeaderMismatch</code>.
+The linked <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#x-mcp-header">tool-definition extension</a>
+states: “The <code>x-mcp-header</code> property specifies the name portion used to
+construct the header name <code>Mcp-Param-{name}</code>.”
+The implementation applies that rule to <code>Mcp-Method</code>, <code>Mcp-Name</code>, and declared
+<code>Mcp-Param-*</code> values. For tool parameters, <code>x-mcp-header</code> stores the suffix
+used to form the <code>Mcp-Param-{name}</code> header. The implementation supports string,
+integer, and boolean properties, converts primitive arguments to the
+specification's text representation, and requires exactly one matching header
+when the property is supplied (and for required properties). Mirrored integer
+values are restricted to JavaScript's safe integer range.</p>
+<h2 id="phase-4-specification-review">Phase 4 specification review<a class="headerlink" href="#phase-4-specification-review" title="Permanent link">&para;</a></h2>
+<p>The relevant 2026-07-28 pages were re-read: <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">server/tools</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr">basic/patterns/mrtr</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation">client/elicitation</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/utilities/progress">basic/utilities/progress</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging">server/utilities/logging</a>, and <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">basic/versioning</a>. The 2025-11-25 equivalents were checked for tools, elicitation, progress, logging, and lifecycle. The versioned schema used for field names is <a href="https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/schema/2026-07-28/schema.json">schema.json</a>.</p>
+<p>The 2026 tools page states: “This can be any JSON value (object, array, string, number, boolean, or null) that conforms to the tool's <code>outputSchema</code> if one is defined.” It also says: “For backwards compatibility, a tool that returns structured content SHOULD also return the serialized JSON in a TextContent block.” The implementation preserves the value without wrapping scalars and mirrors structured values into text by default.</p>
+<p>The same page states: “Servers MUST provide structured results that conform to this schema.” Invalid arguments for a known tool are therefore treated as tool execution errors (<code>isError: true</code>) so the caller can self-correct; unknown tools use the specification's invalid-params protocol error (<code>-32602</code>). A server output that violates its declared schema is an internal defect: this implementation returns a generic <code>-32603</code> and records details only in the server log.</p>
+<p>The 2026 MRTR page defines <code>inputRequests</code> as a map of server-assigned IDs to request objects and <code>inputResponses</code> as responses keyed by those same IDs. It says: “If a client request contains a <code>requestState</code> field, servers MUST treat <code>requestState</code> as an attacker-controlled input.” It further recommends binding integrity-protected state to the authenticated principal, expiry, method, and salient request parameters. Clients must echo the exact state and use a different JSON-RPC ID for the retry. At least one of <code>inputRequests</code> or <code>requestState</code> must be present in an input-required result.</p>
+<p>The elicitation capability is per-request in 2026 (<code>_meta.io.modelcontextprotocol/clientCapabilities</code>) and initialization-negotiated in 2025-11-25. The 2026 page states: “Servers MUST NOT use form mode elicitation to request sensitive information such as passwords, API keys, access tokens, or payment credentials” and “Servers MUST use URL mode for interactions involving such sensitive information.” The implementation restricts form schemas to the schema-defined flat primitive subset.</p>
+<p>Progress tokens must be strings or integers, and the 2026 progress page says: “The <code>progress</code> value MUST increase with each notification.” Notifications must only reference a token from an active request and stop when that request completes. Modern progress and logging notifications stay on the response stream for their request.</p>
+<p>The 2026 logging page says a server “MUST NOT emit <code>notifications/message</code> for a request that does not include” <code>io.modelcontextprotocol/logLevel</code>; with a requested level, messages are scoped to that request's response stream. Logging is deprecated in 2026-07-28 but remains in the schema. The implementation retains the API as deprecated and keeps legacy <code>logging/setLevel</code> separate from modern request metadata.</p>
+<p>The 2026 Subscriptions page permits a successful completion response when the server closes a <code>subscriptions/listen</code> stream itself; see the quote and gate-window clarification in <a href="../3D_EVIDENCE/">3D_EVIDENCE.md</a>.</p>
+<p>The original Phase 3B HTTP server included the Asio/llhttp socket listener,
+JSON responses, request-scoped SSE, cancellation on disconnect, hardening and
+authentication/route seams. Phase 3D adds the incremental SSE parser and HTTP
+client, modern <code>subscriptions/listen</code>, legacy GET-stream notifications,
+reconnecting client subscriptions, and optional OpenSSL TLS support. Prompt and
+resource notifications remain hooks only until their corresponding features are
+implemented.</p>
+<h2 id="phase-3d-transport-and-subscriptions-review-2026-10-18">Phase 3D transport and subscriptions review (2026-10-18)<a class="headerlink" href="#phase-3d-transport-and-subscriptions-review-2026-10-18" title="Permanent link">&para;</a></h2>
+<p>The 2026-07-28 Streamable HTTP and Subscriptions pages, and the 2025-11-25 and
+2025-03-26 transport overviews were re-read alongside
+<code>schema/2026-07-28/schema.json</code>. The versioned Streamable HTTP pages for 2025
+are contained in their respective transport overview pages; the split
+<code>/streamable-http</code> URLs are not published for those versions.</p>
+<p>The 2026-07-28 Streamable HTTP page says:</p>
+<blockquote>
+<p>“Every JSON-RPC message sent from the client MUST be a new HTTP POST request
+to the MCP endpoint.”</p>
+<p>“The client MUST include an <code>Accept</code> header listing both
+<code>application/json</code> and <code>text/event-stream</code> as supported content types.”</p>
+<p>“If the body is a JSON-RPC request, the server MUST return either
+<code>Content-Type: application/json</code> (a single JSON object) or
+<code>Content-Type: text/event-stream</code> (an SSE response stream). The client MUST
+support both.”</p>
+</blockquote>
+<p>The same page says:</p>
+<blockquote>
+<p>“Long-lived notification streams are obtained by sending a
+[<code>subscriptions/listen</code>][subscriptions-listen] request.”</p>
+<p>“Resumable SSE streams via <code>Last-Event-ID</code> are not supported.”</p>
+</blockquote>
+<p>The 2026-07-28 Subscriptions page says:</p>
+<blockquote>
+<p>“The server MUST NOT send notification types the client has not explicitly
+requested.”</p>
+<p>“The server MUST send <code>notifications/subscriptions/acknowledged</code> as the first
+message carrying the subscription's ID in <code>_meta</code> under
+<code>io.modelcontextprotocol/subscriptionId</code>, and MUST NOT send any notification
+on the subscription before it.”</p>
+<p>“All notifications delivered on the stream carry
+<code>io.modelcontextprotocol/subscriptionId</code> in <code>_meta</code>.”</p>
+</blockquote>
+<p>Its example acknowledgement contains <code>params._meta</code> with the subscription ID
+and <code>params.notifications</code> with the accepted subset. The schema confirms that
+<code>SubscriptionsListenRequest</code> requires <code>id</code>, <code>jsonrpc</code>, <code>method</code>, and <code>params</code>;
+<code>SubscriptionsListenRequestParams</code> requires both <code>_meta</code> and <code>notifications</code>;
+and <code>SubscriptionFilter</code> defines optional boolean fields
+<code>toolsListChanged</code>, <code>promptsListChanged</code>, and <code>resourcesListChanged</code>, plus an
+optional string-array <code>resourceSubscriptions</code>.</p>
+<h2 id="phase-8-specification-review">Phase 8 specification review<a class="headerlink" href="#phase-8-specification-review" title="Permanent link">&para;</a></h2>
+<p>The official 2026-07-28 Tasks extension page and immutable schema snapshot were
+reviewed from <a href="https://github.com/modelcontextprotocol/ext-tasks/blob/main/specification/2026-07-28/tasks.md">modelcontextprotocol/ext-tasks</a>
+and <a href="https://github.com/modelcontextprotocol/ext-tasks/blob/main/schema/2026-07-28/schema.json">schema/2026-07-28/schema.json</a>.
+The extension states:</p>
+<blockquote>
+<p>“A server MUST NOT return <code>CreateTaskResult</code> until the task is durably
+created — that is, until a <code>tasks/get</code> for the returned <code>taskId</code> would
+resolve.”</p>
+</blockquote>
+<p>It also states that the server alone decides whether to create a task, that
+<code>tasks/get</code>, <code>tasks/update</code>, and <code>tasks/cancel</code> are the extension methods, and
+that <code>tasks/list</code> and <code>tasks/result</code> are not in the extension. The SDK persists
+the initial task in <code>ITaskStore</code> before returning its handle, and tests poll
+across two <code>Server</code> instances that share one store.</p>
+<p>The extension's Task Status Notifications section says servers “MAY push
+status updates via <code>notifications/tasks</code>” and describes <code>subscriptions/listen</code>
+with a <code>taskIds</code> filter. It requires each notification to carry the complete
+<code>DetailedTask</code> state, and requires the Tasks capability for a task subscription.
+The SDK routes these opt-in notifications by owned task ID; each carries the
+subscription ID metadata. The <code>Mcp-Method</code> header follows the standard
+Streamable HTTP method mirror. The Tasks extension specifically requires
+<code>Mcp-Name</code> to equal <code>params.taskId</code> for <code>tasks/get</code>, <code>tasks/update</code>, and
+<code>tasks/cancel</code>. SDK clients always send that mirror. The core transport's
+standard-header table lists <code>Mcp-Name</code> as required for <code>tools/call</code>,
+<code>resources/read</code>, and <code>prompts/get</code>, while the Tasks extension states the
+client-side requirement for task methods. To preserve compatibility with older
+task clients, this server validates <code>Mcp-Name</code> when present on task methods but
+does not reject its omission; this leniency does not relax the extension's
+client requirement.</p>
+<p>The extension says task-related methods MUST authenticate and authorize each
+request, and permits <code>-32602</code> for unknown task IDs. This implementation binds
+task IDs to the verified <code>issuer|subject</code> (or <code>anonymous</code>) and returns the same
+invalid-params error for unknown and foreign IDs. It rechecks the base MCP
+scope on task requests; it does not re-evaluate the original tool-specific
+scope. The in-memory store is not restart durable; multi-instance recovery and
+distributed notification fan-out remain deployment responsibilities.</p>
+<p>The 2026-07-28 <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr">MRTR page</a>
+states:</p>
+<blockquote>
+<p>“Servers MUST send server-to-client requests (such as <code>roots/list</code>,
+<code>sampling/createMessage</code>, or <code>elicitation/create</code>) using the MRTR pattern.
+The previous pattern of server-initiated requests is no longer supported.”</p>
+</blockquote>
+<p>The page lists <code>tools/call</code>, <code>prompts/get</code>, and <code>resources/read</code> as supporting
+<code>InputRequiredResult</code>. The SDK uses MRTR for modern sampling/roots and retains
+server-initiated requests only in legacy sessions.</p>
+<p>The 2025-11-25 <a href="https://modelcontextprotocol.io/specification/2025-11-25/client/sampling">Sampling</a>
+page says there “SHOULD always be a human in the loop with the ability to deny
+sampling requests,” and says clients MUST declare <code>sampling.tools</code> for
+tool-enabled sampling. The 2025-11-25 <a href="https://modelcontextprotocol.io/specification/2025-11-25/client/roots">Roots</a>
+page says a root URI “MUST be a <code>file://</code> URI.” The 2026-07-28 changelog
+deprecates Roots and Sampling while leaving them functional during the
+deprecation window; this SDK retains them for compatibility and marks the APIs
+deprecated.</p>
+<p>The 2024-11-05 <a href="https://modelcontextprotocol.io/specification/2024-11-05/basic/transports">HTTP+SSE page</a>
+requires an <code>endpoint</code> event when the SSE connection opens and says server
+messages use SSE <code>message</code> events. It describes the endpoint as a URI but does
+not specify whether it must be absolute or relative. The SDK emits a relative
+endpoint and accepts either relative or absolute same-origin endpoints. The
+2025-03-26 <a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#backwards-compatibility">backwards-compatibility guidance</a>
+says that after a failed initialize POST with an HTTP 4xx, a client should GET
+the supplied URL and expect an SSE stream whose first event is <code>endpoint</code>.
+The SDK's preferred mode probes modern and legacy HTTP before this SSE
+fallback, and rejects any advertised endpoint with a different origin before
+sending credentials or messages.</p>
+<p>The 2026-07-28 changelog also states that Roots, Sampling, and Logging are
+deprecated, that HTTP+SSE was deprecated since 2025-03-26, and that MRTR
+replaces server-initiated requests. These are compatibility implementations,
+not recommendations for new integrations.</p>
+<p>The prompt says a listen stream “never” carries a JSON-RPC response. The
+normative Subscriptions page has a graceful-closure exception: the server
+SHOULD send a successful completion response for the original request before
+closing a subscription itself. Normal long-lived delivery is notification-only;
+graceful server-initiated closure must follow the specification.</p>
+<p>The 2026-07-28 transport page explicitly removes GET streams and
+protocol-level sessions. Those remain legacy behavior for earlier
+Streamable HTTP versions. The 2025 transport material must not be applied to
+modern requests.</p>
+<p>The earlier transport overviews state:</p>
+<blockquote>
+<p>“This transport uses HTTP POST and GET requests.”</p>
+</blockquote>
+<p>The 2025-11-25 transport additionally says:</p>
+<blockquote>
+<p>“The client MUST respect the <code>retry</code> field, waiting the given number of
+milliseconds before attempting to reconnect.”</p>
+<p>“If the client wishes to resume after a disconnection (whether due to network failure
+or server-initiated closure), it SHOULD issue an HTTP GET to the MCP endpoint,
+and include the <code>Last-Event-ID</code> header to indicate the last event ID it received.”</p>
+</blockquote>
+<p>These are versioned legacy rules, not modern requirements. In particular,
+legacy resumption and retry handling must remain separate from modern listen
+streams, which do not support <code>Last-Event-ID</code>.</p>
+<h2 id="phase-8-sampling-and-roots">Phase 8 sampling and roots<a class="headerlink" href="#phase-8-sampling-and-roots" title="Permanent link">&para;</a></h2>
+<p>Reviewed the versioned <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr">2026-07-28 MRTR</a>,
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/client/sampling">sampling</a>,
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/client/roots">roots</a>,
+and <a href="https://modelcontextprotocol.io/specification/2025-11-25/client/sampling">2025-11-25 sampling</a>
+and <a href="https://modelcontextprotocol.io/specification/2025-11-25/client/roots">roots</a>
+pages. The 2026 sampling and roots pages mark both features deprecated and say
+new implementations SHOULD NOT adopt them; they remain specified for at least
+twelve months. These APIs are retained here for compatibility and are marked
+deprecated in C++.</p>
+<p>The MRTR specification states that servers MUST use <code>input_required</code> with
+<code>inputRequests</code> for <code>sampling/createMessage</code> and <code>roots/list</code>; the old
+server-initiated pattern is no longer supported in 2026. Its <code>InputResponses</code>
+examples show the corresponding <code>CreateMessageResult</code> and <code>ListRootsResult</code>
+values. Legacy sessions still use server-initiated requests. Sampling clients
+declare <code>sampling</code> per modern request and MUST declare <code>sampling.tools</code> before
+receiving tool-enabled sampling requests. The sampling page says there SHOULD
+always be a human in the loop able to deny a request; consequently the SDK
+does not advertise sampling without both a configured handler and approver.
+The roots data type requires <code>file://</code> URIs; the implementation additionally
+rejects malformed escapes and literal or percent-encoded parent path segments.</p>
+<p>MRTR request state binds the salient request parameters and principal. The
+SDK excludes only <code>io.modelcontextprotocol/clientInfo</code> from the parameter
+digest because it is informational metadata and may differ on the retry; the
+method, operation parameters, client capabilities, authenticated principal,
+and expiry remain integrity-bound.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

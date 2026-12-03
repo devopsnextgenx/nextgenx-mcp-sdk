@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1ISamplingApprover" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::ISamplingApprover</compoundname>
+    <includes refid="sampling_8hpp" local="no">sampling.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1ISamplingApprover_1afa402760f426b08ab4b5c56dd2729540" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::ISamplingApprover::~ISamplingApprover</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ISamplingApprover</name>
+        <qualifiedname>cppmcp::ISamplingApprover::~ISamplingApprover</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="39" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ISamplingApprover_1af8060152a5c728380d96d003c3adaf81" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::ISamplingApprover::approve</definition>
+        <argsstring>(const SamplingRequest &amp;request)=0</argsstring>
+        <name>approve</name>
+        <qualifiedname>cppmcp::ISamplingApprover::approve</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1SamplingRequest" kindref="compound">SamplingRequest</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="40" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/sampling.hpp" line="37" column="1" bodyfile="cppmcp/sampling.hpp" bodystart="37" bodyend="41"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1ISamplingApprover_1af8060152a5c728380d96d003c3adaf81" prot="public" virt="pure-virtual"><scope>cppmcp::ISamplingApprover</scope><name>approve</name></member>
+      <member refid="classcppmcp_1_1ISamplingApprover_1afa402760f426b08ab4b5c56dd2729540" prot="public" virt="virtual"><scope>cppmcp::ISamplingApprover</scope><name>~ISamplingApprover</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

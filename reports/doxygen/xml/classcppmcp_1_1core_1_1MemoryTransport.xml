@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1MemoryTransport" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::core::MemoryTransport</compoundname>
+    <basecompoundref refid="classcppmcp_1_1core_1_1ITransport" prot="public" virt="non-virtual">cppmcp::core::ITransport</basecompoundref>
+    <includes refid="transport_8hpp" local="no">transport.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1MemoryTransport_1a7cfb0a0c4fb1839543d69d634cd4ce0a" prot="private" static="no" mutable="no">
+        <type>std::weak_ptr&lt; <ref refid="classcppmcp_1_1core_1_1MemoryTransport" kindref="compound">MemoryTransport</ref> &gt;</type>
+        <definition>std::weak_ptr&lt;MemoryTransport&gt; cppmcp::core::MemoryTransport::peer_</definition>
+        <argsstring></argsstring>
+        <name>peer_</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::peer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="163" column="19" bodyfile="cppmcp/core/transport.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1MemoryTransport_1ab913d8e31ac1eca51e0f17f1ed9cbfb6" prot="private" static="no" mutable="no">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::core::MemoryTransport::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="164" column="16" bodyfile="cppmcp/core/transport.hpp" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1MemoryTransport_1ad0b521964843c15627987662fd6f01d8" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::MemoryTransport::closed_</definition>
+        <argsstring></argsstring>
+        <name>closed_</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::closed_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="165" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="165" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1MemoryTransport_1af69e82ba3b5a0b2d41ab344d1d3a684c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::MemoryTransport::start</definition>
+        <argsstring>() override</argsstring>
+        <name>start</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::start</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1ITransport_1ac39ea589ccfd43a28887eb204e5f9eb1">start</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="136" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="136" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1MemoryTransport_1a2de68d30b99e340fc6d6df676372d853" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::MemoryTransport::send</definition>
+        <argsstring>(const Message &amp;message) override</argsstring>
+        <name>send</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::send</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1ITransport_1ab1c31962d88fa46aeb4a2c05387a36db">send</reimplements>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="137" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="137" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1MemoryTransport_1a69c946bd39cc8ff0854a689f336f3f5f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::MemoryTransport::close</definition>
+        <argsstring>() override</argsstring>
+        <name>close</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::close</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1ITransport_1ad664f3873be518d7f94bf2b4bc4b016c">close</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="146" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="146" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1MemoryTransport_1a887901131ca7e0d740e7000388c425cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::MemoryTransport::connect</definition>
+        <argsstring>(const std::shared_ptr&lt; MemoryTransport &gt; &amp;peer)</argsstring>
+        <name>connect</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::connect</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::shared_ptr&lt; <ref refid="classcppmcp_1_1core_1_1MemoryTransport" kindref="compound">MemoryTransport</ref> &gt; &amp;</type>
+          <declname>peer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="153" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="153" bodyend="153"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1MemoryTransport_1a3342117d25c3e5b1fc0e009ddef0971c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::MemoryTransport::deliver</definition>
+        <argsstring>(const Message &amp;message)</argsstring>
+        <name>deliver</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::deliver</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="154" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="154" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1MemoryTransport_1a854baded85071c241e75ec86ee293ba8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::MemoryTransport::closed</definition>
+        <argsstring>() const</argsstring>
+        <name>closed</name>
+        <qualifiedname>cppmcp::core::MemoryTransport::closed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="160" column="10" bodyfile="cppmcp/core/transport.hpp" bodystart="160" bodyend="160"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::core::ITransport</label>
+        <link refid="classcppmcp_1_1core_1_1ITransport"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::core::MemoryTransport</label>
+        <link refid="classcppmcp_1_1core_1_1MemoryTransport"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::core::ITransport</label>
+        <link refid="classcppmcp_1_1core_1_1ITransport"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::core::MemoryTransport</label>
+        <link refid="classcppmcp_1_1core_1_1MemoryTransport"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/core/transport.hpp" line="134" column="1" bodyfile="cppmcp/core/transport.hpp" bodystart="134" bodyend="166"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1aed97b1c16ac2e8242dba1cc196a459c1" prot="public" virt="virtual"><scope>cppmcp::core::MemoryTransport</scope><name>cancel_request</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a6dc5f727a13ce8d61413e95e07ffe61f" prot="public" virt="virtual"><scope>cppmcp::core::MemoryTransport</scope><name>cancellation_strategy</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1a69c946bd39cc8ff0854a689f336f3f5f" prot="public" virt="virtual"><scope>cppmcp::core::MemoryTransport</scope><name>close</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1a854baded85071c241e75ec86ee293ba8" prot="public" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>closed</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1ad0b521964843c15627987662fd6f01d8" prot="private" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>closed_</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1a887901131ca7e0d740e7000388c425cd" prot="public" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>connect</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1a3342117d25c3e5b1fc0e009ddef0971c" prot="public" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>deliver</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1ab913d8e31ac1eca51e0f17f1ed9cbfb6" prot="private" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a3d45a0801352b6dc80818d54fca6f64d" prot="public" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>on_close</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a04fb8a6a0337bd2637b051ffa88936c1" prot="protected" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>on_close_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a35712f5d68b6f4a8f0f1a1737b803a9a" prot="public" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>on_error</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1aae7234f4b37c0f0bd8b4b2c2f9bf8271" prot="protected" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>on_error_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a61b90b703ad5424566abd192d947d184" prot="public" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>on_message</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a8868e6d50e9761c632b9f1fb939c176f" prot="protected" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>on_message_</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1afb4274433316f2723677d94d809f9b14" prot="public" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>on_parse_error</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1ad803bc7a75a0b251549992e07061eba3" prot="protected" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>on_parse_error_</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1a7cfb0a0c4fb1839543d69d634cd4ce0a" prot="private" virt="non-virtual"><scope>cppmcp::core::MemoryTransport</scope><name>peer_</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1a2de68d30b99e340fc6d6df676372d853" prot="public" virt="virtual"><scope>cppmcp::core::MemoryTransport</scope><name>send</name></member>
+      <member refid="classcppmcp_1_1core_1_1MemoryTransport_1af69e82ba3b5a0b2d41ab344d1d3a684c" prot="public" virt="virtual"><scope>cppmcp::core::MemoryTransport</scope><name>start</name></member>
+      <member refid="classcppmcp_1_1core_1_1ITransport_1a81b6b1d16351b2bfca9bbcc4127c1f0d" prot="public" virt="virtual"><scope>cppmcp::core::MemoryTransport</scope><name>~ITransport</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1apps_1_1AppBridge" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::apps::AppBridge</compoundname>
+    <includes refid="bridge_8hpp" local="no">bridge.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1apps_1_1AppBridge_1ae9e86c32eb61cf90c586ab57084f4c94" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">Impl</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;Impl&gt; cppmcp::apps::AppBridge::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>cppmcp::apps::AppBridge::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="130" column="21" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="130" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1a493ebbee4ee74be8f26fb982f43e73c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::apps::AppBridge::AppBridge</definition>
+        <argsstring>(Client &amp;client, UiLaunch launch, IViewChannel &amp;channel, IHostActions &amp;actions, HostPolicy policy={}, HostContextProvider *context_provider=nullptr, IUiResourceReviewer *reviewer=nullptr)</argsstring>
+        <name>AppBridge</name>
+        <qualifiedname>cppmcp::apps::AppBridge::AppBridge</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1Client" kindref="compound">Client</ref> &amp;</type>
+          <declname>client</declname>
+        </param>
+        <param>
+          <type><ref refid="structcppmcp_1_1apps_1_1UiLaunch" kindref="compound">UiLaunch</ref></type>
+          <declname>launch</declname>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1apps_1_1IViewChannel" kindref="compound">IViewChannel</ref> &amp;</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1apps_1_1IHostActions" kindref="compound">IHostActions</ref> &amp;</type>
+          <declname>actions</declname>
+        </param>
+        <param>
+          <type><ref refid="structcppmcp_1_1apps_1_1HostPolicy" kindref="compound">HostPolicy</ref></type>
+          <declname>policy</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1apps_1_1HostContextProvider" kindref="compound">HostContextProvider</ref> *</type>
+          <declname>context_provider</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1apps_1_1IUiResourceReviewer" kindref="compound">IUiResourceReviewer</ref> *</type>
+          <declname>reviewer</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="115" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1aa41f5deed15a110c13d9be9024180782" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::apps::AppBridge::~AppBridge</definition>
+        <argsstring>()</argsstring>
+        <name>~AppBridge</name>
+        <qualifiedname>cppmcp::apps::AppBridge::~AppBridge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="119" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1af690b262cbcddf0fd98ede1925724ee1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::AppBridge::start</definition>
+        <argsstring>()</argsstring>
+        <name>start</name>
+        <qualifiedname>cppmcp::apps::AppBridge::start</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="120" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1a9feebb8284e2da76673b7460dc785e92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::AppBridge::deliver_tool_input</definition>
+        <argsstring>(const nlohmann::json &amp;input, bool partial=false)</argsstring>
+        <name>deliver_tool_input</name>
+        <qualifiedname>cppmcp::apps::AppBridge::deliver_tool_input</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>partial</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="121" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1abe901eaea7678d711359efe38a3afe23" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::AppBridge::deliver_tool_result</definition>
+        <argsstring>(const nlohmann::json &amp;result)</argsstring>
+        <name>deliver_tool_result</name>
+        <qualifiedname>cppmcp::apps::AppBridge::deliver_tool_result</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="122" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1a020849eaa40ffea9130cec180490b73d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::AppBridge::deliver_tool_cancelled</definition>
+        <argsstring>(const nlohmann::json &amp;details)</argsstring>
+        <name>deliver_tool_cancelled</name>
+        <qualifiedname>cppmcp::apps::AppBridge::deliver_tool_cancelled</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>details</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="123" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1a027edcc0f211f182f2d98532bb68a5dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::AppBridge::push_host_context_changed</definition>
+        <argsstring>()</argsstring>
+        <name>push_host_context_changed</name>
+        <qualifiedname>cppmcp::apps::AppBridge::push_host_context_changed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="124" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1ae666ffaaee73078f505b5f9a72b1a20f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::AppBridge::teardown</definition>
+        <argsstring>()</argsstring>
+        <name>teardown</name>
+        <qualifiedname>cppmcp::apps::AppBridge::teardown</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="125" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1AppBridge_1a75ea5f37aa6f94758eaa8a48d5db1e3d" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::AppBridge::initialized</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>initialized</name>
+        <qualifiedname>cppmcp::apps::AppBridge::initialized</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="126" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/host/bridge.hpp" line="113" column="1" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="113" bodyend="131"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1a493ebbee4ee74be8f26fb982f43e73c0" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>AppBridge</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1a020849eaa40ffea9130cec180490b73d" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>deliver_tool_cancelled</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1a9feebb8284e2da76673b7460dc785e92" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>deliver_tool_input</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1abe901eaea7678d711359efe38a3afe23" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>deliver_tool_result</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1ae9e86c32eb61cf90c586ab57084f4c94" prot="private" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>impl_</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1a75ea5f37aa6f94758eaa8a48d5db1e3d" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>initialized</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1a027edcc0f211f182f2d98532bb68a5dd" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>push_host_context_changed</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1af690b262cbcddf0fd98ede1925724ee1" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>start</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1ae666ffaaee73078f505b5f9a72b1a20f" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>teardown</name></member>
+      <member refid="classcppmcp_1_1apps_1_1AppBridge_1aa41f5deed15a110c13d9be9024180782" prot="public" virt="non-virtual"><scope>cppmcp::apps::AppBridge</scope><name>~AppBridge</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

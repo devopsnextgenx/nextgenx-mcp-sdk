@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1transport_1_1LegacyStreamToken" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::transport::LegacyStreamToken</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1LegacyStreamToken_1aa444c258efbdf46f4d6487dbfaab3ab3" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::LegacyStreamToken::session_id</definition>
+        <argsstring></argsstring>
+        <name>session_id</name>
+        <qualifiedname>cppmcp::transport::LegacyStreamToken::session_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="199" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1LegacyStreamToken_1ac1a9fa665a9eff5678ea08f65717f963" prot="public" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t cppmcp::transport::LegacyStreamToken::stream_id</definition>
+        <argsstring></argsstring>
+        <name>stream_id</name>
+        <qualifiedname>cppmcp::transport::LegacyStreamToken::stream_id</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="200" column="19" bodyfile="cppmcp/transport/http.hpp" bodystart="200" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="198" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="198" bodyend="201"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1transport_1_1LegacyStreamToken_1aa444c258efbdf46f4d6487dbfaab3ab3" prot="public" virt="non-virtual"><scope>cppmcp::transport::LegacyStreamToken</scope><name>session_id</name></member>
+      <member refid="structcppmcp_1_1transport_1_1LegacyStreamToken_1ac1a9fa665a9eff5678ea08f65717f963" prot="public" virt="non-virtual"><scope>cppmcp::transport::LegacyStreamToken</scope><name>stream_id</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

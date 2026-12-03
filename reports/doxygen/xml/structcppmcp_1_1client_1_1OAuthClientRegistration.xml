@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1client_1_1OAuthClientRegistration" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::client::OAuthClientRegistration</compoundname>
+    <includes refid="oauth__provider_8hpp" local="no">oauth_provider.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab76de00f39aa6ec5ab7702708b833fec" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthClientRegistration::client_id</definition>
+        <argsstring></argsstring>
+        <name>client_id</name>
+        <qualifiedname>cppmcp::client::OAuthClientRegistration::client_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="24" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab5fd8581fd1c05e65c837c7855ab0a95" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthClientRegistration::client_secret</definition>
+        <argsstring></argsstring>
+        <name>client_secret</name>
+        <qualifiedname>cppmcp::client::OAuthClientRegistration::client_secret</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="25" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab59bdf364d0f33d68f6a2dfa436db681" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthClientRegistration::token_endpoint_auth_method</definition>
+        <argsstring></argsstring>
+        <name>token_endpoint_auth_method</name>
+        <qualifiedname>cppmcp::client::OAuthClientRegistration::token_endpoint_auth_method</qualifiedname>
+        <initializer>= &quot;none&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="26" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/oauth_provider.hpp" line="23" column="1" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="23" bodyend="27"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab76de00f39aa6ec5ab7702708b833fec" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthClientRegistration</scope><name>client_id</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab5fd8581fd1c05e65c837c7855ab0a95" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthClientRegistration</scope><name>client_secret</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthClientRegistration_1ab59bdf364d0f33d68f6a2dfa436db681" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthClientRegistration</scope><name>token_endpoint_auth_method</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

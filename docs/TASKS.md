@@ -96,4 +96,4 @@ cap. Configure an application-specific persistent store and appropriate
 quotas for production.
 
 The older 2025-11-25 experimental core Tasks model is deferred; see
-[`DECISIONS.md`](../DECISIONS.md).
+[`DECISIONS.md`](DECISIONS.md).

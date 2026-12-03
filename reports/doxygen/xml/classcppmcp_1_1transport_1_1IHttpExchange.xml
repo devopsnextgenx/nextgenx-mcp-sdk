@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1transport_1_1IHttpExchange" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::transport::IHttpExchange</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1IHttpExchange_1ad15e47f5c646ad1959bf232f3c487b00" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::transport::IHttpExchange::~IHttpExchange</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IHttpExchange</name>
+        <qualifiedname>cppmcp::transport::IHttpExchange::~IHttpExchange</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="86" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1IHttpExchange_1a78ce8566e7ea42787e31f7379a2603de" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1transport_1_1HttpRequest" kindref="compound">HttpRequest</ref> &amp;</type>
+        <definition>virtual const HttpRequest &amp; cppmcp::transport::IHttpExchange::request</definition>
+        <argsstring>() const =0</argsstring>
+        <name>request</name>
+        <qualifiedname>cppmcp::transport::IHttpExchange::request</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="87" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1IHttpExchange_1adf73dd28cd11b50d4263b4e2f55429ed" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::transport::IHttpExchange::respond</definition>
+        <argsstring>(int status, Headers headers, std::string body)=0</argsstring>
+        <name>respond</name>
+        <qualifiedname>cppmcp::transport::IHttpExchange::respond</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" kindref="member">Headers</ref></type>
+          <declname>headers</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="88" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1IHttpExchange_1a6dc1ea0428513811e7b8b6e03cf9814e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classcppmcp_1_1transport_1_1SseStream" kindref="compound">SseStream</ref> &amp;</type>
+        <definition>virtual SseStream &amp; cppmcp::transport::IHttpExchange::begin_sse</definition>
+        <argsstring>(int status, Headers headers)=0</argsstring>
+        <name>begin_sse</name>
+        <qualifiedname>cppmcp::transport::IHttpExchange::begin_sse</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">int</ref></type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" kindref="member">Headers</ref></type>
+          <declname>headers</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="89" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1transport_1_1IHttpExchange_1aad609e0a1e2954984f501b86788d8ed3" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::transport::IHttpExchange::on_disconnect</definition>
+        <argsstring>(std::function&lt; void()&gt; callback)=0</argsstring>
+        <name>on_disconnect</name>
+        <qualifiedname>cppmcp::transport::IHttpExchange::on_disconnect</qualifiedname>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>()&gt;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="90" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="84" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="84" bodyend="91"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1transport_1_1IHttpExchange_1a6dc1ea0428513811e7b8b6e03cf9814e" prot="public" virt="pure-virtual"><scope>cppmcp::transport::IHttpExchange</scope><name>begin_sse</name></member>
+      <member refid="classcppmcp_1_1transport_1_1IHttpExchange_1aad609e0a1e2954984f501b86788d8ed3" prot="public" virt="pure-virtual"><scope>cppmcp::transport::IHttpExchange</scope><name>on_disconnect</name></member>
+      <member refid="classcppmcp_1_1transport_1_1IHttpExchange_1a78ce8566e7ea42787e31f7379a2603de" prot="public" virt="pure-virtual"><scope>cppmcp::transport::IHttpExchange</scope><name>request</name></member>
+      <member refid="classcppmcp_1_1transport_1_1IHttpExchange_1adf73dd28cd11b50d4263b4e2f55429ed" prot="public" virt="pure-virtual"><scope>cppmcp::transport::IHttpExchange</scope><name>respond</name></member>
+      <member refid="classcppmcp_1_1transport_1_1IHttpExchange_1ad15e47f5c646ad1959bf232f3c487b00" prot="public" virt="virtual"><scope>cppmcp::transport::IHttpExchange</scope><name>~IHttpExchange</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,1124 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1ToolContext" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::ToolContext</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a7dc439d01264269ed5c74974208d3cd0" prot="private" static="no" mutable="no">
+        <type>std::stop_token</type>
+        <definition>std::stop_token cppmcp::ToolContext::cancellation_</definition>
+        <argsstring></argsstring>
+        <name>cancellation_</name>
+        <qualifiedname>cppmcp::ToolContext::cancellation_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="246" column="21" bodyfile="cppmcp/server.hpp" bodystart="246" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a7c07a0edcc39df96566c4d01f534a43d" prot="private" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(nlohmann::json)&gt;</type>
+        <definition>std::function&lt;void(nlohmann::json)&gt; cppmcp::ToolContext::emitter_</definition>
+        <argsstring></argsstring>
+        <name>emitter_</name>
+        <qualifiedname>cppmcp::ToolContext::emitter_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="247" column="19" bodyfile="cppmcp/server.hpp" bodystart="247" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a2d0e48ca07cf7e00acbba4e0b3e4c0be" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; nlohmann::json &gt;</type>
+        <definition>std::optional&lt;nlohmann::json&gt; cppmcp::ToolContext::progress_token_</definition>
+        <argsstring></argsstring>
+        <name>progress_token_</name>
+        <qualifiedname>cppmcp::ToolContext::progress_token_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="248" column="19" bodyfile="cppmcp/server.hpp" bodystart="248" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1aa36ec37cacbb68a540296446bb6867bf" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; std::string &gt;</type>
+        <definition>std::optional&lt;std::string&gt; cppmcp::ToolContext::log_level_</definition>
+        <argsstring></argsstring>
+        <name>log_level_</name>
+        <qualifiedname>cppmcp::ToolContext::log_level_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="249" column="19" bodyfile="cppmcp/server.hpp" bodystart="249" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1ae4fc0c76690da0218404a0cc985d09c5" prot="private" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::ToolContext::minimum_notification_interval_</definition>
+        <argsstring></argsstring>
+        <name>minimum_notification_interval_</name>
+        <qualifiedname>cppmcp::ToolContext::minimum_notification_interval_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="250" column="31" bodyfile="cppmcp/server.hpp" bodystart="250" bodyend="250"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a950637546623a03842dabc410d4a865b" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ToolContext::maximum_notifications_</definition>
+        <argsstring></argsstring>
+        <name>maximum_notifications_</name>
+        <qualifiedname>cppmcp::ToolContext::maximum_notifications_</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="251" column="17" bodyfile="cppmcp/server.hpp" bodystart="251" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a6e9537651fe7334efb57a0e5edca2777" prot="private" static="no" mutable="yes">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::ToolContext::emission_mutex_</definition>
+        <argsstring></argsstring>
+        <name>emission_mutex_</name>
+        <qualifiedname>cppmcp::ToolContext::emission_mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="252" column="24" bodyfile="cppmcp/server.hpp" bodystart="252" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1ac8583b0aba2f483e1ba1ca6f385c2983" prot="private" static="no" mutable="yes">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ToolContext::notification_count_</definition>
+        <argsstring></argsstring>
+        <name>notification_count_</name>
+        <qualifiedname>cppmcp::ToolContext::notification_count_</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="253" column="25" bodyfile="cppmcp/server.hpp" bodystart="253" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a837c4809fb00251e4913aa903a5cba17" prot="private" static="no" mutable="yes">
+        <type>std::optional&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref> &gt;</type>
+        <definition>std::optional&lt;double&gt; cppmcp::ToolContext::last_progress_</definition>
+        <argsstring></argsstring>
+        <name>last_progress_</name>
+        <qualifiedname>cppmcp::ToolContext::last_progress_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="254" column="27" bodyfile="cppmcp/server.hpp" bodystart="254" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a167bbd52df346aac9cb5ed4b7f5e758e" prot="private" static="no" mutable="yes">
+        <type>std::chrono::steady_clock::time_point</type>
+        <definition>std::chrono::steady_clock::time_point cppmcp::ToolContext::last_notification_</definition>
+        <argsstring></argsstring>
+        <name>last_notification_</name>
+        <qualifiedname>cppmcp::ToolContext::last_notification_</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="255" column="51" bodyfile="cppmcp/server.hpp" bodystart="255" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a09d9ea4cdc2b95eb268ea59ee8a8b855" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::finished_</definition>
+        <argsstring></argsstring>
+        <name>finished_</name>
+        <qualifiedname>cppmcp::ToolContext::finished_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="256" column="10" bodyfile="cppmcp/server.hpp" bodystart="256" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a53dcbb64770324909f169356bd4f7b30" prot="private" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolContext::input_responses_</definition>
+        <argsstring></argsstring>
+        <name>input_responses_</name>
+        <qualifiedname>cppmcp::ToolContext::input_responses_</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="257" column="20" bodyfile="cppmcp/server.hpp" bodystart="257" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a2b401968846cbae655b87104f19baa90" prot="private" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolContext::state_</definition>
+        <argsstring></argsstring>
+        <name>state_</name>
+        <qualifiedname>cppmcp::ToolContext::state_</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="258" column="20" bodyfile="cppmcp/server.hpp" bodystart="258" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1afdebfc6fd665874cbf694fca4a59ce81" prot="private" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolContext::internal_state_</definition>
+        <argsstring></argsstring>
+        <name>internal_state_</name>
+        <qualifiedname>cppmcp::ToolContext::internal_state_</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="259" column="20" bodyfile="cppmcp/server.hpp" bodystart="259" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a8096e65da75043e22b66c5d10434d6da" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::ToolContext::request_state_</definition>
+        <argsstring></argsstring>
+        <name>request_state_</name>
+        <qualifiedname>cppmcp::ToolContext::request_state_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="260" column="17" bodyfile="cppmcp/server.hpp" bodystart="260" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a43ea5f77790cdbd2562e3086f8428a14" prot="private" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolContext::client_capabilities_</definition>
+        <argsstring></argsstring>
+        <name>client_capabilities_</name>
+        <qualifiedname>cppmcp::ToolContext::client_capabilities_</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="261" column="20" bodyfile="cppmcp/server.hpp" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1ad55acb27de207bfff0fb549187ca5aa4" prot="private" static="no" mutable="no">
+        <type>std::function&lt; nlohmann::json(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+        <definition>std::function&lt;nlohmann::json(const nlohmann::json&amp;)&gt; cppmcp::ToolContext::input_request_handler_</definition>
+        <argsstring></argsstring>
+        <name>input_request_handler_</name>
+        <qualifiedname>cppmcp::ToolContext::input_request_handler_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="262" column="19" bodyfile="cppmcp/server.hpp" bodystart="262" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a4a1309ea8088ffac38852213fd28da93" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::ToolContext::request_subject_</definition>
+        <argsstring></argsstring>
+        <name>request_subject_</name>
+        <qualifiedname>cppmcp::ToolContext::request_subject_</qualifiedname>
+        <initializer>= &quot;anonymous&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="263" column="17" bodyfile="cppmcp/server.hpp" bodystart="263" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1ae63befc1736022e817c97d49078ce237" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">auth::AuthContext</ref> &gt;</type>
+        <definition>std::optional&lt;auth::AuthContext&gt; cppmcp::ToolContext::auth_context_</definition>
+        <argsstring></argsstring>
+        <name>auth_context_</name>
+        <qualifiedname>cppmcp::ToolContext::auth_context_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="264" column="19" bodyfile="cppmcp/server.hpp" bodystart="264" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1ac7ee937e198a4ebeb7d3523a89578185" prot="private" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(std::string)&gt;</type>
+        <definition>std::function&lt;void(std::string)&gt; cppmcp::ToolContext::task_status_updater_</definition>
+        <argsstring></argsstring>
+        <name>task_status_updater_</name>
+        <qualifiedname>cppmcp::ToolContext::task_status_updater_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="265" column="19" bodyfile="cppmcp/server.hpp" bodystart="265" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1ae741190eef4a19f8661953e02f8de90e" prot="private" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032" kindref="member">TaskStatus</ref>, nlohmann::json)&gt;</type>
+        <definition>std::function&lt;void(TaskStatus, nlohmann::json)&gt; cppmcp::ToolContext::task_terminal_updater_</definition>
+        <argsstring></argsstring>
+        <name>task_terminal_updater_</name>
+        <qualifiedname>cppmcp::ToolContext::task_terminal_updater_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="266" column="19" bodyfile="cppmcp/server.hpp" bodystart="266" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1ad4a53d0682955b5fcc4018b0241e708a" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::requested_task_</definition>
+        <argsstring></argsstring>
+        <name>requested_task_</name>
+        <qualifiedname>cppmcp::ToolContext::requested_task_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="267" column="10" bodyfile="cppmcp/server.hpp" bodystart="267" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a038a9a89fcb3cca19f11d4e4c8ac02ed" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::running_as_task_</definition>
+        <argsstring></argsstring>
+        <name>running_as_task_</name>
+        <qualifiedname>cppmcp::ToolContext::running_as_task_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="268" column="10" bodyfile="cppmcp/server.hpp" bodystart="268" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1af2e6e880e05efa0272dd6daf0ab409a2" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::modern_protocol_</definition>
+        <argsstring></argsstring>
+        <name>modern_protocol_</name>
+        <qualifiedname>cppmcp::ToolContext::modern_protocol_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="269" column="10" bodyfile="cppmcp/server.hpp" bodystart="269" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a54c5c1be1a39b49b01fce81e865add1d" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ToolContext::sampling_request_index_</definition>
+        <argsstring></argsstring>
+        <name>sampling_request_index_</name>
+        <qualifiedname>cppmcp::ToolContext::sampling_request_index_</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="270" column="17" bodyfile="cppmcp/server.hpp" bodystart="270" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a3014031e302b857480846fcd9545477c" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ToolContext::roots_request_index_</definition>
+        <argsstring></argsstring>
+        <name>roots_request_index_</name>
+        <qualifiedname>cppmcp::ToolContext::roots_request_index_</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="271" column="17" bodyfile="cppmcp/server.hpp" bodystart="271" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a961311fe3da811d50926ea1ef737558d" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ToolContext::sampling_tool_iterations_</definition>
+        <argsstring></argsstring>
+        <name>sampling_tool_iterations_</name>
+        <qualifiedname>cppmcp::ToolContext::sampling_tool_iterations_</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="272" column="17" bodyfile="cppmcp/server.hpp" bodystart="272" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1ToolContext_1a21dd4e85c98e57092384692e5ff719bf" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ToolContext::max_sampling_tool_iterations_</definition>
+        <argsstring></argsstring>
+        <name>max_sampling_tool_iterations_</name>
+        <qualifiedname>cppmcp::ToolContext::max_sampling_tool_iterations_</qualifiedname>
+        <initializer>= 8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="273" column="17" bodyfile="cppmcp/server.hpp" bodystart="273" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classcppmcp_1_1ToolContext_1ac2055578ac48afabe5af487878450f68" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">class</ref></type>
+        <definition>friend class Server</definition>
+        <argsstring></argsstring>
+        <name>Server</name>
+        <qualifiedname>cppmcp::ToolContext::Server</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1Server" kindref="compound">Server</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="275" column="18" bodyfile="cppmcp/server.hpp" bodystart="275" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a48aaa5c706638bb0840e29ba855e6166" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::ToolContext::ToolContext</definition>
+        <argsstring>()=default</argsstring>
+        <name>ToolContext</name>
+        <qualifiedname>cppmcp::ToolContext::ToolContext</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="196" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a04f99a6db0d345efec1372087fed2035" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::ToolContext::ToolContext</definition>
+        <argsstring>(std::stop_token cancellation, std::function&lt; void(nlohmann::json)&gt; emitter, const nlohmann::json &amp;request_params=nlohmann::json::object(), std::chrono::milliseconds minimum_notification_interval=std::chrono::milliseconds(0), std::size_t maximum_notifications=100, nlohmann::json client_capabilities=nlohmann::json::object())</argsstring>
+        <name>ToolContext</name>
+        <qualifiedname>cppmcp::ToolContext::ToolContext</qualifiedname>
+        <param>
+          <type>std::stop_token</type>
+          <declname>cancellation</declname>
+        </param>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(nlohmann::json)&gt;</type>
+          <declname>emitter</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>request_params</declname>
+          <defval>nlohmann::json::object()</defval>
+        </param>
+        <param>
+          <type>std::chrono::milliseconds</type>
+          <declname>minimum_notification_interval</declname>
+          <defval>std::chrono::milliseconds(0)</defval>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>maximum_notifications</declname>
+          <defval>100</defval>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>client_capabilities</declname>
+          <defval>nlohmann::json::object()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="197" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a6ec13870344e1cf2020f9edf3669fc0d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::emit</definition>
+        <argsstring>(nlohmann::json event) const</argsstring>
+        <name>emit</name>
+        <qualifiedname>cppmcp::ToolContext::emit</qualifiedname>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>event</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="205" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a59f61253d4f2135c470ddcc1f6c2442a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::report_progress</definition>
+        <argsstring>(double progress, std::optional&lt; double &gt; total=std::nullopt, std::optional&lt; std::string &gt; message=std::nullopt) const</argsstring>
+        <name>report_progress</name>
+        <qualifiedname>cppmcp::ToolContext::report_progress</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref></type>
+          <declname>progress</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref> &gt;</type>
+          <declname>total</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>std::optional&lt; std::string &gt;</type>
+          <declname>message</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="206" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a17d84b793efb4da1dbd670e17b971cf1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::log</definition>
+        <argsstring>(std::string_view level, std::string logger_name, nlohmann::json data) const</argsstring>
+        <name>log</name>
+        <qualifiedname>cppmcp::ToolContext::log</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>logger_name</declname>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="209" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1ae67cd10ac7f500db03441dd97bfe9a88" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::set_log_level</definition>
+        <argsstring>(std::string level)</argsstring>
+        <name>set_log_level</name>
+        <qualifiedname>cppmcp::ToolContext::set_log_level</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="211" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a7dfb0dab928066b9b1307c21e2e15039" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::finish</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>finish</name>
+        <qualifiedname>cppmcp::ToolContext::finish</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="212" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1af0fdca1e3d99c9a732d2e6ffa5d424de" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+        <definition>const nlohmann::json &amp; cppmcp::ToolContext::input_responses</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>input_responses</name>
+        <qualifiedname>cppmcp::ToolContext::input_responses</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="213" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a99042a09b1ebdca0851cd31f447683d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::set_input_responses</definition>
+        <argsstring>(nlohmann::json responses)</argsstring>
+        <name>set_input_responses</name>
+        <qualifiedname>cppmcp::ToolContext::set_input_responses</qualifiedname>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>responses</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="214" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a44f976a91ac638da0033f630269b8a7c" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+        <definition>const std::string &amp; cppmcp::ToolContext::request_state</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>request_state</name>
+        <qualifiedname>cppmcp::ToolContext::request_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="215" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1acd9d37651aeed55c373f8664373f257b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::set_request_state</definition>
+        <argsstring>(std::string state)</argsstring>
+        <name>set_request_state</name>
+        <qualifiedname>cppmcp::ToolContext::set_request_state</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="216" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a6f1c016576de86807c6b00c1c0cd8974" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+        <definition>const nlohmann::json &amp; cppmcp::ToolContext::state</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>state</name>
+        <qualifiedname>cppmcp::ToolContext::state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="217" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a670fb38f7fdb9c2a48a5c05ba42bc472" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::set_state</definition>
+        <argsstring>(nlohmann::json state)</argsstring>
+        <name>set_state</name>
+        <qualifiedname>cppmcp::ToolContext::set_state</qualifiedname>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="218" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a42fbcdd8f4d38382159eb14612a750d7" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+        <definition>const nlohmann::json &amp; cppmcp::ToolContext::client_capabilities</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>client_capabilities</name>
+        <qualifiedname>cppmcp::ToolContext::client_capabilities</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="219" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a3598c31008e11c57e873e0c13b7d5826" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::set_client_capabilities</definition>
+        <argsstring>(nlohmann::json capabilities)</argsstring>
+        <name>set_client_capabilities</name>
+        <qualifiedname>cppmcp::ToolContext::set_client_capabilities</qualifiedname>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>capabilities</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="220" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a6073573bdcfc79f4133a87efd5bce4a5" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::client_supports_ui</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>client_supports_ui</name>
+        <qualifiedname>cppmcp::ToolContext::client_supports_ui</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="221" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1abff5b87823d6adbc7932d9d5ec0e16fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::set_input_request_handler</definition>
+        <argsstring>(std::function&lt; nlohmann::json(const nlohmann::json &amp;)&gt; handler)</argsstring>
+        <name>set_input_request_handler</name>
+        <qualifiedname>cppmcp::ToolContext::set_input_request_handler</qualifiedname>
+        <param>
+          <type>std::function&lt; nlohmann::json(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="222" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1acdf591b6d0d7fa3ccbf9c5674f9a9953" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::ToolContext::request_input</definition>
+        <argsstring>(const nlohmann::json &amp;request) const</argsstring>
+        <name>request_input</name>
+        <qualifiedname>cppmcp::ToolContext::request_input</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="223" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a410f12213fa4326067b500166b66e35c" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::can_request_input</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>can_request_input</name>
+        <qualifiedname>cppmcp::ToolContext::can_request_input</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="224" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a9e9f14de82b3d88b5d89ad3f6e18ea6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::set_request_subject</definition>
+        <argsstring>(std::string subject)</argsstring>
+        <name>set_request_subject</name>
+        <qualifiedname>cppmcp::ToolContext::set_request_subject</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>subject</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="225" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1afe7cb28d2b041cfd7032dbece5af29c7" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+        <definition>const std::string &amp; cppmcp::ToolContext::request_subject</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>request_subject</name>
+        <qualifiedname>cppmcp::ToolContext::request_subject</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="226" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a484267ddbd07581970c632b59f6a31a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::set_auth_context</definition>
+        <argsstring>(auth::AuthContext context)</argsstring>
+        <name>set_auth_context</name>
+        <qualifiedname>cppmcp::ToolContext::set_auth_context</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">auth::AuthContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="227" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a3f48e776fbdb40696f766f90d1632e5d" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">auth::AuthContext</ref> *</type>
+        <definition>const auth::AuthContext * cppmcp::ToolContext::auth</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>auth</name>
+        <qualifiedname>cppmcp::ToolContext::auth</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="228" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a0d5c77afe341100a37ee2de341a13c55" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::cancelled</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cancelled</name>
+        <qualifiedname>cppmcp::ToolContext::cancelled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="229" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a8ded89fb95117d3cb2edbeec4934a5aa" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>std::stop_token</type>
+        <definition>std::stop_token cppmcp::ToolContext::cancellation_token</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cancellation_token</name>
+        <qualifiedname>cppmcp::ToolContext::cancellation_token</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="230" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a5141c6c4bc67c75e53992b4a36727fc3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::update_status</definition>
+        <argsstring>(std::string message) const</argsstring>
+        <name>update_status</name>
+        <qualifiedname>cppmcp::ToolContext::update_status</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="231" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a6529cf82760ce9ff7f8004501b659ca5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::progress</definition>
+        <argsstring>(double value, std::optional&lt; double &gt; total=std::nullopt, std::optional&lt; std::string &gt; message=std::nullopt) const</argsstring>
+        <name>progress</name>
+        <qualifiedname>cppmcp::ToolContext::progress</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">double</ref> &gt;</type>
+          <declname>total</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>std::optional&lt; std::string &gt;</type>
+          <declname>message</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="232" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a4c2225d9fea2fbb19bc753e1da303b6b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::run_as_task</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>run_as_task</name>
+        <qualifiedname>cppmcp::ToolContext::run_as_task</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="234" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1aa92151e9f3f89a454abc0fd877e24fd5" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::requested_task</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>requested_task</name>
+        <qualifiedname>cppmcp::ToolContext::requested_task</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="235" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a39172522cb3111535fcd40347830bf7e" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::is_task</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_task</name>
+        <qualifiedname>cppmcp::ToolContext::is_task</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="236" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1ae1908e0c2fd93403f4279c0dffb0aa97" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ToolContext::is_cancelled</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_cancelled</name>
+        <qualifiedname>cppmcp::ToolContext::is_cancelled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="237" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1aa2ac09c67062028408746515fa82b4d6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::complete</definition>
+        <argsstring>(ToolResult result) const</argsstring>
+        <name>complete</name>
+        <qualifiedname>cppmcp::ToolContext::complete</qualifiedname>
+        <param>
+          <type><ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref></type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="238" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a694ec183992f9d2c67ad2ff99f6e9b7f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::ToolContext::fail</definition>
+        <argsstring>(nlohmann::json error) const</argsstring>
+        <name>fail</name>
+        <qualifiedname>cppmcp::ToolContext::fail</qualifiedname>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="239" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1aedbd9cb429e892f5776a7913dcee33fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1SamplingResult" kindref="compound">SamplingResult</ref></type>
+        <definition>SamplingResult cppmcp::ToolContext::create_message</definition>
+        <argsstring>(const SamplingRequest &amp;request)</argsstring>
+        <name>create_message</name>
+        <qualifiedname>cppmcp::ToolContext::create_message</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1SamplingRequest" kindref="compound">SamplingRequest</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="241" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ToolContext_1a27d3348a28cf4624d04ed933c102d965" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1Root" kindref="compound">Root</ref> &gt;</type>
+        <definition>std::vector&lt; Root &gt; cppmcp::ToolContext::list_roots</definition>
+        <argsstring>()</argsstring>
+        <name>list_roots</name>
+        <qualifiedname>cppmcp::ToolContext::list_roots</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="243" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="194" column="1" bodyfile="cppmcp/server.hpp" bodystart="194" bodyend="276"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1ToolContext_1a3f48e776fbdb40696f766f90d1632e5d" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>auth</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ae63befc1736022e817c97d49078ce237" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>auth_context_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a410f12213fa4326067b500166b66e35c" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>can_request_input</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a7dc439d01264269ed5c74974208d3cd0" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>cancellation_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a8ded89fb95117d3cb2edbeec4934a5aa" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>cancellation_token</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a0d5c77afe341100a37ee2de341a13c55" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>cancelled</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a42fbcdd8f4d38382159eb14612a750d7" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>client_capabilities</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a43ea5f77790cdbd2562e3086f8428a14" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>client_capabilities_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a6073573bdcfc79f4133a87efd5bce4a5" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>client_supports_ui</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1aa2ac09c67062028408746515fa82b4d6" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>complete</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1aedbd9cb429e892f5776a7913dcee33fd" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>create_message</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a6e9537651fe7334efb57a0e5edca2777" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>emission_mutex_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a6ec13870344e1cf2020f9edf3669fc0d" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>emit</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a7c07a0edcc39df96566c4d01f534a43d" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>emitter_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a694ec183992f9d2c67ad2ff99f6e9b7f" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>fail</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a7dfb0dab928066b9b1307c21e2e15039" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>finish</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a09d9ea4cdc2b95eb268ea59ee8a8b855" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>finished_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ad55acb27de207bfff0fb549187ca5aa4" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>input_request_handler_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1af0fdca1e3d99c9a732d2e6ffa5d424de" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>input_responses</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a53dcbb64770324909f169356bd4f7b30" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>input_responses_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1afdebfc6fd665874cbf694fca4a59ce81" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>internal_state_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ae1908e0c2fd93403f4279c0dffb0aa97" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>is_cancelled</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a39172522cb3111535fcd40347830bf7e" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>is_task</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a167bbd52df346aac9cb5ed4b7f5e758e" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>last_notification_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a837c4809fb00251e4913aa903a5cba17" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>last_progress_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a27d3348a28cf4624d04ed933c102d965" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>list_roots</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a17d84b793efb4da1dbd670e17b971cf1" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>log</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1aa36ec37cacbb68a540296446bb6867bf" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>log_level_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a21dd4e85c98e57092384692e5ff719bf" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>max_sampling_tool_iterations_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a950637546623a03842dabc410d4a865b" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>maximum_notifications_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ae4fc0c76690da0218404a0cc985d09c5" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>minimum_notification_interval_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1af2e6e880e05efa0272dd6daf0ab409a2" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>modern_protocol_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ac8583b0aba2f483e1ba1ca6f385c2983" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>notification_count_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a6529cf82760ce9ff7f8004501b659ca5" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>progress</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a2d0e48ca07cf7e00acbba4e0b3e4c0be" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>progress_token_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a59f61253d4f2135c470ddcc1f6c2442a" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>report_progress</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1acdf591b6d0d7fa3ccbf9c5674f9a9953" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>request_input</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a44f976a91ac638da0033f630269b8a7c" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>request_state</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a8096e65da75043e22b66c5d10434d6da" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>request_state_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1afe7cb28d2b041cfd7032dbece5af29c7" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>request_subject</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a4a1309ea8088ffac38852213fd28da93" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>request_subject_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1aa92151e9f3f89a454abc0fd877e24fd5" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>requested_task</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ad4a53d0682955b5fcc4018b0241e708a" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>requested_task_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a3014031e302b857480846fcd9545477c" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>roots_request_index_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a4c2225d9fea2fbb19bc753e1da303b6b" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>run_as_task</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a038a9a89fcb3cca19f11d4e4c8ac02ed" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>running_as_task_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a54c5c1be1a39b49b01fce81e865add1d" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>sampling_request_index_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a961311fe3da811d50926ea1ef737558d" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>sampling_tool_iterations_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ac2055578ac48afabe5af487878450f68" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>Server</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a484267ddbd07581970c632b59f6a31a8" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>set_auth_context</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a3598c31008e11c57e873e0c13b7d5826" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>set_client_capabilities</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1abff5b87823d6adbc7932d9d5ec0e16fe" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>set_input_request_handler</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a99042a09b1ebdca0851cd31f447683d7" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>set_input_responses</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ae67cd10ac7f500db03441dd97bfe9a88" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>set_log_level</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1acd9d37651aeed55c373f8664373f257b" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>set_request_state</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a9e9f14de82b3d88b5d89ad3f6e18ea6d" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>set_request_subject</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a670fb38f7fdb9c2a48a5c05ba42bc472" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>set_state</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a6f1c016576de86807c6b00c1c0cd8974" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>state</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a2b401968846cbae655b87104f19baa90" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>state_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ac7ee937e198a4ebeb7d3523a89578185" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>task_status_updater_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1ae741190eef4a19f8661953e02f8de90e" prot="private" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>task_terminal_updater_</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a48aaa5c706638bb0840e29ba855e6166" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>ToolContext</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a04f99a6db0d345efec1372087fed2035" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>ToolContext</name></member>
+      <member refid="classcppmcp_1_1ToolContext_1a5141c6c4bc67c75e53992b4a36727fc3" prot="public" virt="non-virtual"><scope>cppmcp::ToolContext</scope><name>update_status</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1ServerInfo" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::ServerInfo</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1ServerInfo_1a66a7d3c97c33255be4eaac87cb45fa6a" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::ServerInfo::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::ServerInfo::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="50" column="17" bodyfile="cppmcp/server.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerInfo_1a6bb65840a2a85bdb46cfa377e766690c" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::ServerInfo::title</definition>
+        <argsstring></argsstring>
+        <name>title</name>
+        <qualifiedname>cppmcp::ServerInfo::title</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="51" column="17" bodyfile="cppmcp/server.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerInfo_1a2e16aaa45cf3f76c2ab7f4fd2f9a05b8" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::ServerInfo::version</definition>
+        <argsstring></argsstring>
+        <name>version</name>
+        <qualifiedname>cppmcp::ServerInfo::version</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="52" column="17" bodyfile="cppmcp/server.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="49" column="1" bodyfile="cppmcp/server.hpp" bodystart="49" bodyend="53"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1ServerInfo_1a66a7d3c97c33255be4eaac87cb45fa6a" prot="public" virt="non-virtual"><scope>cppmcp::ServerInfo</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1ServerInfo_1a6bb65840a2a85bdb46cfa377e766690c" prot="public" virt="non-virtual"><scope>cppmcp::ServerInfo</scope><name>title</name></member>
+      <member refid="structcppmcp_1_1ServerInfo_1a2e16aaa45cf3f76c2ab7f4fd2f9a05b8" prot="public" virt="non-virtual"><scope>cppmcp::ServerInfo</scope><name>version</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

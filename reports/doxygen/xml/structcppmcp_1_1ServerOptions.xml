@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1ServerOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::ServerOptions</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>AppsListing</name>
+        <qualifiedname>cppmcp::ServerOptions::AppsListing</qualifiedname>
+        <enumvalue id="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770af9f90eeaf400d228facde6bc48da5cfb" prot="public">
+          <name>always</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770af11c177ae0a31aa44b0a2aa47abf6110" prot="public">
+          <name>supported_only</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="78" column="5" bodyfile="cppmcp/server.hpp" bodystart="78" bodyend="78"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1ab33cbd13449129da576505ca5ba26930" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1ServerLimits" kindref="compound">ServerLimits</ref></type>
+        <definition>ServerLimits cppmcp::ServerOptions::limits</definition>
+        <argsstring></argsstring>
+        <name>limits</name>
+        <qualifiedname>cppmcp::ServerOptions::limits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="62" column="18" bodyfile="cppmcp/server.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a90b7043c29b458556f7937c38365c0f6" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits" kindref="compound">core::SchemaValidationLimits</ref></type>
+        <definition>core::SchemaValidationLimits cppmcp::ServerOptions::schema_limits</definition>
+        <argsstring></argsstring>
+        <name>schema_limits</name>
+        <qualifiedname>cppmcp::ServerOptions::schema_limits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="63" column="34" bodyfile="cppmcp/server.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a8154f11e5e68bfa285f27b94b9651594" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1core_1_1RequestStateKey" kindref="compound">core::RequestStateKey</ref> &gt;</type>
+        <definition>std::vector&lt;core::RequestStateKey&gt; cppmcp::ServerOptions::request_state_keys</definition>
+        <argsstring></argsstring>
+        <name>request_state_keys</name>
+        <qualifiedname>cppmcp::ServerOptions::request_state_keys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="64" column="17" bodyfile="cppmcp/server.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1af1508e0b35bffba96b3c7e8f903b0aa7" prot="public" static="no" mutable="no">
+        <type>std::chrono::seconds</type>
+        <definition>std::chrono::seconds cppmcp::ServerOptions::request_state_ttl</definition>
+        <argsstring></argsstring>
+        <name>request_state_ttl</name>
+        <qualifiedname>cppmcp::ServerOptions::request_state_ttl</qualifiedname>
+        <initializer>{600}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="65" column="26" bodyfile="cppmcp/server.hpp" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a8a7719532cc83fc76031972631158777" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerOptions::max_request_state_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_request_state_bytes</name>
+        <qualifiedname>cppmcp::ServerOptions::max_request_state_bytes</qualifiedname>
+        <initializer>= 8192</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="66" column="17" bodyfile="cppmcp/server.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1af288b7daa17b25b9b22fbf02ec03aa8d" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerOptions::max_mrtr_rounds</definition>
+        <argsstring></argsstring>
+        <name>max_mrtr_rounds</name>
+        <qualifiedname>cppmcp::ServerOptions::max_mrtr_rounds</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="67" column="17" bodyfile="cppmcp/server.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1ae8bcf6ef547e3b076ff5aafcb8e2e832" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1ITaskStore" kindref="compound">ITaskStore</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;ITaskStore&gt; cppmcp::ServerOptions::task_store</definition>
+        <argsstring></argsstring>
+        <name>task_store</name>
+        <qualifiedname>cppmcp::ServerOptions::task_store</qualifiedname>
+        <initializer>= std::make_shared&lt;<ref refid="classcppmcp_1_1InMemoryTaskStore" kindref="compound">InMemoryTaskStore</ref>&gt;()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="68" column="21" bodyfile="cppmcp/server.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1ab79d1044253f7e6f99a432f290d847ae" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::ServerOptions::task_ttl</definition>
+        <argsstring></argsstring>
+        <name>task_ttl</name>
+        <qualifiedname>cppmcp::ServerOptions::task_ttl</qualifiedname>
+        <initializer>{60000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="69" column="31" bodyfile="cppmcp/server.hpp" bodystart="69" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a769bf1b298db61842235fa0ad441d7e1" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerOptions::task_max_per_principal</definition>
+        <argsstring></argsstring>
+        <name>task_max_per_principal</name>
+        <qualifiedname>cppmcp::ServerOptions::task_max_per_principal</qualifiedname>
+        <initializer>= 16</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="70" column="17" bodyfile="cppmcp/server.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a10bf46e8fab1d7f866523c230cc810cf" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerOptions::task_max_global</definition>
+        <argsstring></argsstring>
+        <name>task_max_global</name>
+        <qualifiedname>cppmcp::ServerOptions::task_max_global</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="71" column="17" bodyfile="cppmcp/server.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1aaa06b67d367033814804eae64c450027" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerOptions::task_max_result_bytes</definition>
+        <argsstring></argsstring>
+        <name>task_max_result_bytes</name>
+        <qualifiedname>cppmcp::ServerOptions::task_max_result_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="72" column="17" bodyfile="cppmcp/server.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a22d4fb62c0ed7e90a13da432a5939c94" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerOptions::task_max_status_message_bytes</definition>
+        <argsstring></argsstring>
+        <name>task_max_status_message_bytes</name>
+        <qualifiedname>cppmcp::ServerOptions::task_max_status_message_bytes</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="73" column="17" bodyfile="cppmcp/server.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a54d20c6c87bc7af0b0550f00e48ebe12" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::ServerOptions::task_poll_interval</definition>
+        <argsstring></argsstring>
+        <name>task_poll_interval</name>
+        <qualifiedname>cppmcp::ServerOptions::task_poll_interval</qualifiedname>
+        <initializer>{250}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="74" column="31" bodyfile="cppmcp/server.hpp" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a2e53d7b5ecaf8ddcddd1ff0113c1b740" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::ServerOptions::max_sampling_tool_iterations</definition>
+        <argsstring></argsstring>
+        <name>max_sampling_tool_iterations</name>
+        <qualifiedname>cppmcp::ServerOptions::max_sampling_tool_iterations</qualifiedname>
+        <initializer>= 8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="75" column="17" bodyfile="cppmcp/server.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a4b8993d4ee9ea048237df154a8a3a65e" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1core_1_1IRequestStateCodec" kindref="compound">core::IRequestStateCodec</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const core::IRequestStateCodec&gt; cppmcp::ServerOptions::request_state_codec</definition>
+        <argsstring></argsstring>
+        <name>request_state_codec</name>
+        <qualifiedname>cppmcp::ServerOptions::request_state_codec</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="76" column="21" bodyfile="cppmcp/server.hpp" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a33a56c5dadda6b042e3fde64038e1151" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1IRequestStateSubjectProvider" kindref="compound">IRequestStateSubjectProvider</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const IRequestStateSubjectProvider&gt; cppmcp::ServerOptions::subject_provider</definition>
+        <argsstring></argsstring>
+        <name>subject_provider</name>
+        <qualifiedname>cppmcp::ServerOptions::subject_provider</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="77" column="21" bodyfile="cppmcp/server.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a5dec4407455ceb91164a5087985adc22" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770" kindref="member">AppsListing</ref></type>
+        <definition>AppsListing cppmcp::ServerOptions::apps_listing</definition>
+        <argsstring></argsstring>
+        <name>apps_listing</name>
+        <qualifiedname>cppmcp::ServerOptions::apps_listing</qualifiedname>
+        <initializer>= <ref refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770af9f90eeaf400d228facde6bc48da5cfb" kindref="member">AppsListing::always</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="79" column="17" bodyfile="cppmcp/server.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ServerOptions_1a414f33d52e4a502b69c0deceff4ae206" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ServerOptions::apps_emit_flat_alias</definition>
+        <argsstring></argsstring>
+        <name>apps_emit_flat_alias</name>
+        <qualifiedname>cppmcp::ServerOptions::apps_emit_flat_alias</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="80" column="10" bodyfile="cppmcp/server.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::ServerLimits</label>
+        <link refid="structcppmcp_1_1ServerLimits"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::ServerOptions</label>
+        <link refid="structcppmcp_1_1ServerOptions"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>limits</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>schema_limits</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>cppmcp::core::SchemaValidationLimits</label>
+        <link refid="structcppmcp_1_1core_1_1SchemaValidationLimits"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/server.hpp" line="61" column="1" bodyfile="cppmcp/server.hpp" bodystart="61" bodyend="81"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1ServerOptions_1a414f33d52e4a502b69c0deceff4ae206" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>apps_emit_flat_alias</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a5dec4407455ceb91164a5087985adc22" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>apps_listing</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a539fafc1d5a02fc63e1221b1df276770" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>AppsListing</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1ab33cbd13449129da576505ca5ba26930" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>limits</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1af288b7daa17b25b9b22fbf02ec03aa8d" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>max_mrtr_rounds</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a8a7719532cc83fc76031972631158777" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>max_request_state_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a2e53d7b5ecaf8ddcddd1ff0113c1b740" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>max_sampling_tool_iterations</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a4b8993d4ee9ea048237df154a8a3a65e" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>request_state_codec</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a8154f11e5e68bfa285f27b94b9651594" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>request_state_keys</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1af1508e0b35bffba96b3c7e8f903b0aa7" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>request_state_ttl</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a90b7043c29b458556f7937c38365c0f6" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>schema_limits</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a33a56c5dadda6b042e3fde64038e1151" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>subject_provider</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a10bf46e8fab1d7f866523c230cc810cf" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>task_max_global</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a769bf1b298db61842235fa0ad441d7e1" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>task_max_per_principal</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1aaa06b67d367033814804eae64c450027" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>task_max_result_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a22d4fb62c0ed7e90a13da432a5939c94" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>task_max_status_message_bytes</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1a54d20c6c87bc7af0b0550f00e48ebe12" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>task_poll_interval</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1ae8bcf6ef547e3b076ff5aafcb8e2e832" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>task_store</name></member>
+      <member refid="structcppmcp_1_1ServerOptions_1ab79d1044253f7e6f99a432f290d847ae" prot="public" virt="non-virtual"><scope>cppmcp::ServerOptions</scope><name>task_ttl</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

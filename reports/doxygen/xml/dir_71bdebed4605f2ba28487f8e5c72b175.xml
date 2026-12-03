@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_71bdebed4605f2ba28487f8e5c72b175" kind="dir">
+    <compoundname>cppmcp/auth</compoundname>
+    <innerfile refid="auth__context_8hpp">auth_context.hpp</innerfile>
+    <innerfile refid="introspection__verifier_8hpp">introspection_verifier.hpp</innerfile>
+    <innerfile refid="jwt__verifier_8hpp">jwt_verifier.hpp</innerfile>
+    <innerfile refid="scope__authorization_8hpp">scope_authorization.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/auth/"/>
+  </compounddef>
+</doxygen>

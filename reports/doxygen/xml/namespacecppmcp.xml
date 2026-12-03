@@ -1,0 +1,530 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp" kind="namespace" language="C++">
+    <compoundname>cppmcp</compoundname>
+    <innerclass refid="classcppmcp_1_1AppBuilder" prot="public">cppmcp::AppBuilder</innerclass>
+    <innerclass refid="structcppmcp_1_1AppSpec" prot="public">cppmcp::AppSpec</innerclass>
+    <innerclass refid="structcppmcp_1_1AuthChallenge" prot="public">cppmcp::AuthChallenge</innerclass>
+    <innerclass refid="classcppmcp_1_1AuthRequired" prot="public">cppmcp::AuthRequired</innerclass>
+    <innerclass refid="classcppmcp_1_1Client" prot="public">cppmcp::Client</innerclass>
+    <innerclass refid="classcppmcp_1_1ClientCache" prot="public">cppmcp::ClientCache</innerclass>
+    <innerclass refid="structcppmcp_1_1ClientInfo" prot="public">cppmcp::ClientInfo</innerclass>
+    <innerclass refid="structcppmcp_1_1ClientOptions" prot="public">cppmcp::ClientOptions</innerclass>
+    <innerclass refid="structcppmcp_1_1HeaderParamDefinition" prot="public">cppmcp::HeaderParamDefinition</innerclass>
+    <innerclass refid="structcppmcp_1_1HttpClientOptions" prot="public">cppmcp::HttpClientOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1IAuthProvider" prot="public">cppmcp::IAuthProvider</innerclass>
+    <innerclass refid="classcppmcp_1_1ILogger" prot="public">cppmcp::ILogger</innerclass>
+    <innerclass refid="classcppmcp_1_1IMetricsSink" prot="public">cppmcp::IMetricsSink</innerclass>
+    <innerclass refid="classcppmcp_1_1InMemoryTaskStore" prot="public">cppmcp::InMemoryTaskStore</innerclass>
+    <innerclass refid="structcppmcp_1_1InputRequired" prot="public">cppmcp::InputRequired</innerclass>
+    <innerclass refid="classcppmcp_1_1InsufficientScope" prot="public">cppmcp::InsufficientScope</innerclass>
+    <innerclass refid="classcppmcp_1_1IRequestStateSubjectProvider" prot="public">cppmcp::IRequestStateSubjectProvider</innerclass>
+    <innerclass refid="classcppmcp_1_1ISamplingApprover" prot="public">cppmcp::ISamplingApprover</innerclass>
+    <innerclass refid="classcppmcp_1_1ITaskStore" prot="public">cppmcp::ITaskStore</innerclass>
+    <innerclass refid="classcppmcp_1_1ITracer" prot="public">cppmcp::ITracer</innerclass>
+    <innerclass refid="structcppmcp_1_1PromptResult" prot="public">cppmcp::PromptResult</innerclass>
+    <innerclass refid="structcppmcp_1_1ReadResult" prot="public">cppmcp::ReadResult</innerclass>
+    <innerclass refid="classcppmcp_1_1RedactingLogger" prot="public">cppmcp::RedactingLogger</innerclass>
+    <innerclass refid="structcppmcp_1_1Root" prot="public">cppmcp::Root</innerclass>
+    <innerclass refid="structcppmcp_1_1SamplingLimits" prot="public">cppmcp::SamplingLimits</innerclass>
+    <innerclass refid="structcppmcp_1_1SamplingRequest" prot="public">cppmcp::SamplingRequest</innerclass>
+    <innerclass refid="structcppmcp_1_1SamplingResult" prot="public">cppmcp::SamplingResult</innerclass>
+    <innerclass refid="classcppmcp_1_1Server" prot="public">cppmcp::Server</innerclass>
+    <innerclass refid="structcppmcp_1_1ServerInfo" prot="public">cppmcp::ServerInfo</innerclass>
+    <innerclass refid="structcppmcp_1_1ServerLimits" prot="public">cppmcp::ServerLimits</innerclass>
+    <innerclass refid="structcppmcp_1_1ServerOptions" prot="public">cppmcp::ServerOptions</innerclass>
+    <innerclass refid="classcppmcp_1_1StaticBearerProvider" prot="public">cppmcp::StaticBearerProvider</innerclass>
+    <innerclass refid="classcppmcp_1_1TaskHandle" prot="public">cppmcp::TaskHandle</innerclass>
+    <innerclass refid="structcppmcp_1_1TaskRecord" prot="public">cppmcp::TaskRecord</innerclass>
+    <innerclass refid="structcppmcp_1_1ToolAnnotation" prot="public">cppmcp::ToolAnnotation</innerclass>
+    <innerclass refid="classcppmcp_1_1ToolBuilder" prot="public">cppmcp::ToolBuilder</innerclass>
+    <innerclass refid="classcppmcp_1_1ToolContext" prot="public">cppmcp::ToolContext</innerclass>
+    <innerclass refid="structcppmcp_1_1ToolDefinition" prot="public">cppmcp::ToolDefinition</innerclass>
+    <innerclass refid="structcppmcp_1_1ToolResult" prot="public">cppmcp::ToolResult</innerclass>
+    <innerclass refid="structcppmcp_1_1TraceContext" prot="public">cppmcp::TraceContext</innerclass>
+    <innernamespace refid="namespacecppmcp_1_1apps">cppmcp::apps</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1auth">cppmcp::auth</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1client">cppmcp::client</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1core">cppmcp::core</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1examples">cppmcp::examples</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1net">cppmcp::net</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1transport">cppmcp::transport</innernamespace>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespacecppmcp_1ac22e24e38fb7aa4020409b1bb83a3840" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>AppsListing</name>
+        <qualifiedname>cppmcp::AppsListing</qualifiedname>
+        <enumvalue id="namespacecppmcp_1ac22e24e38fb7aa4020409b1bb83a3840af9f90eeaf400d228facde6bc48da5cfb" prot="public">
+          <name>always</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1ac22e24e38fb7aa4020409b1bb83a3840af11c177ae0a31aa44b0a2aa47abf6110" prot="public">
+          <name>supported_only</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="15" column="1" bodyfile="cppmcp/server/apps.hpp" bodystart="15" bodyend="15"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>TaskStatus</name>
+        <qualifiedname>cppmcp::TaskStatus</qualifiedname>
+        <enumvalue id="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032ac327b49efdca2668f28cd7b4beee54b3" prot="public">
+          <name>working</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032aa55a779459b90b9615269089d3114bfb" prot="public">
+          <name>input_required</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032aaa8fb77e57d1ca18d593e909729871fe" prot="public">
+          <name>completed</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032a26934eb377001f66e37289a5c93fe284" prot="public">
+          <name>failed</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032a38881e0a24039dc2621e1d6f86cb71f7" prot="public">
+          <name>cancelled</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="17" column="1" bodyfile="cppmcp/server/tasks.hpp" bodystart="17" bodyend="23"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>ToolTaskMode</name>
+        <qualifiedname>cppmcp::ToolTaskMode</qualifiedname>
+        <enumvalue id="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ac7561db7a418dd39b2201dfe110ab4a4" prot="public">
+          <name>never</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" prot="public">
+          <name>optional</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525af9f90eeaf400d228facde6bc48da5cfb" prot="public">
+          <name>always</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="81" column="1" bodyfile="cppmcp/server/tasks.hpp" bodystart="81" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1ae895b807ad0d50337977ecb91fbc8666" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>NegotiationPolicy</name>
+        <qualifiedname>cppmcp::NegotiationPolicy</qualifiedname>
+        <enumvalue id="namespacecppmcp_1ae895b807ad0d50337977ecb91fbc8666ad16d0d3f2f5a998e91538e1ea2ca6392" prot="public">
+          <name>prefer_modern</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1ae895b807ad0d50337977ecb91fbc8666a3d440ba9c8015b8dd09e81949647b480" prot="public">
+          <name>modern_only</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1ae895b807ad0d50337977ecb91fbc8666a5b4d65e6158da2f415921e86a46d951d" prot="public">
+          <name>legacy_only</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1ae895b807ad0d50337977ecb91fbc8666a7a0380387fa84206af337020486dc8d4" prot="public">
+          <name>legacy_sse_only</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="20" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="20" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1a358c59360e284886a44a6d333951f21c" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>AuthAction</name>
+        <qualifiedname>cppmcp::AuthAction</qualifiedname>
+        <enumvalue id="namespacecppmcp_1a358c59360e284886a44a6d333951f21ca165e6d21e0a2cc9ebb32ca05f90e0fa7" prot="public">
+          <name>retry</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1a358c59360e284886a44a6d333951f21cae11185b6e35c1b767174dc988aa0f179" prot="public">
+          <name>fail</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="37" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="37" bodyend="40"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespacecppmcp_1aaa24ca30b2edbe3dbb2007c62a3ab6bb" prot="public" static="no">
+        <type>std::variant&lt; nlohmann::json, <ref refid="classcppmcp_1_1TaskHandle" kindref="compound">TaskHandle</ref> &gt;</type>
+        <definition>using cppmcp::ToolOutcome = typedef std::variant&lt;nlohmann::json, TaskHandle&gt;</definition>
+        <argsstring></argsstring>
+        <name>ToolOutcome</name>
+        <qualifiedname>cppmcp::ToolOutcome</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="40" column="1" bodyfile="cppmcp/client/tasks.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1a415f84faf59ee36bb9468e232358ce2e" prot="public" static="no">
+        <type>std::function&lt; <ref refid="structcppmcp_1_1SamplingResult" kindref="compound">SamplingResult</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1SamplingRequest" kindref="compound">SamplingRequest</ref> &amp;)&gt;</type>
+        <definition>using cppmcp::SamplingHandler = typedef std::function&lt;SamplingResult(const SamplingRequest&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>SamplingHandler</name>
+        <qualifiedname>cppmcp::SamplingHandler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="43" column="1" bodyfile="cppmcp/sampling.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1a8bb8b8f565c351e9a06f791c88a6876f" prot="public" static="no">
+        <type>std::function&lt; std::vector&lt; <ref refid="structcppmcp_1_1Root" kindref="compound">Root</ref> &gt;()&gt;</type>
+        <definition>using cppmcp::RootsProvider = typedef std::function&lt;std::vector&lt;Root&gt;()&gt;</definition>
+        <argsstring></argsstring>
+        <name>RootsProvider</name>
+        <qualifiedname>cppmcp::RootsProvider</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="44" column="1" bodyfile="cppmcp/sampling.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1a83dbf185a1d1324b516c01a475d39196" prot="public" static="no">
+        <type>std::variant&lt; nlohmann::json, <ref refid="structcppmcp_1_1ToolResult" kindref="compound">ToolResult</ref>, <ref refid="structcppmcp_1_1InputRequired" kindref="compound">InputRequired</ref> &gt;</type>
+        <definition>using cppmcp::ToolHandlerResult = typedef std::variant&lt;nlohmann::json, ToolResult, InputRequired&gt;</definition>
+        <argsstring></argsstring>
+        <name>ToolHandlerResult</name>
+        <qualifiedname>cppmcp::ToolHandlerResult</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="148" column="1" bodyfile="cppmcp/server.hpp" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1acf57338dacffb19c4b037899d80c7947" prot="public" static="no">
+        <type><ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref></type>
+        <definition>using cppmcp::TaskContext = typedef ToolContext</definition>
+        <argsstring></argsstring>
+        <name>TaskContext</name>
+        <qualifiedname>cppmcp::TaskContext</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="278" column="1" bodyfile="cppmcp/server.hpp" bodystart="278" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1a4f2307d5aca2eb028a5d1872a2af74ce" prot="public" static="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a83dbf185a1d1324b516c01a475d39196" kindref="member">ToolHandlerResult</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;, <ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> &amp;)&gt;</type>
+        <definition>using cppmcp::ContextToolHandler = typedef std::function&lt;ToolHandlerResult( const nlohmann::json&amp;, const nlohmann::json&amp;, ToolContext&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>ContextToolHandler</name>
+        <qualifiedname>cppmcp::ContextToolHandler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="280" column="1" bodyfile="cppmcp/server.hpp" bodystart="281" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1a40ed43280bf5564f1953c183f4956bfd" prot="public" static="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">core::Message</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">core::Request</ref> &amp;, <ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> &amp;)&gt;</type>
+        <definition>using cppmcp::RequestHandler = typedef std::function&lt;core::Message(const core::Request&amp;, ToolContext&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>RequestHandler</name>
+        <qualifiedname>cppmcp::RequestHandler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="282" column="1" bodyfile="cppmcp/server.hpp" bodystart="283" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1af0d1002c75d65292e01b0b7b6443b448" prot="public" static="no">
+        <type><ref refid="classcppmcp_1_1examples_1_1FileResourceProvider" kindref="compound">examples::FileResourceProvider</ref></type>
+        <definition>using cppmcp::FileResourceProvider = typedef examples::FileResourceProvider</definition>
+        <argsstring></argsstring>
+        <name>FileResourceProvider</name>
+        <qualifiedname>cppmcp::FileResourceProvider</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/file_resource_provider.hpp" line="8" column="1" bodyfile="cppmcp/server/file_resource_provider.hpp" bodystart="8" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1a3b1b012e8336a126daf1a1c9d1f9c916" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::redact_secrets</definition>
+        <argsstring>(std::string_view text)</argsstring>
+        <name>redact_secrets</name>
+        <qualifiedname>cppmcp::redact_secrets</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="44" column="14" declfile="cppmcp/core/observability.hpp" declline="44" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1a2ac7f1d782dce5c071ada6ac639bfcdb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1SamplingResult" kindref="compound">SamplingResult</ref></type>
+        <definition>SamplingResult cppmcp::validate_sampling_result</definition>
+        <argsstring>(const nlohmann::json &amp;value, std::size_t max_bytes=1024 *1024)</argsstring>
+        <name>validate_sampling_result</name>
+        <qualifiedname>cppmcp::validate_sampling_result</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_bytes</declname>
+          <defval>1024 *1024</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="46" column="17" declfile="cppmcp/sampling.hpp" declline="46" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1a89b2c66928605a18405f91731fa90666" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1Root" kindref="compound">Root</ref> &gt;</type>
+        <definition>std::vector&lt; Root &gt; cppmcp::validate_roots_result</definition>
+        <argsstring>(const nlohmann::json &amp;value, std::size_t max_roots=64, std::size_t max_uri_bytes=4096)</argsstring>
+        <name>validate_roots_result</name>
+        <qualifiedname>cppmcp::validate_roots_result</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_roots</declname>
+          <defval>64</defval>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_uri_bytes</declname>
+          <defval>4096</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="48" column="14" declfile="cppmcp/sampling.hpp" declline="48" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1abbcb0da27195ca5bb90a1fa051961db8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::roots_to_json</definition>
+        <argsstring>(const std::vector&lt; Root &gt; &amp;roots)</argsstring>
+        <name>roots_to_json</name>
+        <qualifiedname>cppmcp::roots_to_json</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; <ref refid="structcppmcp_1_1Root" kindref="compound">Root</ref> &gt; &amp;</type>
+          <declname>roots</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="51" column="17" declfile="cppmcp/sampling.hpp" declline="51" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1acf2f210e03d0de37cebcbaee2e57213c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref> &amp;</type>
+        <definition>ToolBuilder &amp; cppmcp::operator_ui</definition>
+        <argsstring>(ToolBuilder &amp;builder, std::string resource_uri)</argsstring>
+        <name>operator_ui</name>
+        <qualifiedname>cppmcp::operator_ui</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1ToolBuilder" kindref="compound">ToolBuilder</ref> &amp;</type>
+          <declname>builder</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>resource_uri</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/apps.hpp" line="52" column="13" declfile="cppmcp/server/apps.hpp" declline="52" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1a517d453f3716dcd51695cc87d7eaceef" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+        <definition>const char * cppmcp::task_status_name</definition>
+        <argsstring>(TaskStatus status) noexcept</argsstring>
+        <name>task_status_name</name>
+        <qualifiedname>cppmcp::task_status_name</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032" kindref="member">TaskStatus</ref></type>
+          <declname>status</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="87" column="13" declfile="cppmcp/server/tasks.hpp" declline="87" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1a7b6069b4d2b8e77b15c600618c6b6f7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::task_timestamp_now</definition>
+        <argsstring>()</argsstring>
+        <name>task_timestamp_now</name>
+        <qualifiedname>cppmcp::task_timestamp_now</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="88" column="14" declfile="cppmcp/server/tasks.hpp" declline="88" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1a20ae5505e4b1afdbf352c679f19dd90f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::task_record_json</definition>
+        <argsstring>(const TaskRecord &amp;task, bool include_result=true)</argsstring>
+        <name>task_record_json</name>
+        <qualifiedname>cppmcp::task_record_json</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1TaskRecord" kindref="compound">TaskRecord</ref> &amp;</type>
+          <declname>task</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>include_result</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="89" column="17" declfile="cppmcp/server/tasks.hpp" declline="89" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1a72881bdb8ec4a30f622c73879d29cc0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref> &gt;</type>
+        <definition>std::vector&lt; AuthChallenge &gt; cppmcp::parse_www_authenticate</definition>
+        <argsstring>(const std::vector&lt; std::string &gt; &amp;values)</argsstring>
+        <name>parse_www_authenticate</name>
+        <qualifiedname>cppmcp::parse_www_authenticate</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; std::string &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="89" column="14" declfile="cppmcp/transport/http_client.hpp" declline="89" declcolumn="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/apps.hpp" line="11" column="1"/>
+  </compounddef>
+</doxygen>

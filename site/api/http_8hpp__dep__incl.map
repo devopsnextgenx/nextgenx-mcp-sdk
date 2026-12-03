@@ -1,0 +1,13 @@
+<map id="cppmcp/transport/http.hpp" name="cppmcp/transport/http.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="119,5,313,31"/>
+<area shape="rect" id="Node000002" href="$http__client_8hpp.html" title=" " alt="" coords="133,79,299,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,44,219,79,213,79,213,44"/>
+<area shape="rect" id="Node000003" href="$client_8hpp.html" title=" " alt="" coords="51,174,192,199"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="187,130,136,176,133,172,183,126"/>
+<area shape="rect" id="Node000005" href="$oauth__provider_8hpp.html" title=" " alt="" coords="233,167,388,207"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="249,126,292,164,288,168,245,130"/>
+<area shape="rect" id="Node000004" href="$bridge_8hpp.html" title=" " alt="" coords="5,262,219,287"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="121,214,116,262,111,261,116,213"/>
+<area shape="rect" id="Node000006" href="$token__store__adapters_8hpp.html" title=" " alt="" coords="243,255,397,295"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="317,220,321,254,315,255,312,221"/>
+</map>

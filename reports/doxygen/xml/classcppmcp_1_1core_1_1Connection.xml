@@ -1,0 +1,538 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1Connection" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::core::Connection</compoundname>
+    <includes refid="connection_8hpp" local="no">connection.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1a52287cefad46af5be34c16eecf7cc239" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1core_1_1ITransport" kindref="compound">ITransport</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;ITransport&gt; cppmcp::core::Connection::transport_</definition>
+        <argsstring></argsstring>
+        <name>transport_</name>
+        <qualifiedname>cppmcp::core::Connection::transport_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="53" column="21" bodyfile="cppmcp/core/connection.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1ac8aa5c9c7f23fc37c7cb9dde3e6d9907" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1core_1_1IExecutor" kindref="compound">IExecutor</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;IExecutor&gt; cppmcp::core::Connection::executor_</definition>
+        <argsstring></argsstring>
+        <name>executor_</name>
+        <qualifiedname>cppmcp::core::Connection::executor_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="54" column="21" bodyfile="cppmcp/core/connection.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1afa73c4cb6b0a2ef9b747126f77c37aaa" prot="private" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">Request</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;void(const Request&amp;)&gt; cppmcp::core::Connection::request_handler_</definition>
+        <argsstring></argsstring>
+        <name>request_handler_</name>
+        <qualifiedname>cppmcp::core::Connection::request_handler_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="55" column="19" bodyfile="cppmcp/core/connection.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1acba4599798ed275291fc3f0d34ec39a3" prot="private" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Notification" kindref="compound">Notification</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;void(const Notification&amp;)&gt; cppmcp::core::Connection::notification_handler_</definition>
+        <argsstring></argsstring>
+        <name>notification_handler_</name>
+        <qualifiedname>cppmcp::core::Connection::notification_handler_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="56" column="19" bodyfile="cppmcp/core/connection.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1a6c4c0fbe525c4401224593ad536a5d50" prot="private" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1ResultResponse" kindref="compound">ResultResponse</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;void(const ResultResponse&amp;)&gt; cppmcp::core::Connection::result_handler_</definition>
+        <argsstring></argsstring>
+        <name>result_handler_</name>
+        <qualifiedname>cppmcp::core::Connection::result_handler_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="57" column="19" bodyfile="cppmcp/core/connection.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1afb948a52ee8b366c755229b745dc2562" prot="private" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1ErrorResponse" kindref="compound">ErrorResponse</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;void(const ErrorResponse&amp;)&gt; cppmcp::core::Connection::error_handler_</definition>
+        <argsstring></argsstring>
+        <name>error_handler_</name>
+        <qualifiedname>cppmcp::core::Connection::error_handler_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="58" column="19" bodyfile="cppmcp/core/connection.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1a19771de0b4275ae9aa726d2266a4b9bc" prot="private" static="no" mutable="no">
+        <type>std::mutex</type>
+        <definition>std::mutex cppmcp::core::Connection::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>cppmcp::core::Connection::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="60" column="16" bodyfile="cppmcp/core/connection.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1a3ab8a9d09fd35533a83e065817d026fb" prot="private" static="no" mutable="no">
+        <type>std::atomic&lt; std::int64_t &gt;</type>
+        <definition>std::atomic&lt;std::int64_t&gt; cppmcp::core::Connection::next_id_</definition>
+        <argsstring></argsstring>
+        <name>next_id_</name>
+        <qualifiedname>cppmcp::core::Connection::next_id_</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="61" column="17" bodyfile="cppmcp/core/connection.hpp" bodystart="61" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1a259e2af4ecd167f51e05864e2d16700c" prot="private" static="no" mutable="no">
+        <type>std::unordered_map&lt; std::int64_t, std::shared_ptr&lt; std::promise&lt; <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &gt; &gt; &gt;</type>
+        <definition>std::unordered_map&lt;std::int64_t, std::shared_ptr&lt;std::promise&lt;Json&gt; &gt; &gt; cppmcp::core::Connection::pending_requests_</definition>
+        <argsstring></argsstring>
+        <name>pending_requests_</name>
+        <qualifiedname>cppmcp::core::Connection::pending_requests_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="62" column="24" bodyfile="cppmcp/core/connection.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1a2e2abedca14b713844aceabbe9780ceb" prot="private" static="no" mutable="no">
+        <type>std::map&lt; std::int64_t, std::chrono::steady_clock::time_point &gt;</type>
+        <definition>std::map&lt;std::int64_t, std::chrono::steady_clock::time_point&gt; cppmcp::core::Connection::deadlines_</definition>
+        <argsstring></argsstring>
+        <name>deadlines_</name>
+        <qualifiedname>cppmcp::core::Connection::deadlines_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="63" column="14" bodyfile="cppmcp/core/connection.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1a3bf9acada6d908c07fb8add3923b05cd" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::core::Connection::closed_</definition>
+        <argsstring></argsstring>
+        <name>closed_</name>
+        <qualifiedname>cppmcp::core::Connection::closed_</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="64" column="10" bodyfile="cppmcp/core/connection.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1aea78e43ad434188a93dc3b5ac8e74a43" prot="private" static="no" mutable="no">
+        <type>std::condition_variable</type>
+        <definition>std::condition_variable cppmcp::core::Connection::timer_cv_</definition>
+        <argsstring></argsstring>
+        <name>timer_cv_</name>
+        <qualifiedname>cppmcp::core::Connection::timer_cv_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="66" column="29" bodyfile="cppmcp/core/connection.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1Connection_1a8faa4e0eba26c3d8b289aeef9b250553" prot="private" static="no" mutable="no">
+        <type>std::thread</type>
+        <definition>std::thread cppmcp::core::Connection::timer_thread_</definition>
+        <argsstring></argsstring>
+        <name>timer_thread_</name>
+        <qualifiedname>cppmcp::core::Connection::timer_thread_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="67" column="17" bodyfile="cppmcp/core/connection.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a1c73ff74cc1a8f946f1038f208a00288" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::Connection::Connection</definition>
+        <argsstring>(std::shared_ptr&lt; ITransport &gt; transport, std::shared_ptr&lt; IExecutor &gt; executor=std::make_shared&lt; ThreadPoolExecutor &gt;(2))</argsstring>
+        <name>Connection</name>
+        <qualifiedname>cppmcp::core::Connection::Connection</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1core_1_1ITransport" kindref="compound">ITransport</ref> &gt;</type>
+          <declname>transport</declname>
+        </param>
+        <param>
+          <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1core_1_1IExecutor" kindref="compound">IExecutor</ref> &gt;</type>
+          <declname>executor</declname>
+          <defval>std::make_shared&lt; <ref refid="classcppmcp_1_1core_1_1ThreadPoolExecutor" kindref="compound">ThreadPoolExecutor</ref> &gt;(2)</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="26" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1ad57e8ec4b3cd02f1bd8085b09c79079c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::Connection::~Connection</definition>
+        <argsstring>()</argsstring>
+        <name>~Connection</name>
+        <qualifiedname>cppmcp::core::Connection::~Connection</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="28" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a7736b83490d2d9becf92cb49db3394ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::Connection::Connection</definition>
+        <argsstring>(const Connection &amp;)=delete</argsstring>
+        <name>Connection</name>
+        <qualifiedname>cppmcp::core::Connection::Connection</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1core_1_1Connection" kindref="compound">Connection</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="30" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a6e7b73d093fc3e87ad22aaa9bca4b987" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classcppmcp_1_1core_1_1Connection" kindref="compound">Connection</ref> &amp;</type>
+        <definition>Connection &amp; cppmcp::core::Connection::operator=</definition>
+        <argsstring>(const Connection &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>cppmcp::core::Connection::operator=</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1core_1_1Connection" kindref="compound">Connection</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="31" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1ad67df511c063339b001668f3022fed37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::set_request_handler</definition>
+        <argsstring>(std::function&lt; void(const Request &amp;)&gt; handler)</argsstring>
+        <name>set_request_handler</name>
+        <qualifiedname>cppmcp::core::Connection::set_request_handler</qualifiedname>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">Request</ref> &amp;)&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="33" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a02f1406a1a6dcb7eee989fb8e7e2e771" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::set_notification_handler</definition>
+        <argsstring>(std::function&lt; void(const Notification &amp;)&gt; handler)</argsstring>
+        <name>set_notification_handler</name>
+        <qualifiedname>cppmcp::core::Connection::set_notification_handler</qualifiedname>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1Notification" kindref="compound">Notification</ref> &amp;)&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="34" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a2b134e20ae0a624a9abccf6b0872b192" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::set_result_handler</definition>
+        <argsstring>(std::function&lt; void(const ResultResponse &amp;)&gt; handler)</argsstring>
+        <name>set_result_handler</name>
+        <qualifiedname>cppmcp::core::Connection::set_result_handler</qualifiedname>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1ResultResponse" kindref="compound">ResultResponse</ref> &amp;)&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="35" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1ab3cba09b16bb65055496869170119042" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::set_error_handler</definition>
+        <argsstring>(std::function&lt; void(const ErrorResponse &amp;)&gt; handler)</argsstring>
+        <name>set_error_handler</name>
+        <qualifiedname>cppmcp::core::Connection::set_error_handler</qualifiedname>
+        <param>
+          <type>std::function&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1ErrorResponse" kindref="compound">ErrorResponse</ref> &amp;)&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="36" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1af131533ce2c78506f43ae65f1d42a82c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::start</definition>
+        <argsstring>()</argsstring>
+        <name>start</name>
+        <qualifiedname>cppmcp::core::Connection::start</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="38" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a66df7251c249e8d0302dd4d2341f0120" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::close</definition>
+        <argsstring>()</argsstring>
+        <name>close</name>
+        <qualifiedname>cppmcp::core::Connection::close</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="39" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a4f6af3963c142dc494ecd9c9cefa23a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::future&lt; <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &gt;</type>
+        <definition>std::future&lt; Json &gt; cppmcp::core::Connection::send_request</definition>
+        <argsstring>(std::string method, Json params=Json::object(), std::chrono::milliseconds timeout=std::chrono::milliseconds{5000})</argsstring>
+        <name>send_request</name>
+        <qualifiedname>cppmcp::core::Connection::send_request</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>method</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+          <declname>params</declname>
+          <defval>Json::object()</defval>
+        </param>
+        <param>
+          <type>std::chrono::milliseconds</type>
+          <declname>timeout</declname>
+          <defval>std::chrono::milliseconds{5000}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="41" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a3f42e3d59773f65802d0d47e1d170b71" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::send_notification</definition>
+        <argsstring>(std::string method, Json params=Json::object())</argsstring>
+        <name>send_notification</name>
+        <qualifiedname>cppmcp::core::Connection::send_notification</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>method</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+          <declname>params</declname>
+          <defval>Json::object()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="43" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a7334ed109fe174623a47ddaa33ea7c6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::cancel</definition>
+        <argsstring>(const RequestId &amp;request_id)</argsstring>
+        <name>cancel</name>
+        <qualifiedname>cppmcp::core::Connection::cancel</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref> &amp;</type>
+          <declname>request_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="44" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1aa89e6003dea875af55b774a8832d1750" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::int64_t</type>
+        <definition>std::int64_t cppmcp::core::Connection::next_request_id</definition>
+        <argsstring>()</argsstring>
+        <name>next_request_id</name>
+        <qualifiedname>cppmcp::core::Connection::next_request_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="46" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a4b735e5bbe58173875e1e01fb10241bc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::handle_message</definition>
+        <argsstring>(const Message &amp;message)</argsstring>
+        <name>handle_message</name>
+        <qualifiedname>cppmcp::core::Connection::handle_message</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="49" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a870cde812baadd02fc22d2dac637d89f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::timer_loop</definition>
+        <argsstring>()</argsstring>
+        <name>timer_loop</name>
+        <qualifiedname>cppmcp::core::Connection::timer_loop</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="50" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1Connection_1a8a69b203e3050923d05691b7141f78de" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::Connection::fail_all_pending_locked</definition>
+        <argsstring>(const std::string &amp;reason)</argsstring>
+        <name>fail_all_pending_locked</name>
+        <qualifiedname>cppmcp::core::Connection::fail_all_pending_locked</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+          <declname>reason</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/connection.hpp" line="51" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/connection.hpp" line="22" column="1" bodyfile="cppmcp/core/connection.hpp" bodystart="22" bodyend="68"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a7334ed109fe174623a47ddaa33ea7c6f" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>cancel</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a66df7251c249e8d0302dd4d2341f0120" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>close</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a3bf9acada6d908c07fb8add3923b05cd" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>closed_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a1c73ff74cc1a8f946f1038f208a00288" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>Connection</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a7736b83490d2d9becf92cb49db3394ce" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>Connection</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a2e2abedca14b713844aceabbe9780ceb" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>deadlines_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1afb948a52ee8b366c755229b745dc2562" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>error_handler_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1ac8aa5c9c7f23fc37c7cb9dde3e6d9907" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>executor_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a8a69b203e3050923d05691b7141f78de" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>fail_all_pending_locked</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a4b735e5bbe58173875e1e01fb10241bc" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>handle_message</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a19771de0b4275ae9aa726d2266a4b9bc" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>mutex_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a3ab8a9d09fd35533a83e065817d026fb" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>next_id_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1aa89e6003dea875af55b774a8832d1750" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>next_request_id</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1acba4599798ed275291fc3f0d34ec39a3" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>notification_handler_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a6e7b73d093fc3e87ad22aaa9bca4b987" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>operator=</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a259e2af4ecd167f51e05864e2d16700c" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>pending_requests_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1afa73c4cb6b0a2ef9b747126f77c37aaa" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>request_handler_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a6c4c0fbe525c4401224593ad536a5d50" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>result_handler_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a3f42e3d59773f65802d0d47e1d170b71" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>send_notification</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a4f6af3963c142dc494ecd9c9cefa23a2" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>send_request</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1ab3cba09b16bb65055496869170119042" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>set_error_handler</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a02f1406a1a6dcb7eee989fb8e7e2e771" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>set_notification_handler</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1ad67df511c063339b001668f3022fed37" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>set_request_handler</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a2b134e20ae0a624a9abccf6b0872b192" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>set_result_handler</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1af131533ce2c78506f43ae65f1d42a82c" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>start</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1aea78e43ad434188a93dc3b5ac8e74a43" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>timer_cv_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a870cde812baadd02fc22d2dac637d89f" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>timer_loop</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a8faa4e0eba26c3d8b289aeef9b250553" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>timer_thread_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1a52287cefad46af5be34c16eecf7cc239" prot="private" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>transport_</name></member>
+      <member refid="classcppmcp_1_1core_1_1Connection_1ad57e8ec4b3cd02f1bd8085b09c79079c" prot="public" virt="non-virtual"><scope>cppmcp::core::Connection</scope><name>~Connection</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

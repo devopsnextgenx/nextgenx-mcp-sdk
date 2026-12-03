@@ -1,0 +1,631 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1core" kind="namespace" language="C++">
+    <compoundname>cppmcp::core</compoundname>
+    <innerclass refid="classcppmcp_1_1core_1_1Connection" prot="public">cppmcp::core::Connection</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1ErrorResponse" prot="public">cppmcp::core::ErrorResponse</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1HmacRequestStateCodec" prot="public">cppmcp::core::HmacRequestStateCodec</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1ICompiledSchema" prot="public">cppmcp::core::ICompiledSchema</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1IExecutor" prot="public">cppmcp::core::IExecutor</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1IRequestStateCodec" prot="public">cppmcp::core::IRequestStateCodec</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1ISchemaValidator" prot="public">cppmcp::core::ISchemaValidator</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1ITransport" prot="public">cppmcp::core::ITransport</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1MemoryTransport" prot="public">cppmcp::core::MemoryTransport</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1Notification" prot="public">cppmcp::core::Notification</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1ProtocolVersion" prot="public">cppmcp::core::ProtocolVersion</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1Request" prot="public">cppmcp::core::Request</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1RequestStateBinding" prot="public">cppmcp::core::RequestStateBinding</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1RequestStateClaims" prot="public">cppmcp::core::RequestStateClaims</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1RequestStateKey" prot="public">cppmcp::core::RequestStateKey</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1ResultResponse" prot="public">cppmcp::core::ResultResponse</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1RpcError" prot="public">cppmcp::core::RpcError</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1SchemaValidationError" prot="public">cppmcp::core::SchemaValidationError</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1SchemaValidationLimits" prot="public">cppmcp::core::SchemaValidationLimits</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1ThreadPoolExecutor" prot="public">cppmcp::core::ThreadPoolExecutor</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1UriTemplate" prot="public">cppmcp::core::UriTemplate</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1VersionNegotiation" prot="public">cppmcp::core::VersionNegotiation</innerclass>
+    <innernamespace refid="namespacecppmcp_1_1core_1_1log">cppmcp::core::log</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1core_1_1meta">cppmcp::core::meta</innernamespace>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71" prot="public" static="no" strong="yes">
+        <type>std::int32_t</type>
+        <name>ErrorCode</name>
+        <qualifiedname>cppmcp::core::ErrorCode</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a456e19aeafa334241c7ff3f589547f9d" prot="public">
+          <name>parse_error</name>
+          <initializer>= -32700</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a75e1a290623918967656121b50d5322b" prot="public">
+          <name>invalid_request</name>
+          <initializer>= -32600</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a42775ee0e814d0e076ff1988abfa29d7" prot="public">
+          <name>method_not_found</name>
+          <initializer>= -32601</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a3d1d7ba267a30a2329cc2ed969610bb6" prot="public">
+          <name>invalid_params</name>
+          <initializer>= -32602</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a3d9fd48f8a61d2ef1bcabffb3e2c2336" prot="public">
+          <name>internal_error</name>
+          <initializer>= -32603</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a5f243e236d9e6559dc01ba7b4107a2e2" prot="public">
+          <name>header_mismatch</name>
+          <initializer>= -32020</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a88bd75d10faf169ec0137dced7fea2e0" prot="public">
+          <name>missing_required_client_capability</name>
+          <initializer>= -32021</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71a2bbaf48a16a288cf5d683a6db0d6c972" prot="public">
+          <name>unsupported_protocol_version</name>
+          <initializer>= -32022</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>JSON-RPC and cppmcp protocol error codes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="28" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="28" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3a" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>CloseReason</name>
+        <qualifiedname>cppmcp::core::CloseReason</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3aafea087517c26fadd409bd4b9dc642555" prot="public">
+          <name>normal</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3aa2e51b1ab42e8a4a67f3445174be5191b" prot="public">
+          <name>eof</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3aa456e19aeafa334241c7ff3f589547f9d" prot="public">
+          <name>parse_error</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3aa90272dda245ae1fb3cf197e91a8689dc" prot="public">
+          <name>timeout</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3aacb5e100e5a9a3e7f6d1fd97512215282" prot="public">
+          <name>error</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3aa6e5f4ffd160af47032bf328609b57d8b" prot="public">
+          <name>child_exit</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1ae2ffe45fb26ebdfbe27c995c25ca7a3aa5924f03a95ee6f7277e5bdd1e81b8fdc" prot="public">
+          <name>shutdown</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="23" column="1" bodyfile="cppmcp/core/transport.hpp" bodystart="23" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1_1core_1a16c4e52f15d1deaa9da2a75d0ae841be" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>CancellationStrategy</name>
+        <qualifiedname>cppmcp::core::CancellationStrategy</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1core_1a16c4e52f15d1deaa9da2a75d0ae841bea0cfd653d5d3e1e9fdbb644523d77971d" prot="public">
+          <name>notification</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1a16c4e52f15d1deaa9da2a75d0ae841bea625f40d6af4cf7a5952b2840befb139d" prot="public">
+          <name>abort_stream</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="33" column="1" bodyfile="cppmcp/core/transport.hpp" bodystart="33" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacecppmcp_1_1core_1acc0dcd9cb06796f84da017390b563039" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>ProtocolEra</name>
+        <qualifiedname>cppmcp::core::ProtocolEra</qualifiedname>
+        <enumvalue id="namespacecppmcp_1_1core_1acc0dcd9cb06796f84da017390b563039aae74ea4e2e865ed3fd60c18a06e69c65" prot="public">
+          <name>modern</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacecppmcp_1_1core_1acc0dcd9cb06796f84da017390b563039a228c70bfc5589c58c044e03fff0e17eb" prot="public">
+          <name>legacy</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="18" column="1" bodyfile="cppmcp/core/version.hpp" bodystart="18" bodyend="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" prot="public" static="no">
+        <type>nlohmann::json</type>
+        <definition>typedef nlohmann::json cppmcp::core::Json</definition>
+        <argsstring></argsstring>
+        <name>Json</name>
+        <qualifiedname>cppmcp::core::Json</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="14" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" prot="public" static="no">
+        <type>std::variant&lt; std::string, std::int64_t &gt;</type>
+        <definition>using cppmcp::core::RequestId = typedef std::variant&lt;std::string, std::int64_t&gt;</definition>
+        <argsstring></argsstring>
+        <name>RequestId</name>
+        <qualifiedname>cppmcp::core::RequestId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="15" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" prot="public" static="no">
+        <type>std::variant&lt; <ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">Request</ref>, <ref refid="structcppmcp_1_1core_1_1Notification" kindref="compound">Notification</ref>, <ref refid="structcppmcp_1_1core_1_1ResultResponse" kindref="compound">ResultResponse</ref>, <ref refid="structcppmcp_1_1core_1_1ErrorResponse" kindref="compound">ErrorResponse</ref> &gt;</type>
+        <definition>using cppmcp::core::Message = typedef std::variant&lt;Request, Notification, ResultResponse, ErrorResponse&gt;</definition>
+        <argsstring></argsstring>
+        <name>Message</name>
+        <qualifiedname>cppmcp::core::Message</qualifiedname>
+        <briefdescription>
+<para>One parsed JSON-RPC message variant. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="70" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacecppmcp_1_1core_1a0ffc135c5452564cf1ca37d025dbd151" prot="public" static="no">
+        <type>std::variant&lt; <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref>, <ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref> &gt;</type>
+        <definition>using cppmcp::core::ParseOutcome = typedef std::variant&lt;Message, RpcError&gt;</definition>
+        <argsstring></argsstring>
+        <name>ParseOutcome</name>
+        <qualifiedname>cppmcp::core::ParseOutcome</qualifiedname>
+        <briefdescription>
+<para>The result of parsing: either a message or a structured parse error. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="72" column="1" bodyfile="cppmcp/core/json_rpc.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1a3cbb14dc871565a8582715e84945e7c1" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a0ffc135c5452564cf1ca37d025dbd151" kindref="member">ParseOutcome</ref></type>
+        <definition>ParseOutcome cppmcp::core::parse_message</definition>
+        <argsstring>(std::string_view input, bool allow_batch=false) noexcept</argsstring>
+        <name>parse_message</name>
+        <qualifiedname>cppmcp::core::parse_message</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+          <declname>allow_batch</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></defval>
+        </param>
+        <briefdescription>
+<para>Parse one JSON-RPC message. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8 encoded JSON text; the input is not retained. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allow_batch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether a JSON-RPC batch may be accepted. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A parsed message or an <ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref> describing invalid input. </para>
+</simplesect>
+<simplesect kind="note"><para>Thread safety: independent calls are safe; this function has no shared mutable state. Ownership: the returned value owns its strings and JSON data. Error behavior: malformed JSON, invalid envelopes, null IDs, and batches (unless enabled) are represented by <ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref>; this function does not throw. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="84" column="15" declfile="cppmcp/core/json_rpc.hpp" declline="84" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1ae7bff8acb418d4d7fd193ffac573c7ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::to_json</definition>
+        <argsstring>(const Message &amp;message)</argsstring>
+        <name>to_json</name>
+        <qualifiedname>cppmcp::core::to_json</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>Convert a typed JSON-RPC message to JSON. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Message to serialize. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A JSON object or array representing the message. </para>
+</simplesect>
+<simplesect kind="note"><para>Thread safety: safe for independent calls. Ownership: the returned JSON value owns its contents; the input is not modified. Error behavior: allocation or JSON library exceptions may propagate. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="94" column="7" declfile="cppmcp/core/json_rpc.hpp" declline="94" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1ad6343e4fc350bf196ad43e2aa70253c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::serialize_message</definition>
+        <argsstring>(const Message &amp;message)</argsstring>
+        <name>serialize_message</name>
+        <qualifiedname>cppmcp::core::serialize_message</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1core_1ae8bc918b02db5e6957d11dab9f8690d3" kindref="member">Message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>Serialize one typed JSON-RPC message. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Message to serialize. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>UTF-8 JSON text owned by the caller. </para>
+</simplesect>
+<simplesect kind="note"><para>Thread safety: safe for independent calls. Ownership: returns a new string and does not retain references to the message. Error behavior: allocation or JSON library exceptions may propagate. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="103" column="14" declfile="cppmcp/core/json_rpc.hpp" declline="103" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1a3a1cd7bd41d49ca8b59186d8a3b9ef1d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::core::error_response</definition>
+        <argsstring>(const RpcError &amp;error, std::optional&lt; RequestId &gt; id=std::nullopt)</argsstring>
+        <name>error_response</name>
+        <qualifiedname>cppmcp::core::error_response</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="namespacecppmcp_1_1core_1a2a5e901b2c769e802c3473cfe4b8c757" kindref="member">RequestId</ref> &gt;</type>
+          <declname>id</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+<para>Create a JSON-RPC error response object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Error payload to include. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="structcppmcp_1_1core_1_1Request" kindref="compound">Request</ref> identifier, or null when no valid identifier is known. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>JSON suitable for a JSON-RPC error response. </para>
+</simplesect>
+<simplesect kind="note"><para>Thread safety: safe for independent calls. Ownership: returned JSON is independent of the supplied error and identifier. Error behavior: allocation or JSON library exceptions may propagate. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="113" column="7" declfile="cppmcp/core/json_rpc.hpp" declline="113" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1aa1dee462d4b14c4b2257c3b8d5798cca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref></type>
+        <definition>RpcError cppmcp::core::protocol_error</definition>
+        <argsstring>(ErrorCode code, std::string message, std::optional&lt; Json &gt; data=std::nullopt)</argsstring>
+        <name>protocol_error</name>
+        <qualifiedname>cppmcp::core::protocol_error</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1core_1a268cd0288fcbf5ba879c85cb0079ba71" kindref="member">ErrorCode</ref></type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="namespacecppmcp_1_1core_1a2014fc76c835e8e30f9d9e662b7b938d" kindref="member">Json</ref> &gt;</type>
+          <declname>data</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+<para>Construct an <ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref> from a protocol error code and message. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JSON-RPC or cppmcp protocol error code. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Human-readable explanation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional structured error detail. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A value-owned <ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref>. </para>
+</simplesect>
+<simplesect kind="note"><para>Thread safety: safe for independent calls. Ownership: strings and JSON data are copied or moved into the result. Error behavior: this helper does not validate whether the code is appropriate for a particular request. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_rpc.hpp" line="126" column="11" declfile="cppmcp/core/json_rpc.hpp" declline="126" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1aa10c88741347386410b85c1a5465e626" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1core_1_1ISchemaValidator" kindref="compound">ISchemaValidator</ref> &gt;</type>
+        <definition>std::shared_ptr&lt; ISchemaValidator &gt; cppmcp::core::make_json_schema_validator</definition>
+        <argsstring>()</argsstring>
+        <name>make_json_schema_validator</name>
+        <qualifiedname>cppmcp::core::make_json_schema_validator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="43" column="17" declfile="cppmcp/core/json_schema.hpp" declline="43" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1a5fbfadd297b043c678084aab2d3dac38" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::core::validate_elicitation_form_schema</definition>
+        <argsstring>(const nlohmann::json &amp;schema)</argsstring>
+        <name>validate_elicitation_form_schema</name>
+        <qualifiedname>cppmcp::core::validate_elicitation_form_schema</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>schema</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="44" column="6" declfile="cppmcp/core/json_schema.hpp" declline="44" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1a8833c7c94e229ea0c3fa087242698486" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; std::shared_ptr&lt; <ref refid="classcppmcp_1_1core_1_1MemoryTransport" kindref="compound">MemoryTransport</ref> &gt;, std::shared_ptr&lt; <ref refid="classcppmcp_1_1core_1_1MemoryTransport" kindref="compound">MemoryTransport</ref> &gt; &gt;</type>
+        <definition>std::pair&lt; std::shared_ptr&lt; MemoryTransport &gt;, std::shared_ptr&lt; MemoryTransport &gt; &gt; cppmcp::core::make_memory_transport_pair</definition>
+        <argsstring>()</argsstring>
+        <name>make_memory_transport_pair</name>
+        <qualifiedname>cppmcp::core::make_memory_transport_pair</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/transport.hpp" line="169" column="1" bodyfile="cppmcp/core/transport.hpp" bodystart="169" bodyend="175"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1aea5ea598f4c6bc6672330cd87158d366" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; <ref refid="structcppmcp_1_1core_1_1ProtocolVersion" kindref="compound">ProtocolVersion</ref> &gt; &amp;</type>
+        <definition>const std::vector&lt; ProtocolVersion &gt; &amp; cppmcp::core::known_protocol_versions</definition>
+        <argsstring>()</argsstring>
+        <name>known_protocol_versions</name>
+        <qualifiedname>cppmcp::core::known_protocol_versions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="34" column="20" declfile="cppmcp/core/version.hpp" declline="34" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1ab8935d824a3844d542181709b69f1295" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1core_1_1ProtocolVersion" kindref="compound">ProtocolVersion</ref> &gt;</type>
+        <definition>std::optional&lt; ProtocolVersion &gt; cppmcp::core::highest_common_version</definition>
+        <argsstring>(const std::vector&lt; std::string &gt; &amp;client_versions, const std::vector&lt; std::string &gt; &amp;server_versions)</argsstring>
+        <name>highest_common_version</name>
+        <qualifiedname>cppmcp::core::highest_common_version</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; std::string &gt; &amp;</type>
+          <declname>client_versions</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; std::string &gt; &amp;</type>
+          <declname>server_versions</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="35" column="16" declfile="cppmcp/core/version.hpp" declline="35" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1a2f6982731cd9e8830e4ac76f1fc933c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1core_1_1VersionNegotiation" kindref="compound">VersionNegotiation</ref></type>
+        <definition>VersionNegotiation cppmcp::core::negotiate_version</definition>
+        <argsstring>(std::string requested, const std::vector&lt; std::string &gt; &amp;server_versions)</argsstring>
+        <name>negotiate_version</name>
+        <qualifiedname>cppmcp::core::negotiate_version</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>requested</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; std::string &gt; &amp;</type>
+          <declname>server_versions</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="38" column="21" declfile="cppmcp/core/version.hpp" declline="38" declcolumn="21"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1core_1a156f94745cfd479e6c71c2f3ef8a39e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1core_1_1RpcError" kindref="compound">RpcError</ref></type>
+        <definition>RpcError cppmcp::core::unsupported_protocol_version_error</definition>
+        <argsstring>(std::string requested, const std::vector&lt; std::string &gt; &amp;supported)</argsstring>
+        <name>unsupported_protocol_version_error</name>
+        <qualifiedname>cppmcp::core::unsupported_protocol_version_error</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>requested</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::vector&lt; std::string &gt; &amp;</type>
+          <declname>supported</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="40" column="11" declfile="cppmcp/core/version.hpp" declline="40" declcolumn="11"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/connection.hpp" line="20" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1examples_1_1PromptDefinition" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::examples::PromptDefinition</compoundname>
+    <includes refid="features_8hpp" local="no">features.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1a2f82a03aaec53acf8aee07a920cb2288" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::PromptDefinition::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="78" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1a8396d382eaac52669c5d05383c52dbcd" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::PromptDefinition::title</definition>
+        <argsstring></argsstring>
+        <name>title</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::title</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="79" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1ad2c536b7fc4796ba5e281250103defc8" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::PromptDefinition::description</definition>
+        <argsstring></argsstring>
+        <name>description</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="80" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1a31f323da839321f36ca3704275c9a88d" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structcppmcp_1_1examples_1_1PromptArgument" kindref="compound">PromptArgument</ref> &gt;</type>
+        <definition>std::vector&lt;PromptArgument&gt; cppmcp::examples::PromptDefinition::arguments</definition>
+        <argsstring></argsstring>
+        <name>arguments</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::arguments</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="81" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1a374572905e50509dc3444b4360b222fc" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref></type>
+        <definition>Json cppmcp::examples::PromptDefinition::icons</definition>
+        <argsstring></argsstring>
+        <name>icons</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::icons</qualifiedname>
+        <initializer>= Json::array()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="82" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1a1888309e4b84adb5b6e888d24adbad91" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::examples::PromptDefinition::required_scopes</definition>
+        <argsstring></argsstring>
+        <name>required_scopes</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::required_scopes</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="83" column="20" bodyfile="cppmcp/server/features.hpp" bodystart="83" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1ad6b1ef856d4f55df51dae84ad0b2468b" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1adf1eca7b1cab07af7f0f30ed96c2d7f0" kindref="member">auth::DynamicScopeRequirements</ref></type>
+        <definition>auth::DynamicScopeRequirements cppmcp::examples::PromptDefinition::dynamic_scope_requirements</definition>
+        <argsstring></argsstring>
+        <name>dynamic_scope_requirements</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::dynamic_scope_requirements</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="84" column="36" bodyfile="cppmcp/server/features.hpp" bodystart="84" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1a73f16759b91956f24da6af3b8b7c283a" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;<ref refid="structcppmcp_1_1examples_1_1PromptDefinition_1a31f323da839321f36ca3704275c9a88d" kindref="member">arguments</ref>)&gt;</type>
+        <definition>std::function&lt;Json(const Json&amp; arguments)&gt; cppmcp::examples::PromptDefinition::render</definition>
+        <argsstring></argsstring>
+        <name>render</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::render</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="86" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1a4d037148a53fd7e025b3dbcab6dd8902" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref>(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;<ref refid="structcppmcp_1_1examples_1_1PromptDefinition_1a31f323da839321f36ca3704275c9a88d" kindref="member">arguments</ref>, <ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> &amp;context)&gt;</type>
+        <definition>std::function&lt;Json(const Json&amp; arguments, ToolContext&amp; context)&gt; cppmcp::examples::PromptDefinition::context_render</definition>
+        <argsstring></argsstring>
+        <name>context_render</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::context_render</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="87" column="19" bodyfile="cppmcp/server/features.hpp" bodystart="87" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptDefinition_1a1f3a8e4550b1efc08c75725435cdf2e9" prot="public" static="no" mutable="no">
+        <type>std::function&lt; std::variant&lt; <ref refid="structcppmcp_1_1PromptResult" kindref="compound">PromptResult</ref>, <ref refid="structcppmcp_1_1InputRequired" kindref="compound">InputRequired</ref> &gt;(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1ToolContext" kindref="compound">ToolContext</ref> &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1_1examples_1a2889388927e10ed371a59031aaa60c07" kindref="member">Json</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;std::variant&lt;PromptResult, InputRequired&gt;(const ToolContext&amp;, const Json&amp;)&gt; cppmcp::examples::PromptDefinition::typed_handler</definition>
+        <argsstring></argsstring>
+        <name>typed_handler</name>
+        <qualifiedname>cppmcp::examples::PromptDefinition::typed_handler</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="89" column="9" bodyfile="cppmcp/server/features.hpp" bodystart="89" bodyend="89"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/features.hpp" line="77" column="1" bodyfile="cppmcp/server/features.hpp" bodystart="77" bodyend="90"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1a31f323da839321f36ca3704275c9a88d" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>arguments</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1a4d037148a53fd7e025b3dbcab6dd8902" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>context_render</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1ad2c536b7fc4796ba5e281250103defc8" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>description</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1ad6b1ef856d4f55df51dae84ad0b2468b" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>dynamic_scope_requirements</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1a374572905e50509dc3444b4360b222fc" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>icons</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1a2f82a03aaec53acf8aee07a920cb2288" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1a73f16759b91956f24da6af3b8b7c283a" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>render</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1a1888309e4b84adb5b6e888d24adbad91" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>required_scopes</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1a8396d382eaac52669c5d05383c52dbcd" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>title</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptDefinition_1a1f3a8e4550b1efc08c75725435cdf2e9" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptDefinition</scope><name>typed_handler</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1ITaskStore" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::ITaskStore</compoundname>
+    <derivedcompoundref refid="classcppmcp_1_1InMemoryTaskStore" prot="public" virt="non-virtual">cppmcp::InMemoryTaskStore</derivedcompoundref>
+    <includes refid="server_2tasks_8hpp" local="no">tasks.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1ITaskStore_1a5ef623c11e3f8fbc9898339f30d16552" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::ITaskStore::~ITaskStore</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ITaskStore</name>
+        <qualifiedname>cppmcp::ITaskStore::~ITaskStore</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="42" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ITaskStore_1af3675dd202cf7e354792db5adf59a527" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::ITaskStore::create</definition>
+        <argsstring>(TaskRecord task, std::size_t max_global, std::size_t max_per_principal)=0</argsstring>
+        <name>create</name>
+        <qualifiedname>cppmcp::ITaskStore::create</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1InMemoryTaskStore_1a1ca443e7398c4ff06d8676fa2e4a3770">create</reimplementedby>
+        <param>
+          <type><ref refid="structcppmcp_1_1TaskRecord" kindref="compound">TaskRecord</ref></type>
+          <declname>task</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_global</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_per_principal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="44" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ITaskStore_1a57c3576c1571ff66644fc361c9a1fa9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1TaskRecord" kindref="compound">TaskRecord</ref> &gt;</type>
+        <definition>virtual std::optional&lt; TaskRecord &gt; cppmcp::ITaskStore::get</definition>
+        <argsstring>(std::string_view task_id, std::string_view principal)=0</argsstring>
+        <name>get</name>
+        <qualifiedname>cppmcp::ITaskStore::get</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1InMemoryTaskStore_1a8b9055890e91539da6d3fa7794ce51d4">get</reimplementedby>
+        <param>
+          <type>std::string_view</type>
+          <declname>task_id</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>principal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="46" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ITaskStore_1a4004df6c85aa14f0197978d540ea992a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::ITaskStore::update</definition>
+        <argsstring>(std::string_view task_id, std::string_view principal, TaskStatus status, std::optional&lt; std::string &gt; status_message=std::nullopt, nlohmann::json input_requests=nlohmann::json::object(), nlohmann::json result=nullptr, nlohmann::json error=nullptr)=0</argsstring>
+        <name>update</name>
+        <qualifiedname>cppmcp::ITaskStore::update</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1InMemoryTaskStore_1ac0d9e624c339b986ad723f988c3d3a66">update</reimplementedby>
+        <param>
+          <type>std::string_view</type>
+          <declname>task_id</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>principal</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a406b2174bb7652dc6f13c24d84e19032" kindref="member">TaskStatus</ref></type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; std::string &gt;</type>
+          <declname>status_message</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>input_requests</declname>
+          <defval>nlohmann::json::object()</defval>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>result</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <param>
+          <type>nlohmann::json</type>
+          <declname>error</declname>
+          <defval><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">nullptr</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="48" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ITaskStore_1af2933b0cfc8ba740457ac9c60b326430" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>virtual bool cppmcp::ITaskStore::cancel</definition>
+        <argsstring>(std::string_view task_id, std::string_view principal)=0</argsstring>
+        <name>cancel</name>
+        <qualifiedname>cppmcp::ITaskStore::cancel</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1InMemoryTaskStore_1ac46f4cc0abab8206cd2c9609c32111be">cancel</reimplementedby>
+        <param>
+          <type>std::string_view</type>
+          <declname>task_id</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>principal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="54" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1ITaskStore_1acc536cbb3366c28d86fca28c32222692" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::ITaskStore::expire</definition>
+        <argsstring>()=0</argsstring>
+        <name>expire</name>
+        <qualifiedname>cppmcp::ITaskStore::expire</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1InMemoryTaskStore_1ac4dc146d80343ddd34acc393c915854a">expire</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/tasks.hpp" line="55" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>cppmcp::ITaskStore</label>
+        <link refid="classcppmcp_1_1ITaskStore"/>
+      </node>
+      <node id="2">
+        <label>cppmcp::InMemoryTaskStore</label>
+        <link refid="classcppmcp_1_1InMemoryTaskStore"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="cppmcp/server/tasks.hpp" line="40" column="1" bodyfile="cppmcp/server/tasks.hpp" bodystart="40" bodyend="56"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1ITaskStore_1af2933b0cfc8ba740457ac9c60b326430" prot="public" virt="pure-virtual"><scope>cppmcp::ITaskStore</scope><name>cancel</name></member>
+      <member refid="classcppmcp_1_1ITaskStore_1af3675dd202cf7e354792db5adf59a527" prot="public" virt="pure-virtual"><scope>cppmcp::ITaskStore</scope><name>create</name></member>
+      <member refid="classcppmcp_1_1ITaskStore_1acc536cbb3366c28d86fca28c32222692" prot="public" virt="pure-virtual"><scope>cppmcp::ITaskStore</scope><name>expire</name></member>
+      <member refid="classcppmcp_1_1ITaskStore_1a57c3576c1571ff66644fc361c9a1fa9d" prot="public" virt="pure-virtual"><scope>cppmcp::ITaskStore</scope><name>get</name></member>
+      <member refid="classcppmcp_1_1ITaskStore_1a4004df6c85aa14f0197978d540ea992a" prot="public" virt="pure-virtual"><scope>cppmcp::ITaskStore</scope><name>update</name></member>
+      <member refid="classcppmcp_1_1ITaskStore_1a5ef623c11e3f8fbc9898339f30d16552" prot="public" virt="virtual"><scope>cppmcp::ITaskStore</scope><name>~ITaskStore</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1client_1_1OAuthToken" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::client::OAuthToken</compoundname>
+    <includes refid="oauth__provider_8hpp" local="no">oauth_provider.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthToken_1ac9dfae917c231131cca06fd6b30f1d4b" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthToken::access_token</definition>
+        <argsstring></argsstring>
+        <name>access_token</name>
+        <qualifiedname>cppmcp::client::OAuthToken::access_token</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="30" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthToken_1a507968deaa7c9833cd8f04ca561ff041" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthToken::token_type</definition>
+        <argsstring></argsstring>
+        <name>token_type</name>
+        <qualifiedname>cppmcp::client::OAuthToken::token_type</qualifiedname>
+        <initializer>= &quot;Bearer&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="31" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthToken_1a4103896dc4325991bd619985ce52dab4" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::client::OAuthToken::refresh_token</definition>
+        <argsstring></argsstring>
+        <name>refresh_token</name>
+        <qualifiedname>cppmcp::client::OAuthToken::refresh_token</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="32" column="17" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthToken_1a7a7e00436fe6b9d3d13f292a525d5af9" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1auth_1ac91628a034d869e04eb86c2b37ef7b13" kindref="member">auth::ScopeSet</ref></type>
+        <definition>auth::ScopeSet cppmcp::client::OAuthToken::scopes</definition>
+        <argsstring></argsstring>
+        <name>scopes</name>
+        <qualifiedname>cppmcp::client::OAuthToken::scopes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="33" column="20" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1client_1_1OAuthToken_1af06062ad367981725316a8338fe64a10" prot="public" static="no" mutable="no">
+        <type>std::chrono::system_clock::time_point</type>
+        <definition>std::chrono::system_clock::time_point cppmcp::client::OAuthToken::expires_at</definition>
+        <argsstring></argsstring>
+        <name>expires_at</name>
+        <qualifiedname>cppmcp::client::OAuthToken::expires_at</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/oauth_provider.hpp" line="34" column="43" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="34" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/oauth_provider.hpp" line="29" column="1" bodyfile="cppmcp/client/oauth_provider.hpp" bodystart="29" bodyend="35"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1client_1_1OAuthToken_1ac9dfae917c231131cca06fd6b30f1d4b" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthToken</scope><name>access_token</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthToken_1af06062ad367981725316a8338fe64a10" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthToken</scope><name>expires_at</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthToken_1a4103896dc4325991bd619985ce52dab4" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthToken</scope><name>refresh_token</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthToken_1a7a7e00436fe6b9d3d13f292a525d5af9" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthToken</scope><name>scopes</name></member>
+      <member refid="structcppmcp_1_1client_1_1OAuthToken_1a507968deaa7c9833cd8f04ca561ff041" prot="public" virt="non-virtual"><scope>cppmcp::client::OAuthToken</scope><name>token_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

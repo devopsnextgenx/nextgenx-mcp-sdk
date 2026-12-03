@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1net_1_1NetworkPolicy" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::net::NetworkPolicy</compoundname>
+    <includes refid="network__policy_8hpp" local="no">network_policy.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1a7bcc854a56062d88405e345cc6c4e91e" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::net::NetworkPolicy::require_https</definition>
+        <argsstring></argsstring>
+        <name>require_https</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::require_https</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="14" column="10" bodyfile="cppmcp/net/network_policy.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1a75c7654de417ccb499c0647761dc4704" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::net::NetworkPolicy::allow_http_loopback</definition>
+        <argsstring></argsstring>
+        <name>allow_http_loopback</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::allow_http_loopback</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="15" column="10" bodyfile="cppmcp/net/network_policy.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1a7c45599b09a755396a168694b5e5c65d" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::net::NetworkPolicy::allow_ipv4_mapped</definition>
+        <argsstring></argsstring>
+        <name>allow_ipv4_mapped</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::allow_ipv4_mapped</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="16" column="10" bodyfile="cppmcp/net/network_policy.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1ae55b8f0efd38d7f05685eddb776dad3b" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::net::NetworkPolicy::block_private_ranges</definition>
+        <argsstring></argsstring>
+        <name>block_private_ranges</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::block_private_ranges</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="17" column="10" bodyfile="cppmcp/net/network_policy.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1af6dc649b0ee03e0de36fd8a46928431c" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::net::NetworkPolicy::follow_redirects</definition>
+        <argsstring></argsstring>
+        <name>follow_redirects</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::follow_redirects</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="18" column="10" bodyfile="cppmcp/net/network_policy.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1a4d49fd3ab4b95bf37b8b3947ad029fc8" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::net::NetworkPolicy::max_response_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_response_bytes</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::max_response_bytes</qualifiedname>
+        <initializer>= 256 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="19" column="17" bodyfile="cppmcp/net/network_policy.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1aed60cc7b9f94d9924c36b6626e102b40" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::net::NetworkPolicy::connect_timeout</definition>
+        <argsstring></argsstring>
+        <name>connect_timeout</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::connect_timeout</qualifiedname>
+        <initializer>{5000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="20" column="31" bodyfile="cppmcp/net/network_policy.hpp" bodystart="20" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1a95bf544f8e721f40ca3d807a7b10fc37" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::net::NetworkPolicy::read_timeout</definition>
+        <argsstring></argsstring>
+        <name>read_timeout</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::read_timeout</qualifiedname>
+        <initializer>{10000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="21" column="31" bodyfile="cppmcp/net/network_policy.hpp" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1net_1_1NetworkPolicy_1a572d66bdf2e7d436e908f2ad8fbe141a" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::net::NetworkPolicy::allowed_hosts</definition>
+        <argsstring></argsstring>
+        <name>allowed_hosts</name>
+        <qualifiedname>cppmcp::net::NetworkPolicy::allowed_hosts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/net/network_policy.hpp" line="22" column="17" bodyfile="cppmcp/net/network_policy.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/net/network_policy.hpp" line="13" column="1" bodyfile="cppmcp/net/network_policy.hpp" bodystart="13" bodyend="23"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1a75c7654de417ccb499c0647761dc4704" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>allow_http_loopback</name></member>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1a7c45599b09a755396a168694b5e5c65d" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>allow_ipv4_mapped</name></member>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1a572d66bdf2e7d436e908f2ad8fbe141a" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>allowed_hosts</name></member>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1ae55b8f0efd38d7f05685eddb776dad3b" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>block_private_ranges</name></member>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1aed60cc7b9f94d9924c36b6626e102b40" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>connect_timeout</name></member>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1af6dc649b0ee03e0de36fd8a46928431c" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>follow_redirects</name></member>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1a4d49fd3ab4b95bf37b8b3947ad029fc8" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>max_response_bytes</name></member>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1a95bf544f8e721f40ca3d807a7b10fc37" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>read_timeout</name></member>
+      <member refid="structcppmcp_1_1net_1_1NetworkPolicy_1a7bcc854a56062d88405e345cc6c4e91e" prot="public" virt="non-virtual"><scope>cppmcp::net::NetworkPolicy</scope><name>require_https</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1SamplingRequest" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::SamplingRequest</compoundname>
+    <includes refid="sampling_8hpp" local="no">sampling.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1SamplingRequest_1a77bd1709ffbea31f5f0373b05e03d17c" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::SamplingRequest::params</definition>
+        <argsstring></argsstring>
+        <name>params</name>
+        <qualifiedname>cppmcp::SamplingRequest::params</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/sampling.hpp" line="15" column="20" bodyfile="cppmcp/sampling.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/sampling.hpp" line="14" column="1" bodyfile="cppmcp/sampling.hpp" bodystart="14" bodyend="16"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1SamplingRequest_1a77bd1709ffbea31f5f0373b05e03d17c" prot="public" virt="non-virtual"><scope>cppmcp::SamplingRequest</scope><name>params</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

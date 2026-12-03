@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1ProtocolVersion" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::ProtocolVersion</compoundname>
+    <includes refid="version_8hpp" local="no">version.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1ProtocolVersion_1ad376cea21fb54bc9787daaad2759873a" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::ProtocolVersion::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>cppmcp::core::ProtocolVersion::value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="24" column="17" bodyfile="cppmcp/core/version.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1ProtocolVersion_1aea575068c466b96f4ce8bb53d798ef23" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1_1core_1acc0dcd9cb06796f84da017390b563039" kindref="member">ProtocolEra</ref></type>
+        <definition>ProtocolEra cppmcp::core::ProtocolVersion::era</definition>
+        <argsstring></argsstring>
+        <name>era</name>
+        <qualifiedname>cppmcp::core::ProtocolVersion::era</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/version.hpp" line="25" column="17" bodyfile="cppmcp/core/version.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/version.hpp" line="23" column="1" bodyfile="cppmcp/core/version.hpp" bodystart="23" bodyend="26"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1ProtocolVersion_1aea575068c466b96f4ce8bb53d798ef23" prot="public" virt="non-virtual"><scope>cppmcp::core::ProtocolVersion</scope><name>era</name></member>
+      <member refid="structcppmcp_1_1core_1_1ProtocolVersion_1ad376cea21fb54bc9787daaad2759873a" prot="public" virt="non-virtual"><scope>cppmcp::core::ProtocolVersion</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

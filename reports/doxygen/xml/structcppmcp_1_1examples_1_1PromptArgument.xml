@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1examples_1_1PromptArgument" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::examples::PromptArgument</compoundname>
+    <includes refid="features_8hpp" local="no">features.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptArgument_1a3a91d1181250f3cc6c3c7e54dea6bdaa" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::PromptArgument::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::examples::PromptArgument::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="70" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptArgument_1a21409043bbae23bc5dc768e5bd0e6334" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::PromptArgument::description</definition>
+        <argsstring></argsstring>
+        <name>description</name>
+        <qualifiedname>cppmcp::examples::PromptArgument::description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="71" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptArgument_1afc0a09d74ceed811c8c479115994db1d" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::examples::PromptArgument::required</definition>
+        <argsstring></argsstring>
+        <name>required</name>
+        <qualifiedname>cppmcp::examples::PromptArgument::required</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="72" column="10" bodyfile="cppmcp/server/features.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptArgument_1a2e63f0122d340b9559238799f79a3825" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::examples::PromptArgument::title</definition>
+        <argsstring></argsstring>
+        <name>title</name>
+        <qualifiedname>cppmcp::examples::PromptArgument::title</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="73" column="17" bodyfile="cppmcp/server/features.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1examples_1_1PromptArgument_1a9c9979f2c246bfad25712fb2f782182b" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">class</ref> <ref refid="classcppmcp_1_1examples_1_1ICompletionProvider" kindref="compound">ICompletionProvider</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const class ICompletionProvider&gt; cppmcp::examples::PromptArgument::completion_provider</definition>
+        <argsstring></argsstring>
+        <name>completion_provider</name>
+        <qualifiedname>cppmcp::examples::PromptArgument::completion_provider</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server/features.hpp" line="74" column="21" bodyfile="cppmcp/server/features.hpp" bodystart="74" bodyend="74"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server/features.hpp" line="69" column="1" bodyfile="cppmcp/server/features.hpp" bodystart="69" bodyend="75"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1examples_1_1PromptArgument_1a9c9979f2c246bfad25712fb2f782182b" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptArgument</scope><name>completion_provider</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptArgument_1a21409043bbae23bc5dc768e5bd0e6334" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptArgument</scope><name>description</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptArgument_1a3a91d1181250f3cc6c3c7e54dea6bdaa" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptArgument</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptArgument_1afc0a09d74ceed811c8c479115994db1d" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptArgument</scope><name>required</name></member>
+      <member refid="structcppmcp_1_1examples_1_1PromptArgument_1a2e63f0122d340b9559238799f79a3825" prot="public" virt="non-virtual"><scope>cppmcp::examples::PromptArgument</scope><name>title</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

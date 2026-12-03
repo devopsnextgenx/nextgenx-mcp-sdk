@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1IAuthProvider" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::IAuthProvider</compoundname>
+    <derivedcompoundref refid="classcppmcp_1_1StaticBearerProvider" prot="public" virt="non-virtual">cppmcp::StaticBearerProvider</derivedcompoundref>
+    <derivedcompoundref refid="classcppmcp_1_1client_1_1OAuthProvider" prot="public" virt="non-virtual">cppmcp::client::OAuthProvider</derivedcompoundref>
+    <includes refid="http__client_8hpp" local="no">http_client.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1IAuthProvider_1aba8e246412e4c399b209470e41f6ca74" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::IAuthProvider::~IAuthProvider</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IAuthProvider</name>
+        <qualifiedname>cppmcp::IAuthProvider::~IAuthProvider</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="44" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1IAuthProvider_1a42e1b09f1cb605583d53b71ad2ef7e6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>virtual void cppmcp::IAuthProvider::apply</definition>
+        <argsstring>(transport::Headers &amp;headers)=0</argsstring>
+        <name>apply</name>
+        <qualifiedname>cppmcp::IAuthProvider::apply</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1client_1_1OAuthProvider_1ad3970332afada50d1feaeb1854876142">apply</reimplementedby>
+        <reimplementedby refid="classcppmcp_1_1StaticBearerProvider_1a8476563aaa2ef1138ce98d9c0bd57041">apply</reimplementedby>
+        <param>
+          <type><ref refid="namespacecppmcp_1_1transport_1a853fe35a74b189886a5dc99091d207a4" kindref="member">transport::Headers</ref> &amp;</type>
+          <declname>headers</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="45" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1IAuthProvider_1a3928be1a6a1810110bc5af88a99d93aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespacecppmcp_1a358c59360e284886a44a6d333951f21c" kindref="member">AuthAction</ref></type>
+        <definition>virtual AuthAction cppmcp::IAuthProvider::on_challenge</definition>
+        <argsstring>(const AuthChallenge &amp;challenge)=0</argsstring>
+        <name>on_challenge</name>
+        <qualifiedname>cppmcp::IAuthProvider::on_challenge</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1StaticBearerProvider_1aa04a044965cecf075ad9cf9a599f9c88">on_challenge</reimplementedby>
+        <reimplementedby refid="classcppmcp_1_1client_1_1OAuthProvider_1a04b405de90adf785dcb6a0fe6da2c181">on_challenge</reimplementedby>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1AuthChallenge" kindref="compound">AuthChallenge</ref> &amp;</type>
+          <declname>challenge</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http_client.hpp" line="46" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>cppmcp::IAuthProvider</label>
+        <link refid="classcppmcp_1_1IAuthProvider"/>
+      </node>
+      <node id="2">
+        <label>cppmcp::StaticBearerProvider</label>
+        <link refid="classcppmcp_1_1StaticBearerProvider"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>cppmcp::client::OAuthProvider</label>
+        <link refid="classcppmcp_1_1client_1_1OAuthProvider"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="cppmcp/transport/http_client.hpp" line="42" column="1" bodyfile="cppmcp/transport/http_client.hpp" bodystart="42" bodyend="47"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1IAuthProvider_1a42e1b09f1cb605583d53b71ad2ef7e6c" prot="public" virt="pure-virtual"><scope>cppmcp::IAuthProvider</scope><name>apply</name></member>
+      <member refid="classcppmcp_1_1IAuthProvider_1a3928be1a6a1810110bc5af88a99d93aa" prot="public" virt="pure-virtual"><scope>cppmcp::IAuthProvider</scope><name>on_challenge</name></member>
+      <member refid="classcppmcp_1_1IAuthProvider_1aba8e246412e4c399b209470e41f6ca74" prot="public" virt="virtual"><scope>cppmcp::IAuthProvider</scope><name>~IAuthProvider</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

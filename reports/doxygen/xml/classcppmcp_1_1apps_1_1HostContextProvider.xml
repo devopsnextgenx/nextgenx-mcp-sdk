@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1apps_1_1HostContextProvider" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::apps::HostContextProvider</compoundname>
+    <includes refid="bridge_8hpp" local="no">bridge.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1HostContextProvider_1aa6ba2f3d94ff6a0ffb3e5713cfa816df" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::apps::HostContextProvider::~HostContextProvider</definition>
+        <argsstring>()=default</argsstring>
+        <name>~HostContextProvider</name>
+        <qualifiedname>cppmcp::apps::HostContextProvider::~HostContextProvider</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="89" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1apps_1_1HostContextProvider_1a2e41721d5fc106fdd1029db2cc1377c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structcppmcp_1_1apps_1_1HostContext" kindref="compound">HostContext</ref></type>
+        <definition>virtual HostContext cppmcp::apps::HostContextProvider::context</definition>
+        <argsstring>()=0</argsstring>
+        <name>context</name>
+        <qualifiedname>cppmcp::apps::HostContextProvider::context</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="90" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/host/bridge.hpp" line="87" column="1" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="87" bodyend="91"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1apps_1_1HostContextProvider_1a2e41721d5fc106fdd1029db2cc1377c8" prot="public" virt="pure-virtual"><scope>cppmcp::apps::HostContextProvider</scope><name>context</name></member>
+      <member refid="classcppmcp_1_1apps_1_1HostContextProvider_1aa6ba2f3d94ff6a0ffb3e5713cfa816df" prot="public" virt="virtual"><scope>cppmcp::apps::HostContextProvider</scope><name>~HostContextProvider</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

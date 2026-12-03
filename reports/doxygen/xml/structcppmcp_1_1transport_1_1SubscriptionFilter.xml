@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1transport_1_1SubscriptionFilter" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::transport::SubscriptionFilter</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1SubscriptionFilter_1a3d7d29226a85f6ca0e69608fd8e80d11" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::SubscriptionFilter::tools_list_changed</definition>
+        <argsstring></argsstring>
+        <name>tools_list_changed</name>
+        <qualifiedname>cppmcp::transport::SubscriptionFilter::tools_list_changed</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="183" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="183" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1SubscriptionFilter_1ad587a2ed8f8e3c60b4816ae325177c74" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::SubscriptionFilter::prompts_list_changed</definition>
+        <argsstring></argsstring>
+        <name>prompts_list_changed</name>
+        <qualifiedname>cppmcp::transport::SubscriptionFilter::prompts_list_changed</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="184" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1SubscriptionFilter_1afa812dc3f4b41a36204177211a5f1414" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::transport::SubscriptionFilter::resources_list_changed</definition>
+        <argsstring></argsstring>
+        <name>resources_list_changed</name>
+        <qualifiedname>cppmcp::transport::SubscriptionFilter::resources_list_changed</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="185" column="10" bodyfile="cppmcp/transport/http.hpp" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1SubscriptionFilter_1a7742900fb741bbe55d60a909bd4d2247" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::SubscriptionFilter::resource_subscriptions</definition>
+        <argsstring></argsstring>
+        <name>resource_subscriptions</name>
+        <qualifiedname>cppmcp::transport::SubscriptionFilter::resource_subscriptions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="186" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="186" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1SubscriptionFilter_1a67024a4c40e6be6f339448ce017510c0" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::transport::SubscriptionFilter::task_ids</definition>
+        <argsstring></argsstring>
+        <name>task_ids</name>
+        <qualifiedname>cppmcp::transport::SubscriptionFilter::task_ids</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="187" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="187" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="182" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="182" bodyend="188"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1ad587a2ed8f8e3c60b4816ae325177c74" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionFilter</scope><name>prompts_list_changed</name></member>
+      <member refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a7742900fb741bbe55d60a909bd4d2247" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionFilter</scope><name>resource_subscriptions</name></member>
+      <member refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1afa812dc3f4b41a36204177211a5f1414" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionFilter</scope><name>resources_list_changed</name></member>
+      <member refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a67024a4c40e6be6f339448ce017510c0" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionFilter</scope><name>task_ids</name></member>
+      <member refid="structcppmcp_1_1transport_1_1SubscriptionFilter_1a3d7d29226a85f6ca0e69608fd8e80d11" prot="public" virt="non-virtual"><scope>cppmcp::transport::SubscriptionFilter</scope><name>tools_list_changed</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

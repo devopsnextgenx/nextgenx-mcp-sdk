@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1RedactingLogger" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::RedactingLogger</compoundname>
+    <basecompoundref refid="classcppmcp_1_1ILogger" prot="public" virt="non-virtual">cppmcp::ILogger</basecompoundref>
+    <includes refid="observability_8hpp" local="no">observability.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1RedactingLogger_1afa6ab609840d386f5362fa07a5f3fea7" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1ILogger" kindref="compound">ILogger</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;ILogger&gt; cppmcp::RedactingLogger::delegate_</definition>
+        <argsstring></argsstring>
+        <name>delegate_</name>
+        <qualifiedname>cppmcp::RedactingLogger::delegate_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="52" column="21" bodyfile="cppmcp/core/observability.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1RedactingLogger_1afbfde29622e73a8ee761c3812583b285" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::RedactingLogger::RedactingLogger</definition>
+        <argsstring>(std::shared_ptr&lt; ILogger &gt; delegate)</argsstring>
+        <name>RedactingLogger</name>
+        <qualifiedname>cppmcp::RedactingLogger::RedactingLogger</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1ILogger" kindref="compound">ILogger</ref> &gt;</type>
+          <declname>delegate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="48" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1RedactingLogger_1a172e9fb2eb93db5f35ed068c2f33ed26" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::RedactingLogger::log</definition>
+        <argsstring>(Level level, std::string_view message, const std::map&lt; std::string, std::string &gt; &amp;fields={}) override</argsstring>
+        <name>log</name>
+        <qualifiedname>cppmcp::RedactingLogger::log</qualifiedname>
+        <reimplements refid="classcppmcp_1_1ILogger_1a710208364f6d5910c749c388680d736a">log</reimplements>
+        <param>
+          <type><ref refid="classcppmcp_1_1ILogger_1aac2dc755d67b5a12d0ed9294ac906a86" kindref="member">Level</ref></type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::map&lt; std::string, std::string &gt; &amp;</type>
+          <declname>fields</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/observability.hpp" line="49" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::ILogger</label>
+        <link refid="classcppmcp_1_1ILogger"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::RedactingLogger</label>
+        <link refid="classcppmcp_1_1RedactingLogger"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>cppmcp::ILogger</label>
+        <link refid="classcppmcp_1_1ILogger"/>
+      </node>
+      <node id="1">
+        <label>cppmcp::RedactingLogger</label>
+        <link refid="classcppmcp_1_1RedactingLogger"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/core/observability.hpp" line="46" column="1" bodyfile="cppmcp/core/observability.hpp" bodystart="46" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1RedactingLogger_1afa6ab609840d386f5362fa07a5f3fea7" prot="private" virt="non-virtual"><scope>cppmcp::RedactingLogger</scope><name>delegate_</name></member>
+      <member refid="classcppmcp_1_1ILogger_1aac2dc755d67b5a12d0ed9294ac906a86" prot="public" virt="non-virtual"><scope>cppmcp::RedactingLogger</scope><name>Level</name></member>
+      <member refid="classcppmcp_1_1RedactingLogger_1a172e9fb2eb93db5f35ed068c2f33ed26" prot="public" virt="virtual"><scope>cppmcp::RedactingLogger</scope><name>log</name></member>
+      <member refid="classcppmcp_1_1RedactingLogger_1afbfde29622e73a8ee761c3812583b285" prot="public" virt="non-virtual"><scope>cppmcp::RedactingLogger</scope><name>RedactingLogger</name></member>
+      <member refid="classcppmcp_1_1ILogger_1a668511b50c64bc483618639bf1eace21" prot="public" virt="virtual"><scope>cppmcp::RedactingLogger</scope><name>~ILogger</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

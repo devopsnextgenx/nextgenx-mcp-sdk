@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1apps_1_1PermissionsPolicy" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::apps::PermissionsPolicy</compoundname>
+    <includes refid="apps_2apps_8hpp" local="no">apps.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1PermissionsPolicy_1a252f1d1a2496ac20d1f62f6ceec269f9" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::PermissionsPolicy::camera</definition>
+        <argsstring></argsstring>
+        <name>camera</name>
+        <qualifiedname>cppmcp::apps::PermissionsPolicy::camera</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="24" column="10" bodyfile="cppmcp/apps/apps.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1PermissionsPolicy_1a7fcaf79b4edafb216c251dcf2008f5b2" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::PermissionsPolicy::microphone</definition>
+        <argsstring></argsstring>
+        <name>microphone</name>
+        <qualifiedname>cppmcp::apps::PermissionsPolicy::microphone</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="25" column="10" bodyfile="cppmcp/apps/apps.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1PermissionsPolicy_1a84e622c33eb0673e17a3ed7e5e85a7c4" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::PermissionsPolicy::geolocation</definition>
+        <argsstring></argsstring>
+        <name>geolocation</name>
+        <qualifiedname>cppmcp::apps::PermissionsPolicy::geolocation</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="26" column="10" bodyfile="cppmcp/apps/apps.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1PermissionsPolicy_1a99af00a7116205b95481addf8485db7d" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::PermissionsPolicy::clipboard_write</definition>
+        <argsstring></argsstring>
+        <name>clipboard_write</name>
+        <qualifiedname>cppmcp::apps::PermissionsPolicy::clipboard_write</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="27" column="10" bodyfile="cppmcp/apps/apps.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/apps.hpp" line="23" column="1" bodyfile="cppmcp/apps/apps.hpp" bodystart="23" bodyend="28"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1apps_1_1PermissionsPolicy_1a252f1d1a2496ac20d1f62f6ceec269f9" prot="public" virt="non-virtual"><scope>cppmcp::apps::PermissionsPolicy</scope><name>camera</name></member>
+      <member refid="structcppmcp_1_1apps_1_1PermissionsPolicy_1a99af00a7116205b95481addf8485db7d" prot="public" virt="non-virtual"><scope>cppmcp::apps::PermissionsPolicy</scope><name>clipboard_write</name></member>
+      <member refid="structcppmcp_1_1apps_1_1PermissionsPolicy_1a84e622c33eb0673e17a3ed7e5e85a7c4" prot="public" virt="non-virtual"><scope>cppmcp::apps::PermissionsPolicy</scope><name>geolocation</name></member>
+      <member refid="structcppmcp_1_1apps_1_1PermissionsPolicy_1a7fcaf79b4edafb216c251dcf2008f5b2" prot="public" virt="non-virtual"><scope>cppmcp::apps::PermissionsPolicy</scope><name>microphone</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

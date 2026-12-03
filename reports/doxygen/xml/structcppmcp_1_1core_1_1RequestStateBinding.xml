@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1RequestStateBinding" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::RequestStateBinding</compoundname>
+    <includes refid="request__state_8hpp" local="no">request_state.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateBinding_1a96419d6f2cb81d32bb97e10459451acf" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::RequestStateBinding::method</definition>
+        <argsstring></argsstring>
+        <name>method</name>
+        <qualifiedname>cppmcp::core::RequestStateBinding::method</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="22" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateBinding_1ae860f22d05e4c1866425d347a5ef3240" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::RequestStateBinding::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>cppmcp::core::RequestStateBinding::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="23" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateBinding_1a81d3642eef2d9f6d6b2430b51a5540e5" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::core::RequestStateBinding::params</definition>
+        <argsstring></argsstring>
+        <name>params</name>
+        <qualifiedname>cppmcp::core::RequestStateBinding::params</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="24" column="20" bodyfile="cppmcp/core/request_state.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateBinding_1aec706e08f59bf84c756dcc44ac20b6ae" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::RequestStateBinding::subject</definition>
+        <argsstring></argsstring>
+        <name>subject</name>
+        <qualifiedname>cppmcp::core::RequestStateBinding::subject</qualifiedname>
+        <initializer>= &quot;anonymous&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="25" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateBinding_1a01cf19f9f90cf9b85e4b7bc7ff6c918a" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::core::RequestStateBinding::private_payload</definition>
+        <argsstring></argsstring>
+        <name>private_payload</name>
+        <qualifiedname>cppmcp::core::RequestStateBinding::private_payload</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="26" column="20" bodyfile="cppmcp/core/request_state.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateBinding_1a130f9ff82867e0ccfc3c59410837bc07" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::core::RequestStateBinding::input_request_ids</definition>
+        <argsstring></argsstring>
+        <name>input_request_ids</name>
+        <qualifiedname>cppmcp::core::RequestStateBinding::input_request_ids</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="27" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1RequestStateBinding_1a90321840d69b1ad2e6e6f07de9bfc132" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::RequestStateBinding::round</definition>
+        <argsstring></argsstring>
+        <name>round</name>
+        <qualifiedname>cppmcp::core::RequestStateBinding::round</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="28" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/request_state.hpp" line="21" column="1" bodyfile="cppmcp/core/request_state.hpp" bodystart="21" bodyend="29"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1RequestStateBinding_1a130f9ff82867e0ccfc3c59410837bc07" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateBinding</scope><name>input_request_ids</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateBinding_1a96419d6f2cb81d32bb97e10459451acf" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateBinding</scope><name>method</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateBinding_1ae860f22d05e4c1866425d347a5ef3240" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateBinding</scope><name>name</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateBinding_1a81d3642eef2d9f6d6b2430b51a5540e5" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateBinding</scope><name>params</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateBinding_1a01cf19f9f90cf9b85e4b7bc7ff6c918a" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateBinding</scope><name>private_payload</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateBinding_1a90321840d69b1ad2e6e6f07de9bfc132" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateBinding</scope><name>round</name></member>
+      <member refid="structcppmcp_1_1core_1_1RequestStateBinding_1aec706e08f59bf84c756dcc44ac20b6ae" prot="public" virt="non-virtual"><scope>cppmcp::core::RequestStateBinding</scope><name>subject</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

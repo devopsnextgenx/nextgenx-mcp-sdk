@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1IRequestStateCodec" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::core::IRequestStateCodec</compoundname>
+    <derivedcompoundref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec" prot="public" virt="non-virtual">cppmcp::core::HmacRequestStateCodec</derivedcompoundref>
+    <includes refid="request__state_8hpp" local="no">request_state.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1IRequestStateCodec_1a24f589fd37cd578686962564f323955c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::core::IRequestStateCodec::~IRequestStateCodec</definition>
+        <argsstring>()=default</argsstring>
+        <name>~IRequestStateCodec</name>
+        <qualifiedname>cppmcp::core::IRequestStateCodec::~IRequestStateCodec</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="44" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1IRequestStateCodec_1abdea8177cd5caa50172aaf49754a5d36" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::string</type>
+        <definition>virtual std::string cppmcp::core::IRequestStateCodec::issue</definition>
+        <argsstring>(const RequestStateBinding &amp;binding) const =0</argsstring>
+        <name>issue</name>
+        <qualifiedname>cppmcp::core::IRequestStateCodec::issue</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a8dc11165a8315c51223b43974720fb87">issue</reimplementedby>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref> &amp;</type>
+          <declname>binding</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="45" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1IRequestStateCodec_1aca74833097a7975bfb78cfda9f323231" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structcppmcp_1_1core_1_1RequestStateClaims" kindref="compound">RequestStateClaims</ref></type>
+        <definition>virtual RequestStateClaims cppmcp::core::IRequestStateCodec::verify</definition>
+        <argsstring>(std::string_view token, const RequestStateBinding &amp;expected) const =0</argsstring>
+        <name>verify</name>
+        <qualifiedname>cppmcp::core::IRequestStateCodec::verify</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1acd3a6c31b136c40f301d14514aa5d55f">verify</reimplementedby>
+        <param>
+          <type>std::string_view</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref> &amp;</type>
+          <declname>expected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="46" column="32"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>cppmcp::core::HmacRequestStateCodec</label>
+        <link refid="classcppmcp_1_1core_1_1HmacRequestStateCodec"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>cppmcp::core::IRequestStateCodec</label>
+        <link refid="classcppmcp_1_1core_1_1IRequestStateCodec"/>
+      </node>
+    </inheritancegraph>
+    <location file="cppmcp/core/request_state.hpp" line="42" column="1" bodyfile="cppmcp/core/request_state.hpp" bodystart="42" bodyend="48"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1IRequestStateCodec_1abdea8177cd5caa50172aaf49754a5d36" prot="public" virt="pure-virtual"><scope>cppmcp::core::IRequestStateCodec</scope><name>issue</name></member>
+      <member refid="classcppmcp_1_1core_1_1IRequestStateCodec_1aca74833097a7975bfb78cfda9f323231" prot="public" virt="pure-virtual"><scope>cppmcp::core::IRequestStateCodec</scope><name>verify</name></member>
+      <member refid="classcppmcp_1_1core_1_1IRequestStateCodec_1a24f589fd37cd578686962564f323955c" prot="public" virt="virtual"><scope>cppmcp::core::IRequestStateCodec</scope><name>~IRequestStateCodec</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

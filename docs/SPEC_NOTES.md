@@ -9,7 +9,7 @@ separately; re-check the relevant sources before extending the implementation.
 - [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)
 - [2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 - [MCP specification 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25)
-- [2026-07-28 schema.json](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2026-07-28/schema.json), snapshotted at [schema.json](../schema/2026-07-28/schema.json)
+- [2026-07-28 schema.json](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2026-07-28/schema.json), snapshotted at [repository schema.json](https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/schema/2026-07-28/schema.json)
 - [2026-07-28 schema.ts](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2026-07-28/schema.ts)
 - [MCP Apps overview](https://modelcontextprotocol.io/docs/extensions/apps) and [MCP Apps extension specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)
 - [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
@@ -68,7 +68,7 @@ Re-read the 2026-07-28 [prompts](https://modelcontextprotocol.io/specification/2
 [caching](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching),
 [subscriptions](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions),
 and [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
-pages, the [2026 schema](../schema/2026-07-28/schema.json), and the corresponding
+pages, the [2026 schema](https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/schema/2026-07-28/schema.json), and the corresponding
 2025-11-25 prompts, resources, completion, pagination, and subscriptions
 definitions. The 2025 resources page continues to specify legacy
 `resources/subscribe` and `resources/unsubscribe`; the 2026 changelog replaces
@@ -386,7 +386,7 @@ values are restricted to JavaScript's safe integer range.
 
 ## Phase 4 specification review
 
-The relevant 2026-07-28 pages were re-read: [server/tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [basic/patterns/mrtr](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr), [client/elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation), [basic/utilities/progress](https://modelcontextprotocol.io/specification/2026-07-28/basic/utilities/progress), [server/utilities/logging](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging), and [basic/versioning](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning). The 2025-11-25 equivalents were checked for tools, elicitation, progress, logging, and lifecycle. The versioned schema used for field names is [schema.json](../schema/2026-07-28/schema.json).
+The relevant 2026-07-28 pages were re-read: [server/tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [basic/patterns/mrtr](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr), [client/elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation), [basic/utilities/progress](https://modelcontextprotocol.io/specification/2026-07-28/basic/utilities/progress), [server/utilities/logging](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging), and [basic/versioning](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning). The 2025-11-25 equivalents were checked for tools, elicitation, progress, logging, and lifecycle. The versioned schema used for field names is [schema.json](https://github.com/devopsnextgenx/nextgenx-mcp-sdk/blob/main/schema/2026-07-28/schema.json).
 
 The 2026 tools page states: “This can be any JSON value (object, array, string, number, boolean, or null) that conforms to the tool's `outputSchema` if one is defined.” It also says: “For backwards compatibility, a tool that returns structured content SHOULD also return the serialized JSON in a TextContent block.” The implementation preserves the value without wrapping scalars and mirrors structured values into text by default.
 

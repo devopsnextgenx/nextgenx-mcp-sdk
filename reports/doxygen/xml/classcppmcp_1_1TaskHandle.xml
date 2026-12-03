@@ -1,0 +1,246 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1TaskHandle" kind="class" language="C++" prot="public">
+    <compoundname>cppmcp::TaskHandle</compoundname>
+    <includes refid="client_2tasks_8hpp" local="no">tasks.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classcppmcp_1_1TaskHandle_1a41f5038417bd596b078bf1dd71ec836b" prot="public" static="no">
+        <type>std::function&lt; nlohmann::json(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+        <definition>using cppmcp::TaskHandle::Request =  std::function&lt;nlohmann::json(const std::string&amp;, const nlohmann::json&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>Request</name>
+        <qualifiedname>cppmcp::TaskHandle::Request</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="17" column="5" bodyfile="cppmcp/client/tasks.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classcppmcp_1_1TaskHandle_1a8887c70d8398e1aeed31b625c3f6bf6d" prot="public" static="no">
+        <type>std::function&lt; nlohmann::json(<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;, <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;)&gt;</type>
+        <definition>using cppmcp::TaskHandle::InputHandler =  std::function&lt;nlohmann::json(const std::string&amp;, const nlohmann::json&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>InputHandler</name>
+        <qualifiedname>cppmcp::TaskHandle::InputHandler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="19" column="5" bodyfile="cppmcp/client/tasks.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1TaskHandle_1a88be5f0df67dd599fab8348032e5a6c4" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::TaskHandle::id_</definition>
+        <argsstring></argsstring>
+        <name>id_</name>
+        <qualifiedname>cppmcp::TaskHandle::id_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="32" column="17" bodyfile="cppmcp/client/tasks.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1TaskHandle_1abacdc80f19e972342cf0a6d06eb70141" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1TaskHandle_1a41f5038417bd596b078bf1dd71ec836b" kindref="member">Request</ref></type>
+        <definition>Request cppmcp::TaskHandle::request_</definition>
+        <argsstring></argsstring>
+        <name>request_</name>
+        <qualifiedname>cppmcp::TaskHandle::request_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="33" column="13" bodyfile="cppmcp/client/tasks.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1TaskHandle_1a6ee4a692bb91bb9ecd6796c2273de8e1" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1TaskHandle_1a8887c70d8398e1aeed31b625c3f6bf6d" kindref="member">InputHandler</ref></type>
+        <definition>InputHandler cppmcp::TaskHandle::input_handler_</definition>
+        <argsstring></argsstring>
+        <name>input_handler_</name>
+        <qualifiedname>cppmcp::TaskHandle::input_handler_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="34" column="18" bodyfile="cppmcp/client/tasks.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1TaskHandle_1a8c01cd70c67f59924d81dba7328bf670" prot="private" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::TaskHandle::poll_interval_</definition>
+        <argsstring></argsstring>
+        <name>poll_interval_</name>
+        <qualifiedname>cppmcp::TaskHandle::poll_interval_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="35" column="31" bodyfile="cppmcp/client/tasks.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classcppmcp_1_1TaskHandle_1a5db1c99e2c94b26278f3838c85cdb618" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">class</ref></type>
+        <definition>friend class Client</definition>
+        <argsstring></argsstring>
+        <name>Client</name>
+        <qualifiedname>cppmcp::TaskHandle::Client</qualifiedname>
+        <param>
+          <type><ref refid="classcppmcp_1_1Client" kindref="compound">Client</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="37" column="18" bodyfile="cppmcp/client/tasks.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1TaskHandle_1aaf3c9e3dfbaf0682880a1ba99924267e" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> std::string &amp;</type>
+        <definition>const std::string &amp; cppmcp::TaskHandle::id</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>id</name>
+        <qualifiedname>cppmcp::TaskHandle::id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="22" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1TaskHandle_1a96118fd76d0d2ae6ccba3b5e6f8a98f4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::TaskHandle::poll</definition>
+        <argsstring>() const</argsstring>
+        <name>poll</name>
+        <qualifiedname>cppmcp::TaskHandle::poll</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="23" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1TaskHandle_1aa7a7317eae7daa820d7805896984bad9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::TaskHandle::wait</definition>
+        <argsstring>(std::chrono::milliseconds timeout) const</argsstring>
+        <name>wait</name>
+        <qualifiedname>cppmcp::TaskHandle::wait</qualifiedname>
+        <param>
+          <type>std::chrono::milliseconds</type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="24" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1TaskHandle_1a0d98af91229e308b3d6fa6bc9e3f3f23" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::TaskHandle::update</definition>
+        <argsstring>(const nlohmann::json &amp;input_responses) const</argsstring>
+        <name>update</name>
+        <qualifiedname>cppmcp::TaskHandle::update</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>input_responses</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="25" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1TaskHandle_1af2f2af1dcec643a817c414c5b29bb6f7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::TaskHandle::cancel</definition>
+        <argsstring>() const</argsstring>
+        <name>cancel</name>
+        <qualifiedname>cppmcp::TaskHandle::cancel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="26" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classcppmcp_1_1TaskHandle_1ae94e8507858ef5b6234b870ffee52cb5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::TaskHandle::TaskHandle</definition>
+        <argsstring>(std::string id, Request request, InputHandler input_handler, std::chrono::milliseconds poll_interval)</argsstring>
+        <name>TaskHandle</name>
+        <qualifiedname>cppmcp::TaskHandle::TaskHandle</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1TaskHandle_1a41f5038417bd596b078bf1dd71ec836b" kindref="member">Request</ref></type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1TaskHandle_1a8887c70d8398e1aeed31b625c3f6bf6d" kindref="member">InputHandler</ref></type>
+          <declname>input_handler</declname>
+        </param>
+        <param>
+          <type>std::chrono::milliseconds</type>
+          <declname>poll_interval</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client/tasks.hpp" line="29" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/tasks.hpp" line="15" column="1" bodyfile="cppmcp/client/tasks.hpp" bodystart="15" bodyend="38"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1TaskHandle_1af2f2af1dcec643a817c414c5b29bb6f7" prot="public" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>cancel</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1a5db1c99e2c94b26278f3838c85cdb618" prot="private" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>Client</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1aaf3c9e3dfbaf0682880a1ba99924267e" prot="public" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>id</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1a88be5f0df67dd599fab8348032e5a6c4" prot="private" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>id_</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1a6ee4a692bb91bb9ecd6796c2273de8e1" prot="private" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>input_handler_</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1a8887c70d8398e1aeed31b625c3f6bf6d" prot="public" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>InputHandler</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1a96118fd76d0d2ae6ccba3b5e6f8a98f4" prot="public" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>poll</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1a8c01cd70c67f59924d81dba7328bf670" prot="private" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>poll_interval_</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1a41f5038417bd596b078bf1dd71ec836b" prot="public" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>Request</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1abacdc80f19e972342cf0a6d06eb70141" prot="private" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>request_</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1ae94e8507858ef5b6234b870ffee52cb5" prot="private" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>TaskHandle</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1a0d98af91229e308b3d6fa6bc9e3f3f23" prot="public" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>update</name></member>
+      <member refid="classcppmcp_1_1TaskHandle_1aa7a7317eae7daa820d7805896984bad9" prot="public" virt="non-virtual"><scope>cppmcp::TaskHandle</scope><name>wait</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

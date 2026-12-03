@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_4897244021e096b94da468232155251c" kind="dir">
+    <compoundname>cppmcp/apps/host</compoundname>
+    <innerfile refid="bridge_8hpp">bridge.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/host/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1HmacRequestStateCodec" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>cppmcp::core::HmacRequestStateCodec</compoundname>
+    <basecompoundref refid="classcppmcp_1_1core_1_1IRequestStateCodec" prot="public" virt="non-virtual">cppmcp::core::IRequestStateCodec</basecompoundref>
+    <includes refid="request__state_8hpp" local="no">request_state.hpp</includes>
+    <innerclass refid="structcppmcp_1_1core_1_1HmacRequestStateCodec_1_1Key" prot="private">cppmcp::core::HmacRequestStateCodec::Key</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2e09a1fd2d62a2b0851a8182f2c9bc1f" prot="public" static="no">
+        <type>std::function&lt; std::chrono::system_clock::time_point()&gt;</type>
+        <definition>using cppmcp::core::HmacRequestStateCodec::Clock =  std::function&lt;std::chrono::system_clock::time_point()&gt;</definition>
+        <argsstring></argsstring>
+        <name>Clock</name>
+        <qualifiedname>cppmcp::core::HmacRequestStateCodec::Clock</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="52" column="5" bodyfile="cppmcp/core/request_state.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2838fecc20268a3b1f530c47de33569c" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; Key &gt;</type>
+        <definition>std::vector&lt;Key&gt; cppmcp::core::HmacRequestStateCodec::keys_</definition>
+        <argsstring></argsstring>
+        <name>keys_</name>
+        <qualifiedname>cppmcp::core::HmacRequestStateCodec::keys_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="68" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2d66eedf0b10a5837cf5f97b56dd0d76" prot="private" static="no" mutable="no">
+        <type>std::chrono::seconds</type>
+        <definition>std::chrono::seconds cppmcp::core::HmacRequestStateCodec::ttl_</definition>
+        <argsstring></argsstring>
+        <name>ttl_</name>
+        <qualifiedname>cppmcp::core::HmacRequestStateCodec::ttl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="69" column="26" bodyfile="cppmcp/core/request_state.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a9b556753f1680e0a02ea7a96f5c935f4" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::HmacRequestStateCodec::max_token_bytes_</definition>
+        <argsstring></argsstring>
+        <name>max_token_bytes_</name>
+        <qualifiedname>cppmcp::core::HmacRequestStateCodec::max_token_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="70" column="17" bodyfile="cppmcp/core/request_state.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classcppmcp_1_1core_1_1HmacRequestStateCodec_1ad593e22a88ab5b8ed155ccbc2e161d15" prot="private" static="no" mutable="no">
+        <type><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2e09a1fd2d62a2b0851a8182f2c9bc1f" kindref="member">Clock</ref></type>
+        <definition>Clock cppmcp::core::HmacRequestStateCodec::clock_</definition>
+        <argsstring></argsstring>
+        <name>clock_</name>
+        <qualifiedname>cppmcp::core::HmacRequestStateCodec::clock_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="71" column="11" bodyfile="cppmcp/core/request_state.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a00a6be41115e15e4f35bdcc53114caf5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>cppmcp::core::HmacRequestStateCodec::HmacRequestStateCodec</definition>
+        <argsstring>(std::vector&lt; RequestStateKey &gt; keys, std::chrono::seconds ttl=std::chrono::minutes(10), std::size_t max_token_bytes=8192, Clock clock={})</argsstring>
+        <name>HmacRequestStateCodec</name>
+        <qualifiedname>cppmcp::core::HmacRequestStateCodec::HmacRequestStateCodec</qualifiedname>
+        <param>
+          <type>std::vector&lt; <ref refid="structcppmcp_1_1core_1_1RequestStateKey" kindref="compound">RequestStateKey</ref> &gt;</type>
+          <declname>keys</declname>
+        </param>
+        <param>
+          <type>std::chrono::seconds</type>
+          <declname>ttl</declname>
+          <defval>std::chrono::minutes(10)</defval>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>max_token_bytes</declname>
+          <defval>8192</defval>
+        </param>
+        <param>
+          <type><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2e09a1fd2d62a2b0851a8182f2c9bc1f" kindref="member">Clock</ref></type>
+          <declname>clock</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="54" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a8dc11165a8315c51223b43974720fb87" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::HmacRequestStateCodec::issue</definition>
+        <argsstring>(const RequestStateBinding &amp;binding) const override</argsstring>
+        <name>issue</name>
+        <qualifiedname>cppmcp::core::HmacRequestStateCodec::issue</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1IRequestStateCodec_1abdea8177cd5caa50172aaf49754a5d36">issue</reimplements>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref> &amp;</type>
+          <declname>binding</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="58" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1HmacRequestStateCodec_1acd3a6c31b136c40f301d14514aa5d55f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="structcppmcp_1_1core_1_1RequestStateClaims" kindref="compound">RequestStateClaims</ref></type>
+        <definition>RequestStateClaims cppmcp::core::HmacRequestStateCodec::verify</definition>
+        <argsstring>(std::string_view token, const RequestStateBinding &amp;expected) const override</argsstring>
+        <name>verify</name>
+        <qualifiedname>cppmcp::core::HmacRequestStateCodec::verify</qualifiedname>
+        <reimplements refid="classcppmcp_1_1core_1_1IRequestStateCodec_1aca74833097a7975bfb78cfda9f323231">verify</reimplements>
+        <param>
+          <type>std::string_view</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref> &amp;</type>
+          <declname>expected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/request_state.hpp" line="59" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>cppmcp::core::HmacRequestStateCodec</label>
+        <link refid="classcppmcp_1_1core_1_1HmacRequestStateCodec"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::core::IRequestStateCodec</label>
+        <link refid="classcppmcp_1_1core_1_1IRequestStateCodec"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::core::HmacRequestStateCodec</label>
+        <link refid="classcppmcp_1_1core_1_1HmacRequestStateCodec"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::core::IRequestStateCodec</label>
+        <link refid="classcppmcp_1_1core_1_1IRequestStateCodec"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/core/request_state.hpp" line="50" column="1" bodyfile="cppmcp/core/request_state.hpp" bodystart="50" bodyend="72"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2e09a1fd2d62a2b0851a8182f2c9bc1f" prot="public" virt="non-virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>Clock</name></member>
+      <member refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1ad593e22a88ab5b8ed155ccbc2e161d15" prot="private" virt="non-virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>clock_</name></member>
+      <member refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a00a6be41115e15e4f35bdcc53114caf5" prot="public" virt="non-virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>HmacRequestStateCodec</name></member>
+      <member refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a8dc11165a8315c51223b43974720fb87" prot="public" virt="virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>issue</name></member>
+      <member refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2838fecc20268a3b1f530c47de33569c" prot="private" virt="non-virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>keys_</name></member>
+      <member refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a9b556753f1680e0a02ea7a96f5c935f4" prot="private" virt="non-virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>max_token_bytes_</name></member>
+      <member refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2d66eedf0b10a5837cf5f97b56dd0d76" prot="private" virt="non-virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>ttl_</name></member>
+      <member refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1acd3a6c31b136c40f301d14514aa5d55f" prot="public" virt="virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>verify</name></member>
+      <member refid="classcppmcp_1_1core_1_1IRequestStateCodec_1a24f589fd37cd578686962564f323955c" prot="public" virt="virtual"><scope>cppmcp::core::HmacRequestStateCodec</scope><name>~IRequestStateCodec</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

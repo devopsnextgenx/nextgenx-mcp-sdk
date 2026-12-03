@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1ClientOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::ClientOptions</compoundname>
+    <includes refid="client_8hpp" local="no">client.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1ClientOptions_1af912bbfa4b57cbfa1ccb736f9de74f59" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ClientOptions::enable_tasks</definition>
+        <argsstring></argsstring>
+        <name>enable_tasks</name>
+        <qualifiedname>cppmcp::ClientOptions::enable_tasks</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="37" column="10" bodyfile="cppmcp/client.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ClientOptions_1aebd93b99e0b96195a96987fcf3400509" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a415f84faf59ee36bb9468e232358ce2e" kindref="member">SamplingHandler</ref></type>
+        <definition>SamplingHandler cppmcp::ClientOptions::sampling_handler</definition>
+        <argsstring></argsstring>
+        <name>sampling_handler</name>
+        <qualifiedname>cppmcp::ClientOptions::sampling_handler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="38" column="21" bodyfile="cppmcp/client.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ClientOptions_1a76326e5c88d3ac69d45ba8d48020a06f" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="classcppmcp_1_1ISamplingApprover" kindref="compound">ISamplingApprover</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;ISamplingApprover&gt; cppmcp::ClientOptions::sampling_approver</definition>
+        <argsstring></argsstring>
+        <name>sampling_approver</name>
+        <qualifiedname>cppmcp::ClientOptions::sampling_approver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="39" column="21" bodyfile="cppmcp/client.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ClientOptions_1af594c4187f9c5c3c4233fa37e02732dc" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::ClientOptions::sampling_tools</definition>
+        <argsstring></argsstring>
+        <name>sampling_tools</name>
+        <qualifiedname>cppmcp::ClientOptions::sampling_tools</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="40" column="10" bodyfile="cppmcp/client.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ClientOptions_1a202cff0bdc2ef6068fe58aedf75511c8" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1SamplingLimits" kindref="compound">SamplingLimits</ref></type>
+        <definition>SamplingLimits cppmcp::ClientOptions::sampling_limits</definition>
+        <argsstring></argsstring>
+        <name>sampling_limits</name>
+        <qualifiedname>cppmcp::ClientOptions::sampling_limits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="41" column="20" bodyfile="cppmcp/client.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1ClientOptions_1a2cf9cf0fa01a8be05f68487b10e27430" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a8bb8b8f565c351e9a06f791c88a6876f" kindref="member">RootsProvider</ref></type>
+        <definition>RootsProvider cppmcp::ClientOptions::roots_provider</definition>
+        <argsstring></argsstring>
+        <name>roots_provider</name>
+        <qualifiedname>cppmcp::ClientOptions::roots_provider</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/client.hpp" line="42" column="19" bodyfile="cppmcp/client.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::ClientOptions</label>
+        <link refid="structcppmcp_1_1ClientOptions"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>sampling_limits</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::SamplingLimits</label>
+        <link refid="structcppmcp_1_1SamplingLimits"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/client.hpp" line="36" column="1" bodyfile="cppmcp/client.hpp" bodystart="36" bodyend="43"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1ClientOptions_1af912bbfa4b57cbfa1ccb736f9de74f59" prot="public" virt="non-virtual"><scope>cppmcp::ClientOptions</scope><name>enable_tasks</name></member>
+      <member refid="structcppmcp_1_1ClientOptions_1a2cf9cf0fa01a8be05f68487b10e27430" prot="public" virt="non-virtual"><scope>cppmcp::ClientOptions</scope><name>roots_provider</name></member>
+      <member refid="structcppmcp_1_1ClientOptions_1a76326e5c88d3ac69d45ba8d48020a06f" prot="public" virt="non-virtual"><scope>cppmcp::ClientOptions</scope><name>sampling_approver</name></member>
+      <member refid="structcppmcp_1_1ClientOptions_1aebd93b99e0b96195a96987fcf3400509" prot="public" virt="non-virtual"><scope>cppmcp::ClientOptions</scope><name>sampling_handler</name></member>
+      <member refid="structcppmcp_1_1ClientOptions_1a202cff0bdc2ef6068fe58aedf75511c8" prot="public" virt="non-virtual"><scope>cppmcp::ClientOptions</scope><name>sampling_limits</name></member>
+      <member refid="structcppmcp_1_1ClientOptions_1af594c4187f9c5c3c4233fa37e02732dc" prot="public" virt="non-virtual"><scope>cppmcp::ClientOptions</scope><name>sampling_tools</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

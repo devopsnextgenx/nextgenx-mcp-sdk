@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1auth_1_1ITokenVerifier" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::auth::ITokenVerifier</compoundname>
+    <derivedcompoundref refid="classcppmcp_1_1auth_1_1IntrospectionVerifier" prot="public" virt="non-virtual">cppmcp::auth::IntrospectionVerifier</derivedcompoundref>
+    <derivedcompoundref refid="classcppmcp_1_1auth_1_1JwtVerifier" prot="public" virt="non-virtual">cppmcp::auth::JwtVerifier</derivedcompoundref>
+    <derivedcompoundref refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator" prot="public" virt="non-virtual">cppmcp::auth::StaticBearerAuthenticator</derivedcompoundref>
+    <includes refid="auth__context_8hpp" local="no">auth_context.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1ITokenVerifier_1a4103707d0c39f6d78036f7cd901aa0d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::auth::ITokenVerifier::~ITokenVerifier</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ITokenVerifier</name>
+        <qualifiedname>cppmcp::auth::ITokenVerifier::~ITokenVerifier</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="34" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1auth_1_1ITokenVerifier_1a5dd93b16689c0f7eb70999197bebbda0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structcppmcp_1_1auth_1_1AuthContext" kindref="compound">AuthContext</ref></type>
+        <definition>virtual AuthContext cppmcp::auth::ITokenVerifier::verify</definition>
+        <argsstring>(std::string_view token, std::string_view resource) const =0</argsstring>
+        <name>verify</name>
+        <qualifiedname>cppmcp::auth::ITokenVerifier::verify</qualifiedname>
+        <reimplementedby refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator_1add8ac0fa0db4ecb3d0a9750cf2d61581">verify</reimplementedby>
+        <reimplementedby refid="classcppmcp_1_1auth_1_1IntrospectionVerifier_1a162c273d04220dd58cc106e2479b946b">verify</reimplementedby>
+        <reimplementedby refid="classcppmcp_1_1auth_1_1JwtVerifier_1aac61fa882236c4d54933a40eb13722f0">verify</reimplementedby>
+        <param>
+          <type>std::string_view</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/auth_context.hpp" line="35" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>cppmcp::auth::ITokenVerifier</label>
+        <link refid="classcppmcp_1_1auth_1_1ITokenVerifier"/>
+      </node>
+      <node id="2">
+        <label>cppmcp::auth::IntrospectionVerifier</label>
+        <link refid="classcppmcp_1_1auth_1_1IntrospectionVerifier"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>cppmcp::auth::JwtVerifier</label>
+        <link refid="classcppmcp_1_1auth_1_1JwtVerifier"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>cppmcp::auth::StaticBearerAuthenticator</label>
+        <link refid="classcppmcp_1_1auth_1_1StaticBearerAuthenticator"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="cppmcp/auth/auth_context.hpp" line="32" column="1" bodyfile="cppmcp/auth/auth_context.hpp" bodystart="32" bodyend="37"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1auth_1_1ITokenVerifier_1a5dd93b16689c0f7eb70999197bebbda0" prot="public" virt="pure-virtual"><scope>cppmcp::auth::ITokenVerifier</scope><name>verify</name></member>
+      <member refid="classcppmcp_1_1auth_1_1ITokenVerifier_1a4103707d0c39f6d78036f7cd901aa0d6" prot="public" virt="virtual"><scope>cppmcp::auth::ITokenVerifier</scope><name>~ITokenVerifier</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

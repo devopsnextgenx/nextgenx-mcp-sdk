@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1auth_1_1JwtVerifierOptions" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::auth::JwtVerifierOptions</compoundname>
+    <includes refid="jwt__verifier_8hpp" local="no">jwt_verifier.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a09e0131cded0d7a44b93724adacd45ba" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::auth::JwtVerifierOptions::issuers</definition>
+        <argsstring></argsstring>
+        <name>issuers</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::issuers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="15" column="17" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a7f2434e3e30ae6f85be6bbe59811ed64" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::auth::JwtVerifierOptions::accepted_audiences</definition>
+        <argsstring></argsstring>
+        <name>accepted_audiences</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::accepted_audiences</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="16" column="17" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a6d5033ef0317aeef86657a3a9a931231" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::auth::JwtVerifierOptions::jwks_uri</definition>
+        <argsstring></argsstring>
+        <name>jwks_uri</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::jwks_uri</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="17" column="17" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a98e6ec0fa29dee1dd6b912b12899646c" prot="public" static="no" mutable="no">
+        <type>std::chrono::seconds</type>
+        <definition>std::chrono::seconds cppmcp::auth::JwtVerifierOptions::clock_skew</definition>
+        <argsstring></argsstring>
+        <name>clock_skew</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::clock_skew</qualifiedname>
+        <initializer>{60}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="18" column="26" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="18" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ac225c22b53cdcf1804e949139e35bba2" prot="public" static="no" mutable="no">
+        <type>std::chrono::seconds</type>
+        <definition>std::chrono::seconds cppmcp::auth::JwtVerifierOptions::min_jwks_refresh</definition>
+        <argsstring></argsstring>
+        <name>min_jwks_refresh</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::min_jwks_refresh</qualifiedname>
+        <initializer>{10}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="19" column="26" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="19" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ab12695a67efd750aae5e54c6d00293e0" prot="public" static="no" mutable="no">
+        <type>std::chrono::seconds</type>
+        <definition>std::chrono::seconds cppmcp::auth::JwtVerifierOptions::stale_key_grace</definition>
+        <argsstring></argsstring>
+        <name>stale_key_grace</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::stale_key_grace</qualifiedname>
+        <initializer>{300}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="20" column="26" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="20" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a392d149c7ed3f1b11f0cf298c6267f7e" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::auth::JwtVerifierOptions::max_token_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_token_bytes</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::max_token_bytes</qualifiedname>
+        <initializer>= 16 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="21" column="17" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0c0c243712963e6b60374b5cd14db01a" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::auth::JwtVerifierOptions::require_subject</definition>
+        <argsstring></argsstring>
+        <name>require_subject</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::require_subject</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">true</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="22" column="10" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0d40f2536b5434d142b8415db58803b5" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::auth::JwtVerifierOptions::require_access_token_type</definition>
+        <argsstring></argsstring>
+        <name>require_access_token_type</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::require_access_token_type</qualifiedname>
+        <initializer>= <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="23" column="10" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0d2b599ade0d23a6d98d3c15b3f215e0" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::auth::JwtVerifierOptions::allowed_algorithms</definition>
+        <argsstring></argsstring>
+        <name>allowed_algorithms</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::allowed_algorithms</qualifiedname>
+        <initializer>{&quot;RS256&quot;, &quot;PS256&quot;, &quot;ES256&quot;, &quot;EdDSA&quot;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="24" column="17" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ada1dfc7878883cec3686946234bc1eb9" prot="public" static="no" mutable="no">
+        <type><ref refid="structcppmcp_1_1net_1_1NetworkPolicy" kindref="compound">net::NetworkPolicy</ref></type>
+        <definition>net::NetworkPolicy cppmcp::auth::JwtVerifierOptions::network_policy</definition>
+        <argsstring></argsstring>
+        <name>network_policy</name>
+        <qualifiedname>cppmcp::auth::JwtVerifierOptions::network_policy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/auth/jwt_verifier.hpp" line="25" column="24" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>cppmcp::auth::JwtVerifierOptions</label>
+        <link refid="structcppmcp_1_1auth_1_1JwtVerifierOptions"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>network_policy</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp::net::NetworkPolicy</label>
+        <link refid="structcppmcp_1_1net_1_1NetworkPolicy"/>
+      </node>
+    </collaborationgraph>
+    <location file="cppmcp/auth/jwt_verifier.hpp" line="14" column="1" bodyfile="cppmcp/auth/jwt_verifier.hpp" bodystart="14" bodyend="26"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a7f2434e3e30ae6f85be6bbe59811ed64" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>accepted_audiences</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0d2b599ade0d23a6d98d3c15b3f215e0" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>allowed_algorithms</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a98e6ec0fa29dee1dd6b912b12899646c" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>clock_skew</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a09e0131cded0d7a44b93724adacd45ba" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>issuers</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a6d5033ef0317aeef86657a3a9a931231" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>jwks_uri</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a392d149c7ed3f1b11f0cf298c6267f7e" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>max_token_bytes</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ac225c22b53cdcf1804e949139e35bba2" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>min_jwks_refresh</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ada1dfc7878883cec3686946234bc1eb9" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>network_policy</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0d40f2536b5434d142b8415db58803b5" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>require_access_token_type</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1a0c0c243712963e6b60374b5cd14db01a" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>require_subject</name></member>
+      <member refid="structcppmcp_1_1auth_1_1JwtVerifierOptions_1ab12695a67efd750aae5e54c6d00293e0" prot="public" virt="non-virtual"><scope>cppmcp::auth::JwtVerifierOptions</scope><name>stale_key_grace</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,17 @@
+<map id="cppmcp/auth/scope_authorization.hpp" name="cppmcp/auth/scope_authorization.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="153,5,423,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,56,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="245,33,70,81,69,76,243,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="81,79,167,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="263,33,164,76,162,71,261,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="192,79,235,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="278,33,237,71,234,67,274,29"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="259,79,317,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="291,31,291,65,285,65,285,31"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="342,79,439,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="306,28,364,68,361,73,303,33"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="463,79,526,104"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="322,28,451,72,449,77,320,33"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="551,79,697,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="343,28,557,73,556,78,341,33"/>
+</map>

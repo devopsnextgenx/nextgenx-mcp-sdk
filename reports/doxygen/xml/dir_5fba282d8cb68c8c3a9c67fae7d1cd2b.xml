@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_5fba282d8cb68c8c3a9c67fae7d1cd2b" kind="dir">
+    <compoundname>cppmcp/client</compoundname>
+    <innerfile refid="oauth__metadata_8hpp">oauth_metadata.hpp</innerfile>
+    <innerfile refid="oauth__provider_8hpp">oauth_provider.hpp</innerfile>
+    <innerfile refid="client_2tasks_8hpp">tasks.hpp</innerfile>
+    <innerfile refid="token__store__adapters_8hpp">token_store_adapters.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/client/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1Server_1_1CompiledToolSchemas" kind="struct" language="C++" prot="private">
+    <compoundname>cppmcp::Server::CompiledToolSchemas</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1Server_1_1CompiledToolSchemas_1a625daa5a2340490b203addd2847ecbcb" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1core_1_1ICompiledSchema" kindref="compound">core::ICompiledSchema</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const core::ICompiledSchema&gt; cppmcp::Server::CompiledToolSchemas::input</definition>
+        <argsstring></argsstring>
+        <name>input</name>
+        <qualifiedname>cppmcp::Server::CompiledToolSchemas::input</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="327" column="25" bodyfile="cppmcp/server.hpp" bodystart="327" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1Server_1_1CompiledToolSchemas_1ac20ff08ba868aea4765b39dcf5e044f5" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1core_1_1ICompiledSchema" kindref="compound">core::ICompiledSchema</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const core::ICompiledSchema&gt; cppmcp::Server::CompiledToolSchemas::output</definition>
+        <argsstring></argsstring>
+        <name>output</name>
+        <qualifiedname>cppmcp::Server::CompiledToolSchemas::output</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="328" column="25" bodyfile="cppmcp/server.hpp" bodystart="328" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="326" column="5" bodyfile="cppmcp/server.hpp" bodystart="326" bodyend="329"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1Server_1_1CompiledToolSchemas_1a625daa5a2340490b203addd2847ecbcb" prot="public" virt="non-virtual"><scope>cppmcp::Server::CompiledToolSchemas</scope><name>input</name></member>
+      <member refid="structcppmcp_1_1Server_1_1CompiledToolSchemas_1ac20ff08ba868aea4765b39dcf5e044f5" prot="public" virt="non-virtual"><scope>cppmcp::Server::CompiledToolSchemas</scope><name>output</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1UriTemplate_1_1Part" kind="struct" language="C++" prot="private">
+    <compoundname>cppmcp::core::UriTemplate::Part</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1UriTemplate_1_1Part_1a7cc13515c62c42ee4c103057681eb424" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::core::UriTemplate::Part::literal</definition>
+        <argsstring></argsstring>
+        <name>literal</name>
+        <qualifiedname>cppmcp::core::UriTemplate::Part::literal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="37" column="21" bodyfile="cppmcp/core/uri_template.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1UriTemplate_1_1Part_1a6717209a234c002bc5e51a033ce2918a" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; Expression &gt;</type>
+        <definition>std::optional&lt;Expression&gt; cppmcp::core::UriTemplate::Part::expression</definition>
+        <argsstring></argsstring>
+        <name>expression</name>
+        <qualifiedname>cppmcp::core::UriTemplate::Part::expression</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/uri_template.hpp" line="38" column="23" bodyfile="cppmcp/core/uri_template.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/uri_template.hpp" line="36" column="5" bodyfile="cppmcp/core/uri_template.hpp" bodystart="36" bodyend="39"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1UriTemplate_1_1Part_1a6717209a234c002bc5e51a033ce2918a" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate::Part</scope><name>expression</name></member>
+      <member refid="structcppmcp_1_1core_1_1UriTemplate_1_1Part_1a7cc13515c62c42ee4c103057681eb424" prot="public" virt="non-virtual"><scope>cppmcp::core::UriTemplate::Part</scope><name>literal</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

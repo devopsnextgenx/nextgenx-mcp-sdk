@@ -1,0 +1,26 @@
+var structcppmcp_1_1client_1_1OAuthProviderOptions =
+[
+    [ "allow_insecure_loopback", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#ad0dae5ac89f8674b72b75c57d998709a", null ],
+    [ "authorization_server_selector", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a64eaef13fc5ae4b0ac0b3e7e0b463c3b", null ],
+    [ "cimd_url", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a5a7a31b4afe8f9a06aaf6937bf35ffb5", null ],
+    [ "client_id", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a836599ae38fe36dd6273f78efbda418f", null ],
+    [ "client_name", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#aa2c6e814c2e752dabd04f675332a20a8", null ],
+    [ "client_secret", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a50b437b2d9d7eb792c74ee9d38dacee3", null ],
+    [ "client_secret_auth_method", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a603d92bbb48b7a0e33477099b817a792", null ],
+    [ "enable_dcr", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#aae2f01f1c8f288dc4b341258ac918a5e", null ],
+    [ "event_handler", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#ab1227eb9b1c7b7ea947c939c42731a4d", null ],
+    [ "grant_type", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#aa54437eb5cea6ce08dcab664b3fa2521", null ],
+    [ "launcher", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a323d2faccb534e008d4648079c8c5cc0", null ],
+    [ "network_policy", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a9b1402a7fb9dfeee5afad0d06a13c65c", null ],
+    [ "private_key_algorithm", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a7f4bb8ebba811099be192d57f348da45", null ],
+    [ "private_key_file", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a10357b2dfae214d2155dd68ae1d5a25b", null ],
+    [ "private_key_kid", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a9a1adde97c547d4091128b0b100c6094", null ],
+    [ "redirect_port", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a17a34677541c45cbe208494d3e57a305", null ],
+    [ "registration_prompt", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#aae40880c2bd3cf74af3c0ad30c95badd", null ],
+    [ "registrations", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a96c1f36302fa8e9f8b0cfa48d8acc68c", null ],
+    [ "requested_scopes", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a76ec679f697609ba19dc7fb66fb37b50", null ],
+    [ "resource_url", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#ab58ae1b8fc1913ad1e266ba0a9ebc478", null ],
+    [ "step_up_limit", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a9ad18c44127def151e79dfa6803793b8", null ],
+    [ "token_store", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#a0400b48b66163d8fd45d9563e159b4a9", null ],
+    [ "user_agent_launcher", "structcppmcp_1_1client_1_1OAuthProviderOptions.html#af1e9ec5588346e99c42370b67407d1dd", null ]
+];

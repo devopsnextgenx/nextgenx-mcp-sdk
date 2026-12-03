@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['accepted_5faudiences_0',['accepted_audiences',['../structcppmcp_1_1auth_1_1JwtVerifierOptions.html#a7f2434e3e30ae6f85be6bbe59811ed64',1,'cppmcp::auth::JwtVerifierOptions']]],
+  ['access_5ftoken_1',['access_token',['../structcppmcp_1_1auth_1_1ExchangedToken.html#a48737f3f6331b1da417ba5a2ef5e44c7',1,'cppmcp::auth::ExchangedToken::access_token'],['../structcppmcp_1_1client_1_1OAuthToken.html#ac9dfae917c231131cca06fd6b30f1d4b',1,'cppmcp::client::OAuthToken::access_token']]],
+  ['allow_5fhttp_5floopback_2',['allow_http_loopback',['../structcppmcp_1_1net_1_1NetworkPolicy.html#a75c7654de417ccb499c0647761dc4704',1,'cppmcp::net::NetworkPolicy']]],
+  ['allow_5finsecure_5floopback_3',['allow_insecure_loopback',['../structcppmcp_1_1client_1_1OAuthProviderOptions.html#ad0dae5ac89f8674b72b75c57d998709a',1,'cppmcp::client::OAuthProviderOptions']]],
+  ['allow_5finsecure_5fremote_4',['allow_insecure_remote',['../structcppmcp_1_1transport_1_1HttpOptions.html#a8cc185b76bf7357f8e157c06180d15cc',1,'cppmcp::transport::HttpOptions']]],
+  ['allow_5fipv4_5fmapped_5',['allow_ipv4_mapped',['../structcppmcp_1_1net_1_1NetworkPolicy.html#a7c45599b09a755396a168694b5e5c65d',1,'cppmcp::net::NetworkPolicy']]],
+  ['allow_5fnon_5floopback_6',['allow_non_loopback',['../structcppmcp_1_1transport_1_1HttpOptions.html#a062017f9af8ac24ce4550b48d67d3598',1,'cppmcp::transport::HttpOptions']]],
+  ['allow_5furl_5felicitation_7',['allow_url_elicitation',['../structcppmcp_1_1Client_1_1CallToolOptions.html#afb1900f2dc6276a755be7a02a8eff608',1,'cppmcp::Client::CallToolOptions']]],
+  ['allowed_5falgorithms_8',['allowed_algorithms',['../structcppmcp_1_1auth_1_1JwtVerifierOptions.html#a0d2b599ade0d23a6d98d3c15b3f215e0',1,'cppmcp::auth::JwtVerifierOptions']]],
+  ['allowed_5fhosts_9',['allowed_hosts',['../structcppmcp_1_1net_1_1NetworkPolicy.html#a572d66bdf2e7d436e908f2ad8fbe141a',1,'cppmcp::net::NetworkPolicy::allowed_hosts'],['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a10a754600aa92c244ad696302c04acac',1,'cppmcp::transport::HttpHandlerOptions::allowed_hosts']]],
+  ['allowed_5forigins_10',['allowed_origins',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a9d5975d79477beeee657da21e9b3f0a1',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['annotations_11',['annotations',['../structcppmcp_1_1examples_1_1ResourceDefinition.html#a2facd032c6849aa391b5285ec4cf64b4',1,'cppmcp::examples::ResourceDefinition::annotations'],['../structcppmcp_1_1examples_1_1ResourceTemplateDefinition.html#af218b815471a37d4cc406ea68b9e5149',1,'cppmcp::examples::ResourceTemplateDefinition::annotations'],['../structcppmcp_1_1ToolDefinition.html#a1ca5ede1633b1cb350a3b1ca41786921',1,'cppmcp::ToolDefinition::annotations']]],
+  ['appbridge_5fmessage_5fmax_5fbytes_12',['appbridge_message_max_bytes',['../structcppmcp_1_1ServerLimits.html#aee69a0a819e2b69595cfa1610cdeac58',1,'cppmcp::ServerLimits']]],
+  ['appbridge_5frate_5flimit_13',['appbridge_rate_limit',['../structcppmcp_1_1ServerLimits.html#aaca93931568540d89f634032d75dde25',1,'cppmcp::ServerLimits']]],
+  ['apps_5femit_5fflat_5falias_14',['apps_emit_flat_alias',['../structcppmcp_1_1ServerOptions.html#a414f33d52e4a502b69c0deceff4ae206',1,'cppmcp::ServerOptions']]],
+  ['apps_5flisting_15',['apps_listing',['../structcppmcp_1_1ServerOptions.html#a5dec4407455ceb91164a5087985adc22',1,'cppmcp::ServerOptions']]],
+  ['args_16',['args',['../structcppmcp_1_1transport_1_1StdioProcessSpec.html#a383c2dc8f360a33e16a3b567d92a48af',1,'cppmcp::transport::StdioProcessSpec']]],
+  ['arguments_17',['arguments',['../structcppmcp_1_1auth_1_1RequestView.html#abcfde580c02237c79a468d04449b669d',1,'cppmcp::auth::RequestView::arguments'],['../structcppmcp_1_1examples_1_1PromptDefinition.html#a31f323da839321f36ca3704275c9a88d',1,'cppmcp::examples::PromptDefinition::arguments']]],
+  ['audience_18',['audience',['../structcppmcp_1_1auth_1_1AuthContext.html#a529226caab5f4fb4500d9b8448f08486',1,'cppmcp::auth::AuthContext']]],
+  ['auth_5fprovider_19',['auth_provider',['../structcppmcp_1_1HttpClientOptions.html#a8f61711f010606d9fd125c44027ef2d6',1,'cppmcp::HttpClientOptions']]],
+  ['authenticator_20',['authenticator',['../structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a2c42f5606b694c1c8028d1e138fa338f',1,'cppmcp::transport::HttpHandlerOptions']]],
+  ['authorization_5fserver_5fselector_21',['authorization_server_selector',['../structcppmcp_1_1client_1_1OAuthProviderOptions.html#a64eaef13fc5ae4b0ac0b3e7e0b463c3b',1,'cppmcp::client::OAuthProviderOptions']]],
+  ['authorization_5fservers_22',['authorization_servers',['../structcppmcp_1_1transport_1_1OAuthResourceOptions.html#a79b96bdbea69b964500cb461253c95c7',1,'cppmcp::transport::OAuthResourceOptions']]],
+  ['available_5fdisplay_5fmodes_23',['available_display_modes',['../structcppmcp_1_1apps_1_1HostContext.html#a98162a56b9e1adc0033a93a42f0c6757',1,'cppmcp::apps::HostContext']]]
+];

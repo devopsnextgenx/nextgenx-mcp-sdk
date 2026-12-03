@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1apps_1_1HostPolicy" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::apps::HostPolicy</compoundname>
+    <includes refid="bridge_8hpp" local="no">bridge.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostPolicy_1a078b7ce4a10865165948838a06497629" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::HostPolicy::extra_csp</definition>
+        <argsstring></argsstring>
+        <name>extra_csp</name>
+        <qualifiedname>cppmcp::apps::HostPolicy::extra_csp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="105" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostPolicy_1a5ded84d44f66cb6135d81fd3deded24a" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::apps::HostPolicy::max_message_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_message_bytes</name>
+        <qualifiedname>cppmcp::apps::HostPolicy::max_message_bytes</qualifiedname>
+        <initializer>= 64 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="106" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostPolicy_1a00ec688cec38097139a393c3d3466104" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::apps::HostPolicy::message_rate_limit</definition>
+        <argsstring></argsstring>
+        <name>message_rate_limit</name>
+        <qualifiedname>cppmcp::apps::HostPolicy::message_rate_limit</qualifiedname>
+        <initializer>= 60</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="107" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostPolicy_1ac15c0f240c6c3adfabca4be0039cf4f8" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::apps::HostPolicy::message_rate_window</definition>
+        <argsstring></argsstring>
+        <name>message_rate_window</name>
+        <qualifiedname>cppmcp::apps::HostPolicy::message_rate_window</qualifiedname>
+        <initializer>{1000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="108" column="31" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="108" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostPolicy_1a6ecf7f5e8ddf28a32e7a431f294f13b1" prot="public" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds cppmcp::apps::HostPolicy::teardown_timeout</definition>
+        <argsstring></argsstring>
+        <name>teardown_timeout</name>
+        <qualifiedname>cppmcp::apps::HostPolicy::teardown_timeout</qualifiedname>
+        <initializer>{1000}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="109" column="31" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="109" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1apps_1_1HostPolicy_1a9b6735b04c060259b4f5a83c3d77c865" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; cppmcp::apps::HostPolicy::resource_allow_list</definition>
+        <argsstring></argsstring>
+        <name>resource_allow_list</name>
+        <qualifiedname>cppmcp::apps::HostPolicy::resource_allow_list</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/host/bridge.hpp" line="110" column="17" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="110" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/host/bridge.hpp" line="104" column="1" bodyfile="cppmcp/apps/host/bridge.hpp" bodystart="104" bodyend="111"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1apps_1_1HostPolicy_1a078b7ce4a10865165948838a06497629" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostPolicy</scope><name>extra_csp</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostPolicy_1a5ded84d44f66cb6135d81fd3deded24a" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostPolicy</scope><name>max_message_bytes</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostPolicy_1a00ec688cec38097139a393c3d3466104" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostPolicy</scope><name>message_rate_limit</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostPolicy_1ac15c0f240c6c3adfabca4be0039cf4f8" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostPolicy</scope><name>message_rate_window</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostPolicy_1a9b6735b04c060259b4f5a83c3d77c865" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostPolicy</scope><name>resource_allow_list</name></member>
+      <member refid="structcppmcp_1_1apps_1_1HostPolicy_1a6ecf7f5e8ddf28a32e7a431f294f13b1" prot="public" virt="non-virtual"><scope>cppmcp::apps::HostPolicy</scope><name>teardown_timeout</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

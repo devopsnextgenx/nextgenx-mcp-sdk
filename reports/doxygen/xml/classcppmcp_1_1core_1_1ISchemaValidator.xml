@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classcppmcp_1_1core_1_1ISchemaValidator" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>cppmcp::core::ISchemaValidator</compoundname>
+    <includes refid="json__schema_8hpp" local="no">json_schema.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1ISchemaValidator_1a79e1305f457ba2fbd2affb83d1a7b1d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual cppmcp::core::ISchemaValidator::~ISchemaValidator</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ISchemaValidator</name>
+        <qualifiedname>cppmcp::core::ISchemaValidator::~ISchemaValidator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="37" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classcppmcp_1_1core_1_1ISchemaValidator_1a71bf7511b292d852fbe5ce2dc2e89fbc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::shared_ptr&lt; <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="classcppmcp_1_1core_1_1ICompiledSchema" kindref="compound">ICompiledSchema</ref> &gt;</type>
+        <definition>virtual std::shared_ptr&lt; const ICompiledSchema &gt; cppmcp::core::ISchemaValidator::compile</definition>
+        <argsstring>(const nlohmann::json &amp;schema, const SchemaValidationLimits &amp;limits={}) const =0</argsstring>
+        <name>compile</name>
+        <qualifiedname>cppmcp::core::ISchemaValidator::compile</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>schema</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1core_1_1SchemaValidationLimits" kindref="compound">SchemaValidationLimits</ref> &amp;</type>
+          <declname>limits</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="38" column="29"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/json_schema.hpp" line="35" column="1" bodyfile="cppmcp/core/json_schema.hpp" bodystart="35" bodyend="41"/>
+    <listofallmembers>
+      <member refid="classcppmcp_1_1core_1_1ISchemaValidator_1a71bf7511b292d852fbe5ce2dc2e89fbc" prot="public" virt="pure-virtual"><scope>cppmcp::core::ISchemaValidator</scope><name>compile</name></member>
+      <member refid="classcppmcp_1_1core_1_1ISchemaValidator_1a79e1305f457ba2fbd2affb83d1a7b1d4" prot="public" virt="virtual"><scope>cppmcp::core::ISchemaValidator</scope><name>~ISchemaValidator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,28 @@
+var structcppmcp_1_1transport_1_1HttpHandlerOptions =
+[
+    [ "allowed_hosts", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a10a754600aa92c244ad696302c04acac", null ],
+    [ "allowed_origins", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a9d5975d79477beeee657da21e9b3f0a1", null ],
+    [ "authenticator", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a2c42f5606b694c1c8028d1e138fa338f", null ],
+    [ "failed_auth_rate_limiter", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a6d297c9f81bd3f5b2875412d8b11f8ee", null ],
+    [ "input_request_timeout", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a54d6af1bd6a2c50202f85fc7098aa138", null ],
+    [ "legacy_messages_path", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a5c4937cf5a3a25b53bc1d72e4cea2b7e", null ],
+    [ "legacy_sse_absolute_timeout", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#aa77a328119e2c42d3c7c6a06a71be0d8", null ],
+    [ "legacy_sse_enabled", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a56d0d5b2bd6e19b0956ef0a40e7a8013", null ],
+    [ "legacy_sse_endpoint_origin", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#abc6ae01053d62f68a3e991b0e3455bae", null ],
+    [ "legacy_sse_idle_timeout", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a61ccda074d583c81bfb83af93040fdd4", null ],
+    [ "legacy_sse_max_message_bytes", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a8621d82945c5b177425062449477d677", null ],
+    [ "legacy_sse_max_requests_per_second", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a484ae965baafa82921d9bf8e73d31431", null ],
+    [ "legacy_sse_max_sessions", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a4e4c59cbeaa3f7ca40be88fc9c35c6d3", null ],
+    [ "legacy_sse_only", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#ad728b9f76f3b5829eee6a1b9dc0aa56f", null ],
+    [ "legacy_sse_outbound_queue_max_bytes", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#ad98ca9caca904f965ac82fe9d08fc682", null ],
+    [ "legacy_sse_path", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#ab6199467c2fed89b207b93b09fd07b23", null ],
+    [ "max_notifications_per_request", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a34d3e73d9b6a3378d17551f5098a913b", null ],
+    [ "mode", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a0bbd75827a96fcea8f05fa50eff18b84", null ],
+    [ "notification_min_interval", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#aa69864e3c289dfa51ef17355cc0229a1", null ],
+    [ "oauth", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#abca7bd6f63f7b4d5f21f442269daacac", null ],
+    [ "path", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a8fa2ae26f66db2217e8b5da071c1cbc4", null ],
+    [ "ping_interval", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a645a86aeea7a5ab59af22c90bc7d2aa2", null ],
+    [ "request_state_subject", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#ac3b3c8a0187f4af03b38b1f2064615ba", null ],
+    [ "response_mode", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a83857f6d77591a02cdec2e216998779b", null ],
+    [ "token_verifier", "structcppmcp_1_1transport_1_1HttpHandlerOptions.html#a74ad4695a95bc0f851ee2d9f1332de09", null ]
+];

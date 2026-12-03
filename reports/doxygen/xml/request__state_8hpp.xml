@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="request__state_8hpp" kind="file" language="C++">
+    <compoundname>request_state.hpp</compoundname>
+    <includes local="no">chrono</includes>
+    <includes local="no">cstddef</includes>
+    <includes local="no">cstdint</includes>
+    <includes local="no">functional</includes>
+    <includes local="no">string</includes>
+    <includes local="no">string_view</includes>
+    <includes local="no">vector</includes>
+    <includes local="no">nlohmann/json.hpp</includes>
+    <includedby refid="server_8hpp" local="yes">cppmcp/server.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>cppmcp/core/request_state.hpp</label>
+        <link refid="request__state_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>chrono</label>
+      </node>
+      <node id="3">
+        <label>cstddef</label>
+      </node>
+      <node id="4">
+        <label>cstdint</label>
+      </node>
+      <node id="5">
+        <label>functional</label>
+      </node>
+      <node id="9">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="6">
+        <label>string</label>
+      </node>
+      <node id="7">
+        <label>string_view</label>
+      </node>
+      <node id="8">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>cppmcp/apps/host/bridge.hpp</label>
+        <link refid="bridge_8hpp"/>
+      </node>
+      <node id="3">
+        <label>cppmcp/client.hpp</label>
+        <link refid="client_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>cppmcp/client/oauth_provider.hpp</label>
+        <link refid="oauth__provider_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>cppmcp/client/token_store_adapters.hpp</label>
+        <link refid="token__store__adapters_8hpp"/>
+      </node>
+      <node id="1">
+        <label>cppmcp/core/request_state.hpp</label>
+        <link refid="request__state_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cppmcp/server.hpp</label>
+        <link refid="server_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>cppmcp/server/apps.hpp</label>
+        <link refid="server_2apps_8hpp"/>
+      </node>
+      <node id="6">
+        <label>cppmcp/server/features.hpp</label>
+        <link refid="features_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cppmcp/server/file_resource_provider.hpp</label>
+        <link refid="file__resource__provider_8hpp"/>
+      </node>
+      <node id="8">
+        <label>cppmcp/transport/http.hpp</label>
+        <link refid="http_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>cppmcp/transport/http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structcppmcp_1_1core_1_1RequestStateKey" prot="public">cppmcp::core::RequestStateKey</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1RequestStateBinding" prot="public">cppmcp::core::RequestStateBinding</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1RequestStateClaims" prot="public">cppmcp::core::RequestStateClaims</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1IRequestStateCodec" prot="public">cppmcp::core::IRequestStateCodec</innerclass>
+    <innerclass refid="classcppmcp_1_1core_1_1HmacRequestStateCodec" prot="public">cppmcp::core::HmacRequestStateCodec</innerclass>
+    <innerclass refid="structcppmcp_1_1core_1_1HmacRequestStateCodec_1_1Key" prot="private">cppmcp::core::HmacRequestStateCodec::Key</innerclass>
+    <innernamespace refid="namespacecppmcp">cppmcp</innernamespace>
+    <innernamespace refid="namespacecppmcp_1_1core">cppmcp::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;chrono&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;functional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string_view&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nlohmann/json.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacecppmcp_1_1core" kindref="compound">cppmcp::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="structcppmcp_1_1core_1_1RequestStateKey" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1RequestStateKey" kindref="compound">RequestStateKey</ref><sp/>{</highlight></codeline>
+<codeline lineno="17" refid="structcppmcp_1_1core_1_1RequestStateKey_1a3d783e58873445ef7469800b065ba7c9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateKey_1a3d783e58873445ef7469800b065ba7c9" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="18" refid="structcppmcp_1_1core_1_1RequestStateKey_1a8463d569d61b1869dfe74275a71a26d2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateKey_1a8463d569d61b1869dfe74275a71a26d2" kindref="member">secret_hex</ref>;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="structcppmcp_1_1core_1_1RequestStateBinding" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref><sp/>{</highlight></codeline>
+<codeline lineno="22" refid="structcppmcp_1_1core_1_1RequestStateBinding_1a96419d6f2cb81d32bb97e10459451acf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding_1a96419d6f2cb81d32bb97e10459451acf" kindref="member">method</ref>;</highlight></codeline>
+<codeline lineno="23" refid="structcppmcp_1_1core_1_1RequestStateBinding_1ae860f22d05e4c1866425d347a5ef3240" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding_1ae860f22d05e4c1866425d347a5ef3240" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="24" refid="structcppmcp_1_1core_1_1RequestStateBinding_1a81d3642eef2d9f6d6b2430b51a5540e5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding_1a81d3642eef2d9f6d6b2430b51a5540e5" kindref="member">params</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="25" refid="structcppmcp_1_1core_1_1RequestStateBinding_1aec706e08f59bf84c756dcc44ac20b6ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding_1aec706e08f59bf84c756dcc44ac20b6ae" kindref="member">subject</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;anonymous&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="26" refid="structcppmcp_1_1core_1_1RequestStateBinding_1a01cf19f9f90cf9b85e4b7bc7ff6c918a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding_1a01cf19f9f90cf9b85e4b7bc7ff6c918a" kindref="member">private_payload</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="27" refid="structcppmcp_1_1core_1_1RequestStateBinding_1a130f9ff82867e0ccfc3c59410837bc07" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding_1a130f9ff82867e0ccfc3c59410837bc07" kindref="member">input_request_ids</ref>;</highlight></codeline>
+<codeline lineno="28" refid="structcppmcp_1_1core_1_1RequestStateBinding_1a90321840d69b1ad2e6e6f07de9bfc132" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding_1a90321840d69b1ad2e6e6f07de9bfc132" kindref="member">round</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31" refid="structcppmcp_1_1core_1_1RequestStateClaims" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcppmcp_1_1core_1_1RequestStateClaims" kindref="compound">RequestStateClaims</ref><sp/>{</highlight></codeline>
+<codeline lineno="32" refid="structcppmcp_1_1core_1_1RequestStateClaims_1a38eafaf0b459aa560c4ed018ee388fb9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims_1a38eafaf0b459aa560c4ed018ee388fb9" kindref="member">method</ref>;</highlight></codeline>
+<codeline lineno="33" refid="structcppmcp_1_1core_1_1RequestStateClaims_1af8efd83a3b60f9f9480e2f013b1002e8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims_1af8efd83a3b60f9f9480e2f013b1002e8" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="34" refid="structcppmcp_1_1core_1_1RequestStateClaims_1a57ed9e6ac7cd5726e18d34537683c836" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims_1a57ed9e6ac7cd5726e18d34537683c836" kindref="member">subject</ref>;</highlight></codeline>
+<codeline lineno="35" refid="structcppmcp_1_1core_1_1RequestStateClaims_1a394a02f14c5dd993b08a27c44205ccc7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims_1a394a02f14c5dd993b08a27c44205ccc7" kindref="member">private_payload</ref><sp/>=<sp/>nlohmann::json::object();</highlight></codeline>
+<codeline lineno="36" refid="structcppmcp_1_1core_1_1RequestStateClaims_1a2256f1ae8b31a0c37e34d37b94d81daa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims_1a2256f1ae8b31a0c37e34d37b94d81daa" kindref="member">input_request_ids</ref>;</highlight></codeline>
+<codeline lineno="37" refid="structcppmcp_1_1core_1_1RequestStateClaims_1a2a216ca1ef035992291502eb16684fc9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims_1a2a216ca1ef035992291502eb16684fc9" kindref="member">round</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="38" refid="structcppmcp_1_1core_1_1RequestStateClaims_1a8aa6981bf6d29b50f7d291287ab7cce1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::int64_t<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims_1a8aa6981bf6d29b50f7d291287ab7cce1" kindref="member">issued_at</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="39" refid="structcppmcp_1_1core_1_1RequestStateClaims_1a5f124c1e407a6c1be316f26cf69932fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::int64_t<sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims_1a5f124c1e407a6c1be316f26cf69932fd" kindref="member">expires_at</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="classcppmcp_1_1core_1_1IRequestStateCodec" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1core_1_1IRequestStateCodec" kindref="compound">IRequestStateCodec</ref><sp/>{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="44" refid="classcppmcp_1_1core_1_1IRequestStateCodec_1a24f589fd37cd578686962564f323955c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1core_1_1IRequestStateCodec_1a24f589fd37cd578686962564f323955c" kindref="member">~IRequestStateCodec</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="45" refid="classcppmcp_1_1core_1_1IRequestStateCodec_1abdea8177cd5caa50172aaf49754a5d36" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="classcppmcp_1_1core_1_1IRequestStateCodec_1abdea8177cd5caa50172aaf49754a5d36" kindref="member">issue</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">binding</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="46" refid="classcppmcp_1_1core_1_1IRequestStateCodec_1aca74833097a7975bfb78cfda9f323231" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims" kindref="compound">RequestStateClaims</ref><sp/><ref refid="classcppmcp_1_1core_1_1IRequestStateCodec_1aca74833097a7975bfb78cfda9f323231" kindref="member">verify</ref>(std::string_view<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>,</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">expected</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="classcppmcp_1_1core_1_1HmacRequestStateCodec" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec" kindref="compound">HmacRequestStateCodec</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">final</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classcppmcp_1_1core_1_1IRequestStateCodec" kindref="compound">IRequestStateCodec</ref><sp/>{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="52" refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2e09a1fd2d62a2b0851a8182f2c9bc1f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2e09a1fd2d62a2b0851a8182f2c9bc1f" kindref="member">Clock</ref><sp/>=<sp/>std::function&lt;std::chrono::system_clock::time_point()&gt;;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54" refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a00a6be41115e15e4f35bdcc53114caf5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a00a6be41115e15e4f35bdcc53114caf5" kindref="member">HmacRequestStateCodec</ref>(std::vector&lt;RequestStateKey&gt;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">keys</ref>,</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::chrono::seconds<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">ttl</ref><sp/>=<sp/>std::chrono::minutes(10),</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/>max_token_bytes<sp/>=<sp/>8192,<sp/><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2e09a1fd2d62a2b0851a8182f2c9bc1f" kindref="member">Clock</ref><sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">clock</ref><sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58" refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a8dc11165a8315c51223b43974720fb87" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a8dc11165a8315c51223b43974720fb87" kindref="member">issue</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">binding</ref>)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="59" refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1acd3a6c31b136c40f301d14514aa5d55f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structcppmcp_1_1core_1_1RequestStateClaims" kindref="compound">RequestStateClaims</ref><sp/><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1acd3a6c31b136c40f301d14514aa5d55f" kindref="member">verify</ref>(std::string_view<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">token</ref>,</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcppmcp_1_1core_1_1RequestStateBinding" kindref="compound">RequestStateBinding</ref>&amp;<sp/><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">expected</ref>)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">Key<sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/>id;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;unsigned<sp/>char&gt;<sp/>secret;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;Key&gt;<sp/>keys_;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>std::chrono::seconds<sp/>ttl_;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>max_token_bytes_;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classcppmcp_1_1core_1_1HmacRequestStateCodec_1a2e09a1fd2d62a2b0851a8182f2c9bc1f" kindref="member">Clock</ref><sp/>clock_;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>cppmcp::core</highlight></codeline>
+    </programlisting>
+    <location file="cppmcp/core/request_state.hpp"/>
+  </compounddef>
+</doxygen>

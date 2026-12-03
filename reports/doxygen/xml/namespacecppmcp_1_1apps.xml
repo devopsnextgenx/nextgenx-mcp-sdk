@@ -1,0 +1,258 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespacecppmcp_1_1apps" kind="namespace" language="C++">
+    <compoundname>cppmcp::apps</compoundname>
+    <innerclass refid="classcppmcp_1_1apps_1_1AppBridge" prot="public">cppmcp::apps::AppBridge</innerclass>
+    <innerclass refid="structcppmcp_1_1apps_1_1CspPolicy" prot="public">cppmcp::apps::CspPolicy</innerclass>
+    <innerclass refid="structcppmcp_1_1apps_1_1HostContext" prot="public">cppmcp::apps::HostContext</innerclass>
+    <innerclass refid="classcppmcp_1_1apps_1_1HostContextProvider" prot="public">cppmcp::apps::HostContextProvider</innerclass>
+    <innerclass refid="structcppmcp_1_1apps_1_1HostPolicy" prot="public">cppmcp::apps::HostPolicy</innerclass>
+    <innerclass refid="classcppmcp_1_1apps_1_1IHostActions" prot="public">cppmcp::apps::IHostActions</innerclass>
+    <innerclass refid="classcppmcp_1_1apps_1_1InMemoryViewChannel" prot="public">cppmcp::apps::InMemoryViewChannel</innerclass>
+    <innerclass refid="classcppmcp_1_1apps_1_1IUiResourceReviewer" prot="public">cppmcp::apps::IUiResourceReviewer</innerclass>
+    <innerclass refid="classcppmcp_1_1apps_1_1IViewChannel" prot="public">cppmcp::apps::IViewChannel</innerclass>
+    <innerclass refid="classcppmcp_1_1apps_1_1LintUiResourceReviewer" prot="public">cppmcp::apps::LintUiResourceReviewer</innerclass>
+    <innerclass refid="structcppmcp_1_1apps_1_1PermissionsPolicy" prot="public">cppmcp::apps::PermissionsPolicy</innerclass>
+    <innerclass refid="classcppmcp_1_1apps_1_1PipeViewChannel" prot="public">cppmcp::apps::PipeViewChannel</innerclass>
+    <innerclass refid="structcppmcp_1_1apps_1_1ToolUiMeta" prot="public">cppmcp::apps::ToolUiMeta</innerclass>
+    <innerclass refid="structcppmcp_1_1apps_1_1UiLaunch" prot="public">cppmcp::apps::UiLaunch</innerclass>
+    <innerclass refid="structcppmcp_1_1apps_1_1UiResourceMeta" prot="public">cppmcp::apps::UiResourceMeta</innerclass>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespacecppmcp_1_1apps_1af37ebf6c6765ee088a0942653b0bd5dd" prot="public" static="no" constexpr="yes" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">constexpr</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+        <definition>constexpr const char* cppmcp::apps::kUiExtensionId</definition>
+        <argsstring></argsstring>
+        <name>kUiExtensionId</name>
+        <qualifiedname>cppmcp::apps::kUiExtensionId</qualifiedname>
+        <initializer>= &quot;io.modelcontextprotocol/<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">ui&quot;</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="13" column="29" bodyfile="cppmcp/apps/apps.hpp" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacecppmcp_1_1apps_1a53b945737de10c44d7f9bc1782420459" prot="public" static="no" constexpr="yes" mutable="no">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">constexpr</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">char</ref> *</type>
+        <definition>constexpr const char* cppmcp::apps::kAppMimeType</definition>
+        <argsstring></argsstring>
+        <name>kAppMimeType</name>
+        <qualifiedname>cppmcp::apps::kAppMimeType</qualifiedname>
+        <initializer>= &quot;text/html;<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">profile</ref>=<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">mcp</ref>-<ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">app&quot;</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="14" column="29" bodyfile="cppmcp/apps/apps.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1abcaa4df2cebebc11134cc069115b4d3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::validate_csp_domain</definition>
+        <argsstring>(std::string_view domain)</argsstring>
+        <name>validate_csp_domain</name>
+        <qualifiedname>cppmcp::apps::validate_csp_domain</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>domain</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="42" column="6" declfile="cppmcp/apps/apps.hpp" declline="42" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1adbd5495c5cb168b8525403f15fd512d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::validate_csp</definition>
+        <argsstring>(const CspPolicy &amp;csp)</argsstring>
+        <name>validate_csp</name>
+        <qualifiedname>cppmcp::apps::validate_csp</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1apps_1_1CspPolicy" kindref="compound">CspPolicy</ref> &amp;</type>
+          <declname>csp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="43" column="6" declfile="cppmcp/apps/apps.hpp" declline="43" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1a999af32e866187f464f0f72c6759942b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">void</ref></type>
+        <definition>void cppmcp::apps::validate_ui_resource_meta</definition>
+        <argsstring>(const UiResourceMeta &amp;meta)</argsstring>
+        <name>validate_ui_resource_meta</name>
+        <qualifiedname>cppmcp::apps::validate_ui_resource_meta</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1apps_1_1UiResourceMeta" kindref="compound">UiResourceMeta</ref> &amp;</type>
+          <declname>meta</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="44" column="6" declfile="cppmcp/apps/apps.hpp" declline="44" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1a04c0a1d898b64f23b89e2030f0e2a319" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::build_csp</definition>
+        <argsstring>(const UiResourceMeta &amp;meta)</argsstring>
+        <name>build_csp</name>
+        <qualifiedname>cppmcp::apps::build_csp</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1apps_1_1UiResourceMeta" kindref="compound">UiResourceMeta</ref> &amp;</type>
+          <declname>meta</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="45" column="13" declfile="cppmcp/apps/apps.hpp" declline="45" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1a1cd826c94b7316a76e84e90794cbe705" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string cppmcp::apps::build_permissions_allow</definition>
+        <argsstring>(const PermissionsPolicy &amp;permissions)</argsstring>
+        <name>build_permissions_allow</name>
+        <qualifiedname>cppmcp::apps::build_permissions_allow</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1apps_1_1PermissionsPolicy" kindref="compound">PermissionsPolicy</ref> &amp;</type>
+          <declname>permissions</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="46" column="13" declfile="cppmcp/apps/apps.hpp" declline="46" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1a2ec60539d2fecc6c4b87e88094f9339c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::apps::tool_ui_meta_to_json</definition>
+        <argsstring>(const ToolUiMeta &amp;meta)</argsstring>
+        <name>tool_ui_meta_to_json</name>
+        <qualifiedname>cppmcp::apps::tool_ui_meta_to_json</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1apps_1_1ToolUiMeta" kindref="compound">ToolUiMeta</ref> &amp;</type>
+          <declname>meta</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="48" column="16" declfile="cppmcp/apps/apps.hpp" declline="48" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1aeb303f05bfc8f5dbb98782a7d0b9d600" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="structcppmcp_1_1apps_1_1ToolUiMeta" kindref="compound">ToolUiMeta</ref> &gt;</type>
+        <definition>std::optional&lt; ToolUiMeta &gt; cppmcp::apps::tool_ui_meta_from_json</definition>
+        <argsstring>(const nlohmann::json &amp;value)</argsstring>
+        <name>tool_ui_meta_from_json</name>
+        <qualifiedname>cppmcp::apps::tool_ui_meta_from_json</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="49" column="15" declfile="cppmcp/apps/apps.hpp" declline="49" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1ab90c803e5bba2ee47ea9af196ba507ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::apps::ui_resource_meta_to_json</definition>
+        <argsstring>(const UiResourceMeta &amp;meta)</argsstring>
+        <name>ui_resource_meta_to_json</name>
+        <qualifiedname>cppmcp::apps::ui_resource_meta_to_json</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> <ref refid="structcppmcp_1_1apps_1_1UiResourceMeta" kindref="compound">UiResourceMeta</ref> &amp;</type>
+          <declname>meta</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="50" column="16" declfile="cppmcp/apps/apps.hpp" declline="50" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1a31b9103058ac9986f4dacfe2762fa27a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcppmcp_1_1apps_1_1UiResourceMeta" kindref="compound">UiResourceMeta</ref></type>
+        <definition>UiResourceMeta cppmcp::apps::ui_resource_meta_from_json</definition>
+        <argsstring>(const nlohmann::json &amp;value)</argsstring>
+        <name>ui_resource_meta_from_json</name>
+        <qualifiedname>cppmcp::apps::ui_resource_meta_from_json</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="51" column="16" declfile="cppmcp/apps/apps.hpp" declline="51" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1adfc0d689606c12ef38e271dd14bf2424" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">bool</ref></type>
+        <definition>bool cppmcp::apps::client_supports_ui</definition>
+        <argsstring>(const nlohmann::json &amp;capabilities)</argsstring>
+        <name>client_supports_ui</name>
+        <qualifiedname>cppmcp::apps::client_supports_ui</qualifiedname>
+        <param>
+          <type><ref refid="namespacecppmcp_1a90679602063fdf21e6981ba2dd478525ad57c24f3fe52d16e7169b912dd647f0d" kindref="member">const</ref> nlohmann::json &amp;</type>
+          <declname>capabilities</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="53" column="6" declfile="cppmcp/apps/apps.hpp" declline="53" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacecppmcp_1_1apps_1a1c7ffe23c81f83d088b2a39c1ad49ccd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; cppmcp::apps::lint_app_html</definition>
+        <argsstring>(std::string_view html)</argsstring>
+        <name>lint_app_html</name>
+        <qualifiedname>cppmcp::apps::lint_app_html</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>html</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/apps/apps.hpp" line="54" column="13" declfile="cppmcp/apps/apps.hpp" declline="54" declcolumn="13"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/apps/apps.hpp" line="11" column="1"/>
+  </compounddef>
+</doxygen>

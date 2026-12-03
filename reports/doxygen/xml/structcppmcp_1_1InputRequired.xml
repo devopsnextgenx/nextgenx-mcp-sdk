@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1InputRequired" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::InputRequired</compoundname>
+    <includes refid="server_8hpp" local="no">server.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1InputRequired_1a794153dc497a55b7b8ea7aef1c7de301" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::InputRequired::input_requests</definition>
+        <argsstring></argsstring>
+        <name>input_requests</name>
+        <qualifiedname>cppmcp::InputRequired::input_requests</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="97" column="20" bodyfile="cppmcp/server.hpp" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1InputRequired_1a0552ecfd8cd3804f84f8628501312386" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::InputRequired::private_state</definition>
+        <argsstring></argsstring>
+        <name>private_state</name>
+        <qualifiedname>cppmcp::InputRequired::private_state</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="98" column="20" bodyfile="cppmcp/server.hpp" bodystart="98" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structcppmcp_1_1InputRequired_1a0cd8cd8e4ffd77365256ee48dc03b07a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json cppmcp::InputRequired::to_json</definition>
+        <argsstring>() const</argsstring>
+        <name>to_json</name>
+        <qualifiedname>cppmcp::InputRequired::to_json</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/server.hpp" line="100" column="20" bodyfile="cppmcp/server.hpp" bodystart="100" bodyend="104"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/server.hpp" line="96" column="1" bodyfile="cppmcp/server.hpp" bodystart="96" bodyend="105"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1InputRequired_1a794153dc497a55b7b8ea7aef1c7de301" prot="public" virt="non-virtual"><scope>cppmcp::InputRequired</scope><name>input_requests</name></member>
+      <member refid="structcppmcp_1_1InputRequired_1a0552ecfd8cd3804f84f8628501312386" prot="public" virt="non-virtual"><scope>cppmcp::InputRequired</scope><name>private_state</name></member>
+      <member refid="structcppmcp_1_1InputRequired_1a0cd8cd8e4ffd77365256ee48dc03b07a" prot="public" virt="non-virtual"><scope>cppmcp::InputRequired</scope><name>to_json</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

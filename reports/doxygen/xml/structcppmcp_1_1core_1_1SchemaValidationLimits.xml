@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1core_1_1SchemaValidationLimits" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::core::SchemaValidationLimits</compoundname>
+    <includes refid="json__schema_8hpp" local="no">json_schema.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationLimits_1a96f84d85f37318719a11d63903a5d918" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::SchemaValidationLimits::max_schema_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_schema_bytes</name>
+        <qualifiedname>cppmcp::core::SchemaValidationLimits::max_schema_bytes</qualifiedname>
+        <initializer>= 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="14" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationLimits_1a715296d14dfeecd80bb8e646e7ffc056" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::SchemaValidationLimits::max_schema_depth</definition>
+        <argsstring></argsstring>
+        <name>max_schema_depth</name>
+        <qualifiedname>cppmcp::core::SchemaValidationLimits::max_schema_depth</qualifiedname>
+        <initializer>= 64</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="15" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationLimits_1a339a26ee0fbc3cc5eb475504a39461ab" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::SchemaValidationLimits::max_reference_depth</definition>
+        <argsstring></argsstring>
+        <name>max_reference_depth</name>
+        <qualifiedname>cppmcp::core::SchemaValidationLimits::max_reference_depth</qualifiedname>
+        <initializer>= 64</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="16" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationLimits_1a27edda520b25a48de916b56d42f12b66" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::SchemaValidationLimits::max_instance_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_instance_bytes</name>
+        <qualifiedname>cppmcp::core::SchemaValidationLimits::max_instance_bytes</qualifiedname>
+        <initializer>= 4 * 1024 * 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="17" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationLimits_1a6bc93380d2d1a377363f6d254c497885" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::SchemaValidationLimits::max_instance_depth</definition>
+        <argsstring></argsstring>
+        <name>max_instance_depth</name>
+        <qualifiedname>cppmcp::core::SchemaValidationLimits::max_instance_depth</qualifiedname>
+        <initializer>= 64</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="18" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationLimits_1afeb7a4ea82b9c0dde24a01871bffcc30" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::SchemaValidationLimits::max_pattern_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_pattern_bytes</name>
+        <qualifiedname>cppmcp::core::SchemaValidationLimits::max_pattern_bytes</qualifiedname>
+        <initializer>= 512</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="19" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structcppmcp_1_1core_1_1SchemaValidationLimits_1a61fc52bb5591d93a035cd0c78a116181" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cppmcp::core::SchemaValidationLimits::max_pattern_input_bytes</definition>
+        <argsstring></argsstring>
+        <name>max_pattern_input_bytes</name>
+        <qualifiedname>cppmcp::core::SchemaValidationLimits::max_pattern_input_bytes</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/core/json_schema.hpp" line="20" column="17" bodyfile="cppmcp/core/json_schema.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/core/json_schema.hpp" line="13" column="1" bodyfile="cppmcp/core/json_schema.hpp" bodystart="13" bodyend="21"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a27edda520b25a48de916b56d42f12b66" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationLimits</scope><name>max_instance_bytes</name></member>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a6bc93380d2d1a377363f6d254c497885" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationLimits</scope><name>max_instance_depth</name></member>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1afeb7a4ea82b9c0dde24a01871bffcc30" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationLimits</scope><name>max_pattern_bytes</name></member>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a61fc52bb5591d93a035cd0c78a116181" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationLimits</scope><name>max_pattern_input_bytes</name></member>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a339a26ee0fbc3cc5eb475504a39461ab" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationLimits</scope><name>max_reference_depth</name></member>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a96f84d85f37318719a11d63903a5d918" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationLimits</scope><name>max_schema_bytes</name></member>
+      <member refid="structcppmcp_1_1core_1_1SchemaValidationLimits_1a715296d14dfeecd80bb8e646e7ffc056" prot="public" virt="non-virtual"><scope>cppmcp::core::SchemaValidationLimits</scope><name>max_schema_depth</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

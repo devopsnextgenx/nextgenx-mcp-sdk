@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structcppmcp_1_1transport_1_1PeerInfo" kind="struct" language="C++" prot="public">
+    <compoundname>cppmcp::transport::PeerInfo</compoundname>
+    <includes refid="http_8hpp" local="no">http.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structcppmcp_1_1transport_1_1PeerInfo_1af21b214de273139d510628b55ebf4daf" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string cppmcp::transport::PeerInfo::remote_address</definition>
+        <argsstring></argsstring>
+        <name>remote_address</name>
+        <qualifiedname>cppmcp::transport::PeerInfo::remote_address</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="cppmcp/transport/http.hpp" line="60" column="17" bodyfile="cppmcp/transport/http.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="cppmcp/transport/http.hpp" line="59" column="1" bodyfile="cppmcp/transport/http.hpp" bodystart="59" bodyend="61"/>
+    <listofallmembers>
+      <member refid="structcppmcp_1_1transport_1_1PeerInfo_1af21b214de273139d510628b55ebf4daf" prot="public" virt="non-virtual"><scope>cppmcp::transport::PeerInfo</scope><name>remote_address</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
