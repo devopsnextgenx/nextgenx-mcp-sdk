@@ -4,7 +4,7 @@ jobs:
   msvc:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ilammy/msvc-dev-cmd@v1
       - run: cmake -S . -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build
